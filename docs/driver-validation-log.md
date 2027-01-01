@@ -1701,3 +1701,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Resposta de configuração · 01/01/2027
 
 [10.368 cenários](../validation/zte-tpd-config-reply-state-20270101.json) passaram em simulação após correção dos campos. A [regressão](../validation/zte-tpd-config-reply-suites-20270101.json) reuniu 213 suítes. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Aplicação de configuração · 01/01/2027
+
+[1.416 cenários](../validation/zte-tpd-config-apply-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-config-apply-suites-20270101.json) reuniu 214 suítes. A [sondagem](../inventory/device-status.md) foi atualizada em leitura. Sem instalação ou teste físico. / Physical validation remains pending.

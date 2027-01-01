@@ -2219,3 +2219,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **zte_tpd · Buffer de informações / application-info buffer.** [576 cenários](validation/zte-tpd-info-buffer-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **zte_tpd · Resposta de configuração / configuration reply.** [10.368 cenários](validation/zte-tpd-config-reply-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**zte_tpd · Aplicação de configuração / configuration application.** [1.416 cenários](validation/zte-tpd-config-apply-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. [Relatório](docs/zte-tpd-reconstruction.md).

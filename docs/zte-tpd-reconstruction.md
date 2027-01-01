@@ -1746,3 +1746,11 @@ A [coleta somente de leitura](../validation/zte-tpd-device-readonly-20270101.jso
 [10.368 cenários](../validation/zte-tpd-config-reply-state-20270101.json) passaram em simulação. A comparação corrigiu a seleção dos limites e do campo de previsão. A [regressão](../validation/zte-tpd-config-reply-suites-20270101.json) reuniu 213 suítes e 938.435 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-config-reply-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-config-reply-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-config-reply-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-config-reply-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-config-reply-trial-20270101.json) mantém a instalação pendente. Código e vermagic diferem do original.
 
 **English.** The configuration reply passed modeled checks after correcting the field mapping. The candidate remains partial and uninstalled. Physical operation and full equivalence remain unverified.
+
+## Aplicação de configuração · 01/01/2027 / Configuration application
+
+**Parcial. Não instalar.** O comando aplica limites e previsão pelos callbacks tipados e atualiza os parâmetros compartilhados. [Proveniência](../references/nx809j-zte-tpd/config-apply-20270101.json).
+
+[1.416 cenários](../validation/zte-tpd-config-apply-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-config-apply-suites-20270101.json) reuniu 214 suítes e 939.851 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-config-apply-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-config-apply-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-config-apply-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-config-apply-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-config-apply-trial-20270101.json) mantém a instalação pendente. Código e vermagic diferem do original.
+
+**English.** Configuration application passed modeled callback and failure checks. The candidate remains partial and uninstalled. Physical operation and full equivalence remain unverified.

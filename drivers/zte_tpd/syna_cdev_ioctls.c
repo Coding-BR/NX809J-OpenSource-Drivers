@@ -110,6 +110,39 @@ static __always_inline void syna_cdev_encode_config(struct syna_tcm *state,
 	out[10] = (u32)qword_31708 >> 2;
 }
 
+/* Apply a copied configuration while the character-device buffer is locked. */
+static __always_inline void syna_cdev_apply_config(struct syna_tcm *state,
+                                                   const u8 *config)
+{
+	struct tcm_dev *tcm = state->tcm_dev;
+	u16 first, second, prediction;
+	u32 limit;
+
+	if (state->connected != 1)
+		return;
+	first = get_unaligned_le16(config + 2);
+	second = get_unaligned_le16(config + 4);
+	if ((first && tcm->max_write_size != first) ||
+	    (second && tcm->max_read_size != second))
+		tcm->set_up_max_rw_size(tcm, first, second);
+
+	prediction = get_unaligned_le16(config + 8);
+	if ((prediction & 1) != tcm->predict_reading_enabled) {
+		printk(unk_3BF86, "syna_cdev_ioctl_set_config",
+		       prediction & 1 ? "enable" : "disable");
+		syna_tcm_enable_predict_reading(tcm, prediction & 1);
+		prediction = get_unaligned_le16(config + 8);
+	}
+	if (HIDWORD(qword_31700) != (prediction >> 8)) {
+		HIDWORD(qword_31700) = prediction >> 8;
+		printk(unk_32556, "syna_cdev_ioctl_set_config", prediction >> 8);
+	}
+	limit = 4 * config[10];
+	LODWORD(qword_31708) = limit;
+	if (limit)
+		printk(unk_3668A, "syna_cdev_ioctl_set_config", limit);
+}
+
 __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __int64 a3)
 {
   u8 queued_types[256];
@@ -230,7 +263,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v146; // x9
   int v147; // w8
   int (*v149)(struct syna_tcm *);
-  __int64 v151; // x22
   unsigned int v152; // w23
   void *v153; // x0
   void *v154; // x23
@@ -259,11 +291,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v189; // x9
   unsigned __int64 v190; // x8
   unsigned __int64 v192; // x9
-  __int64 v193; // x21
-  int v194; // w2
-  int v195; // w8
-  bool v196; // zf
-  bool v197; // w8
   const char *v198; // x1
   size_t v199; // x24
   _BYTE *v200; // x20
@@ -302,10 +329,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   void *v242; // x20
   __int64 v243; // x0
   __int64 v244; // x2
-  unsigned int v246; // w8
-  unsigned int v247; // w20
-  __int64 v248; // x2
-  int v249; // w8
   char v250; // w8
   unsigned __int64 v251; // x8
   unsigned __int64 v252; // x8
@@ -323,7 +346,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   size_t v268; // x8
   size_t v269; // x2
   unsigned __int64 v270; // x1
-  const char *v272; // x2
   int (*v273)(struct tcm_hw_platform *, bool);
   int v274; // w0
   int v275; // w8
@@ -1413,7 +1435,6 @@ LABEL_410:
         v261 = "syna_cdev_ioctl_set_config";
         goto LABEL_376;
       }
-      v151 = *v5;
       if ( (_BYTE)qword_31698 )
         printk(unk_38244, "syna_tcm_buf_lock", (unsigned __int8)qword_31698);
       mutex_lock(&qword_31668);
@@ -1479,63 +1500,9 @@ LABEL_227:
               goto LABEL_346;
             }
 LABEL_273:
-            if ( *((_BYTE *)v5 + 1410) != 1 )
-            {
-LABEL_345:
-              LODWORD(v6) = 0;
-              goto LABEL_346;
-            }
-            v193 = qword_31658;
-            v194 = *(unsigned __int16 *)(qword_31658 + 4);
-            if ( *(_WORD *)(qword_31658 + 4) )
-            {
-              v195 = *(_DWORD *)(v151 + 60);
-              v196 = v195 == v194;
-              v197 = v195 != v194;
-              if ( !*(_WORD *)(qword_31658 + 2) )
-              {
-                if ( !v196 )
-                {
-LABEL_337:
-                  ((struct tcm_dev *)v151)->set_up_max_rw_size(
-                      (struct tcm_dev *)v151, *(u16 *)(v193 + 2), *(u16 *)(v193 + 4));
-                }
-LABEL_340:
-                v246 = *(unsigned __int16 *)(v193 + 8);
-                v247 = v246 & 1;
-                if ( v247 != *(unsigned __int8 *)(v151 + 890) )
-                {
-                  if ( (v246 & 1) != 0 )
-                    v272 = "enable";
-                  else
-                    v272 = "disable";
-                  printk(unk_3BF86, "syna_cdev_ioctl_set_config", v272);
-                  syna_tcm_enable_predict_reading(
-                      (struct tcm_dev *)v151, (bool)v247);
-                  v246 = *(unsigned __int16 *)(v193 + 8);
-                }
-                v248 = v246 >> 8;
-                if ( HIDWORD(qword_31700) != (_DWORD)v248 )
-                {
-                  HIDWORD(qword_31700) = v246 >> 8;
-                  printk(unk_32556, "syna_cdev_ioctl_set_config", v248);
-                }
-                v249 = *(unsigned __int8 *)(v193 + 10);
-                LODWORD(qword_31708) = 4 * v249;
-                if ( v249 )
-                  printk(unk_3668A, "syna_cdev_ioctl_set_config", (unsigned int)(4 * v249));
-                goto LABEL_345;
-              }
-            }
-            else
-            {
-              if ( !*(_WORD *)(qword_31658 + 2) )
-                goto LABEL_340;
-              v197 = 0;
-            }
-            if ( *(_DWORD *)(v151 + 56) != *(unsigned __int16 *)(qword_31658 + 2) || v197 )
-              goto LABEL_337;
-            goto LABEL_340;
+            syna_cdev_apply_config((struct syna_tcm *)v5, (const u8 *)(unsigned long)qword_31658);
+            LODWORD(v6) = 0;
+            goto LABEL_346;
           }
           goto LABEL_450;
         }

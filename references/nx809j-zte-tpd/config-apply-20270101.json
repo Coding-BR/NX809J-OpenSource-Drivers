@@ -1,0 +1,29 @@
+{
+  "scope": "Typed application of character-device configuration.",
+  "baseline_revision": "9712aed2eac7d877d8430d8c490ed9e8c6803e58",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/syna_cdev_ioctls.c": {
+      "sha256": "a95aac1820152f12efd4f270b701197b2380f37b4c48984b4366a3e58601f098",
+      "previous_sha256": "ea274e1c113167460fd35889acc553cabdcc0415b2b469cacf5395d1de0e1c91"
+    },
+    "tools/audit_zte_tpd_partial.py": {
+      "sha256": "e21786149943b3f501c6f85e6e0d4589c4e09a50b4e77f6670719ffcdbbb1d18",
+      "previous_sha256": "084c04d25b6c240b6624ce6cf970e07f1114153976b7a7ceef27bc7fcb18ab92"
+    },
+    "tools/run_zte_tpd_suites.py": {
+      "sha256": "e8462745efb4a673036692497c1b14fe752b34f034dafc0e67feddd4a69475c8",
+      "previous_sha256": "d1db9b793493bed5a865aa41d4a067f6ddaaf0333776ef06ddccfc6255e7c632"
+    },
+    "tools/audit_zte_tpd_config_apply.py": {
+      "sha256": "7ba41cecd1347e4363ada23027969ad99cd5ad4c79d8c35b988e056fb322d93f"
+    },
+    "tools/test_zte_tpd_config_apply.py": {
+      "sha256": "f4dc41687bc9f549f55524889fd90f2f32ec73448bae702effb6d2ed64579dfb"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled callbacks, buffer state and user copies.",
+  "limitations": "Physical operation and full binary equivalence remain unverified. No candidate installed."
+}
