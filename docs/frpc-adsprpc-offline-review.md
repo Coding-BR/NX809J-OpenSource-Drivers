@@ -6,9 +6,9 @@ A criação do dispositivo agora preserva o estado anterior quando a alocação 
 
 Device creation now preserves the previous state on allocation failure, as observed in stock. All 60 ARM64 creation scenarios matched with attach modeled. Signal wait passed 22,400 scenarios including boundary states. DSP and physical execution remain untested.
 
-Duas compilações independentes produziram `53918225b4aff0e65eebbec3ca573967f87b9c4f7381e28d8339a5cb2597af35`. Os 184 CRCs de importação e três exportações coincidem. Dos 225 corpos, 207 coincidem em bytes e 224 após normalizar desvios diretos. `fastrpc_dspsignal_wait` ainda difere em bytes. A auditoria mais estrita também deixa referências de `fastrpc_device_ioctl` e `init_module` sem resolução. O runtime não coincide. Sem instalação.
+Duas compilações independentes produziram `53918225b4aff0e65eebbec3ca573967f87b9c4f7381e28d8339a5cb2597af35`. Os 184 CRCs de importação e três exportações coincidem. Dos 225 corpos, 207 coincidem em bytes e 224 após normalizar desvios diretos. `fastrpc_dspsignal_wait` ainda difere em tamanho. A auditoria de referências reconheceu 224 corpos com regiões de dados revisadas. O runtime não coincide. Sem instalação.
 
-Two independent builds produced the same hash. All 184 import CRCs and three exports match. Of 225 function bodies, 207 match raw and 224 after direct-branch normalization. `fastrpc_dspsignal_wait` still differs in bytes. The stricter audit also leaves references in `fastrpc_device_ioctl` and `init_module` unresolved. Runtime differs. No installation.
+Two independent builds produced the same hash. All 184 import CRCs and three exports match. Of 225 function bodies, 207 match raw and 224 after direct-branch normalization. `fastrpc_dspsignal_wait` still differs in size. The reference audit matched 224 bodies using reviewed data regions. Runtime differs. No installation.
 
 [Evidências / Evidence](../validation/fastrpc-adsprpc-create-20270101/build-report.json) · [Criação / Creation](../validation/fastrpc-adsprpc-create-20270101/create-arm64.json) · [Espera / Wait](../validation/fastrpc-adsprpc-create-20270101/signal-arm64.json) · [Funções / Functions](../validation/fastrpc-adsprpc-create-20270101/functions.json) · [Runtime](../validation/fastrpc-adsprpc-create-20270101/runtime.json).
 
@@ -32,13 +32,17 @@ A conexão integrada com seleção de sessão e busca de sensores coincidiu em 2
 
 Integrated attach, session selection and sensor lookup matched in 20,736 ARM64 scenarios. DSP calls, locks and debugfs were modeled. Concurrency and hardware remain unverified.
 
+Com as duas etiquetas de rastreamento habilitadas na emulação, a espera passou em 16.200 cenários. Foram modelados CPU, callbacks e estado de preempção. A comparação de regiões somente leitura cobre os 72 bytes e suas duas relocações. Testes de alteração de byte e de destino de relocação detectaram ambas as mudanças. A descompilação Ghidra mostrou as mesmas transições gerais de estado, com limites de análise. [Rastreamento](../validation/fastrpc-adsprpc-create-20270101/trace-wait-arm64.json) · [Auditoria](../validation/fastrpc-adsprpc-create-20270101/functions-reviewed-regions.json) · [Ghidra](../validation/fastrpc-adsprpc-create-20270101/ghidra-wait-summary.json).
+
+With both trace jump labels enabled in emulation, wait passed 16,200 scenarios. CPU, callbacks and preemption state were modeled. The read-only region comparison covers 72 bytes and two relocations. Byte and relocation mutation tests both detected changes. Ghidra decompilation showed the same broad state transitions within its limitations.
+
 ## Português
 
 O [código candidato](../variants/nx809j-fastrpc-port/) combina revisões públicas OnePlus e OPPO para SM8850. O [manifesto](../variants/nx809j-fastrpc-port/sources.json) fixa URLs, hashes e adaptações. O [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) registra as alterações em texto com finais de linha normalizados. As demais fontes preservam os bytes originais.
 
 Duas compilações ARM64 produziram o mesmo SHA-256. Os 184 CRCs de importação e as três exportações coincidem com o módulo original. Os 184 CRCs diretos são gerados de fontes, com 180 do kernel e quatro de dois provedores. O `mem_buf_dev` recompila com 104/104 versões coincidentes. Sete vêm de fontes. As outras 97 usam a tabela original de diagnóstico. O `gh_rm_drv` e o gerenciador de heap também coincidem em 85/85 e 19/19 versões. Seus 13 e cinco imports de origem foram gerados a partir de fontes. A etapa inicial do `qcom-scm` tinha 11 versões ausentes. A revisão complementar recuperou as 11. O SCM agora coincide em 93/93 importações, 98/98 exportações e 132/132 funções em bytes. Treze importações vêm de fontes e 80 da tabela de diagnóstico. O firmware segue sem teste. O `qcom_glink` mantém a correção de limites. Sem teste no aparelho.
 
-Dos 225 corpos de função, 207 coincidem em bytes brutos e 224 após normalizar destinos de desvios diretos. `fastrpc_dspsignal_wait` ainda difere em bytes. A auditoria de relocações também sinaliza `fastrpc_device_ioctl`. A auditoria de referências mais estrita também não resolve `init_module`. O runtime apresenta diferenças em código e nas relocações de alternativas e saltos. Dados e tabelas selecionados coincidem conforme o relatório. A equivalência integral permanece pendente.
+Dos 225 corpos de função, 207 coincidem em bytes brutos e 224 após normalizar destinos de desvios diretos. `fastrpc_dspsignal_wait` ainda difere em bytes. A auditoria de relocações reconhece 224 corpos após revisar a string constante e a estrutura de 72 bytes usadas pelas rotinas. O runtime apresenta diferenças em código e nas relocações de alternativas e saltos. Dados e tabelas selecionados coincidem conforme o relatório. A equivalência integral permanece pendente.
 
 A revisão recuperou as notificações de processos dinâmicos, a consulta de PIDs e o tratamento de sinal já recebido. O Kbuild habilita mem_buf e GLINK para o diagnóstico e prioriza o cabeçalho GLINK do fabricante. As diferenças restantes de código e runtime precisam de revisão adicional. Nenhum módulo foi assinado, instalado ou testado no aparelho nesta rodada. Não carregar a candidata.
 
@@ -52,7 +56,7 @@ The [candidate](../variants/nx809j-fastrpc-port/) combines pinned public OnePlus
 
 Two ARM64 builds produced identical SHA-256 hashes. All 184 import CRCs and three exports match stock. The 184 direct CRCs are source-generated, with 180 from kernel objects and four from providers. `mem_buf_dev` matches 104/104 import versions. Seven are source-generated and 97 use the stock diagnostic table. `gh_rm_drv` and the heap manager also match 85/85 and 19/19 versions. Their 13 and five source imports were generated from source. The initial `qcom-scm` stage had 11 missing versions. The supplemental review recovered all 11. SCM now matches 93/93 imports, 98/98 exports and 132/132 raw functions. Thirteen imports are source-generated and 80 use the diagnostic table. Firmware remains untested. `qcom_glink` retains its bounds correction. No device test.
 
-Of 225 function bodies, 207 match raw bytes and 224 match after direct-branch normalization. `fastrpc_dspsignal_wait` still differs in bytes. The relocation audit also flags `fastrpc_device_ioctl`. The stricter reference audit also leaves `init_module` unresolved. Runtime code, alternative relocations and jump relocations differ. Selected data and tables match as recorded in the report. Full equivalence remains unverified.
+Of 225 function bodies, 207 match raw bytes and 224 match after direct-branch normalization. `fastrpc_dspsignal_wait` still differs in bytes. The relocation audit matches 224 bodies after reviewing the constant string and 72-byte structure used by the routines. Runtime code, alternative relocations and jump relocations differ. Selected data and tables match as recorded in the report. Full equivalence remains unverified.
 
 The review restored dynamic-process notifications, PID queries and handling of an already-signaled completion. Kbuild enables mem_buf and GLINK for diagnosis and prioritizes the vendor GLINK header. The remaining code and runtime differences require review. No signing, installation or device testing occurred in this round. Do not load the candidate.
 
@@ -169,3 +173,21 @@ python3 tools/test_fastrpc_capability_arm64.py \
 ~~~
 
 O gerador de provedores também grava a tabela com os proprietários corrigidos e o relatório de propriedade. / The provider builder also writes the corrected ownership table and its report.
+
+## Rastreamento e regiões revisadas / Tracing and reviewed regions
+
+Os caminhos de rastreamento são ativados apenas na memória do emulador. O teste valida também a restauração do estado de preempção modelado. A auditoria de regiões compara bytes e destinos das relocações, usando os limites revisados em [regiões](../references/nx809j-fastrpc-source-review/ioctl-rodata-regions.json). Alterações artificiais nos bytes e na relocação são verificadas em cópias temporárias.
+
+Trace paths are enabled only in emulator memory. The test also checks restoration of modeled preemption state. Region auditing compares bytes and relocation targets using reviewed boundaries. Artificial byte and relocation changes are checked on temporary copies.
+
+~~~sh
+python3 tools/test_fastrpc_trace_wait_arm64.py \
+  --stock "$STOCK" --candidate "$CANDIDATE" --layout "$LAYOUT"
+python3 tools/audit_arm64_function_differences.py \
+  --stock "$STOCK" --candidate "$CANDIDATE" --merge-constants \
+  --rodata-cstrings --rodata-regions references/nx809j-fastrpc-source-review/ioctl-rodata-regions.json
+python3 tools/test_fastrpc_rodata_regions.py --candidate "$CANDIDATE" \
+  --regions references/nx809j-fastrpc-source-review/ioctl-rodata-regions.json
+~~~
+
+`STOCK` e `CANDIDATE` identificam os módulos ARM64. `LAYOUT` é o objeto gerado por `tools/build_fastrpc_layout.py`. / `STOCK` and `CANDIDATE` identify the ARM64 modules. `LAYOUT` is the object generated by `tools/build_fastrpc_layout.py`.

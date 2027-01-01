@@ -1,0 +1,21 @@
+{
+  "limitations": "Ghidra decompilation is approximate. Original and candidate binaries are identified by SHA-256. Full evidence bundle retained locally.",
+  "procedure": "fastrpc_dspsignal_wait",
+  "records": [
+    {
+      "evidence_id": "ev_c47d7fbc22abd5bc7df8beabce49453cd4f055b2dd21a99eb8728b300161a87b",
+      "module_sha256": "53918225b4aff0e65eebbec3ca573967f87b9c4f7381e28d8339a5cb2597af35",
+      "provider": "Ghidra",
+      "pseudocode_sha256": "02d27b30130a9c0d1a77a37c0822953619210f99f1a29e88deedda29b99013e3",
+      "version": "12.2"
+    },
+    {
+      "evidence_id": "ev_ddda4cf0b90d11d1751e1fda9e2a7ff5234adf6a65e8972bd757c2b5160bded2",
+      "module_sha256": "b13320ede72705a0c83991ecca889e41797db847012910b83922698a9dcf1935",
+      "provider": "Ghidra",
+      "pseudocode_sha256": "0656d575428bb92beeff514cbccdb642409a189c3b8776377331201e4ac9ef2e",
+      "version": "12.2"
+    }
+  ],
+  "review": "Both decompilations show the same high-level state transitions, wait outcomes and lock sequence. This manual observation does not establish binary or concurrent equivalence."
+}

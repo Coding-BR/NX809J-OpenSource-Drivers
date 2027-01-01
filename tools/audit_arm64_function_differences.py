@@ -34,7 +34,21 @@ def merge_constant_identity(data, entry_size, offset, relocation_offsets):
     return (data[start:start + entry_size].hex(), offset - start)
 
 
-def inspect(path, focus=(), merge_constants=False):
+
+def readonly_cstring_identity(data, offset, relocations):
+    """Identify bounded NUL-terminated ASCII content without relocated bytes."""
+    if not 0 <= offset < len(data) or (offset and data[offset - 1] != 0):
+        return None
+    end = data.find(b"\0", offset, min(len(data), offset + 256))
+    if end <= offset or any(c < 32 or c > 126 for c in data[offset:end]):
+        return None
+    # AArch64 relocations can cover up to eight bytes, including from before
+    # the candidate string. Reject overlapping fields conservatively.
+    if any(offset - 7 <= pos <= end for pos in relocations):
+        return None
+    return ("rodata_cstring", data[offset:end].hex())
+
+def inspect(path, focus=(), merge_constants=False, rodata_cstrings=False, regions=()):
     with Path(path).open("rb") as stream:
         elf = ELFFile(stream)
         if elf["e_machine"] != "EM_AARCH64" or not elf.little_endian or elf["e_type"] != "ET_REL":
@@ -57,13 +71,35 @@ def inspect(path, focus=(), merge_constants=False):
             entries.sort(key=lambda item: (item[1], item[0], item[2]))
 
         section_relocations = defaultdict(set)
-        if merge_constants:
+        if merge_constants or rodata_cstrings:
             for section in elf.iter_sections():
                 if isinstance(section, RelocationSection):
                     section_relocations[section["sh_info"]].update(
                         rel["r_offset"] for rel in section.iter_relocations())
 
-        def target_identity(sym, addend):
+        region_map = {}
+        region_relocations = defaultdict(list)
+        for region in regions:
+            section = elf.get_section_by_name(region["section"])
+            start, size = region["offset"], region["size"]
+            if (section is None or section.name != ".rodata" or not section["sh_flags"] & 2
+                    or section["sh_flags"] & 5 or start < 0 or size <= 0
+                    or start + size > section["sh_size"]):
+                raise ValueError("Invalid read-only region")
+            key = (elf.get_section_index(section.name), start)
+            if key in region_map:
+                raise ValueError("Duplicate read-only region")
+            region_map[key] = size
+        if region_map:
+            for section in elf.iter_sections():
+                if isinstance(section, RelocationSection) and section.is_RELA():
+                    table = elf.get_section(section["sh_link"])
+                    for rel in section.iter_relocations():
+                        region_relocations[section["sh_info"]].append(
+                            (rel["r_offset"], rel["r_info_type"],
+                             table.get_symbol(rel["r_info_sym"]), rel["r_addend"]))
+
+        def target_identity(sym, addend, allow_region=True):
             idx = sym["st_shndx"]
             if not isinstance(idx, int):
                 return ("external", sym.name, addend) if sym.name else None
@@ -73,6 +109,11 @@ def inspect(path, focus=(), merge_constants=False):
                 data = section.data()
                 end = data.find(b"\0", offset) if 0 <= offset < len(data) else -1
                 return ("string", data[offset:end].hex()) if end >= offset >= 0 else None
+            if (rodata_cstrings and section.name == ".rodata"
+                    and section["sh_flags"] & 2 and not section["sh_flags"] & 5):
+                identity = readonly_cstring_identity(section.data(), offset, section_relocations[idx])
+                if identity is not None:
+                    return identity
             if (merge_constants and section.name.startswith(".rodata.cst")
                     and section["sh_flags"] & 0x10 and not section["sh_flags"] & 1
                     and not section["sh_flags"] & 0x20):
@@ -80,6 +121,20 @@ def inspect(path, focus=(), merge_constants=False):
                                                    offset, section_relocations[idx])
                 if constant is not None:
                     return ("constant", section.name, *constant)
+            if allow_region and (idx, offset) in region_map:
+                size = region_map[idx, offset]
+                references = []
+                for pos, typ, target, extra in region_relocations[idx]:
+                    if not offset - 7 <= pos < offset + size:
+                        continue
+                    if typ != 257 or pos < offset or pos + 8 > offset + size:
+                        return None
+                    identity = target_identity(target, extra, False)
+                    if identity is None:
+                        return None
+                    references.append((pos - offset, typ, identity))
+                data = section.data()[offset:offset + size]
+                return ("rodata_region", data.hex(), tuple(sorted(references)))
             names = starts[idx].get(offset)
             if names:
                 return ("function", tuple(sorted(names)))
@@ -186,8 +241,15 @@ def main():
     parser.add_argument("--focus", action="append", default=[], help="Include token differences for a named function")
     parser.add_argument("--merge-constants", action="store_true",
                         help="Compare complete fixed-size read-only mergeable constants without relocations")
+    parser.add_argument("--rodata-cstrings", action="store_true",
+                        help="Compare bounded unrelocated ASCII strings in read-only .rodata by content")
+    parser.add_argument("--rodata-regions", type=Path,
+                        help="Explicit reviewed read-only regions and sizes for each input")
     args = parser.parse_args()
-    stock, candidate = inspect(args.stock, args.focus, args.merge_constants), inspect(args.candidate, args.focus, args.merge_constants)
+    regions = json.loads(args.rodata_regions.read_text()) if args.rodata_regions else {}
+    stock, candidate = (inspect(getattr(args, name), args.focus, args.merge_constants,
+                                args.rodata_cstrings, regions.get(name, ()))
+                        for name in ("stock", "candidate"))
     sources = source_index(args.source_objects)
     rows = []
     for name in sorted(stock.keys() | candidate.keys()):

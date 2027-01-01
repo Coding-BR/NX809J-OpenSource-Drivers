@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · FastRPC · rastreamento e referências / tracing and references
+
+A espera passou em 16.200 cenários com rastreamento emulado. A auditoria reconheceu 224 corpos após comparar dados somente leitura e relocações. A espera ainda difere em bytes. Sem instalação. [Rastreamento](../validation/fastrpc-adsprpc-create-20270101/trace-wait-arm64.json) · [Auditoria](../validation/fastrpc-adsprpc-create-20270101/functions-reviewed-regions.json).
+
+Wait passed 16,200 scenarios with tracing emulated. The audit matched 224 bodies after comparing read-only data and relocations. Wait still differs in bytes. No installation.
+
 ## 2027-01-01 · FastRPC · conexão integrada / integrated attach
 
 A conexão e a seleção de sessão coincidiram em 20.736 cenários com serviços simulados. Sem instalação. [Teste](../validation/fastrpc-adsprpc-create-20270101/attach-session-arm64.json).
