@@ -522,47 +522,42 @@ LABEL_334:
         goto LABEL_10;
       }
       case 0xF:
+      case 0x11:
+      case 0x12:
+      case 0x13:
+      case 0x14:
+      case 0x15:
+      case 0x16:
+      case 0x17:
+      case 0x19:
+      case 0x1A:
+      case 0x1C:
+      case 0x1D:
+      case 0x1E:
+      {
+        u32 field;
+
         HIDWORD(v283[0]) = v19 + 2;
         v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
+        if (!v8 || v8 > 32)
         {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v83 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v84 = 8 - (v283[0] & 7);
-            if ( v84 >= (unsigned int)v8 )
-              v84 = v8;
-            v85 = 8 - v84;
-            v86 = v8 - v84;
-            v10 = (*(unsigned __int8 *)(a2 + v83) >> (v283[0] & 7)) & (0xFFu >> v85);
-            if ( v86 )
-            {
-              v87 = v83 + 1;
-              do
-              {
-                if ( v86 >= 8 )
-                  v88 = 8;
-                else
-                  v88 = v86;
-                v89 = *(unsigned __int8 *)(a2 + v87++);
-                v90 = v8 - v86;
-                v86 -= v88;
-                v10 |= ((0xFFu >> (8 - v88)) & v89) << v90;
-              }
-              while ( v86 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 544) = v10;
-          goto LABEL_333;
+          printk(unk_3399D, "syna_tcm_get_touch_data", v8);
+          v272 = unk_33264;
+          goto LABEL_398;
         }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_33264;
-        goto LABEL_398;
+        v33 = LODWORD(v283[0]) + (int)v8;
+        v10 = zte_tpd_report_bits((const u8 *)a2, v281, LODWORD(v283[0]), v8);
+        if (v20 == 0xF)
+          field = 544;
+        else if (v20 <= 0x17)
+          field = 548 + 4 * (v20 - 0x11);
+        else if (v20 <= 0x1A)
+          field = 576 + 4 * (v20 - 0x19);
+        else
+          field = 584 + 4 * (v20 - 0x1C);
+        *(u32 *)(a4 + field) = v10;
+        goto LABEL_333;
+      }
       case 0x10:
         v29 = *(_DWORD **)(a1 + 976);
         if ( v29 )
@@ -638,300 +633,6 @@ LABEL_334:
           continue;
         v273 = unk_3AE51;
         goto LABEL_426;
-      case 0x11:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v99 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v100 = 8 - (v283[0] & 7);
-            if ( v100 >= (unsigned int)v8 )
-              v100 = v8;
-            v101 = 8 - v100;
-            v102 = v8 - v100;
-            v10 = (*(unsigned __int8 *)(a2 + v99) >> (v283[0] & 7)) & (0xFFu >> v101);
-            if ( v102 )
-            {
-              v103 = v99 + 1;
-              do
-              {
-                if ( v102 >= 8 )
-                  v104 = 8;
-                else
-                  v104 = v102;
-                v105 = *(unsigned __int8 *)(a2 + v103++);
-                v106 = v8 - v102;
-                v102 -= v104;
-                v10 |= ((0xFFu >> (8 - v104)) & v105) << v106;
-              }
-              while ( v102 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 548) = v10;
-          goto LABEL_333;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_36D66;
-        goto LABEL_398;
-      case 0x12:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v147 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v148 = 8 - (v283[0] & 7);
-            if ( v148 >= (unsigned int)v8 )
-              v148 = v8;
-            v149 = 8 - v148;
-            v150 = v8 - v148;
-            v10 = (*(unsigned __int8 *)(a2 + v147) >> (v283[0] & 7)) & (0xFFu >> v149);
-            if ( v150 )
-            {
-              v151 = v147 + 1;
-              do
-              {
-                if ( v150 >= 8 )
-                  v152 = 8;
-                else
-                  v152 = v150;
-                v153 = *(unsigned __int8 *)(a2 + v151++);
-                v154 = v8 - v150;
-                v150 -= v152;
-                v10 |= ((0xFFu >> (8 - v152)) & v153) << v154;
-              }
-              while ( v150 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 552) = v10;
-          goto LABEL_333;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_32CCB;
-        goto LABEL_398;
-      case 0x13:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v187 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v188 = 8 - (v283[0] & 7);
-            if ( v188 >= (unsigned int)v8 )
-              v188 = v8;
-            v189 = 8 - v188;
-            v190 = v8 - v188;
-            v10 = (*(unsigned __int8 *)(a2 + v187) >> (v283[0] & 7)) & (0xFFu >> v189);
-            if ( v190 )
-            {
-              v191 = v187 + 1;
-              do
-              {
-                if ( v190 >= 8 )
-                  v192 = 8;
-                else
-                  v192 = v190;
-                v193 = *(unsigned __int8 *)(a2 + v191++);
-                v194 = v8 - v190;
-                v190 -= v192;
-                v10 |= ((0xFFu >> (8 - v192)) & v193) << v194;
-              }
-              while ( v190 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 556) = v10;
-          goto LABEL_333;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_3517A;
-        goto LABEL_398;
-      case 0x14:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v107 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v108 = 8 - (v283[0] & 7);
-            if ( v108 >= (unsigned int)v8 )
-              v108 = v8;
-            v109 = 8 - v108;
-            v110 = v8 - v108;
-            v10 = (*(unsigned __int8 *)(a2 + v107) >> (v283[0] & 7)) & (0xFFu >> v109);
-            if ( v110 )
-            {
-              v111 = v107 + 1;
-              do
-              {
-                if ( v110 >= 8 )
-                  v112 = 8;
-                else
-                  v112 = v110;
-                v113 = *(unsigned __int8 *)(a2 + v111++);
-                v114 = v8 - v110;
-                v110 -= v112;
-                v10 |= ((0xFFu >> (8 - v112)) & v113) << v114;
-              }
-              while ( v110 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 560) = v10;
-          goto LABEL_333;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_37AEF;
-        goto LABEL_398;
-      case 0x15:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v123 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v124 = 8 - (v283[0] & 7);
-            if ( v124 >= (unsigned int)v8 )
-              v124 = v8;
-            v125 = 8 - v124;
-            v126 = v8 - v124;
-            v10 = (*(unsigned __int8 *)(a2 + v123) >> (v283[0] & 7)) & (0xFFu >> v125);
-            if ( v126 )
-            {
-              v127 = v123 + 1;
-              do
-              {
-                if ( v126 >= 8 )
-                  v128 = 8;
-                else
-                  v128 = v126;
-                v129 = *(unsigned __int8 *)(a2 + v127++);
-                v130 = v8 - v126;
-                v126 -= v128;
-                v10 |= ((0xFFu >> (8 - v128)) & v129) << v130;
-              }
-              while ( v126 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 564) = v10;
-          goto LABEL_333;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_33290;
-        goto LABEL_398;
-      case 0x16:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v179 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v180 = 8 - (v283[0] & 7);
-            if ( v180 >= (unsigned int)v8 )
-              v180 = v8;
-            v181 = 8 - v180;
-            v182 = v8 - v180;
-            v10 = (*(unsigned __int8 *)(a2 + v179) >> (v283[0] & 7)) & (0xFFu >> v181);
-            if ( v182 )
-            {
-              v183 = v179 + 1;
-              do
-              {
-                if ( v182 >= 8 )
-                  v184 = 8;
-                else
-                  v184 = v182;
-                v185 = *(unsigned __int8 *)(a2 + v183++);
-                v186 = v8 - v182;
-                v182 -= v184;
-                v10 |= ((0xFFu >> (8 - v184)) & v185) << v186;
-              }
-              while ( v182 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 568) = v10;
-          goto LABEL_333;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_332BB;
-        goto LABEL_398;
-      case 0x17:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v195 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v196 = 8 - (v283[0] & 7);
-            if ( v196 >= (unsigned int)v8 )
-              v196 = v8;
-            v197 = 8 - v196;
-            v198 = v8 - v196;
-            v10 = (*(unsigned __int8 *)(a2 + v195) >> (v283[0] & 7)) & (0xFFu >> v197);
-            if ( v198 )
-            {
-              v199 = v195 + 1;
-              do
-              {
-                if ( v198 >= 8 )
-                  v200 = 8;
-                else
-                  v200 = v198;
-                v201 = *(unsigned __int8 *)(a2 + v199++);
-                v202 = v8 - v198;
-                v198 -= v200;
-                v10 |= ((0xFFu >> (8 - v200)) & v201) << v202;
-              }
-              while ( v198 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 572) = v10;
-          goto LABEL_333;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_36D8C;
-        goto LABEL_398;
       case 0x18:
         HIDWORD(v283[0]) = v19 + 2;
         v8 = (unsigned __int8)v6[v12];
@@ -984,90 +685,6 @@ LABEL_170:
         if ( !v10 )
           goto LABEL_170;
         continue;
-      case 0x19:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v67 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v68 = 8 - (v283[0] & 7);
-            if ( v68 >= (unsigned int)v8 )
-              v68 = v8;
-            v69 = 8 - v68;
-            v70 = v8 - v68;
-            v10 = (*(unsigned __int8 *)(a2 + v67) >> (v283[0] & 7)) & (0xFFu >> v69);
-            if ( v70 )
-            {
-              v71 = v67 + 1;
-              do
-              {
-                if ( v70 >= 8 )
-                  v72 = 8;
-                else
-                  v72 = v70;
-                v73 = *(unsigned __int8 *)(a2 + v71++);
-                v74 = v8 - v70;
-                v70 -= v72;
-                v10 |= ((0xFFu >> (8 - v72)) & v73) << v74;
-              }
-              while ( v70 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 576) = v10;
-          goto LABEL_333;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_3C253;
-        goto LABEL_398;
-      case 0x1A:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v219 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v220 = 8 - (v283[0] & 7);
-            if ( v220 >= (unsigned int)v8 )
-              v220 = v8;
-            v221 = 8 - v220;
-            v222 = v8 - v220;
-            v10 = (*(unsigned __int8 *)(a2 + v219) >> (v283[0] & 7)) & (0xFFu >> v221);
-            if ( v222 )
-            {
-              v223 = v219 + 1;
-              do
-              {
-                if ( v222 >= 8 )
-                  v224 = 8;
-                else
-                  v224 = v222;
-                v225 = *(unsigned __int8 *)(a2 + v223++);
-                v226 = v8 - v222;
-                v222 -= v224;
-                v10 |= ((0xFFu >> (8 - v224)) & v225) << v226;
-              }
-              while ( v222 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 580) = v10;
-          goto LABEL_333;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_36DB1;
-        goto LABEL_398;
       case 0x1B:
         v25 = *(_DWORD **)(a1 + 976);
         if ( !v25 )
@@ -1232,132 +849,6 @@ LABEL_426:
 LABEL_399:
         _ReadStatusReg(SP_EL0);
         return result;
-      case 0x1C:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v203 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v204 = 8 - (v283[0] & 7);
-            if ( v204 >= (unsigned int)v8 )
-              v204 = v8;
-            v205 = 8 - v204;
-            v206 = v8 - v204;
-            v10 = (*(unsigned __int8 *)(a2 + v203) >> (v283[0] & 7)) & (0xFFu >> v205);
-            if ( v206 )
-            {
-              v207 = v203 + 1;
-              do
-              {
-                if ( v206 >= 8 )
-                  v208 = 8;
-                else
-                  v208 = v206;
-                v209 = *(unsigned __int8 *)(a2 + v207++);
-                v210 = v8 - v206;
-                v206 -= v208;
-                v10 |= ((0xFFu >> (8 - v208)) & v209) << v210;
-              }
-              while ( v206 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 584) = v10;
-          goto LABEL_333;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_339C6;
-        goto LABEL_398;
-      case 0x1D:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v211 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v212 = 8 - (v283[0] & 7);
-            if ( v212 >= (unsigned int)v8 )
-              v212 = v8;
-            v213 = 8 - v212;
-            v214 = v8 - v212;
-            v10 = (*(unsigned __int8 *)(a2 + v211) >> (v283[0] & 7)) & (0xFFu >> v213);
-            if ( v214 )
-            {
-              v215 = v211 + 1;
-              do
-              {
-                if ( v214 >= 8 )
-                  v216 = 8;
-                else
-                  v216 = v214;
-                v217 = *(unsigned __int8 *)(a2 + v215++);
-                v218 = v8 - v214;
-                v214 -= v216;
-                v10 |= ((0xFFu >> (8 - v216)) & v217) << v218;
-              }
-              while ( v214 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 588) = v10;
-          goto LABEL_333;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_3B58B;
-        goto LABEL_398;
-      case 0x1E:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v171 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v172 = 8 - (v283[0] & 7);
-            if ( v172 >= (unsigned int)v8 )
-              v172 = v8;
-            v173 = 8 - v172;
-            v174 = v8 - v172;
-            v10 = (*(unsigned __int8 *)(a2 + v171) >> (v283[0] & 7)) & (0xFFu >> v173);
-            if ( v174 )
-            {
-              v175 = v171 + 1;
-              do
-              {
-                if ( v174 >= 8 )
-                  v176 = 8;
-                else
-                  v176 = v174;
-                v177 = *(unsigned __int8 *)(a2 + v175++);
-                v178 = v8 - v174;
-                v174 -= v176;
-                v10 |= ((0xFFu >> (8 - v176)) & v177) << v178;
-              }
-              while ( v174 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 592) = v10;
-          goto LABEL_333;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_3BBFF;
-        goto LABEL_398;
       default:
         v21 = *(_DWORD **)(a1 + 960);
         v22 = v11;

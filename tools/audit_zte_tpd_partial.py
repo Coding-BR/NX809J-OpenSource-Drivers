@@ -435,6 +435,13 @@ def main():
             and fields['passed'] == fields['case_count'] == 27120 and fields['loop_cases'] == 240
             and all(fields[k] == v for k, v in hashes.items()))
         tests['report-fields'] = fields['passed']
+    global_path = args.reports / 'zte-tpd-report-global-fields.json'
+    if global_path.exists():
+        global_fields = json.loads(global_path.read_text())
+        checks['report-global-fields'] = (global_fields['match'] is True and global_fields['device_access'] is False
+            and global_fields['passed'] == global_fields['case_count'] == 43720
+            and all(global_fields[k] == v for k, v in hashes.items()))
+        tests['report-global-fields'] = global_fields['passed']
     normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
     comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())
     checks['function_comparison_evidence'] = (

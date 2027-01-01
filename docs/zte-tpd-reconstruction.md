@@ -1235,3 +1235,24 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 ~~~
 
 O procedimento de auditoria completa está nas seções anteriores. Use a candidata dos campos em bits como referência anterior.
+
+## Campos globais do toque · 01/01/2027 / Global touch fields
+
+**Parcial. Não instalar.** Os opcodes 15, 17 a 23, 25 a 26 e 28 a 30 usam o leitor compartilhado de bits. A [proveniência](../references/nx809j-zte-tpd/report-global-fields-typed-20270101.json) registra os hashes. Os opcodes especiais e callbacks ainda incluem código decompilado. Logs de largura inválida usam um marcador comum.
+
+[43.720 casos](../validation/zte-tpd-report-global-fields-20270101.json) coincidiram em emulação, incluindo sequências de campos, larguras e relatórios truncados. Nenhum teste físico foi realizado.
+
+[As duas compilações](../validation/zte-tpd-report-global-fields-typed-build-20270101.json) coincidiram. A [compilação rigorosa](../validation/zte-tpd-report-global-fields-typed-strict-20270101.json) ficou sem diagnósticos selecionados. [32 layouts](../validation/zte-tpd-report-global-fields-typed-btf-layouts-20270101.json) coincidem e o [BTF dividido](../validation/zte-tpd-report-global-fields-typed-btf-build-20270101.json) reproduziu. O [resumo](../validation/zte-tpd-report-global-fields-typed-suites-20270101.json) reúne 168 suítes e 755.305 verificações simuladas ou estáticas. A [auditoria](../validation/zte-tpd-report-global-fields-typed-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem.
+
+**English.** Global field opcodes use the shared bit reader. The 43,720 simulated cases matched. Special opcodes and callbacks remain under review. Full equivalence and physical touch remain unverified. No candidate was installed.
+
+~~~sh
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_report_global_fields_review.sh
+"$TEST_PYTHON" tools/test_zte_tpd_report_global_fields.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko"
+~~~
+
+O procedimento completo de auditoria está nas seções anteriores. Use a candidata dos campos de contato como referência anterior.

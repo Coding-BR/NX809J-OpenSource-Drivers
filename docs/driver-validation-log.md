@@ -1513,3 +1513,7 @@ Os opcodes 5 e 6 passaram a usar uma leitura compartilhada. [6.720 casos](../val
 ### 01/01/2027 · zte_tpd · campos de contato / Touch object fields
 
 Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos](../validation/zte-tpd-report-fields-20270101.json) coincidiram em simulação. [167 suítes](../validation/zte-tpd-report-fields-typed-suites-20270101.json) reuniram 711.585 verificações. A [coleta](../validation/zte-tpd-stock-live-20270101.json) confirmou o original ativo. Sem instalação ou teste físico. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · campos globais / Global fields
+
+[43.720 casos](../validation/zte-tpd-report-global-fields-20270101.json) coincidiram em simulação para os campos globais. [168 suítes](../validation/zte-tpd-report-global-fields-typed-suites-20270101.json) reuniram 755.305 verificações. Os opcodes especiais e callbacks continuam em revisão. Sem instalação. / Full equivalence remains unverified.

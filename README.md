@@ -2125,3 +2125,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`zte_tpd` · campos de toque em bits / report bits.** [6.720 casos](validation/zte-tpd-report-bits-20270101.json) coincidiram em simulação para os opcodes 5 e 6. O driver continua parcial, sem instalação. [Relatório](docs/zte-tpd-reconstruction.md#campos-de-toque-em-bits--01012027--typed-report-bits). / Full equivalence remains unverified.
 
 **`zte_tpd` · campos de contato / touch object fields.** [27.120 casos](validation/zte-tpd-report-fields-20270101.json) coincidiram em simulação para os opcodes 7 a 14. O original segue ativo e a candidata permanece parcial. [Relatório](docs/zte-tpd-reconstruction.md#campos-de-cada-contato--01012027--touch-object-fields). / Full equivalence remains unverified.
+
+**`zte_tpd` · campos globais / global fields.** [43.720 casos](validation/zte-tpd-report-global-fields-20270101.json) coincidiram em simulação. O driver continua parcial e sem instalação. [Relatório](docs/zte-tpd-reconstruction.md#campos-globais-do-toque--01012027--global-touch-fields). / Full equivalence remains unverified.

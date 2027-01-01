@@ -1,0 +1,16 @@
+{
+  "scope": "Global touch report fields for opcodes 15, 17\u201323, 25\u201326 and 28\u201330 use the shared bit reader.",
+  "baseline_revision": "92a928d0acdf4dbaa0ff425b61d041f68d89edbc",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/92a928d0acdf4dbaa0ff425b61d041f68d89edbc/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only (newly authored changes, consistent with project files)",
+  "files": {
+    "drivers/zte_tpd/syna_tcm_parse_touch_report.c": {
+      "previous_sha256": "8688f14fdfbc170aa3ce4f1ff937d68cdf9cedaa30871e6755f18eb664d959fd",
+      "sha256": "e574bb052cbbf2cf1417b69c0e196f40f7ba5177574111bc09698895bd99641a"
+    }
+  },
+  "evidence": "Stock ARM64 global output offsets and simulated field comparisons with bounded reports.",
+  "limitations": "Special opcodes 16, 24 and 27 and callback dispatch remain decompiled. Invalid width logs use a shared placeholder. No physical touch test."
+}

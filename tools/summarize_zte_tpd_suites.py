@@ -23,7 +23,7 @@ def main():
         raise SystemExit("Expected a passing scoped audit with installation still unapproved")
     suites, exceptions = {}, {}
     expected = dict(SUITES)
-    for name, count in (('resume-state', 409), ('touch-boundaries', 486), ('read-flash', 5472), ('read-boot-layout', 3360), ('report-bits', 6720), ('report-fields', 27120)):
+    for name, count in (('resume-state', 409), ('touch-boundaries', 486), ('read-flash', 5472), ('read-boot-layout', 3360), ('report-bits', 6720), ('report-fields', 27120), ('report-global-fields', 43720)):
         if (a.reports / ('zte-tpd-' + name + '.json')).exists():
             expected[name] = count
     for name, count in sorted(expected.items()):
