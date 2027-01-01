@@ -1649,3 +1649,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Comandos de gestos e modos · 01/01/2027
 
 [216 cenários](../validation/zte-tpd-gesture-commands-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-gesture-commands-suites-20270101.json) reuniu 204 suítes. A [compilação rigorosa](../validation/zte-tpd-gesture-commands-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Sensibilidade e palma · 01/01/2027
+
+[36 cenários](../validation/zte-tpd-sensitivity-command-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-sensitivity-command-suites-20270101.json) reuniu 205 suítes. A [compilação rigorosa](../validation/zte-tpd-sensitivity-command-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.

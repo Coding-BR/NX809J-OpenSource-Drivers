@@ -1,7 +1,9 @@
-int tpd_set_palm_mode(struct ztp_device *cdev, int a2)
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+int tpd_set_palm_mode(struct ztp_device *dev, int value)
 {
-  unsigned long a1 = (unsigned long)cdev;
-  *(_DWORD *)(*(_QWORD *)(a1 + ZTP_OFFSET(syna)) + 1508LL) = a2;
-  printk(unk_37B5F, "tpd_set_palm_mode", a2);
-  return 0;
+	dev->syna->large_area_report_enabled = value;
+	pr_info("%s: %d\n", __func__, value);
+	return 0;
 }

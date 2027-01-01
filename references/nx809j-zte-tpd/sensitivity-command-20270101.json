@@ -1,0 +1,19 @@
+{
+  "scope": "Sensitivity proc write and palm mode setter.",
+  "baseline_revision": "27062a843212d067dd3bfb8bae464c83cbd389d0",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tp_sensibility_level_write.c": {
+      "previous_sha256": "33dd505126b3f0e00564f44b5d3e98128817ee95df8d8ae7bc2446e16251285d",
+      "sha256": "6ab9ec4f2fffd1c7389b80957dfbd2a4550eb11ad0b7fcd06873fd56926da169"
+    },
+    "drivers/zte_tpd/tpd_set_palm_mode.c": {
+      "previous_sha256": "eb09ea1c6ce77a7ddb51575894a60601f10fe618caff39342a678f93680a5520",
+      "sha256": "00b562004126668452143943a99803125e924583da5e53d29158287d34848498"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, symbol disassembly and modeled execution. No new external source was used.",
+  "limitations": "User parsing and callbacks are modeled; logs differ and are not compared. Physical touch and concurrency remain untested."
+}

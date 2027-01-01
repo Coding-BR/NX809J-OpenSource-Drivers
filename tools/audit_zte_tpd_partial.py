@@ -189,6 +189,7 @@ SUITES['fw-sysfs'] = 432
 SUITES['gpio'] = 80
 SUITES['shutdown-frame'] = 16
 SUITES['probe-status'] = 96
+SUITES['sensitivity-command'] = 36
 
 
 def functions(path):

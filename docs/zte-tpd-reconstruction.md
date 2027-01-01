@@ -1638,3 +1638,11 @@ Os [432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidir
 [216 cenários](../validation/zte-tpd-gesture-commands-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-gesture-commands-suites-20270101.json) reuniu 204 suítes e 919.531 verificações. A [auditoria](../validation/zte-tpd-gesture-commands-build-20270101.json), a [verificação limpa](../validation/zte-tpd-gesture-commands-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-gesture-commands-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-gesture-commands-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-gesture-commands-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original.
 
 **English.** Six gesture and mode writers passed modeled checks. Logging differs. Physical operation remains unverified.
+
+## Sensibilidade e palma · 01/01/2027 / Sensitivity and palm mode
+
+**Parcial. Não instalar.** A escrita de sensibilidade limita a entrada a nove bytes, usa base zero e atualiza o byte em cache. O callback recebe o valor analisado. O comando de palma atualiza o campo do controlador. [Proveniência](../references/nx809j-zte-tpd/sensitivity-command-20270101.json).
+
+[36 cenários](../validation/zte-tpd-sensitivity-command-state-20270101.json) passaram em simulação, incluindo entradas maiores que um byte. Os testes de estado de palma também passaram. A [regressão](../validation/zte-tpd-sensitivity-command-suites-20270101.json) reuniu 205 suítes e 919.567 verificações. A [auditoria](../validation/zte-tpd-sensitivity-command-build-20270101.json), a [verificação limpa](../validation/zte-tpd-sensitivity-command-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-sensitivity-command-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-sensitivity-command-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-sensitivity-command-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original. Os logs não foram comparados.
+
+**English.** Sensitivity writes and palm mode state passed modeled checks. Physical operation remains unverified.
