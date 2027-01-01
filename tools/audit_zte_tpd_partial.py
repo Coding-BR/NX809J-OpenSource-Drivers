@@ -12,6 +12,9 @@ from audit_offline_candidate import build_id, run
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / 'references/nx809j-zte-tpd'
 SUITES = {'resets': 8, 'workers': 10, 'edge': 200, 'gestures': 281, 'charger': 182, 'queues': 3, 'spi-layout': 13, 'spi-power': 36, 'spi-probe': 10, 'spi-transfer': 48, 'v1-read': 11, 'v1-write': 395, 'v1-read-message': 3190, 'v1-limits': 1728, 'ioctls': 44, 'tcm-reset': 768, 'tcm-command': 2304, 'reports': 17712, 'disconnect': 1920}
+SUITES['cdev-open'] = 1440
+SUITES['cdev-release'] = 1440
+SUITES['cdev-remove'] = 640
 SUITES['dev-probe'] = 11
 SUITES['probe-state'] = 52
 SUITES['tcm-remove'] = 5377
@@ -171,6 +174,8 @@ def main():
                 result.get('guarded_overread_differences') == 12 and
                 result.get('guarded_lock_differences') == 39 and
                 result.get('exact_matches') == count - 12 - 39)
+        if suite in ('cdev-open', 'cdev-release'):
+            checks[suite + '_invalid_input_guards'] = result.get('invalid_input_guards_passed') == 3
         if suite == 'v1-write':
             checks['v1_write_safety_guards'] = (result.get('safety_guards_passed') == 5 and
                                                 bool(result.get('stock_excess_stores')))

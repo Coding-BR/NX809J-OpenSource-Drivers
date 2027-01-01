@@ -1,61 +1,36 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/fs.h>
+#include "syna_cdev_state.h"
+
 int syna_cdev_release(struct inode *inode, struct file *filp)
 {
-  __int64 *v0; // x21
-  __int64 v1; // x2
-  __int64 *v2; // x20
-  __int64 **v3; // x22
-  __int64 v4; // x2
-  __int64 v5; // x8
-  __int64 v9; // x0
-  int v10; // w8
+	struct syna_cdev_state_view *state = syna_cdev_state();
+	struct tcm_dev *tcm;
+	u32 write_size, read_size;
 
-  (void)inode;
-  (void)filp;
+	if (!state || !state->tcm)
+		return 0;
+	tcm = state->tcm;
+	if ((s32)state->open_count <= 0) {
+		printk("\0013[error] %s: Device is not open\n", "syna_cdev_release");
+		return 0;
+	}
 
-  v0 = *(__int64 **)(g_cdev_data + 168);
-  v1 = *((unsigned int *)v0 + 225);
-  if ( (int)v1 > 0 )
-  {
-    mutex_lock(&qword_316A0);
-    --*((_DWORD *)v0 + 225);
-    mutex_lock(&qword_316D0);
-    v2 = (__int64 *)v0[159];
-    v3 = (__int64 **)(v0 + 159);
-    if ( v2 != v0 + 159 )
-    {
-      do
-      {
-        list_del((struct list_head *)v2);
-        v9 = v2[2];
-        *v2 = 0xDEAD000000000100LL;
-        v2[1] = 0xDEAD000000000122LL;
-        kfree(v9);
-        kfree(v2);
-        v10 = *((_DWORD *)v0 + 316);
-        if ( v10 )
-          *((_DWORD *)v0 + 316) = v10 - 1;
-        v2 = *v3;
-      }
-      while ( *v3 != (__int64 *)v3 );
-    }
-    mutex_unlock(&qword_316D0);
-    syna_tcm_clear_data_duplicator(*v0);
-    mutex_unlock(&qword_316A0);
-    qword_31700 = 0;
-    LODWORD(qword_31708) = 0;
-    printk(unk_377F8, "syna_cdev_release", v4);
-    v5 = *v0;
-    if ( *(_DWORD *)(*v0 + 56) != HIDWORD(qword_31708) )
-    {
-      *(_DWORD *)(v5 + 56) = HIDWORD(qword_31708);
-      v5 = *v0;
-    }
-    if ( *(_DWORD *)(v5 + 60) != (_DWORD)qword_31710 )
-      *(_DWORD *)(v5 + 60) = qword_31710;
-  }
-  else
-  {
-    printk(unk_34E53, "syna_cdev_release", v1);
-  }
-  return 0;
+	mutex_lock((struct mutex *)&qword_316A0);
+	state->open_count--;
+	mutex_lock((struct mutex *)&qword_316D0);
+	syna_cdev_clear_reports(state);
+	mutex_unlock((struct mutex *)&qword_316D0);
+	syna_tcm_clear_data_duplicator(tcm);
+	mutex_unlock((struct mutex *)&qword_316A0);
+
+	qword_31700 = 0;
+	qword_31708 &= 0xffffffff00000000ULL;
+	write_size = qword_31708 >> 32;
+	read_size = (u32)qword_31710;
+	if (tcm->max_write_size != write_size)
+		tcm->max_write_size = write_size;
+	if (tcm->max_read_size != read_size)
+		tcm->max_read_size = read_size;
+	return 0;
 }

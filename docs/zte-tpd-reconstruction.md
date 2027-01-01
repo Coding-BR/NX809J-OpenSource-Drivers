@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Dispositivo de caracteres / Character device
+
+A abertura, o fechamento e a remoção usam estruturas com offsets verificados e uma rotina comum para limpar a fila. As comparações simuladas de [abertura](../validation/zte-tpd-cdev-open.json), [fechamento](../validation/zte-tpd-cdev-release.json) e [remoção](../validation/zte-tpd-cdev-remove.json) passaram em 1.440, 1.440 e 640 casos. A candidata também trata ponteiros ausentes na abertura e no fechamento. A concorrência real e a remoção física seguem sem teste.
+
+A bateria soma **512.483 verificações em 100 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 89 diagnósticos rigorosos em 12 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+Open, release and removal now use structures with verified offsets and a shared report-queue cleanup routine. Simulated [open](../validation/zte-tpd-cdev-open.json), [release](../validation/zte-tpd-cdev-release.json) and [removal](../validation/zte-tpd-cdev-remove.json) comparisons passed 1,440, 1,440 and 640 cases. The candidate also handles missing pointers during open and release. Real concurrency and physical removal remain untested.
+
+The suite contains **512,483 checks across 100 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 89 strict diagnostics remain in 12 files. The candidate remains partial, unsigned and uninstalled.
+
+
 ## Leitura e despacho TCM v1 / TCM v1 reading and dispatch
 
 A leitura de continuações, o cabeçalho e o despacho de relatórios e respostas agora usam rotinas tipadas. As [3.190 comparações simuladas](../validation/zte-tpd-v1-read-message.json) registram 3.139 resultados idênticos. Em 12 casos, a candidata evita uma leitura de marcador além da capacidade declarada. Em 39, libera o bloqueio que o original mantém quando o marcador não cabe. A simulação também cobre estados de comando, callbacks e falhas de alocação. A emulação não valida o transporte físico nem a concorrência real.
