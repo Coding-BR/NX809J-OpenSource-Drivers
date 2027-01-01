@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Registro e ciclo de trabalho / Registration and work lifecycle
+
+O identificador de chip no registro agora é formatado como byte sem sinal. A versão anterior divergiu em oito casos de formatação. A comparação de registro encontrou 70 resultados idênticos em 80 casos e dez diferenças na limpeza da alocação. A candidata zera o buffer e o original observado não o faz nesse caminho. Outros 72 casos de inicialização, agendamento e cancelamento coincidiram. [Evidência](../references/nx809j-zte-tpd/zlog-register-evidence.md) · [Resultados](../validation/zte-tpd-zlog-register-20270101/).
+
+A auditoria soma **666.842 verificações em 158 suítes**. Dois builds independentes produziram SHA-256 `7ac00d3fcfb4cfaba4f6d0e1912d856240c46f5af49e8ea2730d241e6aff04a2`. A compilação estrita terminou sem diagnósticos. A comparação normalizada coincide em 112 de 359 nomes. A candidata permanece parcial, sem assinatura ou instalação.
+
+The chip ID now uses unsigned formatting. Seventy of 80 registration cases matched byte for byte. Ten differ because the candidate clears the allocation. The 72 modeled lifecycle cases matched. Physical operation remains unverified.
+
 ## Contagem e entrega de eventos / Event accounting and delivery
 
 A correção de `tpd_zlog_check` aceita o índice zero observado no original, consulta o relógio apenas quando há contagem e reproduz o formato do registro. A candidata anterior divergiu em 696 de 912 casos. Os 912 passaram após a correção. A verificação de entrega comparou 4.608 casos, com 2.192 notificações e 2.416 supressões em 18 tipos de evento. [Origem e limites](../references/nx809j-zte-tpd/zlog-check-evidence.md) · [Resultados](../validation/zte-tpd-zlog-check-20270101/).

@@ -149,6 +149,8 @@ SUITES['misc-sysfs'] = 549
 SUITES['game-init'] = 433
 SUITES['zlog-check'] = 912
 SUITES['zlog-notify'] = 4608
+SUITES['zlog-register'] = 80
+SUITES['zlog-work'] = 72
 
 
 def functions(path):
@@ -225,6 +227,16 @@ def main():
             delivered = result.get('delivered_by_event', {})
             checks['zlog_notify_delivery'] = (set(delivered) == {str(i) for i in range(1, 19)}
                 and sum(delivered.values()) == 2192 and result.get('suppressed') == 2416)
+        if suite == 'zlog-register':
+            checks[suite] = (result['match'] is False and result['device_access'] is False
+                and result['passed'] == result['case_count'] == count
+                and result.get('exact_matches') == 70
+                and result.get('initialization_differences') == 10
+                and result.get('unexpected_differences') == 0
+                and all(result[k] == v for k, v in hashes.items()))
+        if suite == 'zlog-work':
+            checks['zlog_work_lifecycle'] = result.get('cases') == {
+                'tpd_zlog_init': 24, 'zlog_register_work': 24, 'zlog_register_work_deinit': 24}
         if suite == 'bbat':
             checks['bbat_callbacks_and_cfi'] = (result.get('callback_cases') == 48 and
                                                  result.get('cfi_trap_cases') == 48)

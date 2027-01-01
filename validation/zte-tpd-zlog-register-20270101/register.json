@@ -1,0 +1,62 @@
+{
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "candidate_sha256": "7ac00d3fcfb4cfaba4f6d0e1912d856240c46f5af49e8ea2730d241e6aff04a2",
+  "case_count": 80,
+  "passed": 80,
+  "match": false,
+  "exact_matches": 70,
+  "initialization_differences": 10,
+  "unexpected_differences": 0,
+  "examples": [
+    {
+      "case": [
+        false,
+        0,
+        true,
+        0,
+        165
+      ],
+      "reason": "candidate clears allocation",
+      "stock_events": "(('register', 2, (b'touchscreen', b'Unknown', b'Unknown', b'TP')), ('allocate', 2048), ('notify', 13, 0, b'tp probe fail, chip id:0'))",
+      "candidate_events": "(('register', 2, (b'touchscreen', b'Unknown', b'Unknown', b'TP')), ('allocate', 2048), ('notify', 13, 0, b'tp probe fail, chip id:0'))"
+    },
+    {
+      "case": [
+        false,
+        0,
+        true,
+        1,
+        165
+      ],
+      "reason": "candidate clears allocation",
+      "stock_events": "(('register', 2, (b'touchscreen', b'Unknown', b'Unknown', b'TP')), ('allocate', 2048), ('notify', 13, 0, b'tp probe fail, chip id:1'))",
+      "candidate_events": "(('register', 2, (b'touchscreen', b'Unknown', b'Unknown', b'TP')), ('allocate', 2048), ('notify', 13, 0, b'tp probe fail, chip id:1'))"
+    },
+    {
+      "case": [
+        false,
+        0,
+        true,
+        128,
+        165
+      ],
+      "reason": "candidate clears allocation",
+      "stock_events": "(('register', 2, (b'touchscreen', b'Unknown', b'Unknown', b'TP')), ('allocate', 2048), ('notify', 13, 0, b'tp probe fail, chip id:128'))",
+      "candidate_events": "(('register', 2, (b'touchscreen', b'Unknown', b'Unknown', b'TP')), ('allocate', 2048), ('notify', 13, 0, b'tp probe fail, chip id:128'))"
+    },
+    {
+      "case": [
+        false,
+        0,
+        true,
+        254,
+        165
+      ],
+      "reason": "candidate clears allocation",
+      "stock_events": "(('register', 2, (b'touchscreen', b'Unknown', b'Unknown', b'TP')), ('allocate', 2048), ('notify', 13, 0, b'tp probe fail, chip id:254'))",
+      "candidate_events": "(('register', 2, (b'touchscreen', b'Unknown', b'Unknown', b'TP')), ('allocate', 2048), ('notify', 13, 0, b'tp probe fail, chip id:254'))"
+    }
+  ],
+  "device_access": false,
+  "scope": "Registration with successful allocation; allocator contents modeled."
+}

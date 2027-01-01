@@ -31,7 +31,7 @@ void tpd_zlog_register(struct ztp_device *cdev)
 
 	if (cdev->probe_fail_chip_id != (s8)0xff) {
 		snprintf(cdev->ztp_zlog_buffer, ZTE_TPD_ZLOG_BUFFER_SIZE,
-			 "tp probe fail, chip id:%d", cdev->probe_fail_chip_id);
+			 "tp probe fail, chip id:%d", (u8)cdev->probe_fail_chip_id);
 		tpd_zlog_record_notify(TP_PROBE_ERROR_NO);
 	}
 
