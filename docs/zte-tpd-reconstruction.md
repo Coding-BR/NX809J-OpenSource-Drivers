@@ -1145,3 +1145,26 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 ~~~
 
 O procedimento completo de suítes e auditoria está na seção anterior. Use a tabela de símbolos verificada e a candidata da etapa de retomada como referência anterior.
+
+## Leitura de flash em C tipado · 01/01/2027 / Typed flash read
+
+**Parcial. Não instalar.** A rotina `syna_tcm_read_flash` agora usa a estrutura TCM tipada e o callback de transporte. A [proveniência](../references/nx809j-zte-tpd/read-flash-typed-20270101.json) registra os hashes e a revisão anterior. A progressão do endereço e a codificação em unidades de dois bytes seguem as instruções observadas no original.
+
+[5.472 cenários](../validation/zte-tpd-read-flash-20270101.json) coincidiram em emulação ARM64 com transporte simulado. Foram comparados os comandos, atrasos, dados copiados e retornos, incluindo 180 casos com múltiplos blocos e falhas de resposta. As mensagens de log foram omitidas. Nenhuma leitura física de flash foi realizada.
+
+As [duas compilações](../validation/zte-tpd-read-flash-typed-build-20270101.json) coincidiram. Os 153 CRCs de importação originais coincidem na ligação diagnóstica. A [compilação rigorosa](../validation/zte-tpd-read-flash-typed-strict-20270101.json) não apresentou diagnósticos nos avisos selecionados. O [resumo](../validation/zte-tpd-read-flash-typed-suites-20270101.json) reúne 164 suítes e 674.385 verificações simuladas ou estáticas, incluindo diferenças documentadas. A [auditoria](../validation/zte-tpd-read-flash-typed-trial-20270101.json) mantém a revisão pendente.
+
+[32 layouts selecionados](../validation/zte-tpd-read-flash-typed-btf-layouts-20270101.json) coincidem e o [BTF dividido](../validation/zte-tpd-read-flash-typed-btf-build-20270101.json) reproduziu. A comparação normalizada segue em 112/359 nomes. Código e `vermagic` ainda diferem. O módulo não foi assinado nem instalado.
+
+**English.** The flash reader uses typed TCM fields and its transport callback. The 5,472 simulated cases matched, including multi-chunk reads and response failures. Logging differs. Two builds matched, selected strict warnings were clean, and 32 selected layouts matched. Physical flash access and full equivalence remain unverified.
+
+~~~sh
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_read_flash_review.sh
+"$TEST_PYTHON" tools/test_zte_tpd_read_flash.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko"
+~~~
+
+O procedimento de auditoria completa e das demais suítes está na seção anterior. Use a candidata tipada de entrega de toque como referência anterior.

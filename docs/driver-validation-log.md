@@ -1497,3 +1497,7 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 ## 01/01/2027 · zte_tpd — entrega de toque tipada
 
 [A entrega de eventos](zte-tpd-reconstruction.md#entrega-de-toque-em-c-tipado--01012027--typed-touch-dispatch) foi convertida para C tipado. [5.120 casos](../validation/zte-tpd-touch-events-typed-20270101.json) e [486 limites](../validation/zte-tpd-touch-boundaries-20270101.json) coincidiram com serviços simulados. O tratamento de contagem inválida acima de dez difere do original. [163 suítes](../validation/zte-tpd-touch-typed-suites-20270101.json) reuniram 668.913 verificações. Sem instalação. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · leitura de flash tipada / Typed flash read
+
+[A rotina](zte-tpd-reconstruction.md#leitura-de-flash-em-c-tipado--01012027--typed-flash-read) foi reescrita em C tipado. [5.472 casos](../validation/zte-tpd-read-flash-20270101.json) coincidiram com transporte simulado, incluindo falhas e múltiplos blocos. [164 suítes](../validation/zte-tpd-read-flash-typed-suites-20270101.json) reuniram 674.385 verificações. Sem instalação ou teste físico. / Full equivalence remains unverified.

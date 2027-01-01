@@ -1,0 +1,16 @@
+{
+  "scope": "Typed flash read reconstructed from the authorized stock ARM64 module and existing project source. No external source imported.",
+  "baseline_revision": "abf0bbade30d94229ba355c124bfb17f515e9a51",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/abf0bbade30d94229ba355c124bfb17f515e9a51/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only (newly authored changes, consistent with project files)",
+  "files": {
+    "drivers/zte_tpd/syna_tcm_read_flash.c": {
+      "previous_sha256": "1e2678028f313e6326005128307482b8841ad43cca1b210ea9668ddc6a3cf3b4",
+      "sha256": "cabdd4f4b2760c065b42df4802f05cbd65b27bcee16f0e3e5819e4d31fc46fde"
+    }
+  },
+  "evidence": "ARM64 syna_tcm_read_flash instructions and relocations, typed TCM layout and simulated transport comparisons.",
+  "limitations": "Log messages are omitted. Protocol address progression follows the observed stock instructions. Transport and response buffers are simulated; physical flash reads and firmware updates were not tested."
+}

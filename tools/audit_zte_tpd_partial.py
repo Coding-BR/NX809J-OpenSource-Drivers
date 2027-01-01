@@ -406,6 +406,14 @@ def main():
             and touch['passed'] == touch['case_count'] == 486
             and all(touch[k] == v for k, v in hashes.items()))
         tests['touch-boundaries'] = touch['passed']
+    flash_path = args.reports / 'zte-tpd-read-flash.json'
+    if flash_path.exists():
+        flash = json.loads(flash_path.read_text())
+        checks['read-flash'] = (flash['match'] is True and flash['device_access'] is False
+            and flash['passed'] == flash['case_count'] == 5472
+            and flash['multi_chunk_cases'] > 0
+            and all(flash[k] == v for k, v in hashes.items()))
+        tests['read-flash'] = flash['passed']
     normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
     comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())
     checks['function_comparison_evidence'] = (
