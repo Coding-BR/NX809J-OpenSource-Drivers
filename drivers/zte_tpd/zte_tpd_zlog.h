@@ -70,7 +70,10 @@ struct ztp_device {
 	u8 one_key_enabled;
 	u8 reserved_001c;
 	u8 syna_probe_flag_001d;
-	u8 reserved_001e[0x27 - 0x1e];
+	u8 reserved_001e[0x24 - 0x1e];
+	u8 edge_jitter;
+	u8 edge_enabled;
+	u8 reserved_0026;
 	u8 limit_left;
 	u8 limit_right;
 	u8 limit_top;
@@ -90,7 +93,9 @@ struct ztp_device {
 	u8 syna_probe_flag_0446;
 	u8 reserved_0447;
 	u32 fw_data_position;
-	u8 reserved_044c[0x49c - 0x44c];
+	u8 reserved_044c[0x48c - 0x44c];
+	u32 active_touch_count;
+	u8 reserved_0490[0x49c - 0x490];
 	s32 ghost_margin;
 	s32 ghost_inner;
 	s32 ghost_outer;
@@ -202,6 +207,8 @@ struct ztp_device {
 static_assert(sizeof(struct zlog_mod_info) == 48);
 static_assert(sizeof(struct delayed_work) == 0x68);
 static_assert(offsetof(struct ztp_device, touch_rotation) == 0x10);
+static_assert(offsetof(struct ztp_device, edge_jitter) == 0x24);
+static_assert(offsetof(struct ztp_device, active_touch_count) == 0x48c);
 static_assert(offsetof(struct ztp_device, limit_left) == 0x27);
 static_assert(offsetof(struct ztp_device, limit_inset) == 0x2c);
 static_assert(offsetof(struct ztp_device, limit_y_start) == 0x2e);

@@ -516,18 +516,32 @@ struct point_info_struct {
     int y;                         /* 0x04 */
     unsigned char touch_major;     /* 0x08 */
     unsigned char touch_minor;     /* 0x09 */
-    unsigned char reserved_000a[14];
+    unsigned char reserved_000a[2];
+    int edge_x;                    /* 0x0c */
+    int edge_y;                    /* 0x10 */
+    unsigned char edge_major;       /* 0x14 */
+    unsigned char edge_pressure;    /* 0x15 */
+    unsigned char reserved_0016[2];
     int down_x;                    /* 0x18 */
     int down_y;                    /* 0x1c */
     unsigned char reserved_0020[4];
     int up_x;                      /* 0x24 */
     int up_y;                      /* 0x28 */
-    unsigned char reserved_002c[36];
+    unsigned char reserved_002c[4];
+    int edge_anchor_x;             /* 0x30 */
+    int edge_anchor_y;             /* 0x34 */
+    unsigned char reserved_0038[24];
     unsigned char field_80;        /* 0x50 */
-    unsigned char reserved_0051[2];
+    union {
+        unsigned char reserved_0051[2];
+        struct { u8 field_51, field_52; };
+    };
     unsigned char field_83;        /* 0x53 */
     unsigned char field_84;        /* 0x54 */
-    unsigned char reserved_0055[7];
+    union {
+        unsigned char reserved_0055[7];
+        struct { u8 field_55, field_56, field_57, field_58, field_59, field_5a, field_5b; };
+    };
     unsigned short ghost_count;    /* 0x5c */
     unsigned short ghost_active;   /* 0x5e */
     unsigned long last_stamp;      /* 0x60 */
@@ -538,6 +552,8 @@ struct point_info_struct {
 };
 
 static_assert(offsetof(struct point_info_struct, down_x) == 0x18);
+static_assert(offsetof(struct point_info_struct, edge_x) == 0x0c);
+static_assert(offsetof(struct point_info_struct, edge_anchor_x) == 0x30);
 static_assert(offsetof(struct point_info_struct, up_x) == 0x24);
 static_assert(offsetof(struct point_info_struct, field_80) == 0x50);
 static_assert(offsetof(struct point_info_struct, field_83) == 0x53);

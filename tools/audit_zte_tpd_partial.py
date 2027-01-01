@@ -158,6 +158,7 @@ SUITES['report-counted-loops'] = 1200
 SUITES['limit-area'] = 18228
 SUITES['ghost-area'] = 58782
 SUITES['touch-rotation'] = 1728
+SUITES['touch-press-state'] = 6000
 
 
 def functions(path):

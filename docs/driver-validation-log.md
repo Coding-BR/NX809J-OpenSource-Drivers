@@ -1537,3 +1537,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ### 01/01/2027 · zte_tpd · rotação de toque / touch rotation
 
 [1.728 casos](../validation/zte-tpd-touch-rotation-20270101.json) coincidiram em simulação após corrigir o offset de escrita. [173 suítes](../validation/zte-tpd-touch-rotation-suites-20270101.json) reuniram 879.019 verificações com diferenças de escopo documentadas. Sem instalação ou teste físico. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · pressão e movimento / touch press
+
+[6.000 estados](../validation/zte-tpd-touch-press-state-20270101.json) coincidiram em simulação após corrigir o caminho de bordas verticais. [174 suítes](../validation/zte-tpd-touch-press-suites-20270101.json) reuniram 885.019 verificações com diferenças de escopo documentadas. Sem instalação ou teste físico. / Full equivalence remains unverified.

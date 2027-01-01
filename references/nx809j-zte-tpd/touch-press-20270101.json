@@ -1,0 +1,24 @@
+{
+  "scope": "Structured touch press handling, edge filtering, motion and contact state fields.",
+  "baseline_revision": "512d95401a1103e950202924ff41f8cb45ec0fd6",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/512d95401a1103e950202924ff41f8cb45ec0fd6/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tpd_touch_press.c": {
+      "previous_sha256": "b91d0ac60bab553352fae329d4e3784012c62a6485dabe4c05644ecb1a8ddc68",
+      "sha256": "6e69148fe87eb72b3f2a5ad56ecd4a5e17d58acc6241f5459d35eed55b4de27a"
+    },
+    "drivers/zte_tpd/defs.h": {
+      "previous_sha256": "eed623c1d16b2e4f756172e4dca43f365ae076b752c56a89fc2a2072e66195d1",
+      "sha256": "78f229cdaa83895fb813862a66e1b4f8da1b7ac8e722af68cdecc6e8768ab257"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "previous_sha256": "456ce859a189d9d0153799f362167b444eb3690cd0d75d3f6d0e33cd306a878d",
+      "sha256": "f75ac87a7ae0815de62762343f1a528e836fdd463760ca230b6c9118f81a74d8"
+    }
+  },
+  "evidence": "Authorized stock ARM64 touch press, verified field offsets and seeded state/event comparisons.",
+  "limitations": "Log messages differ. Synthetic states do not establish concurrency, timing or physical touch equivalence. Full module equivalence remains unverified."
+}

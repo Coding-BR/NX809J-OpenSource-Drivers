@@ -1357,3 +1357,22 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 "$TEST_PYTHON" tools/test_zte_tpd_touch_rotation.py --stock "$STOCK" \
   --candidate "$NEW_OUT/first/module/zte_tpd.ko"
 ~~~
+
+## Pressão e movimento tipados · 01/01/2027 / Typed touch press
+
+**Parcial. Não instalar.** A lógica de contatos, bordas e movimento foi reestruturada em C com campos tipados. A [proveniência](../references/nx809j-zte-tpd/touch-press-20270101.json) registra os hashes e os offsets foram verificados por compilação. A comparação identificou uma diferença no caminho de bordas verticais, corrigida antes dos testes finais. Os logs diferem.
+
+[6.000 estados](../validation/zte-tpd-touch-press-state-20270101.json) coincidiram em emulação para eventos, memória dos contatos e estado do dispositivo. [Duas compilações](../validation/zte-tpd-touch-press-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-touch-press-strict-20270101.json) ficou sem diagnósticos selecionados. [32 layouts](../validation/zte-tpd-touch-press-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-touch-press-btf-build-20270101.json) reproduziu.
+
+O [resumo](../validation/zte-tpd-touch-press-suites-20270101.json) reúne 174 suítes e 885.019 verificações simuladas ou estáticas. A [auditoria](../validation/zte-tpd-touch-press-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. Concorrência, latência e toque físico permanecem sem validação da candidata.
+
+**English.** Touch press, edge filtering and motion now use typed state. The 6,000 synthetic state and event comparisons matched after correcting a vertical-edge path. Full equivalence and physical touch remain unverified.
+
+~~~sh
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_touch_press.sh
+"$TEST_PYTHON" tools/test_zte_tpd_touch_press_state.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko"
+~~~
