@@ -1561,3 +1561,13 @@ A [auditoria de compilação](../validation/zte-tpd-typed-level-readers-build-20
 [A auditoria](../validation/zte-tpd-number-writes-build-20270101.json) e a [verificação limpa](../validation/zte-tpd-number-writes-clean-verification-20270101.json) confirmaram a reprodução dos bytes da candidata. A [compilação rigorosa](../validation/zte-tpd-number-writes-strict-20270101.json) passou. Os [32 layouts BTF](../validation/zte-tpd-number-writes-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-number-writes-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem do original. Logs e funcionamento físico seguem sem comprovação completa.
 
 **English.** Pen and headset commands matched 64 modeled cases. The latest candidate passed offline regression and selected build checks. Full equivalence and physical operation remain unverified.
+
+## Comando de suspensão · 01/01/2027 / Suspend command
+
+**Parcial. Não instalar.** A atualização do estado ocorre sob o mutex e chama o controlador quando o valor muda. O tipo de origem do callback permanece sem confirmação. A verificação CFI observada foi preservada explicitamente. A [proveniência](../references/nx809j-zte-tpd/suspend-command-20270101.json) registra os arquivos.
+
+[24 cenários](../validation/zte-tpd-suspend-command-state-20270101.json) coincidiram em simulação, incluindo ordem de bloqueio e callback. A [regressão](../validation/zte-tpd-suspend-command-suites-20270101.json) reuniu 197 suítes e 918.376 verificações, com diferenças de escopo documentadas.
+
+[A auditoria](../validation/zte-tpd-suspend-command-build-20270101.json), a [verificação limpa](../validation/zte-tpd-suspend-command-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-suspend-command-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-suspend-command-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-suspend-command-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem do original. A retomada física segue sem teste.
+
+**English.** Suspend state and lock/callback ordering matched 24 modeled cases. The callback's source-level prototype remains unconfirmed. Offline checks passed. Physical suspend and resume remain unverified.

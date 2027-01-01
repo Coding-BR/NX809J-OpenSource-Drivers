@@ -71,7 +71,7 @@ struct ztp_device {
 	u32 touch_rotation;
 	u8 reserved_0014;
 	u8 suspend_value;
-	u8 reserved_0016;
+	u8 suspend_request_value;
 	u8 headset_value;
 	u8 reserved_0018[3];
 	u8 one_key_enabled;
@@ -245,6 +245,7 @@ static_assert(offsetof(struct ztp_device, wake_gesture_value) == 0x0);
 static_assert(offsetof(struct ztp_device, smart_cover_value) == 0x4);
 static_assert(offsetof(struct ztp_device, glove_value) == 0x8);
 static_assert(offsetof(struct ztp_device, suspend_value) == 0x15);
+static_assert(offsetof(struct ztp_device, suspend_request_value) == 0x16);
 static_assert(offsetof(struct ztp_device, headset_value) == 0x17);
 static_assert(offsetof(struct ztp_device, pen_only_value) == 0x441);
 static_assert(offsetof(struct ztp_device, fold_state_value) == 0x47c);

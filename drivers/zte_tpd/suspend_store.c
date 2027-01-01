@@ -1,50 +1,34 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 #include "zte_tpd_cfi.h"
 
-__nocfi ssize_t suspend_store(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
+/* The controller supplies this callback. Its stock CFI tag is retained while
+ * the provider's source-level prototype remains unconfirmed. */
+typedef void (*suspend_command_fn)(struct ztp_device *, unsigned long);
+
+__nocfi ssize_t suspend_store(struct file *file, const char __user *buffer,
+                               size_t count, loff_t *pos)
 {
-  __int64 a2 = (__int64)buffer;
-  __int64 a3 = (__int64)count;
+	struct ztp_device *dev = (struct ztp_device *)tpd_cdev;
+	suspend_command_fn callback;
+	unsigned int value;
 
-  (void)file;
-  (void)offset;
-  __int64 v3; // x19
-  __int64 v4; // x20
-  _BOOL8 v6; // x2
-  _DWORD *v7; // x8
-  unsigned int v8; // [xsp+4h] [xbp-Ch] BYREF
-  __int64 v9; // [xsp+8h] [xbp-8h]
-
-  v3 = a3;
-  v9 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v4 = tpd_cdev;
-  v8 = 0;
-  if ( (unsigned int)kstrtouint_from_user(a2, a3, 10, &v8) )
-  {
-    v3 = -22;
-  }
-  else
-  {
-    v6 = v8 != 0;
-    v8 = v8 != 0;
-    printk(unk_328A8, "suspend_store", v6);
-    mutex_lock(v4 + ZTP_OFFSET(cmd_mutex));
-    if ( v8 == *(unsigned __int8 *)(v4 + 22) )
-    {
-      printk(unk_3C9F3, "suspend_store", v8);
-    }
-    else
-    {
-      v7 = *(_DWORD **)(v4 + ZTP_OFFSET(slot_suspend_write));
-      *(_BYTE *)(v4 + 22) = v8 != 0;
-      if ( v7 )
-      {
-        if ( *(v7 - 1) != 953529488 )
-          zte_tpd_cfi_fail_x8(v7, 953529488);
-        ((void (__fastcall *)(__int64, _QWORD))v7)(v4, 0);
-      }
-    }
-    mutex_unlock(v4 + ZTP_OFFSET(cmd_mutex));
-  }
-  _ReadStatusReg(SP_EL0);
-  return v3;
+	if (kstrtouint_from_user(buffer, count, 10, &value))
+		return -EINVAL;
+	value = !!value;
+	pr_info("%s: %u\n", __func__, value);
+	mutex_lock(&dev->cmd_mutex);
+	if (value == dev->suspend_request_value) {
+		pr_info("%s: unchanged\n", __func__);
+	} else {
+		callback = (suspend_command_fn)dev->slot_suspend_write;
+		dev->suspend_request_value = value;
+		if (callback) {
+			if (*(u32 *)((char *)callback - sizeof(u32)) != 953529488)
+				zte_tpd_cfi_fail_x8(callback, 953529488);
+			callback(dev, 0);
+		}
+	}
+	mutex_unlock(&dev->cmd_mutex);
+	return count;
 }

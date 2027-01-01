@@ -1,0 +1,19 @@
+{
+  "scope": "Suspend command state, locking and callback dispatch.",
+  "baseline_revision": "7b81c0d33a5823c124e7f61c164d1b4af6ae01c5",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/suspend_store.c": {
+      "previous_sha256": "6b46bb766e027dbe6d61c1feca5a060a9d3c905a83fdab076d08e82f4fbf6a72",
+      "sha256": "5a3049e5e82fc98f66e4d6629246a51403e24b00f17b081e7c10b6622fc5d9f8"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "previous_sha256": "a842c522abf30748699ac1825902d9de11fa838b71737c0a111746bad11232b6",
+      "sha256": "644ad72068f937cafbabe12d8e15f4b261b34c68ce91735147f27922d56e923f"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module and observed lock and callback ordering.",
+  "limitations": "The external callback prototype is unconfirmed. The observed CFI check remains explicit. Hardware operation is unverified."
+}

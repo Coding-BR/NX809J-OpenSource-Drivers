@@ -1613,3 +1613,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Comandos de caneta e headset · 01/01/2027
 
 [64 cenários](../validation/zte-tpd-number-writes-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-number-writes-suites-20270101.json) reuniu 196 suítes. A [compilação rigorosa](../validation/zte-tpd-number-writes-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Comando de suspensão · 01/01/2027
+
+[24 cenários](../validation/zte-tpd-suspend-command-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-suspend-command-suites-20270101.json) reuniu 197 suítes. A [compilação rigorosa](../validation/zte-tpd-suspend-command-strict-20270101.json) passou. O tipo do callback externo e o teste físico permanecem pendentes. / Physical validation remains pending.
