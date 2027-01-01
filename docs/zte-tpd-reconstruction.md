@@ -865,3 +865,13 @@ The NVMe build used the prepared kernel and diagnostic symbol table listed above
 SHA-256 da tabela diagnóstica / Diagnostic table SHA-256
 
 `a2b130c9f29dace4c5420196a0f23a542ea6ebe9a0755db489ceafaf1ffa8e70`
+
+## Configurações de gestos e sono / Gesture and sleep settings
+
+A [comparação ARM64](../validation/zte-tpd-gesture-settings.json) passou em 648 cenários de oito rotinas. Foram comparados os campos do controlador, o retorno e os dois estados globais de sono. Os cenários incluem valores negativos, zero, positivos, estados de inicialização e ausência do controlador na rotina que aceita esse caso. Os logs foram ignorados. Não houve teste físico. A [auditoria](../validation/zte-tpd-offline-audit.json) soma 644.369 verificações em 131 suítes e mantém a instalação desaconselhada. A equivalência integral continua pendente.
+
+The ARM64 comparison passed 648 scenarios across eight routines. Controller fields, return values and two global sleep states were compared. Cases cover negative, zero and positive values, initialization states and a missing controller for the routine that handles it. Logs were ignored. No physical test occurred. The audit totals 644,369 checks across 131 suites and does not approve installation. Full equivalence remains pending.
+
+~~~sh
+python3 tools/test_zte_tpd_gesture_settings.py --stock "$STOCK" --candidate "$CANDIDATE"
+~~~

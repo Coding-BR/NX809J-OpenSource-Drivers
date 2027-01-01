@@ -123,6 +123,7 @@ SUITES['ufp-queue'] = 5
 SUITES['connect'] = 115
 SUITES['app-fw'] = 2304
 SUITES['connect-queue-failure'] = 12
+SUITES['gesture-settings'] = 648
 
 
 def functions(path):
