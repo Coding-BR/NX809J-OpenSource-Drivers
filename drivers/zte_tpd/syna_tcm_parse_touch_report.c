@@ -559,68 +559,29 @@ LABEL_334:
         goto LABEL_333;
       }
       case 0x10:
-        v29 = *(_DWORD **)(a1 + 976);
-        if ( v29 )
+      {
+        tcm_custom_touch_callback_fn callback = tcm->custom_gesture_callback;
+
+        if (callback)
         {
-          v30 = *(_QWORD *)(a1 + 968);
-          v31 = v11;
-          if ( *(v29 - 1) != 1415872911 )
-            zte_tpd_touch_cfi_fail_x10(v29);
-          v28 = ((__int64 (__fastcall *)(__int64, _BYTE *, char *, __int64, _QWORD *, _QWORD, __int64))v29)(
-                  16,
-                  v6,
-                  (char *)v283 + 4,
-                  a2,
-                  v283,
-                  v282,
-                  v30);
-          v11 = v31;
+          if (*(u32 *)((unsigned long)callback - 4) != 1415872911U)
+            zte_tpd_touch_cfi_fail_x10((const void *)callback);
+          v28 = callback(16, v6, (u32 *)v283 + 1, report,
+                         (u32 *)v283, length, tcm->custom_gesture_callback_data);
         }
         else
         {
           HIDWORD(v283[0]) = v19 + 2;
           v231 = (unsigned __int8)v6[v12];
-          if ( v231 - 33 <= 0xFFFFFFDF )
+          v232 = LODWORD(v283[0]) + v231;
+          if (!v231 || v231 > 32)
           {
-            v256 = v11;
-            printk(unk_3399D, "syna_tcm_get_touch_data", (unsigned __int8)v6[v12]);
-            v11 = v256;
+            printk(unk_3399D, "syna_tcm_get_touch_data", v231);
             v28 = -241;
-            v232 = LODWORD(v283[0]) + v231;
           }
           else
           {
-            v232 = LODWORD(v283[0]) + v231;
-            if ( LODWORD(v283[0]) + v231 <= v281 )
-            {
-              v233 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-              v234 = 8 - (v283[0] & 7);
-              if ( v234 >= v231 )
-                v234 = v231;
-              v235 = 8 - v234;
-              v236 = v231 - v234;
-              v10 = (*(unsigned __int8 *)(a2 + v233) >> (v283[0] & 7)) & (0xFFu >> v235);
-              if ( v236 )
-              {
-                v237 = v233 + 1;
-                do
-                {
-                  if ( v236 >= 8 )
-                    v238 = 8;
-                  else
-                    v238 = v236;
-                  v239 = *(unsigned __int8 *)(a2 + v237++);
-                  v240 = v231 - v236;
-                  v236 -= v238;
-                  v10 |= ((0xFFu >> (8 - v238)) & v239) << v240;
-                }
-                while ( v236 );
-              }
-            }
-            else
-            {
-              v10 = 0;
-            }
+            v10 = zte_tpd_report_bits(report, v281, LODWORD(v283[0]), v231);
             v28 = 0;
           }
           LODWORD(v283[0]) = v232;
@@ -629,217 +590,65 @@ LABEL_334:
         LODWORD(v12) = v18;
         v13 = v17;
         v14 = v16;
-        if ( (v28 & 0x80000000) == 0 )
+        if (v28 >= 0)
           continue;
         v273 = unk_3AE51;
         goto LABEL_426;
+      }
       case 0x18:
         HIDWORD(v283[0]) = v19 + 2;
         v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) < 0xFFFFFFE0 )
+        if (!v8 || v8 > 32)
         {
           printk(unk_3399D, "syna_tcm_get_touch_data", v8);
           v272 = unk_31CCD;
           goto LABEL_398;
         }
-        if ( LODWORD(v283[0]) + (int)v8 > v281 )
+        v10 = zte_tpd_report_bits((const u8 *)a2, v281, LODWORD(v283[0]), v8);
+        LODWORD(v283[0]) += v8;
+        *(_DWORD *)(a4 + 4) = v10;
+        LODWORD(v276) = v10;
+        BYTE4(v276) = 1;
+        if (!v10)
         {
-          LODWORD(v283[0]) += v8;
-          *(_DWORD *)(a4 + 4) = 0;
 LABEL_170:
           v10 = 0;
           HIDWORD(v283[0]) = v278;
           v276 = 0x100000000LL;
           goto LABEL_10;
         }
-        v75 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-        v76 = 8 - (v283[0] & 7);
-        if ( v76 >= (unsigned int)v8 )
-          v76 = v8;
-        v77 = 8 - v76;
-        v78 = v8 - v76;
-        v10 = (*(unsigned __int8 *)(a2 + v75) >> (v283[0] & 7)) & (0xFFu >> v77);
-        if ( v78 )
-        {
-          v79 = v75 + 1;
-          do
-          {
-            if ( v78 >= 8 )
-              v80 = 8;
-            else
-              v80 = v78;
-            v81 = *(unsigned __int8 *)(a2 + v79++);
-            v82 = v8 - v78;
-            v78 -= v80;
-            v10 |= ((0xFFu >> (8 - v80)) & v81) << v82;
-          }
-          while ( v78 );
-        }
-        LODWORD(v283[0]) += v8;
-        v13 = v17;
-        v14 = v16;
-        *(_DWORD *)(a4 + 4) = v10;
-        LODWORD(v276) = v10;
-        BYTE4(v276) = 1;
-        LODWORD(v12) = v18;
-        if ( !v10 )
-          goto LABEL_170;
-        continue;
+        goto LABEL_10;
       case 0x1B:
-        v25 = *(_DWORD **)(a1 + 976);
-        if ( !v25 )
+      {
+        tcm_custom_touch_callback_fn callback = tcm->custom_gesture_callback;
+
+        if (!callback)
         {
+          u32 start = LODWORD(v283[0]);
+          u32 width = v6[v12];
+          u32 i;
+
           HIDWORD(v283[0]) = v19 + 2;
-          v227 = v283[0];
-          v228 = (unsigned __int8)v6[v12];
-          v32 = LODWORD(v283[0]) + v228;
-          if ( v282 >= (unsigned int)(LODWORD(v283[0]) + v228) >> 3 )
+          v32 = start + width;
+          if (v282 >= (v32 >> 3))
           {
-            if ( v32 > LODWORD(v283[0]) )
-            {
-              v229 = (unsigned int)(LODWORD(v283[0]) + 16);
-              v230 = v283[0] & 7;
-              if ( (unsigned int)v229 > v281 )
-              {
-                LOWORD(v243) = 0;
-              }
-              else
-              {
-                v241 = (LODWORD(v283[0]) | 0xFFFFFFF8) + 16;
-                v242 = (LODWORD(v283[0]) >> 3) + 1;
-                v243 = *(unsigned __int8 *)(a2 + ((unsigned __int64)LODWORD(v283[0]) >> 3)) >> v230;
-                do
-                {
-                  if ( v241 >= 8 )
-                    v244 = 8;
-                  else
-                    v244 = v241;
-                  v245 = *(unsigned __int8 *)(a2 + v242++);
-                  v246 = 16 - v241;
-                  v241 -= v244;
-                  v243 |= ((0xFFu >> (8 - v244)) & v245) << v246;
-                }
-                while ( v241 );
-              }
-              *(_WORD *)(a4 + 532) = v243;
-              if ( (unsigned int)v229 < v32 )
-              {
-                v247 = (unsigned int)(v227 + 32);
-                if ( (unsigned int)v247 <= v281 )
-                {
-                  v249 = (v227 | 0xFFFFFFF8) + 16;
-                  v250 = ((unsigned int)(v227 + 16) >> 3) + 1;
-                  v248 = *(unsigned __int8 *)(a2 + (v229 >> 3)) >> v230;
-                  do
-                  {
-                    if ( v249 >= 8 )
-                      v251 = 8;
-                    else
-                      v251 = v249;
-                    v252 = *(unsigned __int8 *)(a2 + v250++);
-                    v253 = 16 - v249;
-                    v249 -= v251;
-                    v248 |= ((0xFFu >> (8 - v251)) & v252) << v253;
-                  }
-                  while ( v249 );
-                }
-                else
-                {
-                  LOWORD(v248) = 0;
-                }
-                *(_WORD *)(a4 + 534) = v248;
-                if ( (unsigned int)v247 < v32 )
-                {
-                  v254 = (unsigned int)(v227 + 48);
-                  if ( (unsigned int)v254 <= v281 )
-                  {
-                    v257 = (v227 | 0xFFFFFFF8) + 16;
-                    v258 = ((unsigned int)(v227 + 32) >> 3) + 1;
-                    v255 = *(unsigned __int8 *)(a2 + (v247 >> 3)) >> v230;
-                    do
-                    {
-                      if ( v257 >= 8 )
-                        v259 = 8;
-                      else
-                        v259 = v257;
-                      v260 = *(unsigned __int8 *)(a2 + v258++);
-                      v261 = 16 - v257;
-                      v257 -= v259;
-                      v255 |= ((0xFFu >> (8 - v259)) & v260) << v261;
-                    }
-                    while ( v257 );
-                  }
-                  else
-                  {
-                    LOWORD(v255) = 0;
-                  }
-                  *(_WORD *)(a4 + 536) = v255;
-                  if ( (unsigned int)v254 < v32 )
-                  {
-                    if ( v227 + 64 <= v281 )
-                    {
-                      v263 = v254 >> 3;
-                      v264 = v227 | 0xFFFFFFF8;
-                      v265 = *(unsigned __int8 *)(a2 + v263);
-                      v266 = v263 + 1;
-                      v262 = v265 >> v230;
-                      v267 = v264 + 16;
-                      do
-                      {
-                        if ( v267 >= 8 )
-                          v268 = 8;
-                        else
-                          v268 = v267;
-                        v269 = *(unsigned __int8 *)(a2 + v266++);
-                        v270 = 16 - v267;
-                        v267 -= v268;
-                        v262 |= ((0xFFu >> (8 - v268)) & v269) << v270;
-                      }
-                      while ( v267 );
-                    }
-                    else
-                    {
-                      LOWORD(v262) = 0;
-                    }
-                    *(_WORD *)(a4 + 538) = v262;
-                  }
-                }
-              }
-            }
-            v8 = *(unsigned int *)(a4 + 528);
-            if ( (unsigned int)v8 > 7 || ((1 << v8) & 0xC7) == 0 )
-            {
-              v271 = v11;
+            for (i = 0; i < 4 && 16 * i < width; i++)
+              *(u16 *)(a4 + 532 + 2 * i) =
+                zte_tpd_report_bits(report, v281, start + 16 * i, 16);
+            v8 = *(u32 *)(a4 + 528);
+            if (v8 > 7 || ((1U << v8) & 0xC7) == 0)
               printk(unk_39BE7, "syna_tcm_get_gesture_data", v8);
-              v11 = v271;
-              v32 = LODWORD(v283[0]) + v228;
-            }
           }
-LABEL_41:
-          LODWORD(v283[0]) = v32;
-LABEL_10:
-          LODWORD(v12) = v18;
-          v13 = v17;
-          v14 = v16;
-          continue;
+          goto LABEL_41;
         }
-        v26 = *(_QWORD *)(a1 + 968);
-        v27 = v11;
-        if ( *(v25 - 1) != 1415872911 )
-          zte_tpd_touch_cfi_fail_x10(v25);
-        v28 = ((__int64 (__fastcall *)(__int64, _BYTE *, char *, __int64, _QWORD *, _QWORD, __int64))v25)(
-                27,
-                v6,
-                (char *)v283 + 4,
-                a2,
-                v283,
-                v282,
-                v26);
-        v11 = v27;
+        if (*(u32 *)((unsigned long)callback - 4) != 1415872911U)
+          zte_tpd_touch_cfi_fail_x10((const void *)callback);
+        v28 = callback(27, v6, (u32 *)v283 + 1, report,
+                       (u32 *)v283, length, tcm->custom_gesture_callback_data);
         LODWORD(v12) = v18;
         v13 = v17;
         v14 = v16;
-        if ( (v28 & 0x80000000) == 0 )
+        if (v28 >= 0)
           continue;
         v273 = unk_35793;
 LABEL_426:
@@ -849,39 +658,39 @@ LABEL_426:
 LABEL_399:
         _ReadStatusReg(SP_EL0);
         return result;
-      default:
-        v21 = *(_DWORD **)(a1 + 960);
-        v22 = v11;
-        if ( !v21 )
-          goto LABEL_19;
-        v23 = *(_QWORD *)(a1 + 952);
-        if ( *(v21 - 1) != 1415872911 )
-          zte_tpd_touch_cfi_fail_x9(v21);
-        v24 = ((__int64 (__fastcall *)(_QWORD, _BYTE *, char *, __int64, _QWORD *, _QWORD, __int64))v21)(
-                v20,
-                v6,
-                (char *)v283 + 4,
-                a2,
-                v283,
-                v282,
-                v23);
-        v11 = v22;
-        if ( (v24 & 0x80000000) == 0 )
-          goto LABEL_12;
-        LODWORD(v12) = HIDWORD(v283[0]);
-LABEL_19:
-        if ( v20 != 202 )
-        {
-          printk(unk_3519C, "syna_tcm_parse_touch_report", v20);
-          LODWORD(v12) = HIDWORD(v283[0]);
-        }
-        v14 = v16;
-        v11 = v22;
-        HIDWORD(v283[0]) = v12 + 1;
+      }
+LABEL_41:
+        LODWORD(v283[0]) = v32;
+LABEL_10:
+        LODWORD(v12) = v18;
         v13 = v17;
-        LODWORD(v283[0]) += (unsigned __int8)v6[(unsigned int)v12];
+        v14 = v16;
+        continue;
+      default:
+      {
+        tcm_custom_touch_callback_fn callback = tcm->custom_touch_callback;
+
+        if (callback)
+        {
+          int status;
+
+          if (*(u32 *)((unsigned long)callback - 4) != 1415872911U)
+            zte_tpd_touch_cfi_fail_x9((const void *)callback);
+          status = callback(v20, v6, (u32 *)v283 + 1, report,
+                            (u32 *)v283, length, tcm->custom_touch_callback_data);
+          if (status >= 0)
+            goto LABEL_12;
+        }
+        LODWORD(v12) = HIDWORD(v283[0]);
+        if (v20 != 202)
+          printk(unk_3519C, "syna_tcm_parse_touch_report", v20);
+        v14 = v16;
+        HIDWORD(v283[0]) = LODWORD(v12) + 1;
+        v13 = v17;
+        LODWORD(v283[0]) += v6[LODWORD(v12)];
         LODWORD(v12) = v18;
         continue;
+      }
     }
   }
 }

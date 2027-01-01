@@ -1256,3 +1256,26 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 ~~~
 
 O procedimento completo de auditoria está nas seções anteriores. Use a candidata dos campos de contato como referência anterior.
+
+## Campos especiais e callbacks de toque · 01/01/2027 / Special fields and callbacks
+
+**Parcial. Não instalar.** Os opcodes 16, 24 e 27 usam a leitura compartilhada de bits nos caminhos locais. Os callbacks usam o tipo observado no protocolo e mantêm a verificação CFI explícita. A [proveniência](../references/nx809j-zte-tpd/report-special-typed-20270101.json) registra os hashes. O controle geral do parser ainda contém código decompilado.
+
+[43.776 casos](../validation/zte-tpd-report-special-20270101.json) coincidiram em emulação, incluindo larguras, deslocamentos e relatórios truncados. As suítes de callbacks e CFI também passaram. Nos testes de campos isolados, o início do laço aponta para o terminador para evitar repetições indefinidas com contagem zero.
+
+[As duas compilações](../validation/zte-tpd-report-special-typed-build-20270101.json) coincidiram. A [compilação rigorosa](../validation/zte-tpd-report-special-typed-strict-20270101.json) ficou sem diagnósticos selecionados. [32 layouts](../validation/zte-tpd-report-special-typed-btf-layouts-20270101.json) coincidem e o [BTF dividido](../validation/zte-tpd-report-special-typed-btf-build-20270101.json) reproduziu. O [resumo](../validation/zte-tpd-report-special-typed-suites-20270101.json) reúne 169 suítes e 799.081 verificações simuladas ou estáticas. A [auditoria](../validation/zte-tpd-report-special-typed-trial-20270101.json) mantém a revisão pendente.
+
+Código e `vermagic` ainda diferem. O módulo não foi instalado e o toque físico não foi validado.
+
+**English.** Special field paths use the shared bit reader and typed callback signatures with explicit CFI checks. The 43,776 simulated cases and callback suites matched. The parser control flow still contains decompiled code. Full equivalence and physical touch remain unverified.
+
+~~~sh
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_report_special_review.sh
+"$TEST_PYTHON" tools/test_zte_tpd_report_special.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko"
+~~~
+
+O procedimento completo de auditoria está nas seções anteriores. Use a candidata dos campos globais como referência anterior.

@@ -1,0 +1,16 @@
+{
+  "scope": "Special touch count and gesture paths plus typed callback dispatch, reconstructed from the authorized stock ARM64 module.",
+  "baseline_revision": "e2ea326028faf5e10a44f3e8dacfb0c8f37f59f7",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/e2ea326028faf5e10a44f3e8dacfb0c8f37f59f7/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only (newly authored changes, consistent with project files)",
+  "files": {
+    "drivers/zte_tpd/syna_tcm_parse_touch_report.c": {
+      "previous_sha256": "e574bb052cbbf2cf1417b69c0e196f40f7ba5177574111bc09698895bd99641a",
+      "sha256": "83c16da1ef16132519b80a8a9de871c8d03ef8627d2bf26b791f402f6d27d549"
+    }
+  },
+  "evidence": "Stock ARM64 parser, TCM callback layout, simulated field, callback and CFI comparisons.",
+  "limitations": "Manual CFI checks remain in the parser. Logs differ. Physical touch and gesture handling remain untested."
+}

@@ -47,7 +47,7 @@ class TouchParser(Touch):
         uc.reg_write(arm.UC_ARM64_REG_X0, result)
 
     def exercise(self, case):
-        fmt, data, length, objects, mode, offset, present = case
+        fmt, data, length, objects, mode, offset, present, *loop_start = case
         uc = self.uc
         uc.mem_write(MEM, bytes(0x10000))
         uc.mem_write(MEM+0x710, struct.pack('<Q', 0x12345678))
@@ -56,7 +56,9 @@ class TouchParser(Touch):
         put(DEV+24, '<I', objects)
         put(DEV+400, '<Q', CONFIG)
         put(DEV+412, '<I', len(fmt))
-        if fmt[0] == 1:
+        if loop_start:
+            put(DEV+472, '<I', loop_start[0])
+        elif fmt[0] == 1:
             put(DEV+472, '<I', 1)
         put(DEV+484, '<I', offset)
         put(DEV+908, '<I', mode)
@@ -104,7 +106,7 @@ def main():
             data = bits.to_bytes((pos+7)//8+2, 'little')
             yield fmt, data, len(data), objects, 0, offset, True
     for case in itertools.chain(field_cases(), loop_cases()):
-        fmt, data, length, objects, mode, offset, present = case
+        fmt, data, length, objects, mode, offset, present, *loop_start = case
         x, y = stock.exercise(case), candidate.exercise(case)
         count += 1
         results[str(x[0])] += 1

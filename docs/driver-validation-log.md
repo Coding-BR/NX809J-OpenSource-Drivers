@@ -1517,3 +1517,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ### 01/01/2027 · zte_tpd · campos globais / Global fields
 
 [43.720 casos](../validation/zte-tpd-report-global-fields-20270101.json) coincidiram em simulação para os campos globais. [168 suítes](../validation/zte-tpd-report-global-fields-typed-suites-20270101.json) reuniram 755.305 verificações. Os opcodes especiais e callbacks continuam em revisão. Sem instalação. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · campos especiais / Special fields
+
+[43.776 casos](../validation/zte-tpd-report-special-20270101.json) coincidiram em simulação. Os callbacks tipados e a CFI passaram nas suítes existentes. [169 suítes](../validation/zte-tpd-report-special-typed-suites-20270101.json) reuniram 799.081 verificações. Sem instalação ou teste físico. / Full equivalence remains unverified.
