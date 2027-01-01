@@ -1,0 +1,29 @@
+{
+  "scope": "Typed frame consumption and report queue cleanup.",
+  "baseline_revision": "a488feeb2239b4284fdf2dd63709d1c57750aa04",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/syna_cdev_ioctls.c": {
+      "sha256": "643fd9d4a795cd7a1fc41ce2cec792280d61b9e22a2fc4c504eda73a59a6d4c3",
+      "previous_sha256": "cb15c7c41fca26bc5b98d89a1f30024ed6f57b8f29fb58904ffad98c0ce0aba5"
+    },
+    "tools/audit_zte_tpd_partial.py": {
+      "sha256": "6cfdf2019b3b456e1fe29f3fedbb2477f37f81a3ad0e707dd4c5016051ee72e7",
+      "previous_sha256": "0d01f6f8faaf2f7df50dc17446655b3c130d49554e440736bf58fd02873e6b4e"
+    },
+    "tools/run_zte_tpd_suites.py": {
+      "sha256": "6c9e079ab843d1f7e2763df43f323bd19afdca11915e83eadbb4b903d9bb597a",
+      "previous_sha256": "6d9480d0054fd31ffba9235dcc1b4b085588fc33acb865c95af6846f77df1192"
+    },
+    "tools/audit_zte_tpd_frame_consume.py": {
+      "sha256": "6197cdb4bee669adbc45a6aa583d66fa0e5572a223fda6c0d7f16d3fef9c0302"
+    },
+    "tools/test_zte_tpd_frame_consume.py": {
+      "sha256": "175fc0d42bcc3bd93d3413c2510e36402eb4558df5f82379a5cefaad84a5b76c"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled copy, list and IRQ callbacks.",
+  "limitations": "Physical operation and full binary equivalence remain unverified. No candidate installed."
+}

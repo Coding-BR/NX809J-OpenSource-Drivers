@@ -1713,3 +1713,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Registro e espera de quadros · 01/01/2027
 
 [112 cenários](../validation/zte-tpd-queue-wait-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-queue-wait-suites-20270101.json) reuniu 216 suítes. A [sondagem](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original em execução. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Consumo de quadros · 01/01/2027
+
+[2.592 cenários](../validation/zte-tpd-frame-consume-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-frame-consume-suites-20270101.json) reuniu 217 suítes e 942.987 verificações estáticas e simuladas. A [sondagem](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original em execução. Sem instalação ou teste físico da candidata. / Physical validation remains pending.

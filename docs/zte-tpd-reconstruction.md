@@ -1774,3 +1774,13 @@ Código e vermagic diferem do original. O kernel preparado não contém o Module
 A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original em execução, com vínculo SPI e entrada de toque registrada. Não houve teste físico da candidata.
 
 **English.** Queue registration and frame waits passed modeled checks. The original is running on the device. The candidate remains partial and uninstalled.
+
+## Consumo de quadros · 01/01/2027 / Frame consumption
+
+**Parcial. Não instalar.** A retirada do quadro da fila usa a estrutura tipada, libera os dados e o nó, atualiza a contagem e preserva a chamada de habilitação da IRQ. [Proveniência](../references/nx809j-zte-tpd/frame-consume-20270101.json).
+
+[2.592 cenários](../validation/zte-tpd-frame-consume-state-20270101.json) passaram em simulação com cópias, lista e callbacks modelados. A [regressão](../validation/zte-tpd-frame-consume-suites-20270101.json) reuniu 217 suítes e 942.987 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-frame-consume-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-frame-consume-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-frame-consume-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-frame-consume-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-frame-consume-trial-20270101.json) mantém a instalação pendente.
+
+Código e vermagic diferem do original. O Module.symvers completo permanece indisponível. A ligação usa a tabela restrita de 156 versões verificadas descrita acima. A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original em execução e o vínculo SPI. A operação física da candidata segue sem teste.
+
+**English.** Frame consumption passed modeled checks. The original remains bound on the phone. The candidate is partial and uninstalled, with physical operation and full equivalence unverified.

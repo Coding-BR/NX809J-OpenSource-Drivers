@@ -227,6 +227,25 @@ static __always_inline int syna_cdev_wait_frame(struct syna_cdev_state_view *sta
 	return 0;
 }
 
+/* Consume a frame after the user copy, while the report mutex is held. */
+static __always_inline u32 syna_cdev_consume_frame(
+		struct syna_cdev_state_view *state, struct syna_hw_interface *hw,
+		struct syna_cdev_report_node *node)
+{
+	u32 size = node->size;
+	u32 count = state->report_count;
+
+	list_del(&node->link);
+	kfree(node->data);
+	kfree(node);
+	if (count)
+		state->report_count = --count;
+	if (count < (u32)qword_31708 && !(hw->irq_enabled & 1) &&
+	    hw->tcm_platform.enable_irq)
+		hw->tcm_platform.enable_irq(&hw->tcm_platform, true);
+	return size;
+}
+
 __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __int64 a3)
 {
   u8 queued_types[256];
@@ -302,7 +321,7 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   bool v96; // zf
   int v97; // w8
   bool v98; // zf
-  _QWORD *v99; // x24
+  struct syna_cdev_report_node *v99; // x24
   __int64 v100; // x25
   __int64 v101; // x22
   unsigned __int64 v102; // x8
@@ -310,10 +329,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v105; // x9
   unsigned __int64 v106; // x8
   unsigned __int64 v108; // x9
-  _QWORD *v109; // x8
-  __int64 v110; // x9
-  unsigned int v111; // w8
-  int (*v112)(struct tcm_hw_platform *, bool);
   struct mutex *v113;
   int v114; // w0
   __int64 v115; // x2
@@ -798,16 +813,16 @@ LABEL_145:
             goto LABEL_350;
           }
           mutex_lock(&qword_316D0);
-          v99 = (_QWORD *)*v90;
-          v100 = *((unsigned int *)v99 + 6);
+          v99 = (struct syna_cdev_report_node *)*v90;
+          v100 = v99->size;
           if ( (unsigned int)v100 > (unsigned int)v25 )
           {
             printk(unk_361C4, "syna_cdev_ioctl_get_frame", (unsigned int)v25);
             LODWORD(v6) = -75;
             goto LABEL_350;
           }
-          v101 = v99[2];
-          _check_object_size(v101, *((unsigned int *)v99 + 6), 1);
+          v101 = (unsigned long)v99->data;
+          _check_object_size(v101, v99->size, 1);
           if ( (*(_BYTE *)(StatusReg + 70) & 0x20) != 0 || (v102 = v27, (*(_QWORD *)StatusReg & 0x4000000) != 0) )
             v102 = v27 & ((__int64)(v27 << 8) >> 8);
           if ( 0x8000000000LL - v100 >= v102 )
@@ -837,34 +852,11 @@ LABEL_145:
           {
             LODWORD(v6) = 0;
           }
-          v109 = (_QWORD *)v99[1];
-          LODWORD(v282) = *((_DWORD *)v99 + 6);
-          if ( (_QWORD *)*v109 == v99 && (v110 = *v99, *(_QWORD **)(*v99 + 8LL) == v99) )
-          {
-            *(_QWORD *)(v110 + 8) = (unsigned long)v109;
-            *v109 = v110;
-          }
-          else
-          {
-            _list_del_entry_valid_or_report(v99);
-          }
-          *v99 = 0xDEAD000000000100LL;
-          v99[1] = 0xDEAD000000000122LL;
-          if ( !(_DWORD)v100 )
-            LODWORD(v6) = *((_DWORD *)v99 + 6);
-          kfree(v99[2]);
-          kfree(v99);
-          v111 = *((_DWORD *)v5 + 316);
-          if ( v111 )
-            *((_DWORD *)v5 + 316) = --v111;
-          if ( v111 < (unsigned int)qword_31708 && (*(_BYTE *)(v5[78] + 188LL) & 1) == 0 )
-          {
-            v112 = ((struct syna_hw_interface *)v81)->tcm_platform.enable_irq;
-            if ( v112 )
-            {
-              v112((struct tcm_hw_platform *)(v81 + 8), true);
-            }
-          }
+          LODWORD(v282) = syna_cdev_consume_frame(
+              (struct syna_cdev_state_view *)v5,
+              (struct syna_hw_interface *)v81, v99);
+          if (!(_DWORD)v100)
+            LODWORD(v6) = (u32)v282;
           v113 = &qword_316D0;
           goto LABEL_349;
         }

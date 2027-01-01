@@ -201,6 +201,7 @@ SUITES['config-reply'] = 10368
 SUITES['config-apply'] = 1416
 SUITES['config-buffer'] = 432
 SUITES['queue-wait'] = 112
+SUITES['frame-consume'] = 2592
 
 
 def functions(path):
