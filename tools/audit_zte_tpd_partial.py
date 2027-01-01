@@ -156,6 +156,7 @@ SUITES['zlog-work'] = 72
 SUITES['zlog-debug'] = 96
 SUITES['report-counted-loops'] = 1200
 SUITES['limit-area'] = 18228
+SUITES['ghost-area'] = 58782
 
 
 def functions(path):

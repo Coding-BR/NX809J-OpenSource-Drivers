@@ -1,82 +1,40 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+static bool zte_tpd_within_margin(int coordinate, int maximum, int margin)
+{
+	return coordinate >= margin && coordinate <= maximum - margin;
+}
+
 bool ghost_check_area(const struct point_info_struct *point)
 {
-  int v3; // w9
-  int v4; // w12
-  int v5; // w10
-  int v6; // w13
-  int v7; // w11
-  int v8; // w10
-  __int64 result; // x0
-  int v10; // w12
-  int v11; // w9
-  void *v12; // x0
-  int v13; // w8
+	const struct ztp_device *dev = (const void *)(unsigned long)tpd_cdev;
+	int x = (u16)point->down_x, y = (u16)point->down_y;
+	int mode = (s32)dev->touch_rotation;
+	int margin = dev->ghost_margin;
 
-  v3 = (u16)point->down_x;
-  v4 = *(_DWORD *)(tpd_cdev + 16);
-  if ( (v4 | 2) == 3 )
-  {
-    v5 = (u16)point->down_y;
-    v6 = *(_DWORD *)(tpd_cdev + 1180);
-    if ( v6 > v5
-      || *(unsigned __int16 *)(tpd_cdev + 1092) - v6 < v5
-      || v6 > v3
-      || (v7 = *(unsigned __int16 *)(tpd_cdev + 1090), v7 - v6 < v3) )
-    {
-LABEL_21:
-      v12 = unk_323DB;
-LABEL_29:
-      printk("%s", (const char *)v12);
-      return 0;
-    }
-  }
-  else
-  {
-    v8 = *(_DWORD *)(tpd_cdev + 1180);
-    if ( v8 > v3 )
-      goto LABEL_21;
-    v7 = *(unsigned __int16 *)(tpd_cdev + 1090);
-    if ( v7 - v8 < v3 )
-      goto LABEL_21;
-    v5 = (u16)point->down_y;
-  }
-  result = 1;
-  if ( v4 > 1 )
-  {
-    if ( v4 != 2 )
-    {
-      if ( v4 != 3 )
-        return result;
-      goto LABEL_16;
-    }
-    if ( *(_DWORD *)(tpd_cdev + 1188) <= v5 )
-      return result;
-  }
-  else
-  {
-    if ( v4 )
-    {
-      if ( v4 != 1 )
-        return result;
-LABEL_16:
-      v10 = *(_DWORD *)(tpd_cdev + 1188);
-      if ( v10 > v3 || v7 - v10 < v3 )
-      {
-        v11 = *(_DWORD *)(tpd_cdev + 1184);
-        if ( v11 > v5 || *(unsigned __int16 *)(tpd_cdev + 1092) - v11 < v5 )
-          goto LABEL_28;
-      }
-      return result;
-    }
-    if ( *(unsigned __int16 *)(tpd_cdev + 1092) - *(_DWORD *)(tpd_cdev + 1188) >= v5 )
-      return result;
-  }
-  v13 = *(_DWORD *)(tpd_cdev + 1184);
-  if ( v13 > v3 || v7 - v13 < v3 )
-  {
-LABEL_28:
-    v12 = unk_3BD64;
-    goto LABEL_29;
-  }
-  return result;
+	if (!zte_tpd_within_margin(x, dev->max_x, margin))
+		return false;
+	if ((mode | 2) == 3 &&
+	    !zte_tpd_within_margin(y, dev->max_y, margin))
+		return false;
+
+	switch (mode) {
+	case 1:
+	case 3:
+		if (zte_tpd_within_margin(x, dev->max_x, dev->ghost_outer))
+			return true;
+		return zte_tpd_within_margin(y, dev->max_y, dev->ghost_inner);
+	case 2:
+		if (y >= dev->ghost_outer)
+			return true;
+		break;
+	case 0:
+		if (y <= (int)dev->max_y - dev->ghost_outer)
+			return true;
+		break;
+	default:
+		return true;
+	}
+	return zte_tpd_within_margin(x, dev->max_x, dev->ghost_inner);
 }

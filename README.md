@@ -2133,3 +2133,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`zte_tpd` · parser estruturado / structured parser.** [1.200 laços adicionais](validation/zte-tpd-report-counted-loops-20270101.json) coincidiram em simulação. [170 suítes](validation/zte-tpd-structured-parser-suites-20270101.json) passaram na auditoria de escopo. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **`zte_tpd` · limites de toque / touch limits.** [18.228 casos](validation/zte-tpd-limit-area-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**`zte_tpd` · área de rejeição / ghost contact area.** [58.782 casos](validation/zte-tpd-ghost-area-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
