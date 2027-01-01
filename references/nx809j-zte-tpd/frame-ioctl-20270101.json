@@ -1,0 +1,15 @@
+{
+  "scope": "Synaptics frame wait, signal and length ioctl handling.",
+  "baseline_revision": "a3da8f9f3e140b36933d91e915f18a866e9677c3",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/syna_ioctl.c": {
+      "previous_sha256": "116e7c103df5eb22d2a4d8c04e92235aa81596c3a484756a78450c03bea80cf9",
+      "sha256": "0f0588a8856c860c7e053770e8ebb91e82ce9984d30d7d099651f316a9d4725f"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, typed syna_tcm offsets and modeled wait and user-copy services.",
+  "limitations": "Scheduler and user copies are modeled. Physical input, concurrency and complete module equivalence remain unverified."
+}

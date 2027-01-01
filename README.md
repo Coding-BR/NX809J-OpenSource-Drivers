@@ -2157,3 +2157,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`zte_tpd` · liberação e reinício / input release and reset.** [1.212 cenários](validation/zte-tpd-input-reset-state-20270101.json) e [217 casos de reflash](validation/zte-tpd-input-reset-reflash-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **`zte_tpd` · painel / panel.** [288 cenários](validation/zte-tpd-panel-callback-state-20270101.json) coincidiram em simulação. A candidata segue parcial, sem instalação. [Regressão offline](validation/zte-tpd-panel-callback-suites-20270101.json) concluída. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**`zte_tpd` · interface de quadros / frame ioctl.** [864 cenários](validation/zte-tpd-frame-ioctl-state-20270101.json) coincidiram em simulação. Candidata parcial, sem instalação. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).

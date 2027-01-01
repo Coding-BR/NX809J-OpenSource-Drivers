@@ -1577,3 +1577,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ### 01/01/2027 · zte_tpd · notificações do painel / panel notifications
 
 [288 cenários](../validation/zte-tpd-panel-callback-state-20270101.json) coincidiram em simulação. [Compilações](../validation/zte-tpd-panel-callback-build-20270101.json) reproduziram os CRCs verificados. [Regressão offline](../validation/zte-tpd-panel-callback-suites-20270101.json) concluída. Teste físico pendente. / Hardware testing remains pending.
+
+### 01/01/2027 · zte_tpd · interface de quadros / frame ioctl
+
+[864 cenários](../validation/zte-tpd-frame-ioctl-state-20270101.json) coincidiram em simulação. [Compilações](../validation/zte-tpd-frame-ioctl-build-20270101.json) reproduziram. Regressão completa e teste físico pendentes. / Full equivalence remains unverified.

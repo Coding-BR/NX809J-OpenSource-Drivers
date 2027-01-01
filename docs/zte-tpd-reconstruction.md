@@ -1477,3 +1477,11 @@ O [resumo](../validation/zte-tpd-input-reset-suites-20270101.json) reúne 182 su
 **English.** The typed panel callback matched 288 modeled scenarios. Physical validation remains pending.
 
 A [regressão](../validation/zte-tpd-panel-callback-suites-20270101.json) e a [auditoria](../validation/zte-tpd-panel-callback-trial-20270101.json) foram concluídas offline. A [compilação rigorosa](../validation/zte-tpd-panel-callback-strict-20270101.json) passou. A [verificação da árvore compilada](../validation/zte-tpd-panel-callback-strict-source-verification-20270101.json) registra a atualização do callback antes da compilação e a diferença no hash inicial da árvore. O código e o `vermagic` ainda diferem do original.
+
+## Interface de quadros · 01/01/2027 / Frame ioctl
+
+**Parcial. Não instalar.** A espera por quadro, a leitura do sinal e o tamanho do quadro usam campos tipados. A espera interrompida preserva o retorno e a limpeza observados no original. [Proveniência](../references/nx809j-zte-tpd/frame-ioctl-20270101.json).
+
+[864 cenários](../validation/zte-tpd-frame-ioctl-state-20270101.json) coincidiram com serviços de espera e cópia simulados. [Duas compilações](../validation/zte-tpd-frame-ioctl-build-20270101.json) reproduziram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-frame-ioctl-strict-20270101.json) e os [32 layouts](../validation/zte-tpd-frame-ioctl-btf-layouts-20270101.json) passaram. A regressão completa e o teste físico permanecem pendentes.
+
+**English.** Frame wait and read ioctls matched in 864 modeled cases. Full equivalence and physical operation remain unverified.
