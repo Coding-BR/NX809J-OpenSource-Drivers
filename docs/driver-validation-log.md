@@ -1,5 +1,12 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · escritores de gestos / gesture writers
+
+Seis tipos de callback foram corrigidos. Três escritores agora normalizam entradas não nulas para 1. [216 cenários](../validation/zte-tpd-gesture-writes.json) passaram. A bateria completa soma 651.449 verificações em 137 suítes, com dois builds idênticos e compilação estrita sem diagnósticos. A candidata permanece parcial e sem instalação. [Relatório](zte-tpd-reconstruction.md).
+
+Six callback types were corrected. Three writers now normalize nonzero inputs to 1. Full equivalence remains unverified. No installation.
+
+
 ## 2027-01-01 · FastRPC · inicialização e encerramento / initialization and shutdown
 
 Passaram 216 cenários simulados. Em um bucket com quatro domínios, ambos deixaram três entradas no modelo. O comportamento do alocador real segue pendente. Sem instalação. [Teste](../validation/fastrpc-adsprpc-create-20270101/init-exit-arm64.json).

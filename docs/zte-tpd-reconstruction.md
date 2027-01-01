@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Escritores de gestos / Gesture writers
+
+Seis escritores sysfs agora usam os tipos declarados dos callbacks. A candidata anterior falhou na verificação de tipo em simulação. Para modo de palma, gesto de despertar e captura de quadros, entradas não nulas agora são convertidas em 1, como no original. Os [216 cenários](../validation/zte-tpd-gesture-writes.json) passaram. [Evidência e origem](../references/nx809j-zte-tpd/gesture-writer-cfi-evidence.md).
+
+A bateria soma **651.449 verificações em 137 suítes**. Dois builds independentes produziram SHA-256 `5e62f120fa8df25686509a2d450c2ba325f3372d2a3a3d8e480ef2bc347dda42`. A compilação estrita terminou sem diagnósticos. A comparação normalizada continua em 112 de 359 nomes. A candidata permanece parcial, sem assinatura e sem instalação.
+
+Six sysfs writers now use the declared callback types. The previous candidate failed the simulated type check. Palm mode, wake gesture and frame capture now convert nonzero inputs to 1, as stock does. All 216 scenarios passed. The suite contains **651,449 checks across 137 suites**. Two independent builds matched and strict compilation reported no diagnostics. Normalized comparison remains at 112 of 359 names. The candidate remains partial, unsigned and uninstalled.
+
 ## Correção de tipos dos leitores / Reader callback type correction
 
 Quinze leitores usavam um tipo de retorno incorreto na chamada indireta. O tipo agora vem das declarações dos callbacks. A [evidência](../references/nx809j-zte-tpd/level-reader-cfi-evidence.md) registra a diferença observada. Os [2.160 cenários ARM64](../validation/zte-tpd-level-reads.json) passaram após a correção. A auditoria soma 651.233 verificações em 136 suítes. Dois builds independentes produziram o mesmo SHA-256 `1fe06f4f5a97032dadc7f7b29327165d8f28d98bf55a0759f9bb5b102d1f0d3c`. A compilação estrita terminou sem diagnósticos. A equivalência integral e o funcionamento físico permanecem pendentes. Sem instalação.

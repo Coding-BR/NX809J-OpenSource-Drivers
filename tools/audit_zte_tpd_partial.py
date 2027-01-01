@@ -128,6 +128,7 @@ SUITES['open-settings'] = 60
 SUITES['level-wrappers'] = 4320
 SUITES['level-reads'] = 2160
 SUITES['setting-writes'] = 288
+SUITES['gesture-writes'] = 216
 SUITES['display-setting'] = 36
 
 

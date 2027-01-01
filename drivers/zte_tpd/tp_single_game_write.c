@@ -8,7 +8,7 @@ ssize_t tp_single_game_write(struct file *file, const char __user *buffer, size_
   __int64 v3; // x19
   __int64 v4; // x20
   __int64 v6; // x2
-  void (__fastcall *v7)(__int64, __int64); // x8
+  typeof(((struct ztp_device *)0)->cb_set_singlegamegesture) v7; // x8
   __int64 v8; // x1
   unsigned int v9; // [xsp+4h] [xbp-Ch] BYREF
   __int64 v10; // [xsp+8h] [xbp-8h]
@@ -29,12 +29,12 @@ ssize_t tp_single_game_write(struct file *file, const char __user *buffer, size_
       v6 = 0;
     v9 = v6;
     printk(unk_374F7, "tp_single_game_write", v6);
-    v7 = *(void (__fastcall **)(__int64, __int64))(v4 + ZTP_OFFSET(cb_set_singlegamegesture));
+    v7 = *(typeof(v7) *)(v4 + ZTP_OFFSET(cb_set_singlegamegesture));
     if ( v7 )
     {
       v8 = v9;
       /* CFI check removed */
-      v7(v4, v8);
+      v7((struct ztp_device *)v4, v8);
     }
   }
   _ReadStatusReg(SP_EL0);
