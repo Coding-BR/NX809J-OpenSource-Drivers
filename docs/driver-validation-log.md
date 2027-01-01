@@ -1,5 +1,12 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · contatos ativos / active contacts
+
+A decodificação passou em 11.760 cenários sintéticos, incluindo 9.408 casos de limite e truncamento. A auditoria soma 625.827 verificações em 125 suítes. Sem alteração da candidata ou instalação. [Relatório](zte-tpd-reconstruction.md).
+
+Active-contact decoding passed 11,760 synthetic scenarios, including 9,408 boundary and truncation cases. The audit totals 625,827 checks across 125 suites. The candidate was unchanged and uninstalled.
+
+
 ## 2027-01-01 · zte_tpd · callbacks CFI
 
 A correção de CFI elevou o parser de 280/560 para 560/560 cenários e os demais callbacks de 258/408 para 408/408. A bateria completa passou em 614.067 verificações, com dois builds idênticos e compilação estrita sem diagnósticos. Sem instalação. [Relatório](zte-tpd-reconstruction.md) · [Fontes](../references/nx809j-zte-tpd/cfi-evidence.md).
