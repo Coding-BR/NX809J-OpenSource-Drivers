@@ -12,7 +12,7 @@
 
 [Guia de instalação no NX809J / Installation guide](docs/guia-instalacao-drivers-nx809j.md) · [Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
-**FastRPC `frpc-adsprpc` · parcial offline / offline partial.** [184/184 CRCs diretos e 3/3 exportações coincidem](docs/frpc-adsprpc-offline-review.md). [60 cenários de criação](validation/fastrpc-adsprpc-create-20270101/create-arm64.json) e 22.400 de espera passaram em simulação. Uma função ainda difere em bytes e o runtime permanece pendente. Sem instalação. / Creation and wait scenarios passed in simulation. One function still differs in bytes and runtime remains pending. No installation.
+**FastRPC `frpc-adsprpc` · parcial offline / offline partial.** [184/184 CRCs diretos e 3/3 exportações coincidem](docs/frpc-adsprpc-offline-review.md). [60 cenários de criação](validation/fastrpc-adsprpc-create-20270101/create-arm64.json) 1.600 de conexão e 22.400 de espera passaram em simulação. Uma função ainda difere em bytes e o runtime permanece pendente. Sem instalação. / Creation and wait scenarios passed in simulation. One function still differs in bytes and runtime remains pending. No installation.
 
 **LLCC `llcc-qcom` · correspondência offline / offline match.** [27/27 CRCs de fontes, 8/8 exportações, 17/17 funções e 14/14 marcas KCFI](docs/llcc-qcom-offline-review.md). Runtime normalizado coincidente em duas compilações. Sem instalação ou teste físico. / Two builds match normalized runtime. No installation or hardware test.
 

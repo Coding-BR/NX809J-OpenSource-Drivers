@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · FastRPC · conexão de sensores / sensor attach
+
+A rotina de conexão e a busca de domínio coincidiram em 1.600 cenários ARM64. Sessão, DSP e debugfs foram simulados. Sem instalação. [Teste](../validation/fastrpc-adsprpc-create-20270101/attach-arm64.json).
+
+Attach and domain lookup matched in 1,600 ARM64 scenarios. Session, DSP and debugfs were modeled. No installation.
+
 ## 2027-01-01 · FastRPC · criação do dispositivo / device creation
 
 O estado após falha de alocação foi alinhado ao original. Passaram 60 cenários de criação e 22.400 de espera simulada, além das baterias anteriores. Quatro builds produziram o mesmo hash. A função de espera e seções do runtime ainda diferem. Sem instalação. [Relatório](frpc-adsprpc-offline-review.md) · [Criação](../validation/fastrpc-adsprpc-create-20270101/create-arm64.json).

@@ -12,6 +12,10 @@ Two independent builds produced the same hash. All 184 import CRCs and three exp
 
 [Evidências / Evidence](../validation/fastrpc-adsprpc-create-20270101/build-report.json) · [Criação / Creation](../validation/fastrpc-adsprpc-create-20270101/create-arm64.json) · [Espera / Wait](../validation/fastrpc-adsprpc-create-20270101/signal-arm64.json) · [Funções / Functions](../validation/fastrpc-adsprpc-create-20270101/functions.json) · [Runtime](../validation/fastrpc-adsprpc-create-20270101/runtime.json).
 
+A conexão FastRPC foi comparada em 1.600 cenários ARM64. A busca do domínio de sensores executou no código nativo, incluindo nomes divergentes, todas as posições e domínio indisponível. A alocação de sessão, a chamada ao DSP e o debugfs foram simulados. Nenhum hardware foi testado.
+
+FastRPC attach matched in 1,600 ARM64 scenarios. Sensor-domain lookup ran in native code, including mismatched names, every slot and unavailable domains. Session allocation, DSP invocation and debugfs were modeled. Hardware was not tested. [Attach](../validation/fastrpc-adsprpc-create-20270101/attach-arm64.json).
+
 ## Português
 
 O [código candidato](../variants/nx809j-fastrpc-port/) combina revisões públicas OnePlus e OPPO para SM8850. O [manifesto](../variants/nx809j-fastrpc-port/sources.json) fixa URLs, hashes e adaptações. O [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) registra as alterações em texto com finais de linha normalizados. As demais fontes preservam os bytes originais.
