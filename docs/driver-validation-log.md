@@ -1569,3 +1569,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ### 01/01/2027 · zte_tpd · níveis / level setters
 
 [3.528 casos](../validation/zte-tpd-level-setters-state-20270101.json) coincidiram em simulação para sete escritores e chamadas ao controlador. [181 suítes](../validation/zte-tpd-level-setters-suites-20270101.json) reuniram 909.583 verificações. Logs e hardware não foram validados. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · liberação e reinício / input release and reset
+
+[1.212 cenários](../validation/zte-tpd-input-reset-state-20270101.json) e [217 casos de reflash](../validation/zte-tpd-input-reset-reflash-20270101.json) coincidiram em simulação. [182 suítes](../validation/zte-tpd-input-reset-suites-20270101.json) reuniram 909.800 verificações com diferenças de escopo documentadas. Sem instalação ou teste físico. / Full equivalence remains unverified.

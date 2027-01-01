@@ -1,0 +1,19 @@
+{
+  "scope": "Typed Synaptics input release and unexpected reset scheduling.",
+  "baseline_revision": "2b2e7066e483f9ca5b8294f48551d651e6084d18",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/syna_dev_free_input_events.c": {
+      "previous_sha256": "d34c10d1b1165cbfdec7e5d651d5d042c5e790b0916e23e4023b375f21b97788",
+      "sha256": "b481bc4df8af8fca00cf2ed1e5bc2d3f5b2eba2af57379e6a14b9d67abf7b449"
+    },
+    "drivers/zte_tpd/syna_dev_process_unexpected_reset.c": {
+      "previous_sha256": "1e06ce01d7af8cee9f64a5e6c67dce983f091c941f03bce1d1afce0841a733ac",
+      "sha256": "8253a8e13d9bd8e603606c7cd66fc29c37315bdd70fe93bef125e334a0f42c51"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, typed context offsets, modeled input services and reset work scheduling.",
+  "limitations": "Input services and workqueues are modeled. Physical touch, concurrency and full module equivalence remain unverified."
+}

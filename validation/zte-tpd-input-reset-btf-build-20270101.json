@@ -1,0 +1,19 @@
+{
+  "candidate_sha256": "b070cecfb18c61e0b44cef1a4ce99ff194ba908c059e4b3d94df74ba8e7e5809",
+  "base_btf_sha256": "614c8e117a59442d807571e632d5075cd59175417afba408d988e3cce9e681d4",
+  "standalone_btf_sha256": "47740a4f8c3061a9df211d2794493a8c4db691b8dd3563d8770feb4ea19aaff9",
+  "split_elf_sha256": [
+    "a0d39326d46949529069f327beca7845d93140f4e5bfd851afdfcc1cf1b6e94f",
+    "a0d39326d46949529069f327beca7845d93140f4e5bfd851afdfcc1cf1b6e94f"
+  ],
+  "split_reproducible": true,
+  "pahole_version": "v1.25",
+  "flags": [
+    "--btf_gen_floats",
+    "-j1",
+    "--skip_encoding_btf_inconsistent_proto",
+    "--btf_gen_optimized",
+    "--lang_exclude=rust"
+  ],
+  "scope": "Host-only BTF encoding and parsing. No device load or ABI acceptance test."
+}

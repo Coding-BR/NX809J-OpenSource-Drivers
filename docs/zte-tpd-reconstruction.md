@@ -1455,3 +1455,15 @@ O [resumo](../validation/zte-tpd-typed-setters-suites-20270101.json) reúne 180 
 O [resumo](../validation/zte-tpd-level-setters-suites-20270101.json) reúne 181 suítes e 909.583 verificações. A [auditoria](../validation/zte-tpd-level-setters-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. O comportamento físico permanece sem validação.
 
 **English.** Seven level setters matched in 3,528 modeled state and callback cases. Logs, hardware operation and full module equivalence remain unverified.
+
+## Liberação de contatos e reinício · 01/01/2027 / Input release and reset
+
+**Parcial. Não instalar.** A liberação de contatos e o agendamento de reinício inesperado usam campos tipados. [Proveniência e hashes](../references/nx809j-zte-tpd/input-reset-20270101.json).
+
+[12 cenários de liberação e 1.200 cenários de protocolo](../validation/zte-tpd-input-reset-state-20270101.json) coincidiram em simulação. A comparação de [reflash](../validation/zte-tpd-input-reset-reflash-20270101.json) também coincidiu em 217 casos com serviços de firmware simulados.
+
+[Duas compilações](../validation/zte-tpd-input-reset-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-input-reset-strict-20270101.json) ficou sem os diagnósticos selecionados. [32 layouts](../validation/zte-tpd-input-reset-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-input-reset-btf-build-20270101.json) reproduziu.
+
+O [resumo](../validation/zte-tpd-input-reset-suites-20270101.json) reúne 182 suítes e 909.800 verificações, incluindo diferenças de escopo documentadas. A [auditoria](../validation/zte-tpd-input-reset-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. Toque físico, concorrência e retomada permanecem sem validação da candidata.
+
+**English.** Input release and unexpected-reset scheduling matched in modeled scenarios. Firmware request and release matched in 217 additional cases. Full equivalence and physical operation remain unverified.

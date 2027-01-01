@@ -2153,3 +2153,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`zte_tpd` · escritores tipados / typed setters.** [768 casos](validation/zte-tpd-typed-setters-state-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **`zte_tpd` · níveis / level setters.** [3.528 casos](validation/zte-tpd-level-setters-state-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**`zte_tpd` · liberação e reinício / input release and reset.** [1.212 cenários](validation/zte-tpd-input-reset-state-20270101.json) e [217 casos de reflash](validation/zte-tpd-input-reset-reflash-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).

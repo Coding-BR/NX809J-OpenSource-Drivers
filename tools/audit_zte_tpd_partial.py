@@ -166,6 +166,7 @@ SUITES['syna-ghost-reset'] = 12
 SUITES['typed-getters'] = 3000
 SUITES['typed-setters'] = 768
 SUITES['level-setters'] = 3528
+SUITES['reflash'] = 217
 
 
 def functions(path):
