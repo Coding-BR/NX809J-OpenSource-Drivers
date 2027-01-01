@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Escrita da partição de jogo / Game partition write
+
+A chamada do callback agora usa o tipo declarado em `zte_tpd_zlog.h`, incluindo o retorno inteiro. Os [12 cenários](../validation/zte-tpd-game-partition-write.json) passaram com cópia e formatação simuladas. O teste inclui limites de tamanho e texto com zero interno.
+
+A bateria soma **651.461 verificações em 138 suítes**. Dois builds independentes produziram SHA-256 `5f3f6c524de7d33f580d92dfb422b3246b44f4b494c2fe387dd0fd5068553058`. A compilação estrita terminou sem diagnósticos. A comparação normalizada permanece em 112 de 359 nomes. A candidata segue parcial, sem assinatura e sem instalação.
+
+The callback now uses the declared type, including its integer return. Twelve scenarios passed with modeled copies and formatting. The suite contains **651,461 checks across 138 suites**. Two independent builds matched and strict compilation reported no diagnostics. Normalized comparison remains at 112 of 359 names. The candidate remains partial, unsigned and uninstalled.
+
 ## Escritores de gestos / Gesture writers
 
 Seis escritores sysfs agora usam os tipos declarados dos callbacks. A candidata anterior falhou na verificação de tipo em simulação. Para modo de palma, gesto de despertar e captura de quadros, entradas não nulas agora são convertidas em 1, como no original. Os [216 cenários](../validation/zte-tpd-gesture-writes.json) passaram. [Evidência e origem](../references/nx809j-zte-tpd/gesture-writer-cfi-evidence.md).

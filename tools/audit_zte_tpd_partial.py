@@ -129,6 +129,7 @@ SUITES['level-wrappers'] = 4320
 SUITES['level-reads'] = 2160
 SUITES['setting-writes'] = 288
 SUITES['gesture-writes'] = 216
+SUITES['game-partition-write'] = 12
 SUITES['display-setting'] = 36
 
 

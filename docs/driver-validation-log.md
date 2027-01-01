@@ -1,5 +1,12 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · partição de jogo / game partition
+
+O callback passou a usar o tipo declarado. [12 cenários](../validation/zte-tpd-game-partition-write.json) passaram com cópia e formatação simuladas. A bateria soma 651.461 verificações em 138 suítes. Dois builds coincidiram e a compilação estrita não reportou diagnósticos. Sem instalação. [Relatório](zte-tpd-reconstruction.md).
+
+The callback now uses its declared type. Full equivalence remains unverified. No installation.
+
+
 ## 2027-01-01 · zte_tpd · escritores de gestos / gesture writers
 
 Seis tipos de callback foram corrigidos. Três escritores agora normalizam entradas não nulas para 1. [216 cenários](../validation/zte-tpd-gesture-writes.json) passaram. A bateria completa soma 651.449 verificações em 137 suítes, com dois builds idênticos e compilação estrita sem diagnósticos. A candidata permanece parcial e sem instalação. [Relatório](zte-tpd-reconstruction.md).
