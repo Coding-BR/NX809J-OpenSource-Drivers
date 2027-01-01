@@ -2,7 +2,7 @@
 
 ## Configuração do aparelho · 2027-01-01 / Device configuration
 
-Duas compilações ARM64 com a [configuração revisada](kernel-config-device-review.md) produziram arquivos completos idênticos. Coincidem 24/24 CRCs de importação gerados de fonte, 7/7 exportações, 13/13 corpos brutos e 12/12 marcas KCFI compartilhadas. A comparação normalizada de runtime e as strings verificadas também coincidem. O `vermagic` da candidata difere do original. Sem assinatura ou instalação nesta rodada. A comunicação física com o hipervisor permanece sem teste.
+Duas compilações ARM64 com a [configuração revisada](kernel-config-device-review.md) produziram arquivos completos idênticos. Coincidem 24/24 CRCs de importação gerados de fonte, 7/7 exportações, 13/13 corpos brutos e 12/12 marcas KCFI compartilhadas. A comparação normalizada de runtime e as strings verificadas também coincidem. O `vermagic` da candidata difere do original. A [análise de versão](module-vermagic-provenance.md) registra o comportamento condicional da fonte histórica. Sem assinatura ou instalação nesta rodada. A comunicação física com o hipervisor permanece sem teste.
 
 Two ARM64 builds produced identical full files. All 24 source-generated import CRCs, seven exports, 13 raw function bodies and 12 shared KCFI tags match. Normalized runtime and checked string sections match. Candidate vermagic differs from stock. No signing or installation occurred in this round. Physical hypervisor communication remains untested.
 

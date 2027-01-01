@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · origem do vermagic / vermagic provenance
+
+[A função histórica](module-vermagic-provenance.md) coincidiu nos três pares quando chamada com CRCs e rejeitou flags alteradas. A implementação exata do aparelho e a origem do build OEM permanecem sem confirmação. Nenhum módulo foi carregado.
+
+The historical comparison passed with CRCs. The running kernel implementation remains unverified.
+
 ## 2027-01-01 · gh_msgq · configuração do aparelho
 
 [Dois builds idênticos](gh-msgq-offline-review.md) coincidiram nos 24 CRCs de importação, sete exportações, 13 funções e 12 marcas KCFI. O `vermagic` difere. Sem instalação nesta rodada.

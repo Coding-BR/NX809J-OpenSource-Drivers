@@ -60,6 +60,8 @@
 
 **gh_msgq · revisão offline / offline review.** [Duas compilações idênticas](docs/gh-msgq-offline-review.md) com a configuração do aparelho. 24/24 CRCs de importação coincidem. O `vermagic` difere. Sem instalação nesta rodada. / Physical validation remains pending.
 
+**Vermagic · análise / review.** [A função histórica compara as flags e ignora o primeiro campo quando há CRCs](docs/module-vermagic-provenance.md). O comportamento no kernel do aparelho permanece sem confirmação. / Device behavior remains unverified.
+
 ## Integração do kernel / Kernel integration
 
 Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.

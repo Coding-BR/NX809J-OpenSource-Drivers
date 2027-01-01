@@ -17,7 +17,7 @@ A comparação normalizada das seções de runtime coincidiu com o original. Dua
 - [Fontes do relógio](../references/nx809j-partial-candidates/clk-qcom.json)
 - [Preparação da configuração](kernel-config-device-review.md)
 
-**Estado** As candidatas desta rodada estão sem assinatura e não foram instaladas. O `vermagic` produzido começa com `6.12.23-4k`, enquanto o original usa `6.12.23-maybe-dirty-4k`. O BTF não foi produzido nesta preparação. A equivalência integral dos arquivos originais e o comportamento físico de cache, relógio e retomada continuam sem comprovação. A revisão de dois CRCs do relógio não valida todo o provedor de relógio.
+**Estado** As candidatas desta rodada estão sem assinatura e não foram instaladas. O `vermagic` produzido começa com `6.12.23-4k`, enquanto o original usa `6.12.23-maybe-dirty-4k`. A [análise de vermagic](module-vermagic-provenance.md) registra a comparação condicional no código histórico. O BTF não foi produzido nesta preparação. A equivalência integral dos arquivos originais e o comportamento físico de cache, relógio e retomada continuam sem comprovação. A revisão de dois CRCs do relógio não valida todo o provedor de relógio.
 
 ### Reprodução local
 
