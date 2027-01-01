@@ -1386,3 +1386,22 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 O [resumo](../validation/zte-tpd-touch-release-suites-20270101.json) reúne 175 suítes e 893.019 verificações simuladas ou estáticas. A [auditoria](../validation/zte-tpd-touch-release-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. Concorrência, latência e toque físico permanecem sem validação da candidata.
 
 **English.** Typed release state, gesture timing and queued work matched in 8,000 synthetic cases. Full equivalence and physical touch remain unverified.
+
+## Detecção de contatos fantasma · 01/01/2027 / Ghost contact detection
+
+**Parcial. Não instalar.** A seleção de limiares, a detecção simples e múltipla e o relatório usam campos tipados. A [proveniência](../references/nx809j-zte-tpd/ghost-check-20270101.json) registra os hashes.
+
+[9.000 casos](../validation/zte-tpd-ghost-check-state-20270101.json) coincidiram em simulação, incluindo 5.292 detecções simples, 1.343 múltiplas e 147 falhas de alocação. [Duas compilações](../validation/zte-tpd-ghost-check-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-ghost-check-strict-20270101.json) ficou sem os diagnósticos selecionados. [32 layouts](../validation/zte-tpd-ghost-check-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-ghost-check-btf-build-20270101.json) reproduziu.
+
+O [resumo](../validation/zte-tpd-ghost-check-suites-20270101.json) reúne 176 suítes e 902.019 verificações. A [auditoria](../validation/zte-tpd-ghost-check-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. O toque físico e a concorrência permanecem sem validação.
+
+**English.** Ghost detection, thresholds and diagnostic output matched in 9,000 synthetic cases. Full equivalence and physical touch remain unverified.
+
+~~~sh
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_ghost_check.sh
+"$TEST_PYTHON" tools/test_zte_tpd_ghost_check.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko"
+~~~
