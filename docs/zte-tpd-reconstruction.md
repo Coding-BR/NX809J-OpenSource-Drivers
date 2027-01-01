@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Estados do protocolo / Protocol states
+
+A recalibração usa o callback tipado e a entrada em modo normal consulta o bit 0 de habilitação de IRQ. A candidata anterior divergiu em 168 de 1.200 cenários. A correção passou nos 1.200, incluindo notificações de reinicialização com filas simuladas. [Origem](../references/nx809j-zte-tpd/protocol-state-evidence.md) · [Resultados](../validation/zte-tpd-protocol-state-20270101/).
+
+A bateria soma **659.620 verificações em 150 suítes**. Dois builds independentes produziram SHA-256 `b877e4422e81633224759829c666c294f47a28bf989dffbdd7f8910386cd80e3`. A compilação estrita terminou sem diagnósticos. A comparação normalizada permanece em 112 de 359 nomes. A candidata continua parcial, sem assinatura e sem instalação.
+
+All 1,200 modeled protocol-state cases passed. Two builds matched and strict compilation reported no diagnostics. Physical operation remains unverified.
+
 ## Leitura BBAT / BBAT read
 
 O callback agora recebe o dispositivo com o tipo declarado. A candidata anterior divergiu em 96 de 432 cenários. A correção passou nos 432 com serviços simulados. [Origem](../references/nx809j-zte-tpd/bbat-callback-evidence.md) · [Resultados](../validation/zte-tpd-bbat-20270101/).

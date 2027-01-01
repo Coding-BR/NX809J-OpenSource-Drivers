@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 int syna_dev_enter_normal_sensing(struct syna_tcm *tcm)
 {
-	unsigned int delay = tcm->hw_if->irq_id && tcm->hw_if->irq_enabled ?
+	unsigned int delay = tcm->hw_if->irq_id && (tcm->hw_if->irq_enabled & 1) ?
 		0 : tcm->tcm_dev->command_delay_ms;
 	int ret;
 

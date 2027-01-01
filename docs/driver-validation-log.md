@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · estados do protocolo / protocol states
+
+[1.200 cenários](../validation/zte-tpd-protocol-state-20270101/) passaram após corrigir recalibração e a leitura do bit de IRQ. A bateria soma 659.620 verificações em 150 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. Sem instalação.
+
+All 1,200 modeled protocol-state cases passed. Physical behavior remains unverified.
+
 ## 2027-01-01 · zte_tpd · BBAT
 
 [432 cenários](../validation/zte-tpd-bbat-20270101/) passaram após corrigir o tipo do callback. A bateria soma 658.420 verificações em 149 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. Sem instalação.

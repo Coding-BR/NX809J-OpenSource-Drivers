@@ -142,6 +142,7 @@ SUITES['headset-write'] = 72
 SUITES['module-info'] = 2304
 SUITES['self-test-io'] = 1728
 SUITES['bbat'] = 432
+SUITES['protocol-state'] = 1200
 
 
 def functions(path):
@@ -201,6 +202,9 @@ def main():
         checks[suite] = (result['match'] is True and result['device_access'] is False and
                          result['passed'] == result['case_count'] == count and
                          all(result[k] == v for k, v in hashes.items()))
+        if suite == 'protocol-state':
+            checks['protocol_state_callbacks'] = (result.get('cfi_trap_cases') == 72 and
+                                                  result.get('modeled_calls') == 434)
         if suite == 'bbat':
             checks['bbat_callbacks_and_cfi'] = (result.get('callback_cases') == 48 and
                                                  result.get('cfi_trap_cases') == 48)
