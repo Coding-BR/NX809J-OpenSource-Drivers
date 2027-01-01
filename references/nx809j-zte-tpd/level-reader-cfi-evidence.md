@@ -12,3 +12,5 @@ The stock module was compared with the previous local candidate. The previous re
 O mesmo problema de tipos foi corrigido em oito escritores de configuração. Para sono, tela apagada e tecla única, a comparação mostrou que o original converte valores não nulos em 1. A candidata agora faz essa conversão. [Teste](../../validation/zte-tpd-setting-writes.json). A comparação usa o módulo original local, os cabeçalhos existentes e callbacks simulados.
 
 The callback types were corrected in eight setting writers. Stock converts nonzero input to 1 for sleep, screen-off and one-key settings. The candidate now matches that conversion. The test uses the local stock module, existing headers and modeled callbacks.
+
+O escritor de rotação de tela também foi ajustado ao tipo declarado. [Teste](../../validation/zte-tpd-display-setting.json). / The display rotation writer now uses the declared type.

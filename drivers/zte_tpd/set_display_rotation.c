@@ -8,7 +8,7 @@ ssize_t set_display_rotation(struct file *file, const char __user *buffer, size_
   __int64 v4; // x20
   size_t v5; // x19
   __int64 v7; // x2
-  void (__fastcall *v8)(__int64, __int64); // x8
+  typeof(((struct ztp_device *)0)->cb_set_display_rotation) v8;
   __int64 v9; // x1
   unsigned int v10; // [xsp+4h] [xbp-1Ch] BYREF
   struct __attribute__((packed)) {
@@ -34,12 +34,11 @@ ssize_t set_display_rotation(struct file *file, const char __user *buffer, size_
     v7 = v10;
     *(_DWORD *)(v4 + 16) = v10;
     printk(unk_31DC4, "set_display_rotation", v7);
-    v8 = *(void (__fastcall **)(__int64, __int64))(v4 + ZTP_OFFSET(cb_set_display_rotation));
+    v8 = *(typeof(v8) *)(v4 + ZTP_OFFSET(cb_set_display_rotation));
     if ( v8 )
     {
       v9 = v10;
-      /* CFI check removed */
-      v8(v4, v9);
+      v8((struct ztp_device *)v4, v9);
     }
   }
   _ReadStatusReg(SP_EL0);

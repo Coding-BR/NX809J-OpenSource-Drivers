@@ -8,9 +8,9 @@
 
 ## Correção de tipos dos leitores / Reader callback type correction
 
-Cinco leitores usavam um tipo de retorno incorreto na chamada indireta. O tipo agora vem das declarações dos callbacks. A [evidência](../references/nx809j-zte-tpd/level-reader-cfi-evidence.md) registra a diferença observada. Os [720 cenários ARM64](../validation/zte-tpd-level-reads.json) passaram após a correção. A auditoria soma 649.757 verificações em 135 suítes. Dois builds independentes produziram o mesmo SHA-256 `dd0097396710e4275590eedeb68798d4551db1df73407b5554f58dee679543b1`. A compilação estrita terminou sem diagnósticos. A equivalência integral e o funcionamento físico permanecem pendentes. Sem instalação.
+Cinco leitores usavam um tipo de retorno incorreto na chamada indireta. O tipo agora vem das declarações dos callbacks. A [evidência](../references/nx809j-zte-tpd/level-reader-cfi-evidence.md) registra a diferença observada. Os [720 cenários ARM64](../validation/zte-tpd-level-reads.json) passaram após a correção. A auditoria soma 649.793 verificações em 136 suítes. Dois builds independentes produziram o mesmo SHA-256 `1a383eaaca4c14d1063e58e96841b7fa01e8393a8d8ffc68389653e7f9b9a000`. A compilação estrita terminou sem diagnósticos. A equivalência integral e o funcionamento físico permanecem pendentes. Sem instalação.
 
-Five readers used an incorrect indirect-call return type. They now use the declared callback types. The 720 ARM64 scenarios passed after correction. The current audit totals 649,757 checks across 135 suites. Two independent builds matched and strict compilation reported no diagnostics. Full equivalence and physical operation remain unverified. No installation.
+Five readers used an incorrect indirect-call return type. They now use the declared callback types. The 720 ARM64 scenarios passed after correction. The current audit totals 649,793 checks across 136 suites. Two independent builds matched and strict compilation reported no diagnostics. Full equivalence and physical operation remain unverified. No installation.
 
 ## Agendamento e falhas / Scheduling and failures
 
@@ -888,3 +888,5 @@ As [rotinas de configuração](../validation/zte-tpd-level-wrappers.json) de aco
 
 
 Os [288 cenários de escrita](../validation/zte-tpd-setting-writes.json) passaram após corrigir os tipos de oito callbacks e a conversão de valores booleanos. A análise inclui entradas inválidas e falhas simuladas de comando. Sem instalação. / Eight setting writers matched after correcting callback types and boolean conversion. No installation.
+
+O [escritor de rotação](../validation/zte-tpd-display-setting.json) também usa o tipo declarado do callback. 36 cenários de cópia, leitura e chamada simulada coincidiram. Sem instalação. / The display writer uses the declared callback type and matched in 36 modeled cases.
