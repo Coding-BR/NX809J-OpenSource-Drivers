@@ -1621,3 +1621,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Ruído, rotação e bloqueio de dedo · 01/01/2027
 
 [288 cenários de ruído](../validation/zte-tpd-noise-rotation-noise-20270101.json), [120 leituras](../validation/zte-tpd-noise-rotation-cached-reads-20270101.json) e [36 comandos de rotação](../validation/zte-tpd-noise-rotation-display-setting-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-noise-rotation-suites-20270101.json) reuniu 199 suítes. A [compilação rigorosa](../validation/zte-tpd-noise-rotation-strict-20270101.json) passou. A candidata segue parcial e sem instalação. / Physical validation remains pending.
+
+## Buffer de firmware · 01/01/2027
+
+[123 cenários](../validation/zte-tpd-fw-buffer-state-20270101.json) foram comparados em simulação. Nove falhas de alocação têm uma diferença intencional no ponteiro liberado. A [regressão](../validation/zte-tpd-fw-buffer-suites-20270101.json) reuniu 200 suítes. A [compilação rigorosa](../validation/zte-tpd-fw-buffer-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.

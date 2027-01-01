@@ -1,0 +1,42 @@
+{
+  "candidate_imports": 156,
+  "candidate_vermagic": "6.12.23-4k SMP preempt mod_unload modversions aarch64",
+  "changed_allocated_relocations": [
+    ".rela.altinstructions",
+    ".rela.init.eh_frame",
+    ".rela.text",
+    ".rela__jump_table"
+  ],
+  "changed_allocated_sections": [
+    ".codetag.alloc_tags",
+    ".init.eh_frame",
+    ".text"
+  ],
+  "checks": {
+    "exports_match_stock": true,
+    "imports_unchanged": true,
+    "reproducible": true,
+    "stock_imports_match": true
+  },
+  "first_sha256": "61ed9644118f5c004ad6336b4116ce3338935ebb80105e6bc5f704f0997ced7f",
+  "hardware_tested": false,
+  "normalized_function_names": {
+    "candidate_names": 507,
+    "match": false,
+    "matching_normalized_names": 106,
+    "stock_names": 359
+  },
+  "previous_sha256": "ad0a4e9f060a3cc6667ad471008ac09faa231a7bcd4e52548e3b533cb31f2d4c",
+  "scope": "Diagnostic build and selected ABI checks. Code changes are expected. No device acceptance or full equivalence is established.",
+  "second_sha256": "61ed9644118f5c004ad6336b4116ce3338935ebb80105e6bc5f704f0997ced7f",
+  "signed": false,
+  "source_sha256": {
+    "tp_alloc_tp_firmware_data.c": "288cf6904768e6e2c06c2ebc1b46b4f297db77e5142b3f2c85afe604ec0e5838",
+    "tp_free_tp_firmware_data.c": "dee97dbaa9914c02b4b8899743a960b809799a07325ca36b248fe742658833cc",
+    "tpd_copy_to_tp_firmware_data.c": "c44884bd6ab03cc2306a46fc603d3939dd256bf0fec1dce7c3e9df271a802058",
+    "tpd_reset_fw_data_pos_and_size.c": "e65e0751983655bcf98c5854277ece5fae1c998e3ec4bb3012bfbfc646087746"
+  },
+  "stock_imports": 153,
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}

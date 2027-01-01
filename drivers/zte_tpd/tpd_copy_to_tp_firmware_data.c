@@ -1,38 +1,32 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
 int tpd_copy_to_tp_firmware_data(char *data)
 {
-  __int64 cdev;
-  struct tpd_firmware_data *fw_data;
-  size_t fw_size;
-  u32 position;
-  int length;
-  int copied;
+	struct ztp_device *dev = (struct ztp_device *)tpd_cdev;
+	struct tpd_firmware_data *fw = dev->fw_data;
+	size_t size;
+	u32 position;
+	int length, copied;
 
-  cdev = tpd_cdev;
-  fw_data = *(struct tpd_firmware_data **)(tpd_cdev + 0xc58);
-  if ( !fw_data || !fw_data->data )
-  {
-    printk("\001" "3Need set fw image size first");
-    return -ENOMEM;
-  }
-  fw_size = fw_data->size;
-  if ( !fw_size )
-  {
-    printk("\001" "3Invalid firmware size");
-    return -EINVAL;
-  }
-
-  position = *(u32 *)(tpd_cdev + 0x448);
-  if ( fw_size <= position )
-    return 0;
-
-  length = strlen(data);
-  if ( fw_size < position + length )
-    copied = (int)fw_size - position;
-  else
-    copied = length;
-  fw_data = READ_ONCE(*(struct tpd_firmware_data **)(cdev + 0xc58));
-  memcpy((u8 *)fw_data->data + *(u32 *)(cdev + 0x448), data, (long)copied);
-  *(u32 *)(cdev + 0x448) += copied;
-
-  return copied;
+	if (!fw || !fw->data) {
+		pr_err("Need set fw image size first");
+		return -ENOMEM;
+	}
+	size = fw->size;
+	if (!size) {
+		pr_err("Invalid firmware size");
+		return -EINVAL;
+	}
+	position = dev->fw_data_position;
+	if (size <= position)
+		return 0;
+	length = strlen(data);
+	if (size < position + length)
+		copied = (int)size - position;
+	else
+		copied = length;
+	memcpy((u8 *)fw->data + dev->fw_data_position, data, (long)copied);
+	dev->fw_data_position += copied;
+	return copied;
 }

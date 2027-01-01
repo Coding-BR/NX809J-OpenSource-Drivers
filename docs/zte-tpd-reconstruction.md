@@ -2,9 +2,9 @@
 
 ## Estado atual / Current status
 
-**Reconstrução parcial.** A comparação atual coincide em 107 de 359 nomes de funções do original. A métrica compara código normalizado e não mede a porcentagem de funcionamento. A candidata atual não foi instalada. Uma coleta anterior somente de leitura confirmou o módulo original no aparelho. [Identidade verificada](../validation/nx809j-tpd-fastrpc-live-identity.json).
+**Reconstrução parcial.** A comparação atual coincide em 106 de 359 nomes de funções do original. A métrica compara código normalizado e não mede a porcentagem de funcionamento. A candidata atual não foi instalada. Uma coleta anterior somente de leitura confirmou o módulo original no aparelho. [Identidade verificada](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
-**Partial reconstruction.** The current normalized comparison matches 107 of 359 stock function names. This does not measure functional completeness. The current candidate has not been installed. A prior read-only collection confirmed the stock module on the device.
+**Partial reconstruction.** The current normalized comparison matches 106 of 359 stock function names. This does not measure functional completeness. The current candidate has not been installed. A prior read-only collection confirmed the stock module on the device.
 
 ## Diagnóstico de logs / Log diagnostics
 
@@ -1582,3 +1582,11 @@ Em simulação ARM64, passaram [288 cenários de ruído](../validation/zte-tpd-n
 [A auditoria](../validation/zte-tpd-noise-rotation-build-20270101.json), a [verificação limpa](../validation/zte-tpd-noise-rotation-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-noise-rotation-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-noise-rotation-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-noise-rotation-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original. O ADB não listou o aparelho nesta revisão.
 
 **English.** Noise cleanup, rotation commands and cached reads matched the modeled cases. Offline checks passed. Callback source-level type inference, full equivalence and physical operation remain unverified.
+
+## Buffer de firmware · 01/01/2027 / Firmware buffer
+
+**Parcial. Não instalar.** Foram reconstruídas a alocação, liberação, cópia e finalização do tamanho do buffer. A candidata limpa o ponteiro após uma falha na alocação dos dados. O original observado mantém o ponteiro já liberado nesse caminho. Essa diferença foi registrada nos nove casos de falha simulados. [Proveniência](../references/nx809j-zte-tpd/fw-buffer-20270101.json).
+
+Os [123 cenários](../validation/zte-tpd-fw-buffer-state-20270101.json) passaram com essa diferença explícita. A [regressão](../validation/zte-tpd-fw-buffer-suites-20270101.json) reuniu 200 suítes e 918.907 verificações. A [auditoria](../validation/zte-tpd-fw-buffer-build-20270101.json), a [verificação limpa](../validation/zte-tpd-fw-buffer-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-fw-buffer-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-fw-buffer-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-fw-buffer-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original. O ADB não listou o aparelho nesta revisão.
+
+**English.** The firmware buffer lifecycle passed 123 modeled cases, including nine documented allocation-failure differences. Offline checks passed. Full equivalence and physical operation remain unverified.

@@ -1,0 +1,27 @@
+{
+  "scope": "Firmware buffer allocation, release, append and final size update.",
+  "baseline_revision": "f9ee96d39f919715e539374e8647ab8003cbdbfa",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tp_alloc_tp_firmware_data.c": {
+      "previous_sha256": "03a7e3e619d072f6d445f3cc3f535041fc9d6879f0c27fa96ac0311e59c9a336",
+      "sha256": "288cf6904768e6e2c06c2ebc1b46b4f297db77e5142b3f2c85afe604ec0e5838"
+    },
+    "drivers/zte_tpd/tp_free_tp_firmware_data.c": {
+      "previous_sha256": "0a3956df06f54b60ea2d08167b687dde6b308b4af9855032c36a0f86e91e0a8a",
+      "sha256": "dee97dbaa9914c02b4b8899743a960b809799a07325ca36b248fe742658833cc"
+    },
+    "drivers/zte_tpd/tpd_copy_to_tp_firmware_data.c": {
+      "previous_sha256": "644fcd8f6b9daa9c4ac56da20ffd718ce6d6e6a290fe299b26f90a276ca474d4",
+      "sha256": "c44884bd6ab03cc2306a46fc603d3939dd256bf0fec1dce7c3e9df271a802058"
+    },
+    "drivers/zte_tpd/tpd_reset_fw_data_pos_and_size.c": {
+      "previous_sha256": "704d8773a2c21d18c4c73b7b61fec273962f9e7ef66f3810516f7a51275a9427",
+      "sha256": "e65e0751983655bcf98c5854277ece5fae1c998e3ec4bb3012bfbfc646087746"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, symbol disassembly and modeled execution. No new external source was used.",
+  "limitations": "On data allocation failure the candidate clears the freed pointer. The stock leaves it in the device field. This intentional difference is recorded in the simulated tests. No physical validation."
+}
