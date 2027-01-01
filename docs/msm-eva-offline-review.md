@@ -12,9 +12,9 @@ The `msm_cvp_open` export still differs. Seven of eight exports match. Selected 
 
 [Evidências / Evidence](../validation/msm-eva-device-config-20270101/) · [Análise de versão / Version review](module-vermagic-provenance.md)
 
-Uma comparação ARM64 em [52 cenários](../validation/msm-eva-device-config-20270101/open-initial-arm64.json) confirmou os caminhos iniciais de núcleo ausente e sessão de boot desabilitada. Os testes observaram o retorno, o estado do núcleo e chamadas de registro simuladas. Outros [24 cenários](../validation/msm-eva-device-config-20270101/open-limits-arm64.json) compararam limite seguro e falha simulada de alocação com lista vazia. A abertura com alocação bem-sucedida segue sem teste nessa etapa. A [busca de fontes](../references/nx809j-msm-eva-source-abi/eva-source-search-20270101.json) encontrou uma cópia idêntica dos arquivos centrais da OnePlus. Ela não resolveu a divergência de exportação.
+Uma comparação ARM64 em [52 cenários](../validation/msm-eva-device-config-20270101/open-initial-arm64.json) confirmou os caminhos iniciais de núcleo ausente e sessão de boot desabilitada. Os testes observaram o retorno, o estado do núcleo e chamadas de registro simuladas. Outros [24 cenários](../validation/msm-eva-device-config-20270101/open-limits-arm64.json) compararam limite seguro e falha simulada de alocação com lista vazia. Outros [24 cenários de abertura](../validation/msm-eva-device-config-20270101/open-success-arm64.json) compararam a inicialização bem-sucedida com serviços simulados. Foram conferidos os vínculos da lista, estado, referência, nome e latência de QoS. Concorrência e hardware permanecem sem teste. A [busca de fontes](../references/nx809j-msm-eva-source-abi/eva-source-search-20270101.json) encontrou uma cópia idêntica dos arquivos centrais da OnePlus. Ela não resolveu a divergência de exportação.
 
-An ARM64 comparison covered 52 early missing-core and disabled-boot-session scenarios. Return values, core state and modeled logging calls matched. Another 24 cases compared the secure limit and modeled allocation failure with an empty list. Successful allocation and normal session opening remain untested in this stage. The source search found an identical copy of the OnePlus core files and did not resolve the export difference.
+An ARM64 comparison covered 52 early missing-core and disabled-boot-session scenarios. Return values, core state and modeled logging calls matched. Another 24 cases compared the secure limit and modeled allocation failure with an empty list. Another 24 cases compared successful initialization with modeled services. List links, state, reference count, name and QoS latency were checked. Concurrency and hardware remain untested. The source search found an identical copy of the OnePlus core files and did not resolve the export difference.
 
 ### Reprodução com a configuração do aparelho
 
@@ -37,6 +37,8 @@ python3 tools/build_msm_eva_layout.py --kernel "$KERNEL_SOURCE" \
 python3 tools/test_msm_eva_open_initial_arm64.py --stock "$STOCK_DIR/msm-eva.ko" \
   --candidate "$NEW_DIR/candidate/build-a/msm-eva.ko" --layout "$NEW_DIR/layout/msm/eva/nx_layout.o"
 python3 tools/test_msm_eva_open_limits_arm64.py --stock "$STOCK_DIR/msm-eva.ko" \
+  --candidate "$NEW_DIR/candidate/build-a/msm-eva.ko" --layout "$NEW_DIR/layout/msm/eva/nx_layout.o"
+python3 tools/test_msm_eva_open_success_arm64.py --stock "$STOCK_DIR/msm-eva.ko" \
   --candidate "$NEW_DIR/candidate/build-a/msm-eva.ko" --layout "$NEW_DIR/layout/msm/eva/nx_layout.o"
 ~~~
 
