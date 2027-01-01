@@ -1,0 +1,14 @@
+{
+  "stock_sha256": "fc2214030a88f0920281e6bf6b79721e5407f5379c7ea51c8def941a2c1601e2",
+  "candidate_sha256": "ddeec62535437f7b58bc1778a02d9a174473fa61787aaedd1cddf16f6abba9f6",
+  "control_cases": 4896,
+  "irq_cases": 192,
+  "cases": 5088,
+  "corrected_pm_failure_references": 0,
+  "unexpected_differences": 0,
+  "limitations": [
+    "PM, MMIO, trace and spinlocks are mocked",
+    "Free and pending-start success paths are outside this test",
+    "No physical DMA or concurrent execution"
+  ]
+}

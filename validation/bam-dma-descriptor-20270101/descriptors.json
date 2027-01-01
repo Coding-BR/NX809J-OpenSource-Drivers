@@ -1,0 +1,25 @@
+{
+  "stock_sha256": "fc2214030a88f0920281e6bf6b79721e5407f5379c7ea51c8def941a2c1601e2",
+  "candidate_sha256": "ddeec62535437f7b58bc1778a02d9a174473fa61787aaedd1cddf16f6abba9f6",
+  "free_cases": 192,
+  "start_cases": 4800,
+  "cases": 4992,
+  "differences": 0,
+  "layout_constants": 59,
+  "coverage": {
+    "release_pm_failure": 64,
+    "dma_release": 32,
+    "busy_release": 64,
+    "remote_release": 32,
+    "descriptor_copy": 2048,
+    "multiple_descriptors": 384,
+    "full_fifo": 512,
+    "fifo_wrap": 192,
+    "partial_descriptor": 608
+  },
+  "device_access": false,
+  "limitations": [
+    "DMA, MMIO, locks, runtime PM and descriptor release are modeled.",
+    "No physical transfer, concurrent execution or hardware timing is tested."
+  ]
+}

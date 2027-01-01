@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · BAM DMA · descritores / descriptors
+
+Duas compilações independentes coincidiram. A comparação passou em 5.088 cenários de controle e 4.992 de descritores, com 59 constantes de layout verificadas. O teste usa serviços de hardware simulados. Não houve instalação nesta revisão. [Relatório](bam-dma-reconstruction.md) · [Resultados](../validation/bam-dma-descriptor-20270101/descriptors.json).
+
+Two independent builds matched. The comparison passed 5,088 control and 4,992 descriptor scenarios with 59 verified layout constants. Hardware services were modeled. No installation in this review.
+
 ## 2027-01-01 · FastRPC · fontes públicas / public sources
 
 [Cinco revisões](../references/nx809j-fastrpc-source-review/wait-source-review-20270101.json) foram revisadas. Nenhuma foi incorporada. Duas execuções da experiência com três variantes de controle não resolveram a diferença de tamanho da espera. Sem instalação.
