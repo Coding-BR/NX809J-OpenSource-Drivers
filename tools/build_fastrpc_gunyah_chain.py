@@ -36,6 +36,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("kernel", "kernel-out", "stock-dir", "stock-symvers", "kernel-crcs", "mem-prot-kernel-crcs", "output"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--device-config", action="store_true")
     a = p.parse_args()
     kernel, build, stock, baseline, kernel_crcs, mem_crcs, out = (
         getattr(a, n).resolve() for n in ("kernel", "kernel_out", "stock_dir", "stock_symvers",
@@ -44,7 +45,7 @@ def main():
     plan = json.loads((PLAN / "gh-rm-kernel-crc-plan.json").read_text())
     if out.exists() or any(c in str(out) for c in " ()"):
         raise SystemExit("Use a new output directory without spaces or parentheses")
-    if sha(baseline) != port["stock_symvers_sha256"] or sha(build / ".config") != plan["kernel_config_sha256"]:
+    if sha(baseline) != port["stock_symvers_sha256"] or sha(build / ".config") != ("693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b" if a.device_config else plan["kernel_config_sha256"]):
         raise SystemExit("Unexpected baseline or kernel configuration")
     if sha(stock / "gh_rm_drv.ko") != plan["stock_sha256"]:
         raise SystemExit("Unexpected gh_rm_drv")

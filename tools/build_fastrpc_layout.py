@@ -16,11 +16,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("kernel", "kernel-out", "output"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--device-config", action="store_true")
     a = p.parse_args()
     kernel, build, out = (x.resolve() for x in (a.kernel, a.kernel_out, a.output))
     plan = json.loads((PORT / "sources.json").read_text())
     digest = hashlib.sha256((build / ".config").read_bytes()).hexdigest()
-    if digest != plan["kernel_config_sha256"]:
+    if digest != ("693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b" if a.device_config else plan["kernel_config_sha256"]):
         raise SystemExit("Kernel configuration differs")
     if out.exists() or any(c in str(out) for c in " ()"):
         raise SystemExit("Use a new output directory without spaces or parentheses")

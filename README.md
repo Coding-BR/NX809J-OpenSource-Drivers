@@ -66,6 +66,8 @@
 
 **Provedores EVA · aparelho / device.** [Consulta somente de leitura](docs/eva-live-provider-status.md) registrou identidades e as limitações do inventário de partições. Sem instalação. / Read-only identity check.
 
+**FastRPC · configuração do aparelho / device configuration.** [184 CRCs e 13 testes simulados coincidem](docs/frpc-adsprpc-offline-review.md). O runtime permanece diferente. Sem instalação. / Full equivalence remains pending.
+
 ## Integração do kernel / Kernel integration
 
 Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.

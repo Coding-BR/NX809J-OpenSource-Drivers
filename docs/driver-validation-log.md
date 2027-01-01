@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · FastRPC · configuração do aparelho
+
+[A revisão](frpc-adsprpc-offline-review.md) reproduziu 184 CRCs de importação, três exportações e duas compilações idênticas. Treze testes ARM64 passaram em simulação. A espera ainda difere em tamanho e o runtime completo diverge. Sem instalação.
+
+Thirteen modeled tests passed. Full runtime equivalence remains pending.
+
 ## 2027-01-01 · provedores EVA no aparelho / live providers
 
 [A consulta somente de leitura](eva-live-provider-status.md) confirmou IDs originais de LLCC, Gunyah msgq e EVA. O MMRM apresentou a srcversion da fonte candidata. O inventário anterior localiza LLCC e msgq em vendor_boot e MMRM em duas partições. Nenhuma instalação ocorreu.

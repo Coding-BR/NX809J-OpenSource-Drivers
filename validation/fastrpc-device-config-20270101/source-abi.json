@@ -1,0 +1,77 @@
+{
+  "chain_source_symvers_sha256": "63b0c2f1b01dac20c330ea567a3f4357b6c059a03c6b7b6e653cc797651e1754",
+  "device_test": false,
+  "kernel_crcs_sha256": "ee66bcac0f4005a95e8e7152e8192ad2a30096bcd9f89849e191a9e7521c7e5f",
+  "kernel_source_crcs": 180,
+  "memory_import_count": 104,
+  "memory_source_imports": 7,
+  "module_source_crcs": 4,
+  "owned_source_symvers_sha256": "1dcce7be28c963bacc3420a3d4ac60c7cd50a3420ac91208606088e5c87fa697",
+  "provider_ownership_report_sha256": "2f89e43ebbe733fb8a2305390c9ffe32a50fda0d44c0c3f230e9ace1a3c7d219",
+  "providers": {
+    "gh_rm_drv": {
+      "consumer_symbols": [
+        "gh_rm_add_heap_memory",
+        "gh_rm_heap_query",
+        "gh_rm_mem_donate",
+        "gh_rm_remove_heap_memory"
+      ],
+      "diagnostic_import_count": 72,
+      "matching_import_versions": 85,
+      "sha256": "036fe1dc4f1c16303ba4882036805a9d967482d7221efc8f1422dacb967d8d0a",
+      "source_imports": [
+        "gh_dbl_populate_cap_info",
+        "gh_dbl_reset_cap_info",
+        "gh_get_irq",
+        "gh_msgq_populate_cap_info",
+        "gh_msgq_reset_cap_info",
+        "gh_put_irq",
+        "gunyah_rm_call",
+        "gunyah_rm_notifier_register",
+        "gunyah_rm_notifier_unregister",
+        "of_get_compatible_child",
+        "trace_seq_printf",
+        "trace_seq_putc",
+        "uuid_parse"
+      ],
+      "unresolved_transitive_imports": []
+    },
+    "gh_rm_heap_manager": {
+      "consumer_symbols": [
+        "gh_rm_heap_memlend_prealloc",
+        "gh_rm_heap_shrink"
+      ],
+      "diagnostic_import_count": 14,
+      "matching_import_versions": 19,
+      "sha256": "afda8668f59099c76178aa6f1adca26b6f87548610f87c86483b5f119f8bedf9",
+      "source_imports": [
+        "gh_rm_add_heap_memory",
+        "gh_rm_heap_query",
+        "gh_rm_remove_heap_memory",
+        "mem_prot_pool_alloc",
+        "mem_prot_pool_free"
+      ],
+      "unresolved_transitive_imports": []
+    },
+    "mem_buf_dev": {
+      "direct_symbols": {
+        "is_mem_buf_dma_buf": "0x4094732d",
+        "mem_buf_current_vmid": "0x7851be11",
+        "mem_buf_dma_buf_get_vmperm": "0x4be63d67"
+      },
+      "sha256": "1250d75a6f6e76dcd0c4d9acec164a77709f2d85bc0aba8134e59c3455912af5",
+      "unresolved_transitive_imports": []
+    },
+    "qcom_glink": {
+      "direct_symbols": {
+        "qcom_glink_is_wakeup": "0xeb5ed000"
+      },
+      "sha256": "22b6e44653f5251ebb12718ba2d1f31a165692be9f2a02dfb523e0f377318004",
+      "unresolved_transitive_imports": []
+    }
+  },
+  "scope": "Selected Gunyah and memory imports use source CRCs. Other provider imports use the stock diagnostic table.",
+  "source_symvers_sha256": "b5a4664420e25070cfba3470b33d4077fe26c15765f505f04fc7c6999ca27013",
+  "stock_sha256": "b13320ede72705a0c83991ecca889e41797db847012910b83922698a9dcf1935",
+  "xarray_crcs_sha256": "60c996eca166407630b69715e9d48f3a050550f0a6cff3d744122e1b1a573c59"
+}

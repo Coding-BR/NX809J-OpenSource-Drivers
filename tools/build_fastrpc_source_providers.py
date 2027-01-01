@@ -42,6 +42,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("kernel", "kernel-out", "stock-dir", "stock-symvers", "kernel-crcs", "xarray-crcs", "chain-symvers", "chain-report", "output"):
         parser.add_argument("--" + option, type=Path, required=True)
+    parser.add_argument("--device-config", action="store_true")
     args = parser.parse_args()
     kernel, build, stock_dir, baseline, kernel_crcs, out = (
         getattr(args, n).resolve() for n in
@@ -53,7 +54,7 @@ def main():
     if out.exists() or any(c in str(out) for c in " ()"):
         raise SystemExit("Use a new output directory without spaces or parentheses")
     for path, expected in ((target, port["stock_sha256"]), (baseline, port["stock_symvers_sha256"]),
-                           (build / ".config", port["kernel_config_sha256"])):
+                           (build / ".config", "693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b" if args.device_config else port["kernel_config_sha256"])):
         if sha(path) != expected:
             raise SystemExit("Input changed: " + str(path))
     expected = versions(target, "--show-modversions")

@@ -1,5 +1,58 @@
 # FastRPC · revisão offline / offline review
 
+## Configuração do aparelho · 2027-01-01 / Device configuration
+
+O [FastRPC na configuração revisada](../validation/fastrpc-device-config-20270101/) foi compilado duas vezes com arquivos completos idênticos. Os 184 CRCs de importação e três exportações coincidem. Foram gerados 180 CRCs do kernel e quatro de provedores diretos. Dependências transitivas dos provedores ainda usam dados diagnósticos do original.
+
+Dos 225 corpos, 207 coincidem em bytes brutos. A auditoria normalizada reconhece 224. `fastrpc_dspsignal_wait` permanece diferente em tamanho. As 171 marcas KCFI compartilhadas coincidem. O runtime completo ainda diverge. Treze testes ARM64 passaram com serviços simulados, incluindo abertura, conexão, sessões, envio e espera. Os relatórios individuais registram a cobertura. Nenhum teste executou o DSP físico.
+
+Uma [consulta somente de leitura](../validation/fastrpc-device-config-20270101/live.json) confirmou o ID original em execução e o hash original no arquivo montado. A candidata permanece parcial, sem assinatura e sem instalação. O `vermagic` difere conforme a [análise de versão](module-vermagic-provenance.md). A aprovação dos testes simulados não comprova equivalência integral ou funcionamento no telefone.
+
+Two device-config builds produced identical full files. All 184 import CRCs and three exports match. The source-generated inputs include 180 kernel CRCs and four direct provider CRCs. Provider transitive imports still use stock diagnostic data.
+
+Of 225 function bodies, 207 match raw and 224 match after the reviewed normalization. `fastrpc_dspsignal_wait` still differs in size. All 171 shared KCFI tags match. Full runtime differs. Thirteen ARM64 tests passed with modeled services, including creation, attach, sessions, send and wait. Hardware and DSP execution remain untested. The candidate is partial, unsigned and uninstalled. A read-only device check matched the live stock build ID and mounted stock file hash.
+
+### Reprodução na configuração do aparelho / Device-config reproduction
+
+Prepare uma saída isolada do kernel conforme a [revisão de configuração](kernel-config-device-review.md). Use uma pasta nova em `NEW_DIR` sem espaços ou parênteses. Os comandos escrevem somente arquivos locais.
+
+~~~sh
+python3 tools/prepare_fastrpc_device_plans.py \
+  --config "$ISOLATED_KERNEL_OUT/.config" --output "$NEW_DIR/plans"
+
+for entry in "kernel frpc-adsprpc kernel-crc-plan" \
+             "mem-buf mem_buf_dev mem-buf-kernel-crc-plan" \
+             "gh-rm gh_rm_drv gh-rm-kernel-crc-plan" \
+             "mem-prot mem-prot mem-prot-kernel-crc-plan"; do
+  set -- $entry
+  python3 tools/build_kernel_import_crcs.py --serial-targets \
+    --kernel "$KERNEL_SOURCE" --build "$ISOLATED_KERNEL_OUT" \
+    --stock "$STOCK_DIR/$2.ko" --plan "$NEW_DIR/plans/$3.json" \
+    --output "$NEW_DIR/$1-crcs.json"
+done
+
+python3 tools/build_fastrpc_gunyah_chain.py --device-config \
+  --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT" \
+  --stock-dir "$STOCK_DIR" --stock-symvers "$STOCK_SYMVERS" \
+  --kernel-crcs "$NEW_DIR/gh-rm-crcs.symvers" \
+  --mem-prot-kernel-crcs "$NEW_DIR/mem-prot-crcs.symvers" --output "$NEW_DIR/gunyah"
+python3 tools/build_fastrpc_source_providers.py --device-config \
+  --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT" \
+  --stock-dir "$STOCK_DIR" --stock-symvers "$STOCK_SYMVERS" \
+  --kernel-crcs "$NEW_DIR/kernel-crcs.symvers" --xarray-crcs "$NEW_DIR/mem-buf-crcs.symvers" \
+  --chain-symvers "$NEW_DIR/gunyah/chain.symvers" --chain-report "$NEW_DIR/gunyah/report.json" \
+  --output "$NEW_DIR/providers"
+python3 tools/build_fastrpc_source_review.py --device-config \
+  --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT" \
+  --stock "$STOCK_DIR/frpc-adsprpc.ko" --stock-symvers "$STOCK_SYMVERS" \
+  --source-symvers "$NEW_DIR/providers/source-providers-owned.symvers" --output "$NEW_DIR/candidate"
+python3 tools/build_fastrpc_layout.py --device-config --kernel "$KERNEL_SOURCE" \
+  --kernel-out "$ISOLATED_KERNEL_OUT" --output "$NEW_DIR/layout"
+python3 tools/run_fastrpc_arm64_suite.py --stock "$STOCK_DIR/frpc-adsprpc.ko" \
+  --candidate "$NEW_DIR/candidate/build-a/frpc-adsprpc.ko" \
+  --layout "$NEW_DIR/layout/fastrpc_layout.o" --output "$NEW_DIR/arm64"
+~~~
+
 ## Revisão de 2027-01-01 / 2027-01-01 review
 
 A criação do dispositivo agora preserva o estado anterior quando a alocação falha, conforme observado no original. Os 60 cenários ARM64 de criação coincidiram com o original com o attach simulado. A espera de sinais passou em 22.400 cenários, incluindo estados de limite. O DSP e a execução física seguem sem teste.

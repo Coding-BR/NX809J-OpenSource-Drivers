@@ -1,0 +1,145 @@
+{
+  "device_test": false,
+  "kernel_exports": [
+    "debugfs_lookup_and_remove",
+    "gen_pool_avail",
+    "gen_pool_best_fit",
+    "gen_pool_set_algo",
+    "gunyah_rm_call",
+    "gunyah_rm_notifier_register",
+    "gunyah_rm_notifier_unregister",
+    "of_get_compatible_child",
+    "trace_seq_printf",
+    "trace_seq_putc",
+    "uuid_parse"
+  ],
+  "modules": {
+    "gh_arm_drv": {
+      "import_crc_differences": {},
+      "other_imports_use_diagnostic_table": 10,
+      "sha256": "4eb04e338141a07d10e65fd5d3e85649aa5394f869e82d341ec10f937d6823e0",
+      "source_exports": [
+        "gh_get_irq",
+        "gh_put_irq"
+      ],
+      "source_imports": []
+    },
+    "gh_dbl": {
+      "import_crc_differences": {},
+      "other_imports_use_diagnostic_table": 19,
+      "sha256": "9568079e0e03e5e12d2e6aa2f3d052668376218392c8c88ec91ff7c192f64956",
+      "source_exports": [
+        "gh_dbl_populate_cap_info",
+        "gh_dbl_reset_cap_info"
+      ],
+      "source_imports": []
+    },
+    "gh_msgq": {
+      "import_crc_differences": {},
+      "other_imports_use_diagnostic_table": 24,
+      "sha256": "bf709b845b364f73b33f9bda649b97475cffe13fa81e92f3613c0fc8d844d8ff",
+      "source_exports": [
+        "gh_msgq_populate_cap_info",
+        "gh_msgq_reset_cap_info"
+      ],
+      "source_imports": []
+    },
+    "mem-prot": {
+      "import_crc_differences": {},
+      "other_imports_use_diagnostic_table": 33,
+      "sha256": "66453fb11463304fe36804aa28f04c450104ed2e2f4fb249702911530ee4697f",
+      "source_exports": [
+        "mem_prot_pool_alloc",
+        "mem_prot_pool_free"
+      ],
+      "source_imports": [
+        "debugfs_lookup_and_remove",
+        "gen_pool_avail",
+        "gen_pool_best_fit",
+        "gen_pool_set_algo",
+        "qcom_scm_cfg_pddr_protected_region"
+      ]
+    },
+    "qcom-scm": {
+      "import_crc_differences": {
+        "__arm_smccc_smc": [
+          "0xe096d5d0",
+          null
+        ],
+        "devm_qcom_tzmem_pool_new": [
+          "0xe8cf2bb2",
+          null
+        ],
+        "devm_reset_controller_register": [
+          "0xbe6e8a92",
+          null
+        ],
+        "gen_pool_virt_to_phys": [
+          "0x5a1dcb1e",
+          null
+        ],
+        "gh_rm_get_this_vmid": [
+          "0xb0d16a30",
+          null
+        ],
+        "gh_rm_needs_scm_assign": [
+          "0xc4089fb5",
+          null
+        ],
+        "qcom_tzmem_alloc": [
+          "0x56c0c832",
+          null
+        ],
+        "qcom_tzmem_enable": [
+          "0x49734d60",
+          null
+        ],
+        "qcom_tzmem_free": [
+          "0xa9f07619",
+          null
+        ],
+        "qcom_tzmem_to_phys": [
+          "0x2209a62d",
+          null
+        ],
+        "register_restart_handler": [
+          "0x0a227d4d",
+          null
+        ]
+      },
+      "other_imports_use_diagnostic_table": 80,
+      "sha256": "0568472f8903d40d466c988d6cfa459f2a1d2019ba673b2edbbaabeaed4ab972",
+      "source_exports": [
+        "qcom_scm_cfg_pddr_protected_region"
+      ],
+      "source_imports": [
+        "gen_pool_best_fit",
+        "gen_pool_set_algo"
+      ]
+    }
+  },
+  "scope": "Selected transitive CRCs only. Other imports use the stock diagnostic table.",
+  "source_exports": [
+    "debugfs_lookup_and_remove",
+    "gen_pool_avail",
+    "gen_pool_best_fit",
+    "gen_pool_set_algo",
+    "gh_dbl_populate_cap_info",
+    "gh_dbl_reset_cap_info",
+    "gh_get_irq",
+    "gh_msgq_populate_cap_info",
+    "gh_msgq_reset_cap_info",
+    "gh_put_irq",
+    "gunyah_rm_call",
+    "gunyah_rm_notifier_register",
+    "gunyah_rm_notifier_unregister",
+    "mem_prot_pool_alloc",
+    "mem_prot_pool_free",
+    "of_get_compatible_child",
+    "qcom_scm_cfg_pddr_protected_region",
+    "trace_seq_printf",
+    "trace_seq_putc",
+    "uuid_parse"
+  ],
+  "source_symvers_sha256": "63b0c2f1b01dac20c330ea567a3f4357b6c059a03c6b7b6e653cc797651e1754"
+}

@@ -27,6 +27,7 @@ def main():
     for option in ("kernel", "kernel-out", "stock", "stock-symvers", "output"):
         parser.add_argument("--" + option, type=Path, required=True)
     parser.add_argument("--source-symvers", type=Path, help="Source-generated direct provider table")
+    parser.add_argument("--device-config", action="store_true")
     args = parser.parse_args()
     kernel, build, stock, symvers, out = (
         getattr(args, name).resolve() for name in
@@ -37,7 +38,7 @@ def main():
         raise SystemExit("Use a new output directory without spaces or parentheses")
     for path, expected in ((stock, plan["stock_sha256"]),
                            (symvers, plan["stock_symvers_sha256"]),
-                           (build / ".config", plan["kernel_config_sha256"]),
+                           (build / ".config", "693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b" if args.device_config else plan["kernel_config_sha256"]),
                            (PORT / "Kbuild", plan["kbuild_sha256"])):
         if sha(path) != expected:
             raise SystemExit("Input hash differs: " + str(path))
