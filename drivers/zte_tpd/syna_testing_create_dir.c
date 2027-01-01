@@ -1,21 +1,21 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/kobject.h>
+#include "defs.h"
+
 int syna_testing_create_dir(struct syna_tcm *tcm)
 {
-	int result;
+	int ret;
 
 	tcm->testing_dir = kobject_create_and_add("testing", tcm->sysfs_dir);
 	if (!tcm->testing_dir) {
-		printk("\0013[error] %s: Fail to create testing directory\n",
-		       "syna_testing_create_dir");
+		pr_err("%s: Fail to create testing directory\n", __func__);
 		return -EINVAL;
 	}
-
-	result = sysfs_create_group(tcm->testing_dir, &attr_testing_group);
-	if (result < 0) {
-		printk("\0013[error] %s: Fail to create sysfs group\n",
-		       "syna_testing_create_dir");
+	ret = sysfs_create_group(tcm->testing_dir, &attr_testing_group);
+	if (ret < 0) {
+		pr_err("%s: Fail to create sysfs group\n", __func__);
 		kobject_put(tcm->testing_dir);
-		return result;
+		return ret;
 	}
-
 	return 0;
 }

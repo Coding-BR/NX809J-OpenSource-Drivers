@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/kobject.h>
+#include "defs.h"
+
 void syna_testing_remove_dir(struct syna_tcm *tcm)
 {
 	if (!tcm->testing_dir)

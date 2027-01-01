@@ -175,6 +175,9 @@ SUITES['sysfs-power'] = 1152
 SUITES['sysfs-irq'] = 768
 SUITES['sysfs-fw-update'] = 864
 SUITES['sysfs-dirs'] = 26
+SUITES['testing-dirs'] = 14
+SUITES['gesture-readers'] = 576
+SUITES['typed-level-readers'] = 1584
 
 
 def functions(path):

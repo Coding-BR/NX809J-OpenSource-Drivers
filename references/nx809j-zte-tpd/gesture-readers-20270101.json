@@ -1,0 +1,31 @@
+{
+  "scope": "Typed gesture and palm mode proc readers.",
+  "baseline_revision": "4c488ae956afdc7267f236abe1fffed5c89a3d80",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tp_single_game_read.c": {
+      "previous_sha256": "363f7c0aa6371b48430c974fcc0173869ad9da7d87c2a461e6bc7d789578b565",
+      "sha256": "1741477fc8d099b7cb3091d0f4fe5d2da5daa07c319717b530bfe1e79601efc7"
+    },
+    "drivers/zte_tpd/tp_single_tap_read.c": {
+      "previous_sha256": "276c8d04f4993c92d2c0b8b1d56bfd0bc9bf825dad009f11db8800328594b1c1",
+      "sha256": "26b6d7551400fad2989ebace0a2fdcabee13a9bfa2a56cb7718ac57500ee7768"
+    },
+    "drivers/zte_tpd/tp_single_aod_read.c": {
+      "previous_sha256": "9188c165072bd92dc43ead0d7776c34922548c5616b0ed9c7966b71fe94d2e31",
+      "sha256": "cb7e63ca24702eef5c2d2b1ab6c3c41f0cfe3cf423d4d023aac59d8e32b6f702"
+    },
+    "drivers/zte_tpd/tp_palm_mode_read.c": {
+      "previous_sha256": "4b7f3ba4547e4fd1bbdd7c182938c583140dd3ac93920f6653c9761fd536cb19",
+      "sha256": "3953bf87feb6131e6b938618e99e6f87ba6c6d206e594c432f04dbb0f3f9beac"
+    },
+    "drivers/zte_tpd/zte_tpd_gesture_read.h": {
+      "previous_sha256": null,
+      "sha256": "7fd3ae27f2e84808a8943d65a5d2bf1a81dcbd9ff96d9425570c38830e76f552"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, typed callback and modeled proc reads.",
+  "limitations": "Kernel log text is not compared. Hardware operation is unverified."
+}

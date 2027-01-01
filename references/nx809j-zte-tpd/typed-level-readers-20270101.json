@@ -1,0 +1,55 @@
+{
+  "scope": "Typed level and wake gesture proc readers.",
+  "baseline_revision": "4c488ae956afdc7267f236abe1fffed5c89a3d80",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/get_follow_hand_level.c": {
+      "previous_sha256": "1ffd6570878dab9557fe4f643d9c5c91d7172de98cc20c85134531b8849d0f02",
+      "sha256": "062a84e801684408a1a332168a796ade87ecd2cfa8fd5c96402be8b35bb9ede2"
+    },
+    "drivers/zte_tpd/get_stability_level.c": {
+      "previous_sha256": "5846f5567ae471dc47d26d1686a3e652d68572d4bdf2ffadf4f8b556244e3295",
+      "sha256": "724fb7169f0a15ef0fbc34af22a9b41d5049978a2655e34fdba4b5f9e26c16fe"
+    },
+    "drivers/zte_tpd/get_tp_report_rate.c": {
+      "previous_sha256": "0526e34ea85ee33464671072d473474b4c4c3d5254686e7a4e1fe58c036bf195",
+      "sha256": "58f6dd46ac5ae22c7fdfc844b3aa157245644093954c467bdd37c4437db4ccdf"
+    },
+    "drivers/zte_tpd/get_rotation_limit_level.c": {
+      "previous_sha256": "622893e2727294acf4ea912b5cc3c919006bf39310a7885c33932029527a5f73",
+      "sha256": "7e1c84ffd09497d53b868cbe6521e83ac7c5760caa722c4d8b23c6616ad9c164"
+    },
+    "drivers/zte_tpd/tp_sensibility_level_read.c": {
+      "previous_sha256": "b292f1fa319cad3a98d23b106d4ef4790bb45e0c2e25dc439b38d4127b27ee97",
+      "sha256": "d7a610668770dbc19dc6ae9923e5209a6f4dfe8ac12f8e872095055e486f6666"
+    },
+    "drivers/zte_tpd/get_fake_sleep.c": {
+      "previous_sha256": "c0e2d930b40bfe27255c947d991f048cfbca46eda4137ec9124a97679eee0b0c",
+      "sha256": "38b8e6202724b65ae8d10bce7a56fe583c2d6b2cd5bad4441321b250bfe5d2e9"
+    },
+    "drivers/zte_tpd/get_one_key.c": {
+      "previous_sha256": "6448e67d4ded5002db85f8a52fb5f3172e96bc14cae0358746a332ac812e4472",
+      "sha256": "efb9bbdcdf5bf1b11e67f47c4c6fc449657d670d3a02c02482a8e7d061b219b0"
+    },
+    "drivers/zte_tpd/get_play_game.c": {
+      "previous_sha256": "75e69a4cd71b64e6175f2eb6fd351e9feb7d9d4bee456a63b84fa31e27322729",
+      "sha256": "cfe7500f1f7f97693bdad942c20a412e3694b5bd73055895b0994ccb0b3bb9b4"
+    },
+    "drivers/zte_tpd/get_screen_off_awake.c": {
+      "previous_sha256": "1a92305316b056d79acb197d6d10ae3929f3500b4d62cdee3ba11b1e8e2850f0",
+      "sha256": "dc5a21bd9ef72bcad18ede202ded5916824a59026a70bc06924c1c5385d53f41"
+    },
+    "drivers/zte_tpd/tp_frame_data_read.c": {
+      "previous_sha256": "5f3cdc73d3a851acf95b9f112ec0d6d8a5ab445d887a8defda7e9cc07621034f",
+      "sha256": "5b692cb122ffab71477042e722c4048d1b8899be8c350187dfdc8c453c73e56c"
+    },
+    "drivers/zte_tpd/tp_wake_gesture_read.c": {
+      "previous_sha256": "cc27a4631bdb77d73a89883eb45090dadce83a57ce046b8da54b0d8a1d521388",
+      "sha256": "56423e5037448956b2425a8b695979204f4dae5bc5a1efa66dbe8227940936bd"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, typed fields and modeled proc reads.",
+  "limitations": "Kernel log text is not compared. Hardware operation is unverified."
+}

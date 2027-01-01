@@ -2167,3 +2167,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **zte_tpd · firmware sysfs.** A [regressão offline](validation/zte-tpd-sysfs-fw-update-suites-20270101.json) passou em 189 suítes. O teste de firmware usou serviços simulados. A revisão permanece parcial e sem instalação.
 
 **zte_tpd · diretórios sysfs.** A [regressão offline](validation/zte-tpd-sysfs-dirs-suites-20270101.json) passou em 190 suítes. A revisão segue parcial e sem instalação.
+
+**`zte_tpd` · leitores e diretórios de teste / readers and test directories.** A [regressão offline](validation/zte-tpd-typed-level-readers-suites-20270101.json) reuniu 193 suítes e 916.044 verificações. A candidata permanece parcial, sem instalação ou teste físico. / The candidate remains partial and has not been installed or physically tested. [Relatório](docs/zte-tpd-reconstruction.md).
