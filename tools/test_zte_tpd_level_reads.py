@@ -21,11 +21,24 @@ READERS = {
     "get_tp_report_rate": (1124, 0xf18, 4),
     "get_rotation_limit_level": (12, 0xe88, 4),
     "tp_sensibility_level_read": (64, 0xf60, 1),
+    "get_fake_sleep": (1152, 0xfc8, 4),
+    "get_one_key": (1112, 0xef0, 4),
+    "get_play_game": (1116, 0xf00, 4),
+    "get_screen_off_awake": (1156, 0xfd8, 4),
+    "tp_frame_data_read": (1120, 0x1000, 4),
+    "tp_palm_mode_read": (1144, 0xfa8, 4),
+    "tp_single_aod_read": (1104, 0xec8, 4),
+    "tp_single_game_read": (1108, 0xed8, 4),
+    "tp_single_tap_read": (1100, 0xeb8, 4),
+    "tp_wake_gesture_read": (0, 0xe28, 4),
 }
 
 CALLBACK_NAMES = ("tpd_get_follow_hand_level", "tpd_get_stability_level",
                   "tpd_get_tp_report_rate", "tpd_get_rotation_limit_level",
-                  "tpd_get_sensibility_level")
+                  "tpd_get_sensibility_level", "tpd_get_fake_sleep", "tpd_get_one_key",
+                  "tpd_get_play_game", "tpd_get_screen_off_awake", "tpd_get_frame_data",
+                  "tpd_get_palm_mode", "tpd_get_singleaodgesture", "tpd_get_singlegamegesture",
+                  "tpd_get_singlefpgesture", "tpd_get_wakegesture")
 CALLBACK_TYPE = 0x73fc0d79
 
 
@@ -128,7 +141,7 @@ def main():
     print(json.dumps({"stock_sha256": hashlib.sha256(a.stock.read_bytes()).hexdigest(),
                       "candidate_sha256": hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
                       "case_count": cases, "passed": cases, "match": True, "device_access": False,
-                      "scope": "Five level readers, callback, short reads and offsets; formatting and user copies modeled."}, indent=2))
+                      "scope": "Level and gesture readers, callback, short reads and offsets; formatting and user copies modeled."}, indent=2))
 
 
 if __name__ == "__main__":

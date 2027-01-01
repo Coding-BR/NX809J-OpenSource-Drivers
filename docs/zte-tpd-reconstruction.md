@@ -8,9 +8,9 @@
 
 ## Correção de tipos dos leitores / Reader callback type correction
 
-Cinco leitores usavam um tipo de retorno incorreto na chamada indireta. O tipo agora vem das declarações dos callbacks. A [evidência](../references/nx809j-zte-tpd/level-reader-cfi-evidence.md) registra a diferença observada. Os [720 cenários ARM64](../validation/zte-tpd-level-reads.json) passaram após a correção. A auditoria soma 649.793 verificações em 136 suítes. Dois builds independentes produziram o mesmo SHA-256 `1a383eaaca4c14d1063e58e96841b7fa01e8393a8d8ffc68389653e7f9b9a000`. A compilação estrita terminou sem diagnósticos. A equivalência integral e o funcionamento físico permanecem pendentes. Sem instalação.
+Quinze leitores usavam um tipo de retorno incorreto na chamada indireta. O tipo agora vem das declarações dos callbacks. A [evidência](../references/nx809j-zte-tpd/level-reader-cfi-evidence.md) registra a diferença observada. Os [2.160 cenários ARM64](../validation/zte-tpd-level-reads.json) passaram após a correção. A auditoria soma 651.233 verificações em 136 suítes. Dois builds independentes produziram o mesmo SHA-256 `1fe06f4f5a97032dadc7f7b29327165d8f28d98bf55a0759f9bb5b102d1f0d3c`. A compilação estrita terminou sem diagnósticos. A equivalência integral e o funcionamento físico permanecem pendentes. Sem instalação.
 
-Five readers used an incorrect indirect-call return type. They now use the declared callback types. The 720 ARM64 scenarios passed after correction. The current audit totals 649,793 checks across 136 suites. Two independent builds matched and strict compilation reported no diagnostics. Full equivalence and physical operation remain unverified. No installation.
+Fifteen readers used an incorrect indirect-call return type. They now use the declared callback types. The 2,160 ARM64 scenarios passed after correction. The current audit totals 651,233 checks across 136 suites. Two independent builds matched and strict compilation reported no diagnostics. Full equivalence and physical operation remain unverified. No installation.
 
 ## Agendamento e falhas / Scheduling and failures
 

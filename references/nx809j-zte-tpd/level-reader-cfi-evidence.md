@@ -14,3 +14,5 @@ O mesmo problema de tipos foi corrigido em oito escritores de configuração. Pa
 The callback types were corrected in eight setting writers. Stock converts nonzero input to 1 for sleep, screen-off and one-key settings. The candidate now matches that conversion. The test uses the local stock module, existing headers and modeled callbacks.
 
 O escritor de rotação de tela também foi ajustado ao tipo declarado. [Teste](../../validation/zte-tpd-display-setting.json). / The display rotation writer now uses the declared type.
+
+A revisão foi ampliada a dez leitores de gestos e estados. Todos usam os tipos declarados e passaram na comparação ampliada de 2.160 cenários. / Ten additional gesture and state readers now use declared types.
