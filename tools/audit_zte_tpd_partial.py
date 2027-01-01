@@ -126,6 +126,7 @@ SUITES['connect-queue-failure'] = 12
 SUITES['gesture-settings'] = 648
 SUITES['open-settings'] = 60
 SUITES['level-wrappers'] = 4320
+SUITES['level-reads'] = 720
 
 
 def functions(path):

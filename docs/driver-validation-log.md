@@ -1285,3 +1285,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **01/01/2027 ·** [zte_tpd · abertura e tela](zte-tpd-reconstruction.md). 60 cenários coincidiram em simulação. A auditoria soma 644.429 verificações em 132 suítes. Sem instalação. / File and display settings matched in emulation.
 
 **01/01/2027 ·** [zte_tpd · níveis](zte-tpd-reconstruction.md). 4.320 cenários coincidiram em cinco rotinas de configuração. Total de 648.749 verificações em 133 suítes. Sem instalação. / Five setting wrappers matched in emulation.
+
+**01/01/2027 ·** [zte_tpd · tipos dos leitores](zte-tpd-reconstruction.md). Corrigidos cinco tipos de callback. 720 cenários passaram após a correção, com 649.469 verificações em 134 suítes. Dois builds idênticos e compilação estrita limpa. Sem instalação. / Five callback types corrected and tested. Full equivalence remains pending.

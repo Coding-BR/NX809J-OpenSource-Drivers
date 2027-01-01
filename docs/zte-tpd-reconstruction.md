@@ -6,6 +6,12 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Correção de tipos dos leitores / Reader callback type correction
+
+Cinco leitores usavam um tipo de retorno incorreto na chamada indireta. O tipo agora vem das declarações dos callbacks. A [evidência](../references/nx809j-zte-tpd/level-reader-cfi-evidence.md) registra a diferença observada. Os [720 cenários ARM64](../validation/zte-tpd-level-reads.json) passaram após a correção. A auditoria atual soma 649.469 verificações em 134 suítes. Dois builds independentes produziram o mesmo SHA-256 `80318e2a5aa4c66e6ef22568538d9637c7910368aa11b549137ece278b593655`. A compilação estrita terminou sem diagnósticos. A equivalência integral e o funcionamento físico permanecem pendentes. Sem instalação.
+
+Five readers used an incorrect indirect-call return type. They now use the declared callback types. The 720 ARM64 scenarios passed after correction. The current audit totals 649,469 checks across 134 suites. Two independent builds matched and strict compilation reported no diagnostics. Full equivalence and physical operation remain unverified. No installation.
+
 ## Agendamento e falhas / Scheduling and failures
 
 A candidata passou a tentar a fila de trabalho mesmo quando `ufp_mac_init` falha. A ordem do primeiro trabalho atrasado, da inicialização de zlog, do segundo trabalho e da conclusão segue a sequência observada no original. O [teste ARM64](../validation/zte-tpd-probe-tail.json) cobriu quatro combinações de falha. Duas coincidem no estado comparado. Nas outras duas, a candidata executa a limpeza e zera os dados do dispositivo após falha da fila. O original retorna erro sem essas operações. A diferença de segurança permanece explícita. [Regressão anterior](../validation/zte-tpd-probe-tail-regression.json).

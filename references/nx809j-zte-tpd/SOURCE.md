@@ -1,5 +1,7 @@
 # zte_tpd · Fontes e evidências / Sources and evidence
 
+[Tipos dos leitores / Reader types](level-reader-cfi-evidence.md)
+
 [Entrada de plataforma / Platform entry](platform-probe-evidence.md)
 
 [Verificações CFI de callbacks / Callback CFI checks](cfi-evidence.md)
