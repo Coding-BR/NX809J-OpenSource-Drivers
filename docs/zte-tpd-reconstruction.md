@@ -1590,3 +1590,11 @@ Em simulação ARM64, passaram [288 cenários de ruído](../validation/zte-tpd-n
 Os [123 cenários](../validation/zte-tpd-fw-buffer-state-20270101.json) passaram com essa diferença explícita. A [regressão](../validation/zte-tpd-fw-buffer-suites-20270101.json) reuniu 200 suítes e 918.907 verificações. A [auditoria](../validation/zte-tpd-fw-buffer-build-20270101.json), a [verificação limpa](../validation/zte-tpd-fw-buffer-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-fw-buffer-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-fw-buffer-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-fw-buffer-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original. O ADB não listou o aparelho nesta revisão.
 
 **English.** The firmware buffer lifecycle passed 123 modeled cases, including nine documented allocation-failure differences. Offline checks passed. Full equivalence and physical operation remain unverified.
+
+## Transferências sysfs de firmware · 01/01/2027 / Firmware sysfs transfers
+
+**Parcial. Não instalar.** A leitura e a escrita verificam o estado do buffer, limitam a transferência pelo espaço restante e atualizam a posição. A leitura libera o buffer ao alcançar o fim. [Proveniência](../references/nx809j-zte-tpd/fw-sysfs-20270101.json).
+
+Os [432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidiram em simulação com cópias e bloqueios modelados. A [regressão](../validation/zte-tpd-fw-sysfs-suites-20270101.json) reuniu 201 suítes e 919.339 verificações. A [auditoria](../validation/zte-tpd-fw-sysfs-build-20270101.json), a [verificação limpa](../validation/zte-tpd-fw-sysfs-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-fw-sysfs-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-fw-sysfs-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-fw-sysfs-trial-20270101.json) mantém a revisão pendente. Concorrência real e funcionamento físico seguem sem teste. Código e `vermagic` diferem do original.
+
+**English.** Firmware sysfs transfers matched the modeled cases. Concurrent access and physical operation remain unverified.

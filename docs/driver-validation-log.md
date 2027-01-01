@@ -1625,3 +1625,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Buffer de firmware · 01/01/2027
 
 [123 cenários](../validation/zte-tpd-fw-buffer-state-20270101.json) foram comparados em simulação. Nove falhas de alocação têm uma diferença intencional no ponteiro liberado. A [regressão](../validation/zte-tpd-fw-buffer-suites-20270101.json) reuniu 200 suítes. A [compilação rigorosa](../validation/zte-tpd-fw-buffer-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Transferências sysfs de firmware · 01/01/2027
+
+[432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-fw-sysfs-suites-20270101.json) reuniu 201 suítes. A [compilação rigorosa](../validation/zte-tpd-fw-sysfs-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.

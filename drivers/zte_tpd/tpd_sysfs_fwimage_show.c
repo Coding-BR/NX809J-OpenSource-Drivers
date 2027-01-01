@@ -1,47 +1,42 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
 ssize_t tpd_sysfs_fwimage_show(struct file *file, struct kobject *kobj,
-                               struct bin_attribute *attr, char *buffer,
-                               loff_t offset, size_t count)
+			      struct bin_attribute *attr, char *buffer,
+			      loff_t offset, size_t count)
 {
-  __int64 cdev;
-  struct tpd_firmware_data *fw_data;
-  u32 position;
-  size_t fw_size;
+	struct ztp_device *dev = (struct ztp_device *)tpd_cdev;
+	struct tpd_firmware_data *fw = dev->fw_data;
+	u32 position;
+	size_t size;
 
-  cdev = tpd_cdev;
-  fw_data = *(struct tpd_firmware_data **)(tpd_cdev + 0xc58);
-  if ( !fw_data || !fw_data->data )
-  {
-    printk("\001" "3Need set fw image size first");
-    return -ENOMEM;
-  }
-  if ( !fw_data->size )
-  {
-    printk("\001" "3Invalid firmware size");
-    return -EINVAL;
-  }
-
-  mutex_lock((struct mutex *)(tpd_cdev + 0xc60));
-  fw_data = *(struct tpd_firmware_data **)(cdev + 0xc58);
-  position = *(u32 *)(cdev + 0x448);
-  fw_size = fw_data->size;
-  if ( fw_size <= position )
-  {
-    *(u32 *)(cdev + 0x448) = 0;
-    vfree(fw_data->data);
-    (*(struct tpd_firmware_data **)(cdev + 0xc58))->data = NULL;
-    kfree(*(struct tpd_firmware_data **)(cdev + 0xc58));
-    *(struct tpd_firmware_data **)(cdev + 0xc58) = NULL;
-    printk("\001" "6tpd, tp_firmware free.\n");
-    mutex_unlock((struct mutex *)(cdev + 0xc60));
-    return 0;
-  }
-
-  fw_data = READ_ONCE(*(struct tpd_firmware_data **)(cdev + 0xc58));
-  if ( position + count > fw_size )
-    count = fw_size - position;
-  memcpy(buffer, (u8 *)fw_data->data + *(u32 *)(cdev + 0x448), count);
-  *(u32 *)(cdev + 0x448) += count;
-  mutex_unlock((struct mutex *)(cdev + 0xc60));
-
-  return count;
+	if (!fw || !fw->data) {
+		pr_err("Need set fw image size first");
+		return -ENOMEM;
+	}
+	if (!fw->size) {
+		pr_err("Invalid firmware size");
+		return -EINVAL;
+	}
+	mutex_lock(&dev->cmd_mutex);
+	fw = READ_ONCE(dev->fw_data);
+	position = dev->fw_data_position;
+	size = fw->size;
+	if (size <= position) {
+		dev->fw_data_position = 0;
+		vfree(fw->data);
+		dev->fw_data->data = NULL;
+		kfree(dev->fw_data);
+		dev->fw_data = NULL;
+		pr_info("tpd, tp_firmware free.\n");
+		mutex_unlock(&dev->cmd_mutex);
+		return 0;
+	}
+	fw = READ_ONCE(dev->fw_data);
+	if (position + count > size)
+		count = size - position;
+	memcpy(buffer, (u8 *)fw->data + dev->fw_data_position, count);
+	dev->fw_data_position += count;
+	mutex_unlock(&dev->cmd_mutex);
+	return count;
 }

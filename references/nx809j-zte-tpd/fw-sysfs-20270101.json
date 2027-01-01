@@ -1,0 +1,19 @@
+{
+  "scope": "Firmware sysfs read and write transfers, size checks, position and cleanup.",
+  "baseline_revision": "3ecf9db3756f18416c7f8e7921954ced13873bb2",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tpd_sysfs_fwimage_show.c": {
+      "previous_sha256": "340dacbe3da8a35d36ac3a79d6a32083665fcab9e5377d25ab6762da57022e17",
+      "sha256": "aad2b9787a33c1e9c643897d3aab72872cd801c05b8527506f18e874cb09cf29"
+    },
+    "drivers/zte_tpd/tpd_sysfs_fwimage_store.c": {
+      "previous_sha256": "9774473956928a24df1a4b2f4e5d62782fb04e17f7c66ff01519026bbc34a049",
+      "sha256": "01b54a1e64fcbb87f877878490b71cb4eff4c9a031445a2f628c91df4fe8d845"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, symbol disassembly and modeled execution. No new external source was used.",
+  "limitations": "Locks and copies are modeled without concurrent callers. Hardware and complete module equivalence remain unverified."
+}
