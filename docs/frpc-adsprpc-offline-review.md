@@ -24,6 +24,10 @@ A seleção de sessões coincidiu em 28.976 cenários ARM64 com o original. Os t
 
 Session selection matched stock in 28,976 ARM64 scenarios covering reuse, shared pools, secure sessions, trusted VMs, use counts and the 50-entry boundary. Locks were modeled and no physical SMMU was exercised.
 
+Os 171 prefixos KCFI identificados e os seis IDs absolutos de tipo coincidem com o original. A comparação cobre os símbolos emitidos, sem comprovar chamadas indiretas em execução. [Relatório](../validation/fastrpc-adsprpc-create-20270101/kcfi-typeids.json).
+
+All 171 identified KCFI prefixes and six absolute type IDs match stock. The comparison covers emitted symbols and does not establish runtime indirect calls.
+
 ## Português
 
 O [código candidato](../variants/nx809j-fastrpc-port/) combina revisões públicas OnePlus e OPPO para SM8850. O [manifesto](../variants/nx809j-fastrpc-port/sources.json) fixa URLs, hashes e adaptações. O [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) registra as alterações em texto com finais de linha normalizados. As demais fontes preservam os bytes originais.

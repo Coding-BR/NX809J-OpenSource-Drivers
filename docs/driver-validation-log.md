@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · FastRPC · KCFI
+
+Coincidem 171 prefixos KCFI e seis IDs absolutos de tipo. A execução de chamadas indiretas permanece sem teste. [Relatório](../validation/fastrpc-adsprpc-create-20270101/kcfi-typeids.json).
+
+171 KCFI prefixes and six absolute type IDs match. Runtime indirect calls remain untested.
+
 ## 2027-01-01 · FastRPC · seleção de sessão / session selection
 
 A seleção de sessões e a contagem de uso coincidiram em 28.976 cenários ARM64. Bloqueios e contexto de VM foram simulados. Sem instalação. [Teste](../validation/fastrpc-adsprpc-create-20270101/session-arm64.json).
