@@ -1,5 +1,7 @@
 # zte_tpd · Fontes e evidências / Sources and evidence
 
+[Esperas e limpeza / Wait and clear](ioctl-wait-evidence.md)
+
 [Fila de relatórios / Report FIFO](report-fifo-evidence.md)
 
 [Diagnóstico e bloqueios / Diagnostics and mutex storage](diagnostics-mutex-evidence.md)

@@ -1,6 +1,13 @@
 # Registro de drivers e fontes / Driver and source log
 
 
+## 2027-01-01 · zte_tpd · espera e limpeza / wait and clear
+
+As esperas e a limpeza tipadas passaram em 115 comparações. A bateria soma 543.627 verificações em 116 suítes. Restam 33 diagnósticos em um arquivo. Dois builds coincidiram. Sem instalação. [Relatório](zte-tpd-reconstruction.md)
+
+Typed waits and clearing passed 115 comparisons. The suite contains 543,627 checks across 116 suites. 33 diagnostics remain in one file. Two builds matched. No installation.
+
+
 ## 2027-01-01 · zte_tpd · fila de relatórios / report FIFO
 
 A fila tipada passou em 6.490 comparações. A candidata libera o nó em caso de falha de alocação dos dados. A bateria soma 543.512 verificações em 114 suítes. Restam 40 diagnósticos em um arquivo. Dois builds coincidiram. Sem instalação. [Relatório](zte-tpd-reconstruction.md)

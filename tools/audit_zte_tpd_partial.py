@@ -23,6 +23,8 @@ SUITES['fwupgrade-store'] = 320
 SUITES['trx-selftest'] = 576
 SUITES['frame-bounds'] = 5120
 SUITES['frame-selftests'] = 3456
+SUITES['ioctl-wait'] = 80
+SUITES['cdev-clear'] = 35
 SUITES['process-reports'] = 6490
 SUITES['cdev-mutex-layout'] = 24
 SUITES['delta-show'] = 320
@@ -198,6 +200,10 @@ def main():
             checks['cdev_read_write_input_guards'] = result.get('invalid_input_guards_passed') == 2
         if suite == 'test-cmd':
             checks['test_cmd_invalid_input_guards'] = result.get('invalid_input_guards_passed') == 3
+        if suite == 'ioctl-wait':
+            checks['ioctl_wait_coverage'] = result.get('coverage_complete') is True
+        if suite == 'cdev-clear':
+            checks['cdev_clear_free_path'] = result.get('free_path_exercised') is True
         if suite == 'reports':
             checks['report_node_cleanup'] = result.get('intentional_node_cleanup_cases') == 672
         if suite == 'process-reports':

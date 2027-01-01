@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "syna_cdev_state.h"
+
 __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __int64 a3)
 {
   _QWORD *v5; // x20
@@ -705,8 +708,8 @@ LABEL_192:
               v287 = 0;
               src = nullptr;
               v94 = msecs_to_jiffies(v89);
-              init_wait_entry((struct wait_queue_entry *)&u_src, 0);
-              v91 = prepare_to_wait_event(v5 + 161, (struct wait_queue_entry *)&u_src, 1);
+              init_wait_entry(&u_src.wait, 0);
+              v91 = prepare_to_wait_event(&((struct syna_cdev_state_view *)v5)->wait, &u_src.wait, 1);
               v95 = *((_DWORD *)v5 + 316);
               if ( v94 )
                 v96 = 1;
@@ -717,7 +720,7 @@ LABEL_192:
               if ( v95 || !v94 )
               {
 LABEL_145:
-                finish_wait(v5 + 161, (struct wait_queue_entry *)&u_src);
+                finish_wait(&((struct syna_cdev_state_view *)v5)->wait, &u_src.wait);
                 LODWORD(v91) = v94;
               }
               else
@@ -725,7 +728,7 @@ LABEL_145:
                 while ( !v91 )
                 {
                   v94 = schedule_timeout(v94);
-                  v91 = prepare_to_wait_event(v5 + 161, (struct wait_queue_entry *)&u_src, 1);
+                  v91 = prepare_to_wait_event(&((struct syna_cdev_state_view *)v5)->wait, &u_src.wait, 1);
                   v97 = *((_DWORD *)v5 + 316);
                   if ( v94 )
                     v98 = 1;
@@ -1279,8 +1282,8 @@ LABEL_400:
               v287 = 0;
               src = nullptr;
               v50 = msecs_to_jiffies(v46);
-              init_wait_entry((struct wait_queue_entry *)&u_src, 0);
-              v47 = prepare_to_wait_event(v5 + 161, (struct wait_queue_entry *)&u_src, 1);
+              init_wait_entry(&u_src.wait, 0);
+              v47 = prepare_to_wait_event(&((struct syna_cdev_state_view *)v5)->wait, &u_src.wait, 1);
               v51 = *((_DWORD *)v5 + 316);
               if ( v50 )
                 v52 = 1;
@@ -1291,7 +1294,7 @@ LABEL_400:
               if ( v51 || !v50 )
               {
 LABEL_79:
-                finish_wait(v5 + 161, (struct wait_queue_entry *)&u_src);
+                finish_wait(&((struct syna_cdev_state_view *)v5)->wait, &u_src.wait);
                 LODWORD(v47) = v50;
               }
               else
@@ -1299,7 +1302,7 @@ LABEL_79:
                 while ( !v47 )
                 {
                   v50 = schedule_timeout(v50);
-                  v47 = prepare_to_wait_event(v5 + 161, (struct wait_queue_entry *)&u_src, 1);
+                  v47 = prepare_to_wait_event(&((struct syna_cdev_state_view *)v5)->wait, &u_src.wait, 1);
                   v53 = *((_DWORD *)v5 + 316);
                   if ( v50 )
                     v54 = 1;
@@ -1358,34 +1361,7 @@ LABEL_404:
       goto LABEL_404;
     case 8:
       mutex_lock(&qword_316D0);
-      v74 = (_QWORD *)v5[159];
-      v75 = (_QWORD **)(v5 + 159);
-      if ( v74 != v5 + 159 )
-      {
-        do
-        {
-          v76 = (_QWORD *)v74[1];
-          if ( (_QWORD *)*v76 == v74 && (v77 = *v74, *(_QWORD **)(*v74 + 8LL) == v74) )
-          {
-            *(_QWORD *)(v77 + 8) = v76;
-            *v76 = v77;
-          }
-          else
-          {
-            _list_del_entry_valid_or_report(v74);
-          }
-          v78 = v74[2];
-          *v74 = 0xDEAD000000000100LL;
-          v74[1] = 0xDEAD000000000122LL;
-          kfree(v78);
-          kfree(v74);
-          v79 = *((_DWORD *)v5 + 316);
-          if ( v79 )
-            *((_DWORD *)v5 + 316) = v79 - 1;
-          v74 = *v75;
-        }
-        while ( *v75 != v75 );
-      }
+      syna_cdev_clear_reports((struct syna_cdev_state_view *)v5);
       mutex_unlock(&qword_316D0);
       if ( (*(_BYTE *)(StatusReg + 70) & 0x20) != 0 )
         goto LABEL_353;

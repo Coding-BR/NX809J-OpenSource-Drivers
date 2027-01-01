@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Esperas e limpeza da fila / Waits and FIFO clearing
+
+Os comandos de quadro usam o objeto de espera tipado e a rotina compartilhada de limpeza. [80 comparações](../validation/zte-tpd-ioctl-wait.json) cobrem espera, tempo esgotado, sinais e notificação com lista vazia. [35 comparações](../validation/zte-tpd-cdev-clear.json) conferem listas válidas, contadores e liberações.
+
+A bateria soma **543.627 verificações em 116 suítes**. [Dois builds independentes](../validation/zte-tpd-reproducibility.json) coincidiram. Restam [33 diagnósticos em um arquivo](../validation/zte-tpd-strict.json). A candidata permanece parcial, sem assinatura e sem instalação. A última consulta ADB não encontrou o aparelho.
+
+Frame commands use the typed wait object and shared queue-clearing routine. 80 comparisons cover waits, timeouts, signals and notifications with an empty list. 35 comparisons check valid lists, counts and releases.
+
+The suite contains **543,627 checks across 116 suites**. Two independent builds matched. 33 diagnostics remain in one file. The candidate remains partial, unsigned and uninstalled. The latest ADB check found no device.
+
 ## Fila de relatórios / Report FIFO
 
 A rotina tipada monta os pacotes, mantém a fila, registra o horário e controla a interrupção. As [6.490 comparações](../validation/zte-tpd-process-reports.json) cobrem pacotes, limites, chamadas de interrupção e falhas de alocação simuladas. Quando a alocação dos dados falha, a candidata libera o nó anterior. O original deixa esse nó alocado. A [suíte anterior da fila](../validation/zte-tpd-reports.json) registra 672 ocorrências dessa diferença de limpeza.
