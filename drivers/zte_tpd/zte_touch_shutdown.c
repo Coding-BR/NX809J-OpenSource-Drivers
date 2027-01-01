@@ -1,33 +1,25 @@
-typedef int (*zte_touch_shutdown_callback_t)(struct ztp_device *cdev);
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 
 void zte_touch_shutdown(struct platform_device *pdev)
 {
-  __int64 v0; // x19
-  __int64 v3; // x21
-  __int64 v6; // x20
-  __int64 v7; // x22
-  zte_touch_shutdown_callback_t callback;
+	struct ztp_device *dev = (struct ztp_device *)tpd_cdev;
+	struct ztp_device *work_dev;
 
-  (void)pdev;
-  v0 = tpd_cdev;
-  printk("\0015tpd: end %s, %d\n", "zte_touch_shutdown", 2912);
-  callback = *(zte_touch_shutdown_callback_t *)(v0 + 3984);
-  if ( callback )
-    callback((struct ztp_device *)v0);
-
-  v3 = tpd_cdev;
-  printk("\0015tpd: %s enter", "tpd_workqueue_deinit");
-  tpd_report_work_deinit();
-  tpd_resume_work_deinit();
-
-  v7 = tpd_cdev;
-  printk("\0015tpd: %s enter", "tpd_probe_work_deinit");
-  cancel_delayed_work_sync(v7 + 2256);
-
-  v6 = tpd_cdev;
-  printk("\0015tpd: %s enter", "zlog_register_work_deinit");
-  cancel_delayed_work_sync(v6 + 2640);
-  vfree(*(_QWORD *)(v6 + 3048));
-  *(_QWORD *)(v6 + 3048) = 0;
-  cancel_delayed_work_sync(v3 + 2360);
+	pr_info("tpd: end %s, %d\n", __func__, 2912);
+	if (dev->shutdown_cb)
+		dev->shutdown_cb(dev);
+	work_dev = (struct ztp_device *)tpd_cdev;
+	pr_info("tpd: %s enter", "tpd_workqueue_deinit");
+	tpd_report_work_deinit();
+	tpd_resume_work_deinit();
+	dev = (struct ztp_device *)tpd_cdev;
+	pr_info("tpd: %s enter", "tpd_probe_work_deinit");
+	cancel_delayed_work_sync(&dev->probe_work);
+	dev = (struct ztp_device *)tpd_cdev;
+	pr_info("tpd: %s enter", "zlog_register_work_deinit");
+	cancel_delayed_work_sync(&dev->zlog_register_work);
+	vfree(dev->ztp_zlog_buffer);
+	dev->ztp_zlog_buffer = NULL;
+	cancel_delayed_work_sync(&work_dev->ghost_work);
 }

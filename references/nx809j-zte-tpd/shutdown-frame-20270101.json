@@ -1,0 +1,23 @@
+{
+  "scope": "Frame reset and touchscreen shutdown work cancellation.",
+  "baseline_revision": "610a1c4235f04bed40c5f410cc89f9477d97a8b8",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/zte_reset_frame_list.c": {
+      "previous_sha256": "641a49a3eb2a3cd495f98e1c78c2f736df7b2fb556e880cad5638ca088395e83",
+      "sha256": "bf73ee4366bc7d05d67fe99533fec71fdccc6dd1997e3d3a65b03959905acf1d"
+    },
+    "drivers/zte_tpd/zte_touch_shutdown.c": {
+      "previous_sha256": "a9539fc60293fbe8b44d421b19d9214cdb6d55767cc3ffe7a341eb63c0735653",
+      "sha256": "5b301a2c9c1499cc076d038f1e80d80a7b7a02b488f261cfb586a7e8ac95b6e6"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "previous_sha256": "ee0006247f0ddee136d1bc1087ac1b94d1a9ec8d847c4b5143bf1a2397a3be95",
+      "sha256": "85489f8f5f1bec213c9a162059a42316a266ee2ebe2b01506b009e03a061d529"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, symbol disassembly and modeled execution. No new external source was used.",
+  "limitations": "The shutdown callback source-level type is inferred from its observed CFI tag. Work cancellation and memory clearing are modeled."
+}

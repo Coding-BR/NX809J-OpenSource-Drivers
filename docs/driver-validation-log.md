@@ -1633,3 +1633,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## GPIO e interrupção da tela · 01/01/2027
 
 [80 cenários](../validation/zte-tpd-gpio-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-gpio-suites-20270101.json) reuniu 202 suítes. A [compilação rigorosa](../validation/zte-tpd-gpio-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Desligamento e limpeza de quadros · 01/01/2027
+
+[16 cenários](../validation/zte-tpd-shutdown-frame-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-shutdown-frame-suites-20270101.json) reuniu 203 suítes. A [compilação rigorosa](../validation/zte-tpd-shutdown-frame-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.

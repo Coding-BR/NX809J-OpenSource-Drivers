@@ -187,6 +187,7 @@ SUITES['cached-reads'] = 120
 SUITES['fw-buffer'] = 123
 SUITES['fw-sysfs'] = 432
 SUITES['gpio'] = 80
+SUITES['shutdown-frame'] = 16
 
 
 def functions(path):

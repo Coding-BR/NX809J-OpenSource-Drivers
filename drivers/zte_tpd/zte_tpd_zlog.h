@@ -224,7 +224,7 @@ struct ztp_device {
 	u8 reserved_f70[16];
 	typeof(&tpd_get_palm_mode) slot_pen_only_read;
 	typeof(&tpd_set_sensibility_level) slot_pen_only_write;
-	u8 reserved_f90[8];
+	typeof(&tpd_get_palm_mode) shutdown_cb;
 	typeof(&tpd_test_cmd_show) cb_test_cmd_show;
 	typeof(&tpd_test_cmd_store) cb_test_cmd_store;
 	typeof(&tpd_get_palm_mode) cb_get_palm_mode;
@@ -341,6 +341,7 @@ static_assert(offsetof(struct ztp_device, cb_set_display_rotation) == 0xe90);
 static_assert(offsetof(struct ztp_device, ignore_tp_irq) == 0x18);
 static_assert(offsetof(struct ztp_device, slot_reset_gpio) == 0xeb0);
 static_assert(offsetof(struct ztp_device, slot_gpio_mode) == 0xf58);
+static_assert(offsetof(struct ztp_device, shutdown_cb) == 0xf90);
 static_assert(offsetof(struct ztp_device, cb_get_singlefpgesture) == 0xeb8);
 static_assert(offsetof(struct ztp_device, cb_set_singlefpgesture) == 0xec0);
 static_assert(offsetof(struct ztp_device, cb_get_singleaodgesture) == 0xec8);

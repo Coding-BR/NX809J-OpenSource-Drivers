@@ -2,9 +2,9 @@
 
 ## Estado atual / Current status
 
-**Reconstrução parcial.** A comparação atual coincide em 108 de 359 nomes de funções do original. A métrica compara código normalizado e não mede a porcentagem de funcionamento. A candidata atual não foi instalada. Uma coleta anterior somente de leitura confirmou o módulo original no aparelho. [Identidade verificada](../validation/nx809j-tpd-fastrpc-live-identity.json).
+**Reconstrução parcial.** A comparação atual coincide em 107 de 359 nomes de funções do original. A métrica compara código normalizado e não mede a porcentagem de funcionamento. A candidata atual não foi instalada. Uma coleta anterior somente de leitura confirmou o módulo original no aparelho. [Identidade verificada](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
-**Partial reconstruction.** The current normalized comparison matches 108 of 359 stock function names. This does not measure functional completeness. The current candidate has not been installed. A prior read-only collection confirmed the stock module on the device.
+**Partial reconstruction.** The current normalized comparison matches 107 of 359 stock function names. This does not measure functional completeness. The current candidate has not been installed. A prior read-only collection confirmed the stock module on the device.
 
 ## Diagnóstico de logs / Log diagnostics
 
@@ -1606,3 +1606,11 @@ Os [432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidir
 [80 cenários](../validation/zte-tpd-gpio-state-20270101.json) passaram em simulação, incluindo argumentos e verificações CFI. A seleção do registrador no trap foi normalizada na comparação. A [regressão](../validation/zte-tpd-gpio-suites-20270101.json) reuniu 202 suítes e 919.419 verificações. A [auditoria](../validation/zte-tpd-gpio-build-20270101.json), a [verificação limpa](../validation/zte-tpd-gpio-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-gpio-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-gpio-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-gpio-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original.
 
 **English.** GPIO callback dispatch and the display interrupt flag passed modeled checks. Callback source-level types and physical operation remain unverified.
+
+## Desligamento e limpeza de quadros · 01/01/2027 / Shutdown and frame reset
+
+**Parcial. Não instalar.** A limpeza dos quadros usa o mutex e zera o armazenamento. O desligamento cancela os trabalhos na ordem observada e libera o buffer de logs. O tipo de origem do callback é inferido do identificador CFI. [Proveniência](../references/nx809j-zte-tpd/shutdown-frame-20270101.json).
+
+[16 cenários](../validation/zte-tpd-shutdown-frame-state-20270101.json) passaram em simulação com serviços de trabalho e memória modelados. A [regressão](../validation/zte-tpd-shutdown-frame-suites-20270101.json) reuniu 203 suítes e 919.435 verificações. A [auditoria](../validation/zte-tpd-shutdown-frame-build-20270101.json), a [verificação limpa](../validation/zte-tpd-shutdown-frame-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-shutdown-frame-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-shutdown-frame-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-shutdown-frame-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original.
+
+**English.** Frame reset and shutdown ordering matched modeled cases. The callback type is inferred from CFI. Physical operation remains unverified.

@@ -10,7 +10,7 @@
 
 **GSI `gsim` · ativo no ensaio / live in trial.** [Boot, identidade, vínculo com ipam e Wi-Fi confirmados](docs/gsim-device-preflight.md). Suspensão e retomada pendentes. / Boot, identity, ipam binding and Wi-Fi confirmed. Suspend and resume remain untested.
 
-**Touchscreen `zte_tpd` · parcial offline / offline partial.** [919.419 verificações em 202 suítes](docs/zte-tpd-reconstruction.md). A candidata permanece sem instalação. A equivalência completa e o funcionamento físico seguem pendentes. / The candidate remains uninstalled. Full equivalence and physical operation remain unverified.
+**Touchscreen `zte_tpd` · parcial offline / offline partial.** [919.435 verificações em 203 suítes](docs/zte-tpd-reconstruction.md). A candidata permanece sem instalação. A equivalência completa e o funcionamento físico seguem pendentes. / The candidate remains uninstalled. Full equivalence and physical operation remain unverified.
 
 [Guia de instalação no NX809J / Installation guide](docs/guia-instalacao-drivers-nx809j.md) · [Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
@@ -2185,3 +2185,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`zte_tpd` · firmware sysfs.** [432 cenários](validation/zte-tpd-fw-sysfs-state-20270101.json) passaram em simulação. A [regressão](validation/zte-tpd-fw-sysfs-suites-20270101.json) reuniu 201 suítes. A candidata segue parcial e sem instalação. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **`zte_tpd` · GPIO e interrupção de tela / GPIO and display interrupt.** [80 cenários](validation/zte-tpd-gpio-state-20270101.json) passaram em simulação. A [regressão](validation/zte-tpd-gpio-suites-20270101.json) reuniu 202 suítes. A candidata segue parcial e sem instalação. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**`zte_tpd` · desligamento e quadros / shutdown and frames.** [16 cenários](validation/zte-tpd-shutdown-frame-state-20270101.json) passaram em simulação. A [regressão](validation/zte-tpd-shutdown-frame-suites-20270101.json) reuniu 203 suítes. A candidata segue parcial e sem instalação. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
