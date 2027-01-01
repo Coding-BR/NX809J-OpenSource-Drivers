@@ -1212,3 +1212,26 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 ~~~
 
 O procedimento completo de auditoria está nas seções anteriores. Use a candidata de configuração de boot como referência anterior.
+
+## Campos de cada contato · 01/01/2027 / Touch object fields
+
+**Parcial. Não instalar.** Os opcodes 7 a 14 usam o leitor compartilhado de bits e a posição do campo no contato. A [proveniência](../references/nx809j-zte-tpd/report-fields-typed-20270101.json) registra os hashes. As operações restantes ainda incluem código decompilado. As mensagens de largura inválida usam um marcador comum.
+
+[27.120 casos](../validation/zte-tpd-report-fields-20270101.json) coincidiram em emulação, incluindo 240 sequências com múltiplos contatos. Foram comparados deslocamentos, larguras e relatórios truncados. A comparação não testa o sensor físico.
+
+[As duas compilações](../validation/zte-tpd-report-fields-typed-build-20270101.json) coincidiram. A [compilação rigorosa](../validation/zte-tpd-report-fields-typed-strict-20270101.json) ficou sem diagnósticos selecionados. [32 layouts](../validation/zte-tpd-report-fields-typed-btf-layouts-20270101.json) coincidem e o [BTF dividido](../validation/zte-tpd-report-fields-typed-btf-build-20270101.json) reproduziu. O [resumo](../validation/zte-tpd-report-fields-typed-suites-20270101.json) reúne 167 suítes e 711.585 verificações simuladas ou estáticas. A [auditoria](../validation/zte-tpd-report-fields-typed-trial-20270101.json) mantém a revisão pendente.
+
+A [coleta somente de leitura](../validation/zte-tpd-stock-live-20270101.json) confirmou o arquivo e o Build ID original em execução. A [lista do aparelho](../inventory/device-status.md) mantém 270 Coding-BR ativos, 32 originais ativos, dois instalados inativos e um não listado entre 305 arquivos de vendor_dlkm. Nenhuma candidata foi instalada. Código e `vermagic` ainda diferem.
+
+**English.** Touch object opcodes 7 through 14 use the shared bit reader. The 27,120 simulated cases matched, including 240 multi-contact sequences. The stock module remains live. Full equivalence and physical touch remain unverified.
+
+~~~sh
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_report_fields_review.sh
+"$TEST_PYTHON" tools/test_zte_tpd_report_fields.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko"
+~~~
+
+O procedimento de auditoria completa está nas seções anteriores. Use a candidata dos campos em bits como referência anterior.

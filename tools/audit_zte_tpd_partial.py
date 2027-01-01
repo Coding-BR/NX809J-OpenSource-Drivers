@@ -428,6 +428,13 @@ def main():
             and bits['passed'] == bits['case_count'] == 6720
             and all(bits[k] == v for k, v in hashes.items()))
         tests['report-bits'] = bits['passed']
+    fields_path = args.reports / 'zte-tpd-report-fields.json'
+    if fields_path.exists():
+        fields = json.loads(fields_path.read_text())
+        checks['report-fields'] = (fields['match'] is True and fields['device_access'] is False
+            and fields['passed'] == fields['case_count'] == 27120 and fields['loop_cases'] == 240
+            and all(fields[k] == v for k, v in hashes.items()))
+        tests['report-fields'] = fields['passed']
     normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
     comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())
     checks['function_comparison_evidence'] = (

@@ -1509,3 +1509,7 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 ### 01/01/2027 · zte_tpd · campos em bits / Report bits
 
 Os opcodes 5 e 6 passaram a usar uma leitura compartilhada. [6.720 casos](../validation/zte-tpd-report-bits-20270101.json) coincidiram após corrigir o tratamento da largura zero. [166 suítes](../validation/zte-tpd-report-bits-typed-suites-20270101.json) reuniram 684.465 verificações. Sem instalação ou teste físico. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · campos de contato / Touch object fields
+
+Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos](../validation/zte-tpd-report-fields-20270101.json) coincidiram em simulação. [167 suítes](../validation/zte-tpd-report-fields-typed-suites-20270101.json) reuniram 711.585 verificações. A [coleta](../validation/zte-tpd-stock-live-20270101.json) confirmou o original ativo. Sem instalação ou teste físico. / Full equivalence remains unverified.

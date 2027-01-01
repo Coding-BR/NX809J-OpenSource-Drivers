@@ -1,0 +1,16 @@
+{
+  "scope": "Touch object fields for opcodes 7 through 14 use the shared bounded bit reader, based on the authorized stock ARM64 parser.",
+  "baseline_revision": "a09061887e81717d9612849490a093254af4225b",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/a09061887e81717d9612849490a093254af4225b/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only (newly authored changes, consistent with project files)",
+  "files": {
+    "drivers/zte_tpd/syna_tcm_parse_touch_report.c": {
+      "previous_sha256": "5f3c0845683f56504727328520477b9af1f898a7248cd2454f8a4762283f2dc2",
+      "sha256": "8688f14fdfbc170aa3ce4f1ff937d68cdf9cedaa30871e6755f18eb664d959fd"
+    }
+  },
+  "evidence": "Stock ARM64 field writes and simulated comparisons over opcodes, widths, offsets and object loops.",
+  "limitations": "Other parser paths remain decompiled. Invalid width logs use a shared message placeholder. No physical touch test."
+}
