@@ -151,6 +151,7 @@ SUITES['zlog-check'] = 912
 SUITES['zlog-notify'] = 4608
 SUITES['zlog-register'] = 80
 SUITES['zlog-work'] = 72
+SUITES['zlog-debug'] = 96
 
 
 def functions(path):
@@ -237,6 +238,9 @@ def main():
         if suite == 'zlog-work':
             checks['zlog_work_lifecycle'] = result.get('cases') == {
                 'tpd_zlog_init': 24, 'zlog_register_work': 24, 'zlog_register_work_deinit': 24}
+        if suite == 'zlog-debug':
+            checks['zlog_debug_coverage'] = (result.get('write_cases') == 66
+                and result.get('read_cases') == 30 and result.get('notification_cases') == 15)
         if suite == 'bbat':
             checks['bbat_callbacks_and_cfi'] = (result.get('callback_cases') == 48 and
                                                  result.get('cfi_trap_cases') == 48)

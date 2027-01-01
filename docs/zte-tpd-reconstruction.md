@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Diagnóstico de logs / Log diagnostics
+
+A leitura e a escrita sysfs de diagnóstico coincidiram em 96 cenários ARM64. Foram 30 leituras, 66 escritas e 15 notificações simuladas. [Resultados](../validation/zte-tpd-zlog-debug-20270101/debug.json).
+
+A auditoria soma **666.938 verificações em 159 suítes**. O código do módulo permanece igual ao build reproduzível abaixo. A comparação normalizada coincide em 112 de 359 nomes. A candidata permanece parcial, sem instalação.
+
+The modeled sysfs read and write paths matched. The module binary is unchanged and physical operation remains unverified.
+
 ## Registro e ciclo de trabalho / Registration and work lifecycle
 
 O identificador de chip no registro agora é formatado como byte sem sinal. A versão anterior divergiu em oito casos de formatação. A comparação de registro encontrou 70 resultados idênticos em 80 casos e dez diferenças na limpeza da alocação. A candidata zera o buffer e o original observado não o faz nesse caminho. Outros 72 casos de inicialização, agendamento e cancelamento coincidiram. [Evidência](../references/nx809j-zte-tpd/zlog-register-evidence.md) · [Resultados](../validation/zte-tpd-zlog-register-20270101/).
