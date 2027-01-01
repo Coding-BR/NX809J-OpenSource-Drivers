@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Leitura de capa, luva e dobra / Cover, glove and fold reads
+
+Os três leitores agora usam o tipo declarado dos callbacks. A versão anterior divergiu em 144 de 648 cenários. A candidata corrigida passou nos 648, com tipos inválidos, leituras parciais e posições de arquivo simuladas. [Origem](../references/nx809j-zte-tpd/cover-reader-cfi-evidence.md) · [Resultados](../validation/zte-tpd-cover-reads-20270101/).
+
+A bateria soma **652.669 verificações em 144 suítes**. Dois builds independentes produziram SHA-256 `00544a69fcdfe934d9a91ed91fd533c853bb676775f7e068c0d282d7a58fcd16`. A compilação estrita terminou sem diagnósticos. A comparação normalizada permanece em 112 de 359 nomes. [Consulta somente de leitura](../validation/zte-tpd-live-identity-20270101.json) confirmou o original carregado. A candidata continua parcial, sem assinatura e sem instalação.
+
+All 648 modeled reader cases passed. Two independent builds matched and strict compilation reported no diagnostics. Read-only inspection confirmed the stock module is loaded. The candidate remains partial, unsigned and uninstalled.
+
 ## Escrita de capa, luva e dobra / Cover, glove and fold writes
 
 Os três escritores agora usam o tipo declarado do callback e normalizam valores não nulos para 1. A versão anterior divergiu em 24 de 84 cenários. A candidata corrigida passou nos 84, incluindo ausência de callback e verificação simulada do tipo. [Evidência](../references/nx809j-zte-tpd/cover-writer-cfi-evidence.md) · [Resultados](../validation/zte-tpd-cover-writes-20270101/).

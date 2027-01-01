@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · leitores de capa, luva e dobra / cover, glove and fold readers
+
+[648 cenários](../validation/zte-tpd-cover-reads-20270101/) passaram após corrigir 144 divergências de tipo. A bateria soma 652.669 verificações em 144 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. A [consulta ao aparelho](../validation/zte-tpd-live-identity-20270101.json) confirmou o original carregado. Sem instalação.
+
+All 648 modeled reader scenarios passed. Read-only inspection confirmed the stock module is loaded. The candidate remains partial and uninstalled.
+
 ## 2027-01-01 · zte_tpd · capa, luva e dobra / cover, glove and fold
 
 Os escritores agora usam o tipo declarado e normalizam entradas não nulas. [84 cenários](../validation/zte-tpd-cover-writes-20270101/) passaram após corrigir 24 divergências. A bateria soma 652.021 verificações em 143 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. Sem instalação.

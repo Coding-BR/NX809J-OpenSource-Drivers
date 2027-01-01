@@ -136,6 +136,7 @@ SUITES['shared-gesture'] = 40
 SUITES['free-input-flags'] = 12
 SUITES['ufp-events'] = 256
 SUITES['cover-writes'] = 84
+SUITES['cover-reads'] = 648
 
 
 def functions(path):
@@ -195,6 +196,9 @@ def main():
         checks[suite] = (result['match'] is True and result['device_access'] is False and
                          result['passed'] == result['case_count'] == count and
                          all(result[k] == v for k, v in hashes.items()))
+        if suite == 'cover-reads':
+            checks['cover_read_callbacks_and_cfi'] = (result.get('callback_cases') == 72 and
+                                                     result.get('cfi_trap_cases') == 72)
         if suite == 'cover-writes':
             checks['cover_write_callbacks_and_cfi'] = (result.get('callback_cases') == 12 and
                                                       result.get('cfi_trap_cases') == 12)

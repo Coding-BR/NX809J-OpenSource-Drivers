@@ -121,9 +121,9 @@ struct ztp_device {
 	typeof(&tpd_init_tpinfo) cb_init_tpinfo;
 	typeof(&tpd_get_wakegesture) cb_get_wakegesture;
 	typeof(&tpd_enable_wakegesture) cb_enable_wakegesture;
-	unsigned long slot_smart_cover_read;
+	typeof(&tpd_get_palm_mode) slot_smart_cover_read;
 	typeof(&tpd_set_palm_mode) slot_smart_cover_write;
-	unsigned long slot_glove_read;
+	typeof(&tpd_get_palm_mode) slot_glove_read;
 	typeof(&tpd_set_palm_mode) slot_glove_write;
 	unsigned long slot_suspend_read;
 	unsigned long slot_suspend_write;
@@ -165,7 +165,7 @@ struct ztp_device {
 	typeof(&tpd_test_cmd_store) cb_test_cmd_store;
 	typeof(&tpd_get_palm_mode) cb_get_palm_mode;
 	typeof(&tpd_set_palm_mode) cb_set_palm_mode;
-	unsigned long slot_fold_state_read;
+	typeof(&tpd_get_palm_mode) slot_fold_state_read;
 	typeof(&tpd_set_palm_mode) slot_fold_state_write;
 	typeof(&tpd_get_fake_sleep) cb_get_fake_sleep;
 	typeof(&tpd_set_fake_sleep) cb_set_fake_sleep;

@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "ce5594c32bf0564fceda09319c42b1e4f97db518b56d0566c264240b4c30a26b",
+  "candidate_sha256": "00544a69fcdfe934d9a91ed91fd533c853bb676775f7e068c0d282d7a58fcd16",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "5f98f6922da9c25d454e50c3467e3d7c3e640b47",
+  "candidate_build_id": "c04bc08f18dfe1c1e85ff859f361518c5de36add",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -211,6 +211,8 @@
     "ufp_event_scheduling": true,
     "cover-writes": true,
     "cover_write_callbacks_and_cfi": true,
+    "cover-reads": true,
+    "cover_read_callbacks_and_cfi": true,
     "function_comparison_evidence": true,
     "function_comparator_test": true
   },
@@ -357,7 +359,8 @@
     "shared-gesture": 40,
     "free-input-flags": 12,
     "ufp-events": 256,
-    "cover-writes": 84
+    "cover-writes": 84,
+    "cover-reads": 648
   },
   "device_tested": false,
   "approved_for_installation": false,
