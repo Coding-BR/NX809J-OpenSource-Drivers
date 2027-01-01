@@ -48,6 +48,14 @@ A [comparação das 81 entradas de salto](../validation/fastrpc-adsprpc-create-2
 
 Wait passed 11,250 additional scenarios with state changes modeled after unlock and before relock. Lock order, returns and final state matched. Real locks and DSP execution remain untested. The jump-table comparison identified both wait sites by their trace labels. All 81 entries matched under the documented normalization. Three mutations were detected. The function still differs in bytes and full runtime equivalence remains unproven.
 
+## Revisão de fontes da espera / Wait source review
+
+Foram consultadas cinco revisões públicas de OnePlus, LineageOS, Xiaomi e Sony para SM8850. Os arquivos e revisões estão fixados por hash no [registro de fontes](../references/nx809j-fastrpc-source-review/wait-source-review-20270101.json). As variantes diferem no tratamento de estados imediatos, na ordem de reinicialização da conclusão ou no uso do tempo de espera. Nenhuma foi incorporada.
+
+Duas execuções independentes da experiência compilaram a fonte atual e três variantes com `switch`. Todas mantiveram 224 correspondências normalizadas e a espera com 796 bytes, diante de 808 no original. A candidata principal permanece inalterada. [Experiência reproduzível](../tools/experiment_fastrpc_wait_source.py).
+
+Five public revisions were reviewed. Their pinned URLs and hashes are in the source record. None was incorporated. Two independent runs built the current source and three switch variants. All retained 224 normalized matches and a 796-byte wait function, compared with 808 bytes in stock. The main candidate remains unchanged.
+
 ## Português
 
 O [código candidato](../variants/nx809j-fastrpc-port/) combina revisões públicas OnePlus e OPPO para SM8850. O [manifesto](../variants/nx809j-fastrpc-port/sources.json) fixa URLs, hashes e adaptações. O [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) registra as alterações em texto com finais de linha normalizados. As demais fontes preservam os bytes originais.

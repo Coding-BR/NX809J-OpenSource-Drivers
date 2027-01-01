@@ -1,0 +1,88 @@
+{
+  "scope": "Public source review of fastrpc_dspsignal_wait",
+  "sources": [
+    {
+      "repo": "OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850",
+      "revision": "4c03af1d6d462b9573a7a9f85b983c6bae49497a",
+      "path": "vendor/qcom/opensource/dsp-kernel/dsp/fastrpc.c",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel/dsp/fastrpc.c",
+      "sha256": "2e934713a026546f63acdb18080e49d980b08a4377a29d393f6b01f85ccfe38a",
+      "spdx": "// SPDX-License-Identifier: GPL-2.0",
+      "local_path": "testes-offline/fastrpc-capability-20270101/public-source-review/OnePlusOSS--android_kernel_modules_and_devicetree_oneplus_sm8850.c",
+      "usage": "reviewed only; not incorporated"
+    },
+    {
+      "repo": "LineageOS/android_kernel_qcom_sm8850-modules",
+      "revision": "f2ecb6a09ea56bd8ec9a0bfd2e97f45e200ab322",
+      "path": "qcom/opensource/dsp-kernel/dsp/fastrpc.c",
+      "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850-modules/f2ecb6a09ea56bd8ec9a0bfd2e97f45e200ab322/qcom/opensource/dsp-kernel/dsp/fastrpc.c",
+      "sha256": "83a45c2bca0fc264ef88bdedeb4422ba9e2c98108901699e91f1b878ef114c72",
+      "spdx": "// SPDX-License-Identifier: GPL-2.0",
+      "local_path": "testes-offline/fastrpc-capability-20270101/public-source-review/LineageOS--android_kernel_qcom_sm8850-modules.c",
+      "usage": "reviewed only; not incorporated"
+    },
+    {
+      "repo": "LineageOS/android_kernel_oneplus_sm8850-modules",
+      "revision": "68e2422e0ef71e3938f5b545256b53e4807093de",
+      "path": "qcom/opensource/dsp-kernel/dsp/fastrpc.c",
+      "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_oneplus_sm8850-modules/68e2422e0ef71e3938f5b545256b53e4807093de/qcom/opensource/dsp-kernel/dsp/fastrpc.c",
+      "sha256": "83a45c2bca0fc264ef88bdedeb4422ba9e2c98108901699e91f1b878ef114c72",
+      "spdx": "// SPDX-License-Identifier: GPL-2.0",
+      "local_path": "testes-offline/fastrpc-capability-20270101/public-source-review/LineageOS--android_kernel_oneplus_sm8850-modules.c",
+      "usage": "reviewed only; not incorporated"
+    },
+    {
+      "repo": "lolipuru/android_kernel_xiaomi_sm8850-modules",
+      "revision": "da005d08671a43fd21593cdc44bdfba7f8a5063e",
+      "path": "qcom/opensource/dsp-kernel/dsp/fastrpc.c",
+      "url": "https://raw.githubusercontent.com/lolipuru/android_kernel_xiaomi_sm8850-modules/da005d08671a43fd21593cdc44bdfba7f8a5063e/qcom/opensource/dsp-kernel/dsp/fastrpc.c",
+      "sha256": "83a45c2bca0fc264ef88bdedeb4422ba9e2c98108901699e91f1b878ef114c72",
+      "spdx": "// SPDX-License-Identifier: GPL-2.0",
+      "local_path": "testes-offline/fastrpc-capability-20270101/public-source-review/lolipuru--android_kernel_xiaomi_sm8850-modules.c",
+      "usage": "reviewed only; not incorporated"
+    },
+    {
+      "repo": "Rajala1404/android_kernel_sony_sm8850-modules",
+      "revision": "8beb74bdd48aad31ea08c25c0f88a6a024d7ab08",
+      "path": "qcom/opensource/dsp-kernel/dsp/fastrpc.c",
+      "url": "https://raw.githubusercontent.com/Rajala1404/android_kernel_sony_sm8850-modules/8beb74bdd48aad31ea08c25c0f88a6a024d7ab08/qcom/opensource/dsp-kernel/dsp/fastrpc.c",
+      "sha256": "256bb360cdf4d49312046e4d8e9eab9caa3a7027194aefcbfa2ad03e232f543c",
+      "spdx": "// SPDX-License-Identifier: GPL-2.0",
+      "local_path": "testes-offline/fastrpc-capability-20270101/public-source-review/Rajala1404--android_kernel_sony_sm8850-modules.c",
+      "usage": "reviewed only; not incorporated"
+    }
+  ],
+  "experiment_results": [
+    {
+      "variant": "baseline",
+      "normalized_matches": 224,
+      "wait_size": 796,
+      "wait_matches": false,
+      "sha256": "53918225b4aff0e65eebbec3ca573967f87b9c4f7381e28d8339a5cb2597af35"
+    },
+    {
+      "variant": "initial-switch",
+      "normalized_matches": 224,
+      "wait_size": 796,
+      "wait_matches": false,
+      "sha256": "29a1f8695b07e5d662e5b6234321f31fc7863ad71dc5a985b51e800a39ca7ea2"
+    },
+    {
+      "variant": "final-switch",
+      "normalized_matches": 224,
+      "wait_size": 796,
+      "wait_matches": false,
+      "sha256": "d8c401734fe09eb863154a327d814446df0853aa3aa7f989440a345b4670c5de"
+    },
+    {
+      "variant": "both-switches",
+      "normalized_matches": 224,
+      "wait_size": 796,
+      "wait_matches": false,
+      "sha256": "ecef9a1cd1ac051ca3ce4f34bebd7a9375b9d7420e1a4e4ce2066db5f8845e97"
+    }
+  ],
+  "conclusion": "Public revisions differ in immediate-state handling, completion reset order or timeout handling. No replacement source was adopted. Switching equivalent local branches did not change the normalized wait match count.",
+  "independent_reproduction": true,
+  "reproduction_tool": "tools/experiment_fastrpc_wait_source.py"
+}

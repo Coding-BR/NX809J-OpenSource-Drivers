@@ -1,5 +1,12 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · FastRPC · fontes públicas / public sources
+
+[Cinco revisões](../references/nx809j-fastrpc-source-review/wait-source-review-20270101.json) foram revisadas. Nenhuma foi incorporada. Duas execuções da experiência com três variantes de controle não resolveram a diferença de tamanho da espera. Sem instalação.
+
+Five revisions were reviewed. Two experiment runs did not resolve the wait size difference. No source was incorporated or installed.
+
+
 ## 2027-01-01 · FastRPC · transições da espera / wait transitions
 
 [11.250 cenários](../validation/fastrpc-adsprpc-create-20270101/wait-interleavings.json) coincidiram com mudanças de estado nos limites dos bloqueios. [81 entradas de salto](../validation/fastrpc-adsprpc-create-20270101/jump-labels.json) coincidiram após identificar os dois pontos móveis pelos rótulos de rastreamento. Três mutações foram detectadas. A função ainda difere em bytes. Sem instalação.
