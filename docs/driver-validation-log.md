@@ -1283,3 +1283,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **01/01/2027 ·** [zte_tpd · gestos e sono](zte-tpd-reconstruction.md). 648 cenários ARM64 coincidiram em oito rotinas. A auditoria soma 644.369 verificações em 131 suítes. Sem instalação. / Eight settings routines matched in emulation. Full equivalence remains pending.
 
 **01/01/2027 ·** [zte_tpd · abertura e tela](zte-tpd-reconstruction.md). 60 cenários coincidiram em simulação. A auditoria soma 644.429 verificações em 132 suítes. Sem instalação. / File and display settings matched in emulation.
+
+**01/01/2027 ·** [zte_tpd · níveis](zte-tpd-reconstruction.md). 4.320 cenários coincidiram em cinco rotinas de configuração. Total de 648.749 verificações em 133 suítes. Sem instalação. / Five setting wrappers matched in emulation.

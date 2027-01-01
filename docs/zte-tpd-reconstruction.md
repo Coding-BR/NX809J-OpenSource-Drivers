@@ -877,3 +877,5 @@ python3 tools/test_zte_tpd_gesture_settings.py --stock "$STOCK" --candidate "$CA
 ~~~
 
 A [abertura e o estado da tela](../validation/zte-tpd-open-settings.json) coincidiram em 60 cenários ARM64. A comparação cobre o ajuste de dados privados na abertura, o encerramento, a flag de reinício da tela e o nome do painel. Logs foram ignorados. A auditoria totaliza 644.429 verificações em 132 suítes. Sem instalação. / File ownership adjustment, release, display reset flag and panel name matched in 60 emulated scenarios. Logs were ignored.
+
+As [rotinas de configuração](../validation/zte-tpd-level-wrappers.json) de acompanhamento, estabilidade, taxa, sensibilidade e rotação coincidiram em 4.320 cenários ARM64. A comparação inclui limites de entrada, estado do controlador, argumentos e falhas de comandos simulados. A auditoria soma 648.749 verificações em 133 suítes. Sem teste físico ou instalação. / Five setting wrappers matched with modeled controller commands and failures. No physical test or installation.
