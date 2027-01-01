@@ -1477,3 +1477,7 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 ## 01/01/2027 · EVA, FastRPC e PCIe — BTF estruturado
 
 [Relatório e reprodução](runtime-btf-review.md). Vinte tipos compartilhados selecionados coincidem em cada candidata. Duas cópias com BTF dividido foram idênticas por candidata. Identidades ativas correspondem aos originais. Nenhuma instalação foi realizada. / Selected layouts and split BTF were checked locally. Live identities match stock.
+
+## 01/01/2027 · aw9620x — ciclo de entrada
+
+[Revisão da limpeza](aw9620x-nx809j-offline-review.md#ciclo-de-entrada-revisado--01012027--input-lifecycle-review) e [dois builds](../validation/aw9620x-input-lifecycle-build-20270101.json). A candidata segue a API Linux e diverge do original na liberação. Foram simuladas 82.944 combinações no computador. Sem instalação. / The cleanup correction is intentional and full equivalence remains unverified.

@@ -57,3 +57,25 @@ python3 tools/test_aw9620x_reg_read_all_val.py --stock /path/aw9620x.ko \
 ```
 
 Os testes de comparação seguem o mesmo formato com os scripts em `tools/test_aw9620x_*.py`. O teste `test_aw9620x_nvr_chipid.py` recebe somente `--candidate` e `--output`. O teste `test_aw9620x_update_flow.py` recebe `--output` e usa um compilador C local. Para comparar duas compilações locais, use `tools/compare_aw9620x_builds.py` com `--stock`, `--candidate`, `--repeat` e `--output`. / The comparison scripts use the same arguments. The NVR gate takes `--candidate` and `--output`. The host flow test takes `--output` and uses a local C compiler. The build comparison also accepts a second candidate with `--repeat`.
+
+## Ciclo de entrada revisado · 01/01/2027 / Input lifecycle review
+
+**Parcial. Não instalar.** O original e a candidata anterior apresentaram a mesma sequência de remoção em [1.024 casos ARM64 simulados](../validation/aw9620x-remove-arm64-20270101.json). A API do Linux orienta usar `input_unregister_device` após o registro e `input_free_device` antes do registro ou após falha de registro. A [revisão das fontes](../references/nx809j-aw9620x-source-abi/linux-input-lifecycle.json) identifica os arquivos locais e a documentação oficial.
+
+A candidata foi ajustada para liberar um dispositivo não registrado quando o registro falha e desregistrar uma vez os dispositivos registrados. Os ponteiros são zerados durante a limpeza. A sequência difere deliberadamente do original. Os [1.024 casos ARM64](../validation/aw9620x-remove-lifecycle-arm64-20270101.json) conferem a nova ordem com serviços simulados. Outros [64 casos de desligamento](../validation/aw9620x-shutdown-lifecycle-arm64-20270101.json) coincidiram com o original. O [teste de ciclo de vida](../validation/aw9620x-input-lifecycle-host-20270101.json) cobriu 82.944 combinações de canais e falhas simuladas no computador.
+
+Duas compilações produziram o mesmo ELF. Os [63 CRCs de importação coincidem](../validation/aw9620x-input-lifecycle-build-20270101.json). A comparação estrita ainda coincide em 9 de 81 nomes de funções e o runtime difere. O `vermagic` também difere. A [comparação BTF](../validation/aw9620x-input-lifecycle-structured-btf-20270101.json) encontrou 12 tipos compartilhados selecionados coincidentes e o [BTF dividido](../validation/aw9620x-input-lifecycle-btf-build-20270101.json) reproduziu localmente. Isso não comprova equivalência integral ou funcionamento físico. Nenhum módulo foi assinado ou instalado.
+
+**English.** The previous candidate matched stock removal call order in simulation. The new candidate follows Linux input ownership rules and deliberately differs from stock on cleanup. Host ownership tests, ARM64 removal and shutdown tests, repeat builds and selected BTF comparisons passed within their stated scope. Code and vermagic still differ. No device installation occurred.
+
+### Reprodução / Reproduction
+
+Prepare the kernel and toolchain as above, then use new output directories for two builds. The strict diagnostic exits with status 1 while differences remain. The built module is for local testing only.
+
+~~~sh
+python3 tools/test_aw9620x_input_lifecycle.py --output "$NEW_HOST_REPORT"
+"$TEST_PYTHON" tools/test_aw9620x_remove.py --lifecycle-fixed \
+  --stock "$STOCK" --candidate "$CANDIDATE" --output "$NEW_REMOVE_REPORT"
+"$TEST_PYTHON" tools/test_aw9620x_shutdown.py \
+  --stock "$STOCK" --candidate "$CANDIDATE" --output "$NEW_SHUTDOWN_REPORT"
+~~~

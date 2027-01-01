@@ -2413,11 +2413,28 @@ int32_t aw9620x_fw_update(struct aw9620x *aw9620x,
 
 /*****************aw_protocol_transfer end**************************/
 #ifdef AW_USE_IRQ_FLAG
-static int32_t aw9620x_input_init(struct aw9620x *aw9620x, uint8_t *err_num)
+/* Only registered input devices are passed to this helper. */
+static void aw9620x_input_unregister(struct aw9620x *aw9620x, uint32_t count)
+{
+	uint32_t i;
+
+	if (!aw9620x->channels_arr)
+		return;
+
+	for (i = 0; i < count; i++) {
+		struct input_dev *input = aw9620x->channels_arr[i].input;
+
+		if (input) {
+			aw9620x->channels_arr[i].input = NULL;
+			input_unregister_device(input);
+		}
+	}
+}
+
+static int32_t aw9620x_input_init(struct aw9620x *aw9620x)
 {
 	uint32_t i = 0;
 	int32_t ret = 0;
-	uint32_t j = 0;
 
 	aw9620x->channels_arr = devm_kzalloc(aw9620x->dev,
 				sizeof(struct aw_channels_info) *
@@ -2440,7 +2457,6 @@ static int32_t aw9620x_input_init(struct aw9620x *aw9620x, uint8_t *err_num)
 			aw9620x->channels_arr[i].used = AW_TURE;
 			aw9620x->channels_arr[i].input = input_allocate_device();
 			if (aw9620x->channels_arr[i].input == NULL) {
-				*err_num = i;
 				goto exit_input;
 			}
 			aw9620x->channels_arr[i].input->name = aw9620x->channels_arr[i].name;
@@ -2460,6 +2476,8 @@ static int32_t aw9620x_input_init(struct aw9620x *aw9620x, uint8_t *err_num)
 			ret = input_register_device(aw9620x->channels_arr[i].input);
 			if (ret) {
 				AWLOGE(aw9620x->dev, "failed to register input device");
+				input_free_device(aw9620x->channels_arr[i].input);
+				aw9620x->channels_arr[i].input = NULL;
 				goto exit_input;
 			}
 		} else {
@@ -2471,11 +2489,7 @@ static int32_t aw9620x_input_init(struct aw9620x *aw9620x, uint8_t *err_num)
 	return AW_OK;
 
 exit_input:
-	for (j = 0; j < i; j++) {
-		if(aw9620x->channels_arr[j].input != NULL) {
-			input_free_device(aw9620x->channels_arr[j].input);
-		}
-	}
+	aw9620x_input_unregister(aw9620x, i);
 	return -AW_ERR;
 }
 
@@ -4211,8 +4225,6 @@ static int aw9620x_i2c_probe(struct i2c_client *i2c)
 {
 	struct aw9620x *aw9620x = NULL;
 	int32_t ret = -1;
-	uint8_t i = 0;
-	uint8_t err_num = 0;
 
 	pr_info("%s enter", __func__);
 
@@ -4296,7 +4308,7 @@ static int aw9620x_i2c_probe(struct i2c_client *i2c)
 
 #ifdef AW_USE_IRQ_FLAG
 	//4.input、irq init
-	ret = aw9620x_input_init(aw9620x, &err_num);
+	ret = aw9620x_input_init(aw9620x);
 	if (ret != AW_OK) {
 		AWLOGE(aw9620x->dev, "error inputs init");
 		goto err_input_init;
@@ -4381,13 +4393,7 @@ err_irq_init:
 	/*if (gpio_is_valid(aw9620x->irq_gpio))
 		devm_gpio_free(&i2c->dev, aw9620x->irq_gpio);*/
 err_input_init:
-	for (i = 0; i < err_num; i++) {
-		input_unregister_device(aw9620x->channels_arr[i].input);
-	}
-	for (i = 0; i < AW_CHANNEL_NUM_MAX; i++) {
-		if (aw9620x->channels_arr[i].input != NULL)
-			input_free_device(aw9620x->channels_arr[i].input);
-	}
+	aw9620x_input_unregister(aw9620x, AW_CHANNEL_NUM_MAX);
 #endif
 err_sysfs:
 	sysfs_remove_group(&i2c->dev.kobj, &aw9620x_touch_attribute_group);
@@ -4406,17 +4412,11 @@ err_malloc:
 
 static void aw9620x_i2c_remove(struct i2c_client *i2c)
 {
-	uint32_t i = 0;
 	struct aw9620x *aw9620x = i2c_get_clientdata(i2c);
 
-	/*if (gpio_is_valid(aw9620x->irq_gpio))
-		devm_gpio_free(&i2c->dev, aw9620x->irq_gpio);*/
-
-	for (i = 0; i < AW_CHANNEL_NUM_MAX; i++) {
-		input_unregister_device(aw9620x->channels_arr[i].input);
-		if (aw9620x->channels_arr[i].input != NULL)
-			input_free_device(aw9620x->channels_arr[i].input);
-	}
+#ifdef AW_USE_IRQ_FLAG
+	aw9620x_input_unregister(aw9620x, AW_CHANNEL_NUM_MAX);
+#endif
 
 	/*if (gpio_is_valid(aw9620x->irq_gpio))
 			devm_gpio_free(&i2c->dev, aw9620x->irq_gpio);*/

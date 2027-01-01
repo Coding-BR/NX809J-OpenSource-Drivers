@@ -213,7 +213,68 @@
  	if (ret != AW_OK) {
  		AWLOGE(aw9620x->dev, "read bt_checksum err");
  		return -AW_ERR;
-@@ -2567,7 +2578,7 @@
+@@ -2402,11 +2413,28 @@
+ 
+ /*****************aw_protocol_transfer end**************************/
+ #ifdef AW_USE_IRQ_FLAG
+-static int32_t aw9620x_input_init(struct aw9620x *aw9620x, uint8_t *err_num)
++/* Only registered input devices are passed to this helper. */
++static void aw9620x_input_unregister(struct aw9620x *aw9620x, uint32_t count)
++{
++	uint32_t i;
++
++	if (!aw9620x->channels_arr)
++		return;
++
++	for (i = 0; i < count; i++) {
++		struct input_dev *input = aw9620x->channels_arr[i].input;
++
++		if (input) {
++			aw9620x->channels_arr[i].input = NULL;
++			input_unregister_device(input);
++		}
++	}
++}
++
++static int32_t aw9620x_input_init(struct aw9620x *aw9620x)
+ {
+ 	uint32_t i = 0;
+ 	int32_t ret = 0;
+-	uint32_t j = 0;
+ 
+ 	aw9620x->channels_arr = devm_kzalloc(aw9620x->dev,
+ 				sizeof(struct aw_channels_info) *
+@@ -2429,7 +2457,6 @@
+ 			aw9620x->channels_arr[i].used = AW_TURE;
+ 			aw9620x->channels_arr[i].input = input_allocate_device();
+ 			if (aw9620x->channels_arr[i].input == NULL) {
+-				*err_num = i;
+ 				goto exit_input;
+ 			}
+ 			aw9620x->channels_arr[i].input->name = aw9620x->channels_arr[i].name;
+@@ -2449,6 +2476,8 @@
+ 			ret = input_register_device(aw9620x->channels_arr[i].input);
+ 			if (ret) {
+ 				AWLOGE(aw9620x->dev, "failed to register input device");
++				input_free_device(aw9620x->channels_arr[i].input);
++				aw9620x->channels_arr[i].input = NULL;
+ 				goto exit_input;
+ 			}
+ 		} else {
+@@ -2460,11 +2489,7 @@
+ 	return AW_OK;
+ 
+ exit_input:
+-	for (j = 0; j < i; j++) {
+-		if(aw9620x->channels_arr[j].input != NULL) {
+-			input_free_device(aw9620x->channels_arr[j].input);
+-		}
+-	}
++	aw9620x_input_unregister(aw9620x, i);
+ 	return -AW_ERR;
+ }
+ 
+@@ -2567,7 +2592,7 @@
  		AWLOGD(aw9620x->dev, "gpio_to_irq-sar%d",aw9620x->sar_num);
  		ret = devm_gpio_request_one(aw9620x->dev,
  					aw9620x->irq_gpio,
@@ -222,7 +283,7 @@
  					irq_gpio_name);
  		AWLOGD(aw9620x->dev, "devm_gpio_request_one-sar%d",aw9620x->sar_num);
  		if (ret) {
-@@ -3211,95 +3222,155 @@
+@@ -3211,95 +3236,155 @@
  	return AW_OK;
  }
  
@@ -454,7 +515,7 @@
  }
  
  void aw9620x_update(struct aw9620x *aw9620x)
-@@ -3320,8 +3391,8 @@
+@@ -3320,8 +3405,8 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -465,7 +526,7 @@
  		return count;
  	}
  
-@@ -3343,8 +3414,8 @@
+@@ -3343,8 +3428,8 @@
  	uint32_t curr_status = 0;
  	uint32_t irq_status = 0;
  
@@ -476,7 +537,7 @@
  		return count;
  	}
  
-@@ -3459,8 +3530,8 @@
+@@ -3459,8 +3544,8 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -487,7 +548,7 @@
  		return count;
  	}
  
-@@ -3497,8 +3568,8 @@
+@@ -3497,8 +3582,8 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -498,7 +559,7 @@
  		return count;
  	}
  
-@@ -3532,8 +3603,8 @@
+@@ -3532,8 +3617,8 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -509,7 +570,7 @@
  		return count;
  	}
  
-@@ -3562,13 +3633,13 @@
+@@ -3562,13 +3647,13 @@
  						struct device_attribute *attr,
  						const char *buf, size_t count)
  {
@@ -526,7 +587,7 @@
  		return count;
  	}
  
-@@ -3816,7 +3887,7 @@
+@@ -3816,7 +3901,7 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -535,7 +596,7 @@
  		return count;
  
  	if (cali_flag == AW_TURE) {
-@@ -3924,8 +3995,8 @@
+@@ -3924,8 +4009,8 @@
  	struct led_classdev *cdev = dev_get_drvdata(dev);
  	struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -546,7 +607,7 @@
  		return count;
  	}
     AWLOGD(aw9620x->dev, "flag = %d", flag);
-@@ -4136,7 +4207,7 @@
+@@ -4136,12 +4221,10 @@
  
  
  
@@ -555,7 +616,21 @@
  {
  	struct aw9620x *aw9620x = NULL;
  	int32_t ret = -1;
-@@ -4241,8 +4312,8 @@
+-	uint8_t i = 0;
+-	uint8_t err_num = 0;
+ 
+ 	pr_info("%s enter", __func__);
+ 
+@@ -4225,7 +4308,7 @@
+ 
+ #ifdef AW_USE_IRQ_FLAG
+ 	//4.input、irq init
+-	ret = aw9620x_input_init(aw9620x, &err_num);
++	ret = aw9620x_input_init(aw9620x);
+ 	if (ret != AW_OK) {
+ 		AWLOGE(aw9620x->dev, "error inputs init");
+ 		goto err_input_init;
+@@ -4241,8 +4324,8 @@
  	ret = aw9620x_old_boot_nvr_modify(aw9620x);
  	if (ret == AW_OLD_BT) {
  		AWLOGE(aw9620x->dev, "old boot");
@@ -566,7 +641,7 @@
  		goto update_chip;
  	} else if (ret == -AW_ERR){
  		AWLOGE(aw9620x->dev, "i2c err!");
-@@ -4264,6 +4335,12 @@
+@@ -4264,6 +4347,12 @@
  		AWLOGE(aw9620x->dev, "read chipid ok!");
  	}
  
@@ -579,7 +654,7 @@
  	//6.soft reset
  	ret = aw9620x_soft_reset(aw9620x);
  	if (ret != AW_OK) {
-@@ -4278,13 +4355,16 @@
+@@ -4278,13 +4367,16 @@
  		goto err_init_over_irq;
  	} else if (ret == -AW_ERR_IRQ_INIT) {
  		AWLOGE(aw9620x->dev, "_read_init_over_irq, ret=%d, ", ret);
@@ -597,6 +672,42 @@
  	aw9620x->updata_flag = AW_FALSE;
  	aw9620x->update_fw_mode = AGREEMENT_UPDATE_FW;
  
+@@ -4301,13 +4393,7 @@
+ 	/*if (gpio_is_valid(aw9620x->irq_gpio))
+ 		devm_gpio_free(&i2c->dev, aw9620x->irq_gpio);*/
+ err_input_init:
+-	for (i = 0; i < err_num; i++) {
+-		input_unregister_device(aw9620x->channels_arr[i].input);
+-	}
+-	for (i = 0; i < AW_CHANNEL_NUM_MAX; i++) {
+-		if (aw9620x->channels_arr[i].input != NULL)
+-			input_free_device(aw9620x->channels_arr[i].input);
+-	}
++	aw9620x_input_unregister(aw9620x, AW_CHANNEL_NUM_MAX);
+ #endif
+ err_sysfs:
+ 	sysfs_remove_group(&i2c->dev.kobj, &aw9620x_touch_attribute_group);
+@@ -4326,17 +4412,11 @@
+ 
+ static void aw9620x_i2c_remove(struct i2c_client *i2c)
+ {
+-	uint32_t i = 0;
+ 	struct aw9620x *aw9620x = i2c_get_clientdata(i2c);
+ 
+-	/*if (gpio_is_valid(aw9620x->irq_gpio))
+-		devm_gpio_free(&i2c->dev, aw9620x->irq_gpio);*/
+-
+-	for (i = 0; i < AW_CHANNEL_NUM_MAX; i++) {
+-		input_unregister_device(aw9620x->channels_arr[i].input);
+-		if (aw9620x->channels_arr[i].input != NULL)
+-			input_free_device(aw9620x->channels_arr[i].input);
+-	}
++#ifdef AW_USE_IRQ_FLAG
++	aw9620x_input_unregister(aw9620x, AW_CHANNEL_NUM_MAX);
++#endif
+ 
+ 	/*if (gpio_is_valid(aw9620x->irq_gpio))
+ 			devm_gpio_free(&i2c->dev, aw9620x->irq_gpio);*/
 --- a/aw9620x.h
 +++ b/aw9620x.h
 @@ -219,6 +219,7 @@
