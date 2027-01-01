@@ -199,6 +199,7 @@ SUITES['hw-reset-ioctl'] = 4608
 SUITES['info-buffer'] = 576
 SUITES['config-reply'] = 10368
 SUITES['config-apply'] = 1416
+SUITES['config-buffer'] = 432
 
 
 def functions(path):

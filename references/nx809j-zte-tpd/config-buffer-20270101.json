@@ -1,0 +1,29 @@
+{
+  "scope": "Shared configuration buffer allocation and reuse.",
+  "baseline_revision": "657d638c61e44cb922f991a5b184fbbd93c76479",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/syna_cdev_ioctls.c": {
+      "sha256": "a490ffe329ed6bfe6a73ddb0d59e914fb30848bdd870bc79d25b4482c483cea9",
+      "previous_sha256": "a95aac1820152f12efd4f270b701197b2380f37b4c48984b4366a3e58601f098"
+    },
+    "tools/audit_zte_tpd_partial.py": {
+      "sha256": "bd53254518e3e597af1a50aecf41029234be26e6d9fb7653108f65fe172b692f",
+      "previous_sha256": "e21786149943b3f501c6f85e6e0d4589c4e09a50b4e77f6670719ffcdbbb1d18"
+    },
+    "tools/run_zte_tpd_suites.py": {
+      "sha256": "881bc7ffac324548bd000ed4891696dde617625344908e7b979e7b75921f691a",
+      "previous_sha256": "e8462745efb4a673036692497c1b14fe752b34f034dafc0e67feddd4a69475c8"
+    },
+    "tools/audit_zte_tpd_config_buffer.py": {
+      "sha256": "d7b4e4126f6146f0d80135e346f3c20e7ec88d80ea444c5368c04563b1b4e823"
+    },
+    "tools/test_zte_tpd_config_buffer.py": {
+      "sha256": "bba7b88d842f7d9ac5b396e55c0a87bb6dee12a8249fd17508080625ff364c88"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled allocation, reuse, failure and lock depth.",
+  "limitations": "Physical operation and full binary equivalence remain unverified. No candidate installed. Full kernel Module.symvers remains unavailable."
+}

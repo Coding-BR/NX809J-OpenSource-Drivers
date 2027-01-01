@@ -1754,3 +1754,13 @@ A [coleta somente de leitura](../validation/zte-tpd-device-readonly-20270101.jso
 [1.416 cenários](../validation/zte-tpd-config-apply-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-config-apply-suites-20270101.json) reuniu 214 suítes e 939.851 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-config-apply-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-config-apply-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-config-apply-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-config-apply-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-config-apply-trial-20270101.json) mantém a instalação pendente. Código e vermagic diferem do original.
 
 **English.** Configuration application passed modeled callback and failure checks. The candidate remains partial and uninstalled. Physical operation and full equivalence remain unverified.
+
+## Buffer compartilhado de configuração · 01/01/2027 / Shared configuration buffer
+
+**Parcial. Não instalar.** A leitura e a escrita agora compartilham a preparação do buffer sob o mutex existente. A alocação, a reutilização e a limpeza em falhas foram comparadas. [Proveniência](../references/nx809j-zte-tpd/config-buffer-20270101.json).
+
+[432 cenários](../validation/zte-tpd-config-buffer-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-config-buffer-suites-20270101.json) reuniu 215 suítes e 940.283 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-config-buffer-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-config-buffer-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-config-buffer-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-config-buffer-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-config-buffer-trial-20270101.json) mantém a instalação pendente.
+
+Código e vermagic diferem do original. O kernel preparado não contém o Module.symvers completo. A ligação usa a tabela restrita de 156 versões verificadas descrita acima, com classes e namespaces da tabela diagnóstica. O BTF foi comparado separadamente. A operação física segue sem teste.
+
+**English.** Shared buffer handling passed modeled checks. The candidate remains partial and uninstalled. The complete kernel Module.symvers is unavailable and physical operation remains unverified.
