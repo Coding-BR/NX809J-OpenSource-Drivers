@@ -1,0 +1,26 @@
+{
+  "scope": "Smart cover, glove and fold state proc commands.",
+  "baseline_revision": "f8313795024a4c6787d3484a2b1296e21fe1d1e2",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tp_smart_cover_write.c": {
+      "previous_sha256": "34029bb7bfa902d792fb58332b3156de88a251845a19cdcccdc0b44d6fd00560",
+      "sha256": "3c8c1e409c2c3f93d255b9dfb10bbe66b3324417d29fc3f43214e74c47e81b7d"
+    },
+    "drivers/zte_tpd/tp_glove_write.c": {
+      "previous_sha256": "58704f15306f80cce5f767da4bfafcfdffde6dd39ee29ac50d0c52b76f96bf64",
+      "sha256": "bdbc528e18906a946807ce71b07af1bc8553a599815d89b0f215111d036a6498"
+    },
+    "drivers/zte_tpd/tp_fold_state_write.c": {
+      "previous_sha256": "1feb825a6fc70885251bcf0175fe280e8ef70ae75b3fd7f590d6b358693a0474",
+      "sha256": "da9d7251efe47c23d216280e7549aed844a0031b6993741a62b96ece212086cf"
+    },
+    "drivers/zte_tpd/zte_tpd_state_write.h": {
+      "sha256": "22dbd7350d05093a4249f3ff02bc1f98cca4c178d9f3e0a8aa1cb5f1373dda95"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module and typed callbacks.",
+  "limitations": "Logs and physical operation are not compared."
+}

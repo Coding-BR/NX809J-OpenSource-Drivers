@@ -1541,3 +1541,13 @@ A [auditoria de compilação](../validation/zte-tpd-typed-level-readers-build-20
 [A auditoria](../validation/zte-tpd-state-readers-build-20270101.json) e a [verificação limpa](../validation/zte-tpd-state-readers-clean-verification-20270101.json) confirmaram a reprodução dos bytes da candidata. A [compilação rigorosa](../validation/zte-tpd-state-readers-strict-20270101.json) passou. Os [32 layouts BTF](../validation/zte-tpd-state-readers-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-state-readers-btf-build-20270101.json) reproduziu. A [auditoria de instalação](../validation/zte-tpd-state-readers-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem do original. Logs, concorrência e funcionamento físico seguem sem comprovação completa.
 
 **English.** Six typed state readers matched 2,160 modeled cases. The latest candidate passed offline regression and selected build and layout checks. Full equivalence and physical operation remain unverified.
+
+## Comandos de estado · 01/01/2027 / State commands
+
+**Parcial. Não instalar.** Os comandos de cobertura, luva e dobra usam callbacks tipados. A [proveniência](../references/nx809j-zte-tpd/state-writes-20270101.json) registra arquivos e hashes.
+
+[84 cenários](../validation/zte-tpd-state-writes-state-20270101.json) coincidiram em simulação com análise de entrada e callbacks modelados. A [regressão](../validation/zte-tpd-state-writes-suites-20270101.json) reuniu 195 suítes e 918.288 verificações, incluindo diferenças de escopo documentadas.
+
+[A auditoria](../validation/zte-tpd-state-writes-build-20270101.json) e a [verificação limpa](../validation/zte-tpd-state-writes-clean-verification-20270101.json) confirmaram a reprodução dos bytes da candidata. A [compilação rigorosa](../validation/zte-tpd-state-writes-strict-20270101.json) passou após retomada com fontes e opções verificadas. Os [32 layouts BTF](../validation/zte-tpd-state-writes-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-state-writes-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem do original. Logs e funcionamento físico seguem sem comprovação completa.
+
+**English.** Cover, glove and fold commands matched 84 modeled cases. The latest candidate passed offline regression and selected build checks. Full equivalence and physical operation remain unverified.

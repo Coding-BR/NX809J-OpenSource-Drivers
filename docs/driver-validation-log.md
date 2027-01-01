@@ -1605,3 +1605,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Estados de toque · 01/01/2027
 
 [2.160 cenários](../validation/zte-tpd-state-readers-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-state-readers-suites-20270101.json) reuniu 194 suítes. A [compilação rigorosa](../validation/zte-tpd-state-readers-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Comandos de estado · 01/01/2027
+
+[84 cenários](../validation/zte-tpd-state-writes-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-state-writes-suites-20270101.json) reuniu 195 suítes. A [compilação rigorosa](../validation/zte-tpd-state-writes-strict-20270101.json) passou após retomada controlada. Sem instalação ou teste físico. / Physical validation remains pending.

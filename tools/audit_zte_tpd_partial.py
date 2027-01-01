@@ -179,6 +179,7 @@ SUITES['testing-dirs'] = 14
 SUITES['gesture-readers'] = 576
 SUITES['typed-level-readers'] = 1584
 SUITES['state-readers'] = 2160
+SUITES['state-writes'] = 84
 
 
 def functions(path):

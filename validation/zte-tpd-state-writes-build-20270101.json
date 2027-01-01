@@ -1,0 +1,40 @@
+{
+  "candidate_imports": 156,
+  "candidate_vermagic": "6.12.23-4k SMP preempt mod_unload modversions aarch64",
+  "changed_allocated_relocations": [
+    ".rela.init.eh_frame",
+    ".rela.text",
+    ".rela__jump_table"
+  ],
+  "changed_allocated_sections": [
+    ".init.eh_frame",
+    ".text"
+  ],
+  "checks": {
+    "exports_match_stock": true,
+    "imports_unchanged": true,
+    "reproducible": true,
+    "stock_imports_match": true
+  },
+  "first_sha256": "43f02414a4747fe193c377e4c6c6b40110df672f65030ad34ae72ee1c3dae9d8",
+  "hardware_tested": false,
+  "normalized_function_names": {
+    "candidate_names": 507,
+    "match": false,
+    "matching_normalized_names": 108,
+    "stock_names": 359
+  },
+  "previous_sha256": "cc64df9750acdc7882e1b6a8dd1a55b7041bce25d06f80683eac042a6fd1472c",
+  "scope": "Diagnostic build and selected ABI checks. Code changes are expected. No device acceptance or full equivalence is established.",
+  "second_sha256": "43f02414a4747fe193c377e4c6c6b40110df672f65030ad34ae72ee1c3dae9d8",
+  "signed": false,
+  "source_sha256": {
+    "tp_fold_state_write.c": "da9d7251efe47c23d216280e7549aed844a0031b6993741a62b96ece212086cf",
+    "tp_glove_write.c": "bdbc528e18906a946807ce71b07af1bc8553a599815d89b0f215111d036a6498",
+    "tp_smart_cover_write.c": "3c8c1e409c2c3f93d255b9dfb10bbe66b3324417d29fc3f43214e74c47e81b7d",
+    "zte_tpd_state_write.h": "22dbd7350d05093a4249f3ff02bc1f98cca4c178d9f3e0a8aa1cb5f1373dda95"
+  },
+  "stock_imports": 153,
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}
