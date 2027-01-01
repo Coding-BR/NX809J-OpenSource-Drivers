@@ -128,3 +128,5 @@ A [pesquisa registrada](ioctl-research-20270101.json) inclui a revisão Android 
 The recorded research includes the Android 16 Synaptics source and Linux 6.12 documentation. NX809J stock determines the test results. Google uses a different connection check and does not provide the same queue routine. No new external code was incorporated.
 
 [Análise de tipos e fila / Type and queue analysis](ioctl-types-evidence.md)
+
+[Notificação de toque / Touch wake notification](touch-wake-evidence.md)

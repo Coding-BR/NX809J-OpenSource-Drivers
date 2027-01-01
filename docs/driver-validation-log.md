@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · eventos de toque / touch events
+
+A notificação de espera foi corrigida após 2.560 divergências. Os 5.120 eventos e 53.064 cenários de decodificação passaram. A bateria soma 612.523 verificações em 121 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. Sem instalação. [Relatório](zte-tpd-reconstruction.md)
+
+The wait notification was corrected after 2,560 differences. All 5,120 event and 53,064 decoding scenarios passed. Two builds matched and strict compilation passed. No installation.
+
 ## 2027-01-01 · zte_tpd · buffers e fila / buffers and queue
 
 Buffers de aplicação e fila passaram em 10.496 comparações simuladas. A bateria soma 554.339 verificações em 119 suítes. A compilação estrita terminou sem diagnósticos e dois builds coincidiram. A equivalência integral segue pendente. Sem instalação. [Relatório](zte-tpd-reconstruction.md)

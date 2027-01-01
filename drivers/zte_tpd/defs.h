@@ -421,7 +421,8 @@ static inline unsigned long read_sp_el0(void) {
 #define _list_del_entry_valid_or_report(entry) list_del((struct list_head *)(entry))
 #define _list_add_valid_or_report(new, head) ((void)0)
 #define _kmalloc_noprof(size, flags) kmalloc(size, GFP_KERNEL)
-#define _wake_up(wq, mode, nr, key) wake_up((struct wait_queue_head *)(wq))
+#define _wake_up(wq, mode, nr, key) \
+    __wake_up((struct wait_queue_head *)(wq), (mode), (nr), (key))
 
 // Ghidra condition flags (zero flag etc.) - must be assignable
 extern int _ZF;

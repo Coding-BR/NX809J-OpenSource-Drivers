@@ -23,6 +23,8 @@ SUITES['fwupgrade-store'] = 320
 SUITES['trx-selftest'] = 576
 SUITES['frame-bounds'] = 5120
 SUITES['frame-selftests'] = 3456
+SUITES['touch-parser'] = 53064
+SUITES['touch-events'] = 5120
 SUITES['ioctl-app-buffer'] = 8192
 SUITES['ioctl-queue'] = 2304
 SUITES['ioctl-send'] = 216
@@ -203,6 +205,10 @@ def main():
             checks['cdev_read_write_input_guards'] = result.get('invalid_input_guards_passed') == 2
         if suite == 'test-cmd':
             checks['test_cmd_invalid_input_guards'] = result.get('invalid_input_guards_passed') == 3
+        if suite == 'touch-parser':
+            checks['touch_parser_output'] = result.get('output_written_cases', 0) > 0
+        if suite == 'touch-events':
+            checks['touch_event_services'] = all(result.get('observed_services', {}).get(k, 0) > 0 for k in ('__wake_up', 'input_event', 'tpd_touch_press', 'kobject_uevent_env'))
         if suite == 'ioctl-app-buffer':
             checks['ioctl_app_buffer_services'] = all(result.get('observed_services', {}).get(k, 0) > 0 for k in ('device', 'alloc', 'free', 'copy_payload'))
         if suite == 'ioctl-queue':
