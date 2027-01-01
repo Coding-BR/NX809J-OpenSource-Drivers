@@ -1461,3 +1461,7 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **01/01/2027 · [PCIe · provedores observados](pci-msm-drv-review.md#provedores-observados-e-nova-ligação--01012027--observed-providers-and-relink).** A leitura ADB confirmou a atribuição de 12 símbolos. Dois objetos IPC geraram 20/20 CRCs iguais aos originais. Duas ligações de PCIe coincidiram, com 201/201 importações e 16/16 exportações. `vermagic`, BTF, remoteproc completo e hardware seguem pendentes. Sem instalação. / All 12 provider owners were observed. Two diagnostic links matched. No installation.
 
 **01/01/2027 · [zte_tpd · ligação com CRCs de fonte](zte-tpd-reconstruction.md#crcs-de-fonte-e-nova-ligação--01012027--source-crcs-and-relink).** 147 CRCs do kernel, seis de provedores e três imports adicionais coincidem. Duas ligações idênticas. [161 suítes e 668.018 casos](../validation/zte-tpd-source-linked-suites-20270101.json), com diferenças de limpeza e inicialização documentadas. A comparação normalizada segue em 112/359 nomes. Sem instalação. / Full equivalence remains pending.
+
+## 01/01/2027 · zte_tpd — BTF em execução
+
+[Comparação de nove layouts e reprodução de BTF dividido](../validation/zte-tpd-runtime-btf-layouts-20270101.json) concluídas localmente com BTF lido do kernel. A candidata permanece parcial e não foi instalada. / Nine layouts match and split BTF is reproducible on the host. The candidate remains partial and uninstalled.

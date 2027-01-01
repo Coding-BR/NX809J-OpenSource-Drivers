@@ -1,0 +1,69 @@
+{
+  "btf_sha256": "614c8e117a59442d807571e632d5075cd59175417afba408d988e3cce9e681d4",
+  "candidate_sha256": "2689cb51c6e5cc28dc871e131580716f68666fc6c033ecdcd34383ec902ce014",
+  "pahole_version": "v1.25",
+  "types": {
+    "device": {
+      "match": true,
+      "device_layout_sha256": "b0e639a4dd96312af367cd944e28e899295505cdf1384ef4bf2d1f10a0f60efe",
+      "candidate_layout_sha256": "b0e639a4dd96312af367cd944e28e899295505cdf1384ef4bf2d1f10a0f60efe"
+    },
+    "platform_device": {
+      "match": true,
+      "device_layout_sha256": "fa2c699ced34ff295372a304530ce972d0ae39489fbc83e37d77b67b8ede84d0",
+      "candidate_layout_sha256": "fa2c699ced34ff295372a304530ce972d0ae39489fbc83e37d77b67b8ede84d0"
+    },
+    "miscdevice": {
+      "match": true,
+      "device_layout_sha256": "61d3f5625b4ef27fe61f7d9e95108a3fc6e9e08d30b941eae2b281581bf42778",
+      "candidate_layout_sha256": "61d3f5625b4ef27fe61f7d9e95108a3fc6e9e08d30b941eae2b281581bf42778"
+    },
+    "mutex": {
+      "match": true,
+      "device_layout_sha256": "ea1666814cd14c53d2d2b4ae72427487f3302ce6c7a011405cf0f84fd4889035",
+      "candidate_layout_sha256": "ea1666814cd14c53d2d2b4ae72427487f3302ce6c7a011405cf0f84fd4889035"
+    },
+    "completion": {
+      "match": true,
+      "device_layout_sha256": "f0a4cefd049f4146a629d1b25b9cd76ebe214678f3c7227c53e1938bcdd0d7f6",
+      "candidate_layout_sha256": "f0a4cefd049f4146a629d1b25b9cd76ebe214678f3c7227c53e1938bcdd0d7f6"
+    },
+    "input_dev": {
+      "match": true,
+      "device_layout_sha256": "0b8eedf4358c06fce91569cc4f6f06ad84922c33067f925794a28c2021ccfec5",
+      "candidate_layout_sha256": "0b8eedf4358c06fce91569cc4f6f06ad84922c33067f925794a28c2021ccfec5"
+    },
+    "work_struct": {
+      "match": true,
+      "device_layout_sha256": "a4a1a6d320f6c12c1f8ddd1ff18e08fb65a998f1745732e931144d8d38bac48b",
+      "candidate_layout_sha256": "a4a1a6d320f6c12c1f8ddd1ff18e08fb65a998f1745732e931144d8d38bac48b"
+    },
+    "timer_list": {
+      "match": true,
+      "device_layout_sha256": "5352fa5f2789845a125365047b2e644c412554aec188608d3e8fc67807ee524f",
+      "candidate_layout_sha256": "5352fa5f2789845a125365047b2e644c412554aec188608d3e8fc67807ee524f"
+    },
+    "delayed_work": {
+      "match": true,
+      "device_layout_sha256": "138aee89aae5e877ffd3ff9db1389eddc9d0b87c63092ab8d5955ff01136d692",
+      "candidate_layout_sha256": "138aee89aae5e877ffd3ff9db1389eddc9d0b87c63092ab8d5955ff01136d692"
+    }
+  },
+  "layouts_match": true,
+  "scope": "Selected rendered layouts only; not complete ABI or physical validation.",
+  "split_btf": {
+    "copies_sha256": [
+      "7236c0a64f72d9fcd2684f6bf401e82c2ecb93a25c856ad023a333f1dd7f466e",
+      "7236c0a64f72d9fcd2684f6bf401e82c2ecb93a25c856ad023a333f1dd7f466e"
+    ],
+    "reproducible": true,
+    "flags": [
+      "--btf_gen_floats",
+      "-j1",
+      "--skip_encoding_btf_inconsistent_proto",
+      "--btf_gen_optimized",
+      "--lang_exclude=rust"
+    ],
+    "scope": "Host-only split BTF encoding and parsing against supplied base; no load."
+  }
+}

@@ -1058,3 +1058,22 @@ python3 tools/run_zte_tpd_suites.py --stock "$STOCK_DIR/zte_tpd.ko" \
 ~~~
 
 A tabela diagnóstica deve ter SHA-256 `a2b130c9f29dace4c5420196a0f23a542ea6ebe9a0755db489ceafaf1ffa8e70`. O ambiente Python requer pyelftools e Unicorn. As etapas acima são locais e não acessam o telefone.
+
+## BTF do kernel em execução e layouts · 01/01/2027 / Runtime BTF and layouts
+
+O BTF de `/sys/kernel/btf/vmlinux` foi lido por ADB com root, sem alterar o aparelho. O arquivo local tem 6.878.893 bytes e SHA-256 `614c8e117a59442d807571e632d5075cd59175417afba408d988e3cce9e681d4`. O arquivo bruto não é publicado. A [comparação](../validation/zte-tpd-runtime-btf-layouts-20270101.json) encontrou layouts renderizados idênticos para nove tipos compartilhados: `device`, `platform_device`, `miscdevice`, `mutex`, `completion`, `input_dev`, `work_struct`, `timer_list` e `delayed_work`. A comparação usa DWARF da candidata e BTF do kernel em execução.
+
+Com o pahole 1.25 e as opções registradas do Kbuild histórico, duas cópias locais receberam BTF dividido usando esse BTF base. Os dois ELF têm SHA-256 `7236c0a64f72d9fcd2684f6bf401e82c2ecb93a25c856ad023a333f1dd7f466e` e o bpftool conseguiu ler o BTF. O módulo original do fabricante não contém seção `.BTF`. A candidata ligada sem BTF continua identificada pelo SHA-256 `2689cb51c6e5cc28dc871e131580716f68666fc6c033ecdcd34383ec902ce014`.
+
+Isso comprova os nove layouts observados e a reprodução da codificação BTF. Os demais tipos, callbacks, diferenças de código, vermagic e funcionamento físico continuam pendentes. Não houve assinatura, carregamento ou gravação no telefone.
+
+**English.** The running kernel's BTF was read over ADB. Nine selected layouts rendered identically from the candidate's DWARF and runtime BTF. Two host-only copies produced identical split-BTF ELF files, both parsed successfully. The stock module has no BTF section. Full ABI, code equivalence and hardware behavior remain unverified.
+
+### Reprodução / Reproduction
+
+Use the pinned Android pahole 1.25, LLVM objcopy, and bpftool. Provide the authorized local runtime BTF and the unmodified linked candidate. Choose a new output directory. The tool only reads its inputs and writes host-side copies.
+
+~~~sh
+python3 tools/check_zte_tpd_runtime_layouts.py \
+  --btf "$RUNTIME_BTF" --candidate "$LINKED_KO" --encode-out "$NEW_HOST_DIR"
+~~~

@@ -2099,3 +2099,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **FastRPC · configuração do aparelho / device configuration.** [184 CRCs diretos de fonte e 13 suítes ARM64](docs/frpc-adsprpc-offline-review.md) passaram. Uma função ainda difere em tamanho. Sem instalação. / One function still differs in size. No installation.
 
 **`zte_tpd` · parcial / partial.** [156 CRCs de importação conferidos a partir de fontes e provedores](docs/zte-tpd-reconstruction.md#crcs-de-fonte-e-nova-ligação--01012027--source-crcs-and-relink). Duas ligações idênticas e 161 suítes locais passaram com diferenças documentadas. Só 112/359 nomes de funções coincidem na comparação normalizada. Sem instalação. / Full equivalence and hardware validation remain pending.
+
+**`zte_tpd` · BTF em execução / runtime BTF.** [Nove layouts coincidem e duas cópias com BTF são reproduzíveis](validation/zte-tpd-runtime-btf-layouts-20270101.json). O driver continua parcial, sem instalação. / Nine layouts match and two split-BTF copies reproduce identically. The driver remains partial and uninstalled.
