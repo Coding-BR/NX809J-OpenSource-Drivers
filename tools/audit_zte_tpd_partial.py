@@ -421,6 +421,13 @@ def main():
             and boot['passed'] == boot['case_count'] == 3360 and boot['read_cases'] > 0
             and all(boot[k] == v for k, v in hashes.items()))
         tests['read-boot-layout'] = boot['passed']
+    bits_path = args.reports / 'zte-tpd-report-bits.json'
+    if bits_path.exists():
+        bits = json.loads(bits_path.read_text())
+        checks['report-bits'] = (bits['match'] is True and bits['device_access'] is False
+            and bits['passed'] == bits['case_count'] == 6720
+            and all(bits[k] == v for k, v in hashes.items()))
+        tests['report-bits'] = bits['passed']
     normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
     comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())
     checks['function_comparison_evidence'] = (

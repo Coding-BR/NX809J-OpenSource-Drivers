@@ -1,3 +1,23 @@
+/* Extract a little-endian bit field from a bounded TouchComm report. */
+static u32 zte_tpd_report_bits(const u8 *report, u32 bit_length, u32 offset,
+			       u32 width)
+{
+	u32 value = 0, written = 0;
+
+	if (offset + width > bit_length)
+		return 0;
+	while (written < width) {
+		u32 bit = offset & 7;
+		u32 count = min(8 - bit, width - written);
+		u32 part = (report[offset >> 3] >> bit) & ((1U << count) - 1);
+
+		value |= part << written;
+		offset += count;
+		written += count;
+	}
+	return value;
+}
+
 /* Match the arm64 CFI trap encoding used by the original callbacks.
  * The immediate identifies x9 or x10 as target and x17 as expected type.
  */
@@ -438,93 +458,30 @@ LABEL_359:
         v32 = (LODWORD(v283[0]) + 7) & 0xFFFFFFF8;
         goto LABEL_41;
       case 5:
-        HIDWORD(v283[0]) = v19 + 2;
-        v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) >= 0xFFFFFFE0 )
-        {
-          v33 = LODWORD(v283[0]) + v8;
-          if ( LODWORD(v283[0]) + (int)v8 <= v281 )
-          {
-            v115 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-            v116 = 8 - (v283[0] & 7);
-            if ( v116 >= (unsigned int)v8 )
-              v116 = v8;
-            v117 = 8 - v116;
-            v118 = v8 - v116;
-            v10 = (*(unsigned __int8 *)(a2 + v115) >> (v283[0] & 7)) & (0xFFu >> v117);
-            if ( v118 )
-            {
-              v119 = v115 + 1;
-              do
-              {
-                if ( v118 >= 8 )
-                  v120 = 8;
-                else
-                  v120 = v118;
-                v121 = *(unsigned __int8 *)(a2 + v119++);
-                v122 = v8 - v118;
-                v118 -= v120;
-                v10 |= ((0xFFu >> (8 - v120)) & v121) << v122;
-              }
-              while ( v118 );
-            }
-          }
-          else
-          {
-            v10 = 0;
-          }
-          *(_DWORD *)(a4 + 540) = v10;
-LABEL_333:
-          LODWORD(v12) = v18;
-          v13 = v17;
-          goto LABEL_334;
-        }
-        printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-        v272 = unk_35154;
-        goto LABEL_398;
       case 6:
         HIDWORD(v283[0]) = v19 + 2;
         v8 = (unsigned __int8)v6[v12];
-        if ( (unsigned int)(v8 - 33) < 0xFFFFFFE0 )
+        if (!v8 || v8 > 32)
         {
           printk(unk_3399D, "syna_tcm_get_touch_data", v8);
-          v272 = unk_344E6;
+          v272 = v20 == 5 ? unk_35154 : unk_344E6;
           goto LABEL_398;
         }
-        v33 = LODWORD(v283[0]) + v8;
-        if ( LODWORD(v283[0]) + (int)v8 <= v281 )
+        v33 = LODWORD(v283[0]) + (int)v8;
+        v10 = zte_tpd_report_bits((const u8 *)a2, v281, LODWORD(v283[0]), v8);
+        if (v20 == 5)
         {
-          v139 = (unsigned __int64)LODWORD(v283[0]) >> 3;
-          v140 = 8 - (v283[0] & 7);
-          if ( v140 >= (unsigned int)v8 )
-            v140 = v8;
-          v141 = 8 - v140;
-          v142 = v8 - v140;
-          v10 = (*(unsigned __int8 *)(a2 + v139) >> (v283[0] & 7)) & (0xFFu >> v141);
-          if ( v142 )
-          {
-            v143 = v139 + 1;
-            do
-            {
-              if ( v142 >= 8 )
-                v144 = 8;
-              else
-                v144 = v142;
-              v145 = *(unsigned __int8 *)(a2 + v143++);
-              v146 = v8 - v142;
-              v142 -= v144;
-              v10 |= ((0xFFu >> (8 - v144)) & v145) << v146;
-            }
-            while ( v142 );
-          }
-        }
-        else
-        {
-          v10 = 0;
+          *(_DWORD *)(a4 + 540) = v10;
+          goto LABEL_333;
         }
         v13 = v10;
         *(_DWORD *)a4 = v10;
         LODWORD(v12) = v18;
+        goto LABEL_334;
+LABEL_333:
+        LODWORD(v12) = v18;
+        v13 = v17;
+        goto LABEL_334;
 LABEL_334:
         v14 = v16;
         LODWORD(v283[0]) = v33;

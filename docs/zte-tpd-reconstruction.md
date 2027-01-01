@@ -1189,3 +1189,26 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 ~~~
 
 O procedimento completo de auditoria está nas seções anteriores. Use a candidata da leitura de flash como referência anterior.
+
+## Campos de toque em bits · 01/01/2027 / Typed report bits
+
+**Parcial. Não instalar.** Os caminhos dos opcodes 5 e 6 agora usam uma rotina compartilhada de leitura de campos em bits. [A proveniência](../references/nx809j-zte-tpd/report-bits-typed-20270101.json) registra a origem e os hashes. As outras operações do parser ainda incluem código decompilado.
+
+[6.720 casos](../validation/zte-tpd-report-bits-20270101.json) coincidiram em emulação, cobrindo larguras, deslocamentos, dados truncados e larguras inválidas. A comparação identificou que largura zero deve retornar erro. O tratamento foi corrigido antes da compilação final.
+
+[As duas compilações](../validation/zte-tpd-report-bits-typed-build-20270101.json) coincidiram. A [compilação rigorosa](../validation/zte-tpd-report-bits-typed-strict-20270101.json) ficou sem diagnósticos selecionados. [32 layouts](../validation/zte-tpd-report-bits-typed-btf-layouts-20270101.json) coincidem e o [BTF dividido](../validation/zte-tpd-report-bits-typed-btf-build-20270101.json) reproduziu. O [resumo](../validation/zte-tpd-report-bits-typed-suites-20270101.json) reúne 166 suítes e 684.465 verificações simuladas ou estáticas. A [auditoria](../validation/zte-tpd-report-bits-typed-trial-20270101.json) mantém a revisão pendente.
+
+Código e `vermagic` ainda diferem. Nenhum módulo foi assinado ou instalado. O toque físico permanece sem validação desta candidata.
+
+**English.** Opcodes 5 and 6 now share a bit reader. The 6,720 simulated cases matched after correcting zero-width handling. Other parser paths remain decompiled. Full equivalence and physical touch remain unverified.
+
+~~~sh
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_report_bits_review.sh
+"$TEST_PYTHON" tools/test_zte_tpd_report_bits.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko"
+~~~
+
+O procedimento completo de auditoria está nas seções anteriores. Use a candidata de configuração de boot como referência anterior.

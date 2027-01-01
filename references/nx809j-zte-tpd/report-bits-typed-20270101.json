@@ -1,0 +1,16 @@
+{
+  "scope": "Extracted shared bit reading for opcodes 5 and 6 from the existing parser, checked against authorized stock ARM64.",
+  "baseline_revision": "24fc09a23c354505c405498dd568d7e9dee586c8",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/24fc09a23c354505c405498dd568d7e9dee586c8/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only (newly authored changes, consistent with project files)",
+  "files": {
+    "drivers/zte_tpd/syna_tcm_parse_touch_report.c": {
+      "previous_sha256": "5cf190e4c91bd308eb228233b4e21219c611a55f655ad0c66f4f5dc564aa3472",
+      "sha256": "5f3c0845683f56504727328520477b9af1f898a7248cd2454f8a4762283f2dc2"
+    }
+  },
+  "evidence": "Existing stock ARM64 parser, TouchComm report bit ordering and simulated comparisons for opcodes 5 and 6.",
+  "limitations": "Only two opcode paths use the shared helper. Remaining parser paths still contain decompiled code and manual CFI handling. Logs and invalid memory behavior are not fully reproduced."
+}
