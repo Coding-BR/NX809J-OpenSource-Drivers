@@ -1,0 +1,27 @@
+{
+  "scope": "Touch probe and BBAT status proc reads and reserved writes.",
+  "baseline_revision": "67768d13cc42c93c580fd623f52039b3bc12d9bc",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tp_BBAT_test_read.c": {
+      "previous_sha256": "c90bc5588a5e42695da4f7d65266a60206b13848a4ed134ab8579eab5dd02696",
+      "sha256": "3030d235432e8943da9938c1d8312c715016d045dd370f97fd3b472ffbf7c4c2"
+    },
+    "drivers/zte_tpd/tp_BBAT_test_write.c": {
+      "previous_sha256": "9799de162376379d798160d83ec49efd747d2173f26cd402ef41fb5ebe71a076",
+      "sha256": "447b7f5a53e045af827cb2845fcad69c52b5b7a43cac6cde45cf630b9042ea70"
+    },
+    "drivers/zte_tpd/tp_test_read.c": {
+      "previous_sha256": "2058812f7bfa5df5f94b723047cbcf3ba3b4ffaa86a7632f847784024fa5e72d",
+      "sha256": "eea26e16649a31a848356acaa735d3b9798665d27d6305b457c241eb3b03f254"
+    },
+    "drivers/zte_tpd/tp_test_write.c": {
+      "previous_sha256": "e1f7eb4880d73c92cffafb3493002252272cf10fdc28807ad76f5945306d260f",
+      "sha256": "fc06deb0770678d807deed5e9b258512af1d42669d397cd874a7a142d1395ab6"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, symbol disassembly and modeled execution. No new external source was used.",
+  "limitations": "User copies, formatting and callbacks are modeled; logging is not compared. BBAT formatting initializes the local buffer. Physical probe and hardware are untested."
+}

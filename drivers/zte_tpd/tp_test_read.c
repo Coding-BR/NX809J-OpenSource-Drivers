@@ -1,51 +1,21 @@
-ssize_t tp_test_read(struct file *file, char __user *buffer, size_t count, loff_t *offset)
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+ssize_t tp_test_read(struct file *file, char __user *buffer, size_t count,
+		     loff_t *pos)
 {
-  __int64 a2 = (__int64)buffer;
-  __int64 a3 = (__int64)count;
-  __int64 *a4 = (__int64 *)offset;
+	struct ztp_device *dev = (struct ztp_device *)tpd_cdev;
+	char text[10] = { 0 };
+	int status, length;
 
-  (void)file;
-  __int64 result; // x0
-  __int64 v5; // x8
-  __int64 v8; // x22
-  __int64 v10; // x1
-  int v13; // w3
-  int v14; // w0
-  char s[32]; // [xsp+8h] [xbp-18h] BYREF
-  __int16 v16; // [xsp+10h] [xbp-10h]
-  __int64 v17; // [xsp+18h] [xbp-8h]
-
-  result = 0;
-  v17 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v5 = *a4;
-  v16 = 0;
-  *(_QWORD *)s = 0;
-  if ( !v5 )
-  {
-    v8 = tpd_cdev;
-    v10 = *(unsigned __int8 *)(tpd_cdev + ZTP_OFFSET(probe_fail_chip_id));
-    if ( (_DWORD)v10 == 255 )
-    {
-      printk(unk_3CABE, *(unsigned __int8 *)(tpd_cdev + 1094), a3);
-      if ( (*(_BYTE *)(v8 + 29) & 1) != 0 )
-      {
-        printk("%s", (const char *)unk_37549);
-        v13 = 0;
-      }
-      else
-      {
-        printk("%s", unk_39294);
-        v13 = 2;
-      }
-    }
-    else
-    {
-      printk(unk_3408C, v10, a3);
-      v13 = 1;
-    }
-    v14 = snprintf(s, 0xAu, "%d\n", v13);
-    result = simple_read_from_buffer(a2, a3, a4, s, v14);
-  }
-  _ReadStatusReg(SP_EL0);
-  return result;
+	if (*pos)
+		return 0;
+	if ((u8)dev->probe_fail_chip_id == 0xff)
+		status = (dev->syna_probe_flag_001d & 1) ? 0 : 2;
+	else
+		status = 1;
+	pr_info("tpd: probe chip id 0x%02x, status %d\n",
+		(u8)dev->probe_fail_chip_id, status);
+	length = snprintf(text, sizeof(text), "%d\n", status);
+	return simple_read_from_buffer(buffer, count, pos, text, length);
 }

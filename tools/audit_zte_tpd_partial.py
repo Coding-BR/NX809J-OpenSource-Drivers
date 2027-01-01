@@ -188,6 +188,7 @@ SUITES['fw-buffer'] = 123
 SUITES['fw-sysfs'] = 432
 SUITES['gpio'] = 80
 SUITES['shutdown-frame'] = 16
+SUITES['probe-status'] = 96
 
 
 def functions(path):
