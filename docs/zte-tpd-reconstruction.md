@@ -1472,6 +1472,8 @@ O [resumo](../validation/zte-tpd-input-reset-suites-20270101.json) reúne 182 su
 
 **Parcial. Não instalar.** O callback tipado trata apagamento, retorno da tela e baixa potência. O evento de mudança de FPS retorna sem ação, como no original. [Proveniência](../references/nx809j-zte-tpd/panel-callback-20270101.json).
 
-[288 cenários](../validation/zte-tpd-panel-callback-state-20270101.json) compararam a ordem dos callbacks e o estado de baixa potência em simulação. O texto dos logs não foi comparado. [Duas compilações](../validation/zte-tpd-panel-callback-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A suíte completa desta revisão e a validação física permanecem pendentes.
+[288 cenários](../validation/zte-tpd-panel-callback-state-20270101.json) compararam a ordem dos callbacks e o estado de baixa potência em simulação. O texto dos logs não foi comparado. [Duas compilações](../validation/zte-tpd-panel-callback-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A validação física permanece pendente.
 
-**English.** The typed panel callback matched 288 modeled scenarios. Full regression and physical validation remain pending.
+**English.** The typed panel callback matched 288 modeled scenarios. Physical validation remains pending.
+
+A [regressão](../validation/zte-tpd-panel-callback-suites-20270101.json) e a [auditoria](../validation/zte-tpd-panel-callback-trial-20270101.json) foram concluídas offline. A [compilação rigorosa](../validation/zte-tpd-panel-callback-strict-20270101.json) passou. A [verificação da árvore compilada](../validation/zte-tpd-panel-callback-strict-source-verification-20270101.json) registra a atualização do callback antes da compilação e a diferença no hash inicial da árvore. O código e o `vermagic` ainda diferem do original.
