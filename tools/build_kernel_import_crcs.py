@@ -18,6 +18,7 @@ def main():
     for arg in ("kernel", "build", "stock", "plan", "output"):
         p.add_argument("--" + arg, type=Path, required=True)
     p.add_argument("--serial-targets", action="store_true", help="Build targets separately with one job to avoid shared Kbuild races")
+    p.add_argument("--jobs", type=int, default=8, choices=range(1, 9), help="Kbuild job count")
     a = p.parse_args()
     kernel, build = a.kernel.resolve(), a.build.resolve()
     plan = json.loads(a.plan.read_text())
@@ -37,7 +38,7 @@ def main():
                 raise SystemExit("Unexpected stock CRC: " + n)
     cmd = ["make", "-C", str(kernel), "O=" + str(build), "ARCH=arm64", "LLVM=1",
            "KBUILD_GENDWARFKSYMS_STABLE=1", "KBUILD_SYMTYPES=1",
-           "CONFIG_DEBUG_INFO_BTF=", "CONFIG_DEBUG_INFO_BTF_MODULES=", "-j8"]
+           "CONFIG_DEBUG_INFO_BTF=", "CONFIG_DEBUG_INFO_BTF_MODULES=", f"-j{a.jobs}"]
     targets = [o["target"] for o in plan["objects"]]
     if a.serial_targets:
         cmd[-1] = "-j1"

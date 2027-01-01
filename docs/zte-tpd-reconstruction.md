@@ -1032,3 +1032,29 @@ O módulo não foi assinado nem instalado. O `vermagic` difere do original, a ta
 The historical GKI rule enabled diagnostic linking with the device-derived configuration. Three builds produced the same module. The simulated suites and strict compilation passed. Only 112 of 359 stock function names match after normalization. Full equivalence and physical testing remain pending. The module was not signed or installed.
 
 To reproduce, prepare the kernel and protected-name list as described in [the configuration review](kernel-config-device-review.md). Set `KERNEL_SOURCE`, `KERNEL_OUT`, `STOCK`, `SYMVERS`, `TEST_PYTHON` and a new `OUT` before running `bash tools/build_zte_tpd_partial.sh`. The recorded diagnostic table SHA-256 is `a2b130c9f29dace4c5420196a0f23a542ea6ebe9a0755db489ceafaf1ffa8e70`.
+
+## CRCs de fonte e nova ligação · 01/01/2027 / Source CRCs and relink
+
+**Reconstrução parcial. Não instalar.** A [auditoria de fontes](../validation/zte-tpd-device-source-crcs-20270101.json) conferiu os 153 CRCs importados pelo original. São 147 gerados de objetos do kernel com a configuração do aparelho e seis de provedores de módulos. A leitura ADB confirmou os nomes dos seis provedores. O provedor ZLOG continua parcial. Os [três imports adicionais](../validation/zte-tpd-device-power-crcs-20270101.json) da candidata também coincidiram com a fonte de energia do kernel. Os CRCs foram gerados pela compilação, sem alteração manual dos valores.
+
+A [tabela de ligação restrita](../validation/zte-tpd-source-link-repro-20270101.json) contém 156 versões verificadas. Classes de exportação e namespaces vêm da tabela diagnóstica fixada. Duas ligações produziram o mesmo ELF. As seções alocadas e relocações coincidem com a candidata diagnóstica anterior, excluindo o Build ID e os metadados de depuração da comparação. O novo Build ID identifica esta compilação local.
+
+As [161 suítes](../validation/zte-tpd-source-linked-suites-20270101.json) executadas sobre a nova ligação somaram 668.018 cenários e verificações estáticas. A [auditoria](../validation/zte-tpd-source-linked-trial-20270101.json) passou em 239 verificações de escopo. A comparação de interrupção passou em [972 casos](../validation/zte-tpd-source-linked-isr-20270101.json) e a de estado da tela em [108](../validation/zte-tpd-source-linked-lcd-state-20270101.json). Serviços do kernel e hardware foram simulados. Há diferenças documentadas de limpeza e inicialização nas suítes `probe-resources`, `probe-tail` e `zlog-register`.
+
+A comparação normalizada ainda coincide em 112 dos 359 nomes de funções do original. Esse número não mede a porcentagem de conclusão. Permanecem diferenças de código, `vermagic` e ausência de BTF sem `vmlinux`. A ligação não comprova equivalência física, latência ou estabilidade. Nenhum módulo foi assinado, carregado ou instalado.
+
+**English.** Source-generated CRCs cover all 153 stock imports and three additional candidate power imports. Six provider imports use recorded source-built reports, including partial ZLOG. Two diagnostic links produced identical ELF files. Their allocated sections and relocations match the earlier diagnostic candidate. The new candidate passed 161 scoped suites with 668,018 simulated or static cases. Known initialization and cleanup differences remain documented. Only 112 of 359 stock function names match under normalization. Full equivalence and hardware testing remain pending.
+
+### Reprodução desta etapa / Reproduce this stage
+
+Prepare the device-derived kernel configuration and Android toolchain as described in [the configuration review](kernel-config-device-review.md). Set `KERNEL_SOURCE`, `KERNEL_OUT`, `STOCK_DIR`, `REFERENCE_CANDIDATE` and a new `OUT` for the CRC review. The reference candidate is the earlier diagnostic build with SHA-256 `602a4022db7c071427f330ef03fd81c8d13b67184b28e91fb2d57efc86c542a9`.
+
+~~~sh
+bash tools/build_zte_tpd_device_crc_review.sh
+STOCK="$STOCK_DIR/zte_tpd.ko" SYMVERS="$DIAGNOSTIC_SYMVERS" \
+  OUT="$NEW_LINK_DIR" bash tools/build_zte_tpd_source_link.sh
+python3 tools/run_zte_tpd_suites.py --stock "$STOCK_DIR/zte_tpd.ko" \
+  --candidate "$NEW_LINK_DIR/first/module/zte_tpd.ko" --reports "$NEW_SUITE_DIR" --jobs 4
+~~~
+
+A tabela diagnóstica deve ter SHA-256 `a2b130c9f29dace4c5420196a0f23a542ea6ebe9a0755db489ceafaf1ffa8e70`. O ambiente Python requer pyelftools e Unicorn. As etapas acima são locais e não acessam o telefone.

@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "allocated_relocations_match_reference": true,
+    "allocated_sections_match_reference": true,
+    "exports_match_stock": true,
+    "imports_match_reference": true,
+    "reference_hash_matches_audit": true,
+    "reproducible_full_elf": true
+  },
+  "first_sha256": "2689cb51c6e5cc28dc871e131580716f68666fc6c033ecdcd34383ec902ce014",
+  "hardware_tested": false,
+  "normalized_function_names": {
+    "candidate_names": 507,
+    "match": false,
+    "matching_normalized_names": 112,
+    "stock_names": 359
+  },
+  "reference_sha256": "602a4022db7c071427f330ef03fd81c8d13b67184b28e91fb2d57efc86c542a9",
+  "scope": "Allocated sections and relocations compared with the prior diagnostic build. Build ID and debug metadata excluded from that comparison. No physical test.",
+  "second_sha256": "2689cb51c6e5cc28dc871e131580716f68666fc6c033ecdcd34383ec902ce014",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "table": {
+    "candidate_reference_sha256": "602a4022db7c071427f330ef03fd81c8d13b67184b28e91fb2d57efc86c542a9",
+    "diagnostic_sha256": "a2b130c9f29dace4c5420196a0f23a542ea6ebe9a0755db489ceafaf1ffa8e70",
+    "kernel_imports": 150,
+    "module_imports": 6,
+    "scope": "CRCs and provider ownership audited. Export class and namespace use diagnostic metadata. This table is for diagnostic linking, with no device installation.",
+    "source_imports": 156,
+    "table_sha256": "de60dc61364852aa7fad9bab88130d2a0b7a8bd18a375de44cf9285adbecc429"
+  }
+}

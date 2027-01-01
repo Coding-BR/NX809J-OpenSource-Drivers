@@ -1,0 +1,750 @@
+{
+  "config_sha256": "693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b",
+  "scope": "Pinned source selection. CRCs require compilation to verify.",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "symbols": {
+    "__arch_copy_from_user": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "arch/arm64/lib/copy_from_user.S"
+    },
+    "__arch_copy_to_user": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "arch/arm64/lib/copy_to_user.S"
+    },
+    "__check_object_size": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "mm/usercopy.c"
+    },
+    "__copy_overflow": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "mm/maccess.c"
+    },
+    "__flush_workqueue": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/workqueue.c"
+    },
+    "__fortify_panic": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "lib/string_helpers.c"
+    },
+    "__init_swait_queue_head": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/sched/build_utility.c"
+    },
+    "__init_waitqueue_head": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/sched/build_utility.c"
+    },
+    "__kmalloc_cache_noprof": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "mm/slub.c"
+    },
+    "__kmalloc_large_noprof": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "mm/slub.c"
+    },
+    "__kmalloc_noprof": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "mm/slub.c"
+    },
+    "__list_add_valid_or_report": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "lib/list_debug.c"
+    },
+    "__list_del_entry_valid_or_report": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "lib/list_debug.c"
+    },
+    "__msecs_to_jiffies": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/time/time.c"
+    },
+    "__mutex_init": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/locking/mutex.c"
+    },
+    "__of_parse_phandle_with_args": {
+      "evidence": "references/nx809j-machine-dlkm-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/of/base.c"
+    },
+    "__platform_driver_register": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/platform.c"
+    },
+    "__spi_register_driver": {
+      "evidence": "references/nx809j-zte-ir-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/spi/spi.c"
+    },
+    "__stack_chk_fail": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/panic.c"
+    },
+    "__wake_up": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/sched/build_utility.c"
+    },
+    "_ctype": {
+      "evidence": "references/nx809j-minidump-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "lib/ctype.c"
+    },
+    "_printk": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/printk/printk.c"
+    },
+    "alloc_chrdev_region": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "fs/char_dev.c"
+    },
+    "alloc_workqueue": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/workqueue.c"
+    },
+    "alt_cb_patch_nops": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "arch/arm64/kernel/alternative.c"
+    },
+    "cancel_delayed_work_sync": {
+      "evidence": "references/nx809j-aw882xx-dlkm-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "kernel/workqueue.c"
+    },
+    "cancel_work_sync": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/workqueue.c"
+    },
+    "cdev_add": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "fs/char_dev.c"
+    },
+    "cdev_del": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "fs/char_dev.c"
+    },
+    "cdev_init": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "fs/char_dev.c"
+    },
+    "class_create": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/class.c"
+    },
+    "class_destroy": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/class.c"
+    },
+    "complete": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/sched/build_utility.c"
+    },
+    "completion_done": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/sched/build_utility.c"
+    },
+    "crc32_le": {
+      "evidence": "references/nx809j-zte-tpd/device-extra-kernel-sources-20270101.json",
+      "prior_crc_evidence": false,
+      "source": "lib/crc32.c"
+    },
+    "delayed_work_timer_fn": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/workqueue.c"
+    },
+    "destroy_workqueue": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/workqueue.c"
+    },
+    "device_create": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/core.c"
+    },
+    "device_destroy": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/core.c"
+    },
+    "device_set_wakeup_capable": {
+      "evidence": "references/nx809j-dwc3-msm-online-v2/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/base/power/wakeup.c"
+    },
+    "device_wakeup_enable": {
+      "evidence": "references/nx809j-dwc3-msm-online-v2/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/base/power/wakeup.c"
+    },
+    "devm_free_irq": {
+      "evidence": "references/nx809j-arm-smmu-lineage/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "kernel/irq/devres.c"
+    },
+    "devm_input_allocate_device": {
+      "evidence": "references/nx809j-gpio-keys-nubia-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/input/input.c"
+    },
+    "devm_kfree": {
+      "evidence": "references/nx809j-machine-dlkm-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/devres.c"
+    },
+    "devm_kmalloc": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/devres.c"
+    },
+    "devm_regulator_get": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/regulator/devres.c"
+    },
+    "devm_regulator_put": {
+      "evidence": "references/nx809j-zte-tpd/device-extra-kernel-sources-20270101.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/regulator/devres.c"
+    },
+    "devm_request_threaded_irq": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/irq/devres.c"
+    },
+    "disable_irq_nosync": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/irq/manage.c"
+    },
+    "driver_unregister": {
+      "evidence": "references/nx809j-qcom-spmi-pmic-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/base/driver.c"
+    },
+    "enable_irq": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/irq/manage.c"
+    },
+    "finish_wait": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/sched/build_utility.c"
+    },
+    "gpio_free": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/gpio/gpiolib-legacy.c"
+    },
+    "gpio_request": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/gpio/gpiolib-legacy.c"
+    },
+    "gpio_to_desc": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/gpio/gpiolib.c"
+    },
+    "gpiod_direction_input": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/gpio/gpiolib.c"
+    },
+    "gpiod_direction_output_raw": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/gpio/gpiolib.c"
+    },
+    "gpiod_get_raw_value": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/gpio/gpiolib.c"
+    },
+    "gpiod_set_raw_value": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/gpio/gpiolib.c"
+    },
+    "gpiod_to_irq": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/gpio/gpiolib.c"
+    },
+    "init_timer_key": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/time/timer.c"
+    },
+    "init_wait_entry": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/sched/build_utility.c"
+    },
+    "input_event": {
+      "evidence": "references/nx809j-aw9620x-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/input/input.c"
+    },
+    "input_free_device": {
+      "evidence": "references/nx809j-aw9620x-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/input/input.c"
+    },
+    "input_mt_init_slots": {
+      "evidence": "references/nx809j-zte-tpd/device-extra-kernel-sources-20270101.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/input/input-mt.c"
+    },
+    "input_mt_report_slot_state": {
+      "evidence": "references/nx809j-zte-tpd/device-extra-kernel-sources-20270101.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/input/input-mt.c"
+    },
+    "input_register_device": {
+      "evidence": "references/nx809j-aw9620x-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/input/input.c"
+    },
+    "input_set_abs_params": {
+      "evidence": "references/nx809j-aw9620x-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/input/input.c"
+    },
+    "input_set_capability": {
+      "evidence": "references/nx809j-gpio-keys-nubia-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/input/input.c"
+    },
+    "input_unregister_device": {
+      "evidence": "references/nx809j-aw9620x-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/input/input.c"
+    },
+    "irq_set_irq_wake": {
+      "evidence": "references/nx809j-msm-eva-source-abi/gh-msgq-kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/irq/manage.c"
+    },
+    "jiffies": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/time/jiffies.c"
+    },
+    "jiffies_to_msecs": {
+      "evidence": "references/nx809j-gsim-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "kernel/time/time.c"
+    },
+    "kasprintf": {
+      "evidence": "references/nx809j-msm-eva-source-abi/gh-msgq-kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "lib/kasprintf.c"
+    },
+    "kfree": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "mm/slub.c"
+    },
+    "kmalloc_caches": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "mm/slab_common.c"
+    },
+    "kobject_create_and_add": {
+      "evidence": "references/nx809j-ipclite-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "lib/kobject.c"
+    },
+    "kobject_put": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "lib/kobject.c"
+    },
+    "kobject_uevent_env": {
+      "evidence": "references/nx809j-dwc3-msm-online-v2/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "lib/kobject_uevent.c"
+    },
+    "kstrtouint": {
+      "evidence": "references/nx809j-machine-dlkm-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "lib/kstrtox.c"
+    },
+    "kstrtouint_from_user": {
+      "evidence": "references/nx809j-qcom-aoss-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "lib/kstrtox.c"
+    },
+    "ktime_get_real_ts64": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/time/timekeeping.c"
+    },
+    "mem_alloc_profiling_key": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "lib/alloc_tag.c"
+    },
+    "memcpy": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "arch/arm64/lib/memcpy.S"
+    },
+    "memset": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "arch/arm64/lib/memset.S"
+    },
+    "memstart_addr": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "arch/arm64/mm/init.c"
+    },
+    "misc_register": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/char/misc.c"
+    },
+    "mod_delayed_work_on": {
+      "evidence": "references/nx809j-gpio-keys-nubia-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "kernel/workqueue.c"
+    },
+    "module_layout": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/module/version.c"
+    },
+    "msleep": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/time/timer.c"
+    },
+    "mutex_lock": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/locking/mutex.c"
+    },
+    "mutex_unlock": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/locking/mutex.c"
+    },
+    "of_count_phandle_with_args": {
+      "evidence": "references/nx809j-clk-qcom-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/of/base.c"
+    },
+    "of_drm_find_panel": {
+      "evidence": "references/nx809j-qti-amoled-ecm-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/gpu/drm/drm_panel.c"
+    },
+    "of_find_property": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/of/base.c"
+    },
+    "of_get_named_gpio": {
+      "evidence": "validation/pci-msm-drv-source-crc-audit.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/gpio/gpiolib-of.c"
+    },
+    "of_property_read_string": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/of/property.c"
+    },
+    "of_property_read_variable_u32_array": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/of/property.c"
+    },
+    "platform_device_add": {
+      "evidence": "references/nx809j-slim-qcom-ngd-qmi-source-partial/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/base/platform.c"
+    },
+    "platform_device_alloc": {
+      "evidence": "references/nx809j-slim-qcom-ngd-qmi-source-partial/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/base/platform.c"
+    },
+    "platform_device_register": {
+      "evidence": "references/nx809j-ftmmod-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/base/platform.c"
+    },
+    "platform_device_unregister": {
+      "evidence": "references/nx809j-ftmmod-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/base/platform.c"
+    },
+    "platform_driver_unregister": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/platform.c"
+    },
+    "pm_relax": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/power/wakeup.c"
+    },
+    "pm_stay_awake": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/power/wakeup.c"
+    },
+    "pm_wakeup_ws_event": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/power/wakeup.c"
+    },
+    "power_supply_get_by_name": {
+      "evidence": "references/nx809j-aw882xx-dlkm-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/power/supply/power_supply_core.c"
+    },
+    "power_supply_reg_notifier": {
+      "evidence": "references/nx809j-bcl-soc-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/power/supply/power_supply_core.c"
+    },
+    "prepare_to_wait_event": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/sched/build_utility.c"
+    },
+    "proc_create": {
+      "evidence": "references/nx809j-cdsprm-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "fs/proc/generic.c"
+    },
+    "proc_mkdir": {
+      "evidence": "references/nx809j-tz-log-dlkm-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "fs/proc/generic.c"
+    },
+    "queue_delayed_work_on": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/workqueue.c"
+    },
+    "queue_work_on": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/workqueue.c"
+    },
+    "register_chrdev_region": {
+      "evidence": "references/nx809j-sg-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "fs/char_dev.c"
+    },
+    "regulator_disable": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/regulator/core.c"
+    },
+    "regulator_enable": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/regulator/core.c"
+    },
+    "release_firmware": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/firmware_loader/main.c"
+    },
+    "remap_pfn_range": {
+      "evidence": "references/nx809j-msm-sharedmem-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "mm/memory.c"
+    },
+    "remove_proc_entry": {
+      "evidence": "references/nx809j-cdsprm-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "fs/proc/generic.c"
+    },
+    "request_firmware": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "drivers/base/firmware_loader/main.c"
+    },
+    "schedule": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/sched/core.c"
+    },
+    "schedule_timeout": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/time/timer.c"
+    },
+    "scnprintf": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "lib/vsprintf.c"
+    },
+    "simple_read_from_buffer": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "fs/libfs.c"
+    },
+    "simple_strtoul": {
+      "evidence": "references/nx809j-zte-tpd/device-extra-kernel-sources-20270101.json",
+      "prior_crc_evidence": false,
+      "source": "lib/vsprintf.c"
+    },
+    "snprintf": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "lib/vsprintf.c"
+    },
+    "spi_setup": {
+      "evidence": "references/nx809j-zte-tpd/device-extra-kernel-sources-20270101.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/spi/spi.c"
+    },
+    "spi_sync": {
+      "evidence": "references/nx809j-zte-ir-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/spi/spi.c"
+    },
+    "strchr": {
+      "evidence": "references/nx809j-zte-tpd/device-extra-kernel-sources-20270101.json",
+      "prior_crc_evidence": true,
+      "source": "arch/arm64/lib/strchr.S"
+    },
+    "strcmp": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "arch/arm64/lib/strcmp.S"
+    },
+    "strlen": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "arch/arm64/lib/strlen.S"
+    },
+    "strncmp": {
+      "evidence": "references/nx809j-machine-dlkm-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "arch/arm64/lib/strncmp.S"
+    },
+    "strncpy": {
+      "evidence": "references/nx809j-zte-ramdisk-reboot-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "lib/string.c"
+    },
+    "strnlen": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "arch/arm64/lib/strnlen.S"
+    },
+    "strnstr": {
+      "evidence": "references/nx809j-machine-dlkm-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "lib/string.c"
+    },
+    "strsep": {
+      "evidence": "references/nx809j-cnss-utils-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "lib/string.c"
+    },
+    "sysfs_create_bin_file": {
+      "evidence": "references/nx809j-zte-tpd/device-extra-kernel-sources-20270101.json",
+      "prior_crc_evidence": false,
+      "source": "fs/sysfs/file.c"
+    },
+    "sysfs_create_group": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "fs/sysfs/group.c"
+    },
+    "sysfs_remove_bin_file": {
+      "evidence": "references/nx809j-zte-tpd/device-extra-kernel-sources-20270101.json",
+      "prior_crc_evidence": false,
+      "source": "fs/sysfs/file.c"
+    },
+    "sysfs_remove_group": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "fs/sysfs/group.c"
+    },
+    "unregister_chrdev_region": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "fs/char_dev.c"
+    },
+    "usleep_range_state": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/time/timer.c"
+    },
+    "vfree": {
+      "evidence": "references/nx809j-aw882xx-dlkm-source-abi/kernel-providers.json",
+      "prior_crc_evidence": false,
+      "source": "mm/vmalloc.c"
+    },
+    "vmalloc_noprof": {
+      "evidence": "references/nx809j-fastrpc-source-review/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "mm/vmalloc.c"
+    },
+    "wait_for_completion_timeout": {
+      "evidence": "references/nx809j-msm-eva-source-abi/kernel-crc-plan.json",
+      "prior_crc_evidence": true,
+      "source": "kernel/sched/build_utility.c"
+    },
+    "wakeup_source_add": {
+      "evidence": "references/nx809j-zte-tpd/device-extra-kernel-sources-20270101.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/base/power/wakeup.c"
+    },
+    "wakeup_source_remove": {
+      "evidence": "references/nx809j-zte-tpd/device-extra-kernel-sources-20270101.json",
+      "prior_crc_evidence": false,
+      "source": "drivers/base/power/wakeup.c"
+    }
+  },
+  "unassigned": [
+    "panel_event_notifier_register",
+    "panel_event_notifier_unregister",
+    "zlog_client_notify",
+    "zlog_client_record",
+    "zlog_register_client",
+    "zte_get_boot_mode"
+  ]
+}

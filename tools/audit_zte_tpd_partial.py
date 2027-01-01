@@ -12,6 +12,8 @@ from audit_offline_candidate import build_id, run
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / 'references/nx809j-zte-tpd'
 SUITES = {'resets': 8, 'workers': 10, 'edge': 200, 'gestures': 281, 'charger': 182, 'queues': 3, 'spi-layout': 13, 'spi-power': 36, 'spi-probe': 10, 'spi-transfer': 48, 'v1-read': 11, 'v1-write': 395, 'v1-read-message': 3190, 'v1-limits': 1728, 'ioctls': 44, 'tcm-reset': 768, 'tcm-command': 2304, 'reports': 17712, 'disconnect': 1920}
+SUITES['isr'] = 972
+SUITES['lcd-state'] = 108
 SUITES['cdev-open'] = 1440
 SUITES['cdev-release'] = 1440
 SUITES['cdev-remove'] = 640
