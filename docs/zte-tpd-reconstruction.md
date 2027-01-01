@@ -1445,3 +1445,13 @@ O [resumo](../validation/zte-tpd-typed-getters-suites-20270101.json) reúne 179 
 O [resumo](../validation/zte-tpd-typed-setters-suites-20270101.json) reúne 180 suítes e 906.055 verificações. A [auditoria](../validation/zte-tpd-typed-setters-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. O comportamento físico permanece sem validação.
 
 **English.** Seven typed setters matched in 768 synthetic state comparisons. Logs and physical operation remain unverified.
+
+## Escritores de níveis · 01/01/2027 / Level setters
+
+**Parcial. Não instalar.** Sete rotinas usam campos tipados para níveis, rotação, jogo e dados de quadro. A seleção do atraso considera o estado da interrupção. [Proveniência e hashes](../references/nx809j-zte-tpd/level-setters-20270101.json).
+
+[3.528 casos](../validation/zte-tpd-level-setters-state-20270101.json) coincidiram em simulação para estado, retornos e chamadas ao controlador, incluindo 560 casos com callbacks. Os logs não foram comparados. [Duas compilações](../validation/zte-tpd-level-setters-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-level-setters-strict-20270101.json) ficou sem os diagnósticos selecionados. [32 layouts](../validation/zte-tpd-level-setters-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-level-setters-btf-build-20270101.json) reproduziu.
+
+O [resumo](../validation/zte-tpd-level-setters-suites-20270101.json) reúne 181 suítes e 909.583 verificações. A [auditoria](../validation/zte-tpd-level-setters-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. O comportamento físico permanece sem validação.
+
+**English.** Seven level setters matched in 3,528 modeled state and callback cases. Logs, hardware operation and full module equivalence remain unverified.

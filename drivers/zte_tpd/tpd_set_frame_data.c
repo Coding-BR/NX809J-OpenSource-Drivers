@@ -1,35 +1,25 @@
-int tpd_set_frame_data(struct ztp_device *cdev, int a2)
-{
-  unsigned long a1 = (unsigned long)cdev;
-  __int64 v3; // x19
-  __int64 v6; // x9
-  unsigned int v7; // w21
-  void *v9; // x0
+// SPDX-License-Identifier: GPL-2.0-only
+#include "tpd_syna_settings.h"
 
-  v3 = *(_QWORD *)(a1 + ZTP_OFFSET(syna));
-  printk(unk_34878, "tpd_set_frame_data");
-  if ( v3 )
-  {
-    v6 = *(_QWORD *)(v3 + 624);
-    if ( *(_DWORD *)(v6 + 184) && (*(_BYTE *)(v6 + 188) & 1) != 0 )
-      v7 = 0;
-    else
-      v7 = *(_DWORD *)(*(_QWORD *)v3 + 524LL);
-    if ( *(_DWORD *)(v3 + 1404) == 1 )
-    {
-      *(_DWORD *)(v3 + 1504) = a2;
-      zte_reset_frame_list((struct syna_tcm *)v3);
-      if ( (syna_dev_get_frame_data((struct syna_tcm *)v3,
-                                    a2, v7) & 0x80000000) == 0 )
-        return 0;
-      v9 = unk_345B2;
-    }
-    else
-    {
-      v9 = unk_3B5E0;
-    }
-    printk("%s", (const char *)v9);
-    return 0;
-  }
-  return -22;
+int tpd_set_frame_data(struct ztp_device *cdev, int value)
+{
+	struct syna_tcm *tcm = cdev->syna;
+	const char *message;
+	u32 delay;
+
+	printk(unk_34878, __func__);
+	if (!tcm)
+		return -EINVAL;
+	delay = tpd_syna_command_delay(tcm);
+	if (tcm->power_state == 1) {
+		tcm->frame_capture_enabled = value;
+		zte_reset_frame_list(tcm);
+		if (syna_dev_get_frame_data(tcm, value, delay) >= 0)
+			return 0;
+		message = unk_345B2;
+	} else {
+		message = unk_3B5E0;
+	}
+	printk("%s", message);
+	return 0;
 }

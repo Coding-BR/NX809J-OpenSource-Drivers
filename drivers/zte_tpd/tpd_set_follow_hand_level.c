@@ -1,41 +1,25 @@
-int tpd_set_follow_hand_level(struct ztp_device *cdev, int a2)
-{
-  unsigned long a1 = (unsigned long)cdev;
-  _QWORD *v3; // x19
-  __int64 v5; // x9
-  __int64 v6; // x2
-  int v7; // w8
-  int v8; // w1
-  void *v10; // x0
+// SPDX-License-Identifier: GPL-2.0-only
+#include "tpd_syna_settings.h"
 
-  v3 = *(_QWORD **)(a1 + ZTP_OFFSET(syna));
-  printk(unk_34878, "tpd_set_follow_hand_level");
-  if ( v3 )
-  {
-    v5 = v3[78];
-    if ( *(_DWORD *)(v5 + 184) && (*(_BYTE *)(v5 + 188) & 1) != 0 )
-      v6 = 0;
-    else
-      v6 = *(unsigned int *)(*v3 + 524LL);
-    v7 = *((_DWORD *)v3 + 351);
-    if ( a2 >= 4 )
-      v8 = 4;
-    else
-      v8 = a2;
-    *((_DWORD *)v3 + 384) = v8;
-    if ( v7 == 1 )
-    {
-      if ( (syna_dev_set_follow_hand_level((struct syna_tcm *)v3,
-                                           v8, v6) & 0x80000000) == 0 )
-        return 0;
-      v10 = unk_3585A;
-    }
-    else
-    {
-      v10 = unk_3B5E0;
-    }
-    printk(v10, "tpd_set_follow_hand_level", v6);
-    return 0;
-  }
-  return -22;
+int tpd_set_follow_hand_level(struct ztp_device *cdev, int value)
+{
+	struct syna_tcm *tcm = cdev->syna;
+	u32 delay;
+	int level = value >= 4 ? 4 : value;
+	const char *message;
+
+	printk(unk_34878, __func__);
+	if (!tcm)
+		return -EINVAL;
+	delay = tpd_syna_command_delay(tcm);
+	tcm->touch_level_middle = level;
+	if (tcm->power_state == 1) {
+		if (syna_dev_set_follow_hand_level(tcm, level, delay) >= 0)
+			return 0;
+		message = unk_3585A;
+	} else {
+		message = unk_3B5E0;
+	}
+	printk(message, __func__, delay);
+	return 0;
 }

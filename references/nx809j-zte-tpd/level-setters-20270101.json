@@ -1,0 +1,44 @@
+{
+  "scope": "Typed Synaptics level, rotation, game and frame setters with command-delay selection.",
+  "baseline_revision": "6a8029b7a37db8a7971702eed801c2bd859ff69a",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/6a8029b7a37db8a7971702eed801c2bd859ff69a/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tpd_set_follow_hand_level.c": {
+      "previous_sha256": "71a46d2ee6ccc0271631d31a8946b2e39ffd0fe1e82147b7e6ec6fe85d43ceff",
+      "sha256": "cbd152216f2ee1be9904729d806915b46de97a683d447e2b354eaad09297139a"
+    },
+    "drivers/zte_tpd/tpd_set_frame_data.c": {
+      "previous_sha256": "73ff4d33e00c8cc8292c72249058a6a04ee632aa3bb336e60dd1f09609ac9d23",
+      "sha256": "60ea579f55c38c7d825c2a5751672bb20562e110b602a42ba22c716476dc7491"
+    },
+    "drivers/zte_tpd/tpd_set_play_game.c": {
+      "previous_sha256": "22815df77b8af36e0ac303a5fcf07c569dc195daab5a0fe62a64990e283cec0b",
+      "sha256": "d4f8328f35855b183ee9c8611915906b3552aa6f1311ad949808aabb35ea5731"
+    },
+    "drivers/zte_tpd/tpd_set_rotation_limit_level.c": {
+      "previous_sha256": "2bb2b6eb749109bfd2f415ef91888ee709d9bfde5fe062e6158d139beaebf51e",
+      "sha256": "51d6aa178c35c6d609bc865a65889fbc885eb73bf6c0d8c0ca01c68b3cab2933"
+    },
+    "drivers/zte_tpd/tpd_set_sensibility_level.c": {
+      "previous_sha256": "f2b9827912fb54ffc9d0c2cea0403ed7a9a1296c3d04252339741f8334d22ecf",
+      "sha256": "81640f5cef4f27373cb99c9c79c3594aad910953f84d1185bf8baa41fe26e73e"
+    },
+    "drivers/zte_tpd/tpd_set_stability_level.c": {
+      "previous_sha256": "7636d0e5dcae2466da8b91593cec0fc15a14c686011d7fcd99bbec2a645faba4",
+      "sha256": "145483e628a73a0f97843663afb81bf50e6dba602ff8d16b600651bf3ff60206"
+    },
+    "drivers/zte_tpd/tpd_set_tp_report_rate.c": {
+      "previous_sha256": "a2a079792110156c9c3ebae0a88595c13b0de65ab508e90e87fa08a9938020f4",
+      "sha256": "0fbd905d3e7b9dbc5cf18c50e0363f334a31547a507bd2e29ef825aaf51a2072"
+    },
+    "drivers/zte_tpd/tpd_syna_settings.h": {
+      "previous_sha256": null,
+      "sha256": "1becf83df767fceca99f43d8430a8ff5a325a7f10ede400b5b1209735538c39f"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, typed controller and transport offsets, modeled callbacks and delay selection.",
+  "limitations": "Callbacks are simulated and log output was not compared. Physical operation and full module equivalence remain unverified."
+}
