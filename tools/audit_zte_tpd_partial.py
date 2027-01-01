@@ -145,6 +145,8 @@ SUITES['bbat'] = 432
 SUITES['protocol-state'] = 1200
 SUITES['edge-limit-read'] = 280
 SUITES['edge-limit-write'] = 288
+SUITES['misc-sysfs'] = 549
+SUITES['game-init'] = 433
 
 
 def functions(path):
@@ -209,6 +211,14 @@ def main():
                                                   result.get('modeled_calls') == 434)
         if suite == 'edge-limit-write':
             checks['edge_limit_keyword_table'] = result.get('keyword_table_verified') is True
+        if suite == 'misc-sysfs':
+            checks['misc_sysfs_callbacks'] = result.get('cases') == {
+                'display_rotation_show': 180, 'tp_game_partition_read': 180,
+                'get_finger_lock_flag': 180, 'tpd_test_cmd_show': 1,
+                'tp_BBAT_test_write': 4, 'tp_test_write': 4}
+        if suite == 'game-init':
+            checks['game_init_callbacks'] = (result.get('callback_cases') == 72 and
+                result.get('cases') == {'tpd_set_play_game': 432, 'tpd_init_tpinfo': 1})
         if suite == 'bbat':
             checks['bbat_callbacks_and_cfi'] = (result.get('callback_cases') == 48 and
                                                  result.get('cfi_trap_cases') == 48)

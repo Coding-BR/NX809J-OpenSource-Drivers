@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Sysfs, jogo e identificação / Sysfs, game and identification
+
+Seis callbacks sysfs coincidiram em 549 casos ARM64. Mais 433 casos compararam o modo de jogo e a identificação, incluindo 72 chamadas simuladas. Os logs foram ignorados. [Origem](../references/nx809j-zte-tpd/sysfs-game-init-evidence.md) · [Resultados](../validation/zte-tpd-sysfs-game-init-20270101/).
+
+A auditoria soma **661.170 verificações em 154 suítes**. O código do módulo permanece igual ao build reproduzível da seção seguinte. A comparação normalizada coincide em 112 de 359 nomes. Sem assinatura ou instalação.
+
+Six sysfs callbacks, game dispatch and identification matched in emulation. Full equivalence and physical operation remain unverified.
+
 ## Limites de borda / Edge limits
 
 A leitura de ajuda foi corrigida para preservar o início de `jitter_timer`. A candidata anterior divergiu em 70 de 280 cenários; os 280 passaram após a correção. A escrita passou em 288 cenários com serviços simulados e tabela de palavras conferida nos dois ELF. [Origem](../references/nx809j-zte-tpd/edge-limit-evidence.md) · [Resultados](../validation/zte-tpd-edge-limit-20270101/).
