@@ -116,6 +116,21 @@ struct syna_event_data_buffer {
 	u8 reserved_0041[0x07];
 };
 
+/* Per-object fields used by the TouchComm report parser and input dispatcher. */
+struct syna_touch_object {
+	u8 status;
+	u8 reserved_01[3];
+	u32 x;
+	u32 y;
+	u32 width_x;
+	u32 width_y;
+	u8 reserved_14[0x20];
+};
+
+static_assert(sizeof(struct syna_touch_object) == 0x34);
+static_assert(offsetof(struct syna_touch_object, x) == 0x04);
+static_assert(offsetof(struct syna_touch_object, width_y) == 0x10);
+
 /*
  * Partial Synaptics application-device overlay. The object is allocated as
  * 0x6d0 bytes by the stock probe. Unverified fields remain opaque.
@@ -123,14 +138,21 @@ struct syna_event_data_buffer {
 struct syna_tcm {
 	struct tcm_dev *tcm_dev;
 	struct platform_device *pdev;
-	u8 reserved_0010[0x260];
+	u8 touch_header[0x08];
+	struct syna_touch_object touch_objects[10];
+	u32 report_gesture;
+	u8 reserved_0224[0x40];
+	u8 previous_touch_status[10];
+	u8 reserved_026e[2];
 	struct syna_hw_interface *hw_if;
 	struct mutex input_mutex;
 	u8 reserved_after_input_mutex[0x30 - sizeof(struct mutex)];
 	struct syna_event_data_buffer event_data;
 	pid_t isr_pid;
 	u8 irq_wake_enabled;
-	u8 reserved_02f5[0xa3];
+	u8 reserved_02f5[0x384 - 0x2f5];
+	s32 report_block_count;
+	u8 reserved_0388[0x10];
 	struct kobject *sysfs_dir;
 	struct kobject *utility_dir;
 	struct kobject *testing_dir;
@@ -141,7 +163,8 @@ struct syna_tcm {
 	u8 reserved_03c4[0x04];
 	struct delayed_work reflash_work;
 	struct workqueue_struct *reflash_queue;
-	u8 reserved_0438[0x10];
+	u32 report_frame_length;
+	u8 reserved_043c[0x0c];
 	wait_queue_head_t frame_wait;
 	void *frame_storage;
 	u32 frame_available;
@@ -163,7 +186,8 @@ struct syna_tcm {
 	u8 lowpwr_gesture_available;
 	union { u8 reserved_0582; u8 connected; };
 	u8 reflash_initialized;
-	u8 reserved_0584[0x04];
+	u8 report_block_override;
+	u8 reserved_0585[0x03];
 	struct completion reflash_ready;
 	void *managed_buffer;
 	u32 gesture_config_05b0;
@@ -175,8 +199,8 @@ struct syna_tcm {
 	u32 resume_gesture_mode_05d4;
 	u8 reserved_05d8[0x04];
 	u32 play_game_mode;
-	u32 suspend_aux_05e0;
-	u8 reserved_05e4[0x04];
+	union { u32 suspend_aux_05e0; u32 frame_capture_enabled; };
+	u32 large_area_report_enabled;
 	u32 resume_state_05e8;
 	u32 resume_state_05ec;
 	u32 resume_state_05f0;
@@ -278,6 +302,14 @@ static_assert(sizeof(struct syna_hw_interface) == 0x190);
 
 static_assert(offsetof(struct syna_tcm, tcm_dev) == 0x00);
 static_assert(offsetof(struct syna_tcm, pdev) == 0x08);
+static_assert(offsetof(struct syna_tcm, touch_header) == 0x10);
+static_assert(offsetof(struct syna_tcm, touch_objects) == 0x18);
+static_assert(offsetof(struct syna_tcm, report_gesture) == 0x220);
+static_assert(offsetof(struct syna_tcm, previous_touch_status) == 0x264);
+static_assert(offsetof(struct syna_tcm, report_block_count) == 0x384);
+static_assert(offsetof(struct syna_tcm, report_frame_length) == 0x438);
+static_assert(offsetof(struct syna_tcm, report_block_override) == 0x584);
+static_assert(offsetof(struct syna_tcm, large_area_report_enabled) == 0x5e4);
 static_assert(offsetof(struct syna_tcm, hw_if) == 0x270);
 static_assert(offsetof(struct syna_tcm, event_data) == 0x2a8);
 static_assert(offsetof(struct syna_tcm, isr_pid) == 0x2f0);

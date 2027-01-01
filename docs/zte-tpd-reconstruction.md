@@ -1122,3 +1122,26 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 ~~~
 
 Para a auditoria completa, grave a saída de `compare_zte_tpd_functions.py --report-only` em `zte-tpd-functions.json` e a saída de `test_compare_zte_tpd_functions.py --stock "$STOCK"` em `zte-tpd-function-comparator-test.json` na pasta de relatórios. Execute `audit_zte_tpd_partial.py` com `--stock`, `--candidate` e `--reports` e salve sua saída como `trial.json` nessa pasta. Depois use `summarize_zte_tpd_suites.py` com `--reports` e `--output`. O teste de retomada é incluído quando o conjunto é executado.
+
+## Entrega de toque em C tipado · 01/01/2027 / Typed touch dispatch
+
+**Parcial. Não instalar.** O caminho `syna_dev_process_touch_report` foi reescrito em C tipado. Os campos de contatos, estados anteriores, captura de quadros, gestos e tecla única têm offsets verificados em compilação. A [proveniência](../references/nx809j-zte-tpd/touch-dispatch-typed-20270101.json) registra os hashes e a origem. Os nomes dos campos refletem o uso observado.
+
+Os [5.120 casos de entrega](../validation/zte-tpd-touch-events-typed-20270101.json) e os [486 casos de limites](../validation/zte-tpd-touch-boundaries-20270101.json) coincidiram em emulação ARM64 com serviços simulados. Os limites incluem contatos anteriores, modos de inicialização, bloqueio de relatórios, notificações de área grande e cópias até 204.800 bytes. O parser é simulado nesses testes. Para uma contagem inválida acima de dez contatos, a candidata retorna `-EINVAL` antes da entrega. O original dispara uma interrupção de execução no limite do array. As mensagens de log também diferem.
+
+As [duas compilações](../validation/zte-tpd-touch-typed-build-20270101.json) coincidiram. Os 153 CRCs originais e as três importações adicionais da ligação diagnóstica coincidem. A [compilação rigorosa](../validation/zte-tpd-touch-typed-strict-20270101.json) ficou sem diagnósticos nos avisos selecionados. O [resumo](../validation/zte-tpd-touch-typed-suites-20270101.json) reúne 163 suítes e 668.913 verificações simuladas ou estáticas, incluindo diferenças documentadas. A [auditoria](../validation/zte-tpd-touch-typed-trial-20270101.json) mantém a revisão pendente.
+
+[32 layouts selecionados](../validation/zte-tpd-touch-typed-btf-layouts-20270101.json) coincidem e o [BTF dividido](../validation/zte-tpd-touch-typed-btf-build-20270101.json) reproduziu. A comparação normalizada segue em 112/359 nomes. Código e `vermagic` ainda diferem. Nenhum módulo foi assinado ou instalado, e o toque físico não foi testado.
+
+**English.** Touch dispatch now uses typed fields with compile-time offset checks. The 5,120 dispatch and 486 boundary cases matched with mocked services. Invalid counts above ten return an error before dispatch, while stock traps at the array boundary. Two builds matched, selected strict warnings were clean and 32 shared layouts matched. Full equivalence and physical touch remain unverified.
+
+~~~sh
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_touch_review.sh
+"$TEST_PYTHON" tools/test_zte_tpd_touch_boundaries.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko"
+~~~
+
+O procedimento completo de suítes e auditoria está na seção anterior. Use a tabela de símbolos verificada e a candidata da etapa de retomada como referência anterior.

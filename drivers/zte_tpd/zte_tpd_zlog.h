@@ -64,7 +64,11 @@ struct zlog_error_item {
 
 /* Partial overlay: only fields proven by the NX809J stock ELF/Ghidra are named. */
 struct ztp_device {
-	u8 reserved_0000[0x1d];
+	u8 reserved_0000[0x10];
+	u32 touch_rotation;
+	u8 reserved_0014[7];
+	u8 one_key_enabled;
+	u8 reserved_001c;
 	u8 syna_probe_flag_001d;
 	u8 reserved_001e[0x442 - 0x1e];
 	u16 max_x;
@@ -179,6 +183,8 @@ struct ztp_device {
 
 static_assert(sizeof(struct zlog_mod_info) == 48);
 static_assert(sizeof(struct delayed_work) == 0x68);
+static_assert(offsetof(struct ztp_device, touch_rotation) == 0x10);
+static_assert(offsetof(struct ztp_device, one_key_enabled) == 0x1b);
 static_assert(offsetof(struct ztp_device, max_x) == 0x442);
 static_assert(offsetof(struct ztp_device, max_y) == 0x444);
 static_assert(offsetof(struct ztp_device, fw_data_position) == 0x448);

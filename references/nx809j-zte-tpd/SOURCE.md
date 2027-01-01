@@ -138,3 +138,5 @@ The recorded research includes the Android 16 Synaptics source and Linux 6.12 do
 [Notificação de toque / Touch wake notification](touch-wake-evidence.md)
 
 [Retomada em C tipado / Typed resume](resume-typed-20270101.json) registra a origem no ELF original coletado e na versão anterior do código, os hashes e os limites dos campos inferidos. Nenhum arquivo externo foi incorporado.
+
+[Entrega de toque em C tipado / Typed touch dispatch](touch-dispatch-typed-20270101.json) registra a revisão anterior, a referência ELF, os hashes e os limites da reconstrução. Nenhuma fonte externa foi incorporada.

@@ -1,0 +1,24 @@
+{
+  "scope": "Typed touch dispatch derived from the authorized stock ARM64 module and existing project source. No external source imported.",
+  "baseline_revision": "fbec9a0f0309e6545253b3abc0f78dce3e851d65",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/fbec9a0f0309e6545253b3abc0f78dce3e851d65/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only (newly authored changes, consistent with project files)",
+  "files": {
+    "drivers/zte_tpd/syna_dev_process_touch_report.c": {
+      "previous_sha256": "e2f2701d651d7bae047d5724df680a0edbe7b45dcc20507b620d1d5bd00bdac6",
+      "sha256": "ac84db134f11c1aae1d3d797ef7cd34d1849f3bc34890f4b8e9d06fc43ac8c73"
+    },
+    "drivers/zte_tpd/zte_tpd_syna_layout.h": {
+      "previous_sha256": "360644314e292905429ba1385372514198d1cd47976092b1708bfe4adade92a2",
+      "sha256": "d0e4a326fb58f33d3b600010f8f27d730ce0088fbcd0a5103de9757ca9e30302"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "previous_sha256": "170c80b1aed2f456088fb6b3b5fe25f4d8f38144624c2afa4d58d88dd432c5a0",
+      "sha256": "d9591a5e9089340b8b9d8709e31bf1808a0a5df8f6c54c7edfa7d51599fdf1dc"
+    }
+  },
+  "evidence": "ARM64 syna_dev_process_touch_report instructions and relocations, existing typed overlays, and simulated touch dispatch and boundary comparisons.",
+  "limitations": "Field names reflect observed use. Logs differ. Counts above ten return EINVAL before dispatch; stock traps at the array boundary. Parser and hardware services are mocked in dispatch tests."
+}

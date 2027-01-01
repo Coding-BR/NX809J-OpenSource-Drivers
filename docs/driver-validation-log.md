@@ -1493,3 +1493,7 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 ## 01/01/2027 · zte_tpd — retomada tipada
 
 [A rotina de retomada](zte-tpd-reconstruction.md#retomada-em-c-tipado--01012027--typed-resume) foi reescrita em C tipado. [409 cenários](../validation/zte-tpd-resume-state-20270101.json) passaram com serviços simulados. [162 suítes](../validation/zte-tpd-resume-typed-suites-20270101.json) reuniram 668.427 verificações. A compilação rigorosa ficou limpa e duas compilações coincidiram. A equivalência integral e o teste físico permanecem pendentes. / Typed resume matched in modeled cases. No installation occurred.
+
+## 01/01/2027 · zte_tpd — entrega de toque tipada
+
+[A entrega de eventos](zte-tpd-reconstruction.md#entrega-de-toque-em-c-tipado--01012027--typed-touch-dispatch) foi convertida para C tipado. [5.120 casos](../validation/zte-tpd-touch-events-typed-20270101.json) e [486 limites](../validation/zte-tpd-touch-boundaries-20270101.json) coincidiram com serviços simulados. O tratamento de contagem inválida acima de dez difere do original. [163 suítes](../validation/zte-tpd-touch-typed-suites-20270101.json) reuniram 668.913 verificações. Sem instalação. / Full equivalence remains unverified.

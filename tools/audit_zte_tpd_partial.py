@@ -399,6 +399,13 @@ def main():
             and resume['passed'] == resume['case_count'] == 409
             and all(resume[k] == v for k, v in hashes.items()))
         tests['resume-state'] = resume['passed']
+    touch_path = args.reports / 'zte-tpd-touch-boundaries.json'
+    if touch_path.exists():
+        touch = json.loads(touch_path.read_text())
+        checks['touch-boundaries'] = (touch['match'] is True and touch['device_access'] is False
+            and touch['passed'] == touch['case_count'] == 486
+            and all(touch[k] == v for k, v in hashes.items()))
+        tests['touch-boundaries'] = touch['passed']
     normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
     comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())
     checks['function_comparison_evidence'] = (
