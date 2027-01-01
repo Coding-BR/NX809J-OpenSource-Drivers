@@ -1473,3 +1473,7 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 ## 01/01/2027 · LLCC e MMRM — BTF e identidade
 
 [LLCC](../validation/llcc-runtime-btf-20270101.json) e [MMRM](../validation/mmrm-runtime-btf-20270101.json) passaram em 13 e 12 comparações de layouts compartilhados e em reprodução de BTF local. [LLCC ativo é original](../validation/llcc-live-build-id-20270101.json). [MMRM ativo corresponde à candidata anterior](../validation/mmrm-live-build-id-20270101.json), incluindo hash do arquivo. As novas candidatas não foram instaladas. / Selected layouts and split BTF were checked. No new installation occurred.
+
+## 01/01/2027 · EVA, FastRPC e PCIe — BTF estruturado
+
+[Relatório e reprodução](runtime-btf-review.md). Vinte tipos compartilhados selecionados coincidem em cada candidata. Duas cópias com BTF dividido foram idênticas por candidata. Identidades ativas correspondem aos originais. Nenhuma instalação foi realizada. / Selected layouts and split BTF were checked locally. Live identities match stock.
