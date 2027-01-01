@@ -74,7 +74,9 @@ int syna_tcm_do_fw_update(struct tcm_dev *tcm_dev,
       v17 = 9;
       v18 = v9;
 LABEL_13:
-      result = syna_tcm_do_fw_update_ex(v18, s, v17, v12, v10, v11, 1u);
+      result = syna_tcm_do_fw_update_ex((struct tcm_dev *)v18,
+                    (const struct tcm_fw_image_view *)s,
+                    v17, v12, v10, v11, 1u);
       goto LABEL_14;
     }
     if ( LODWORD(s[16]) < 0x22 )

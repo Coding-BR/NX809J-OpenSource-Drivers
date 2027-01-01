@@ -1,20 +1,22 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/fs.h>
+#include "syna_cdev_state.h"
+
 ssize_t syna_cdev_write(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
 {
-  __int64 a2 = (__int64)buffer;
-  __int64 a3 = (__int64)count;
+	struct syna_cdev_state_view *state;
+	s32 result;
 
-  (void)file;
-  (void)offset;
-  __int64 v5; // x21
-  __int64 v6; // x20
-
-  if ( !a3 )
-    return 0;
-  v5 = *(_QWORD *)(g_cdev_data + 168);
-  mutex_lock(&qword_316A0);
-  v6 = (int)syna_cdev_ioctl_raw_write(v5, a2, (unsigned int)a3, (unsigned int)a3);
-  if ( v6 != a3 )
-    printk(unk_388F7, "syna_cdev_write", (unsigned int)a3);
-  mutex_unlock(&qword_316A0);
-  return v6;
+	if (!count)
+		return 0;
+	state = syna_cdev_state();
+	if (!state)
+		return -ENODEV;
+	mutex_lock((struct mutex *)&qword_316A0);
+	result = syna_cdev_ioctl_raw_write((long)state, (unsigned long)buffer,
+					   (u32)count, (u32)count);
+	if ((size_t)(ssize_t)result != count)
+		printk("\0013[error] %s: Write failed, count %u\n", "syna_cdev_write", (u32)count);
+	mutex_unlock((struct mutex *)&qword_316A0);
+	return result;
 }

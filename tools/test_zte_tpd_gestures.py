@@ -28,6 +28,7 @@ class Touch:
     services = SERVICES
     extra_data = ()
     extra_sections = ()
+    external_data = {}
     stub_stride = 4
 
     def __init__(self, path):
@@ -73,6 +74,8 @@ class Touch:
                     kind = rel['r_info_type']
                     if sym.name == 'jiffies':
                         target = TICKS
+                    elif sym.name in self.external_data:
+                        target = self.external_data[sym.name] + rel['r_addend']
                     elif sym.name in self.services:
                         target = STUB + self.stub_stride * len(self.stubs)
                         self.stubs[target] = sym.name

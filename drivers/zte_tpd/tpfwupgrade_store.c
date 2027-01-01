@@ -1,87 +1,60 @@
-ssize_t tpfwupgrade_store(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
+// SPDX-License-Identifier: GPL-2.0-only
+ssize_t tpfwupgrade_store(struct file *file, const char __user *buffer,
+			 size_t count, loff_t *offset)
 {
-  __int64 a2 = (__int64)buffer;
-  __int64 a3 = (__int64)count;
+	struct ztp_device *cdev = (struct ztp_device *)tpd_cdev;
+	struct tpd_firmware_data *fw;
+	unsigned int value;
+	ssize_t result = count;
 
-  (void)file;
-  (void)offset;
-  __int64 v3; // x19
-  __int64 v4; // x20
-  __int64 v6; // x0
-  __int64 v7; // x0
-  _QWORD *v12; // x8
-  __int64 v13; // x9
-  int (__fastcall *v14)(struct ztp_device *, char *, int); // x8
-  unsigned int v15; // [xsp+4h] [xbp-Ch] BYREF
+	if (kstrtouint_from_user(buffer, count, 10, &value))
+		return -EINVAL;
+	if (!cdev)
+		return -ENODEV;
 
-  v3 = a3;
-  v4 = tpd_cdev;
-  v15 = 0;
-  if ( (unsigned int)kstrtouint_from_user(a2, a3, 10, &v15) )
-  {
-    v3 = -22;
-  }
-  else
-  {
-    printk("\0015tpd: %s val %d.\n", "tpfwupgrade_store", v15);
-    mutex_lock(v4 + 0xc60);
-    v6 = *(_QWORD *)(v4 + 0xc58);
-    if ( v15 >= 0xB )
-    {
-      if ( v6 )
-      {
-        if ( *(_QWORD *)(v6 + 8) )
-        {
-          vfree(*(_QWORD *)(v6 + 8));
-          v6 = *(_QWORD *)(v4 + 0xc58);
-        }
-        kfree(v6);
-      }
-      *(_DWORD *)(v4 + 0x448) = 0;
-      v7 = _kmalloc_cache_noprof(remove_proc_entry, 3520, 24);
-      *(_QWORD *)(v4 + 0xc58) = v7;
-      if ( v7 )
-      {
-        *(_QWORD *)(*(_QWORD *)(v4 + 0xc58) + 8LL) = vmalloc(v15 + 24LL);
-        v12 = *(_QWORD **)(v4 + 0xc58);
-        if ( v12[1] )
-        {
-          v13 = v15;
-          *v12 = v15;
-          memset(*(void **)(*(_QWORD *)(v4 + 0xc58) + 8LL), 0, v13 + 24);
-        }
-        else
-        {
-          printk("\0013tpd: alloc tp_firmware->data failed");
-          kfree(*(_QWORD *)(v4 + 0xc58));
-          v3 = -12;
-        }
-      }
-      else
-      {
-        printk("\0013tpd:alloc struct firmware failed");
-        v3 = -12;
-      }
-    }
-    else if ( v6 )
-    {
-      v14 = *(int (__fastcall **)(struct ztp_device *, char *, int))(v4 + 0xe18);
-      if ( v14 )
-      {
-        v14((struct ztp_device *)v4, NULL, 0);
-        v6 = *(_QWORD *)(v4 + 0xc58);
-      }
-      if ( *(_QWORD *)(v6 + 8) )
-      {
-        vfree(*(_QWORD *)(v6 + 8));
-        *(_QWORD *)(*(_QWORD *)(v4 + 0xc58) + 8LL) = 0;
-        v6 = *(_QWORD *)(v4 + 0xc58);
-      }
-      kfree(v6);
-      *(_QWORD *)(v4 + 0xc58) = 0;
-      *(_DWORD *)(v4 + 0x448) = 0;
-    }
-    mutex_unlock(v4 + 0xc60);
-  }
-  return v3;
+	printk("\0015tpd: %s val %d.\n", "tpfwupgrade_store", value);
+	mutex_lock(&cdev->cmd_mutex);
+	fw = cdev->fw_data;
+	if (value >= 11) {
+		if (fw) {
+			if (fw->data)
+				vfree(fw->data);
+			kfree(fw);
+		}
+		cdev->fw_data = NULL;
+		cdev->fw_data_position = 0;
+		fw = kmalloc(sizeof(*fw), GFP_KERNEL);
+		cdev->fw_data = fw;
+		if (!fw) {
+			printk("\0013tpd:alloc struct firmware failed");
+			result = -ENOMEM;
+			goto unlock;
+		}
+		fw->data = vmalloc((size_t)value + sizeof(*fw));
+		if (!fw->data) {
+			printk("\0013tpd: alloc tp_firmware->data failed");
+			kfree(fw);
+			cdev->fw_data = NULL;
+			result = -ENOMEM;
+			goto unlock;
+		}
+		fw->size = value;
+		memset(fw->data, 0, (size_t)value + sizeof(*fw));
+	} else if (fw) {
+		if (cdev->fw_upgrade) {
+			cdev->fw_upgrade(cdev, NULL, 0);
+			fw = cdev->fw_data;
+		}
+		if (fw) {
+			if (fw->data)
+				vfree(fw->data);
+			fw->data = NULL;
+			kfree(fw);
+		}
+		cdev->fw_data = NULL;
+		cdev->fw_data_position = 0;
+	}
+unlock:
+	mutex_unlock(&cdev->cmd_mutex);
+	return result;
 }

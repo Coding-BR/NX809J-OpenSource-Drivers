@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "e1d1c54794a8bb9e080dc4d5f3e07cc0a8af76b6578ce8a54cf7c9731898b575",
+  "candidate_sha256": "023fd65b12f3eb94ed1929e601c49ab8ecf233c000ca72fb74c477a690e179f1",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "6cb548ec8ec08c86772a89c6595073da4d8cd938",
+  "candidate_build_id": "ff765ad33d155175f5ace62912ec076cb6a5dafa",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -42,6 +42,16 @@
     "cdev-release": true,
     "cdev-release_invalid_input_guards": true,
     "cdev-remove": true,
+    "cdev-read-write": true,
+    "cdev_read_write_input_guards": true,
+    "cdev-create": true,
+    "cdev_create_input_guards": true,
+    "uevent": true,
+    "uevent_input_guards": true,
+    "test-cmd": true,
+    "test_cmd_invalid_input_guards": true,
+    "fwupgrade-store": true,
+    "fwupgrade_freed_pointer_guard": true,
     "dev-probe": true,
     "probe-state": true,
     "tcm-remove": true,
@@ -163,6 +173,11 @@
     "cdev-open": 1440,
     "cdev-release": 1440,
     "cdev-remove": 640,
+    "cdev-read-write": 96,
+    "cdev-create": 36,
+    "uevent": 256,
+    "test-cmd": 320,
+    "fwupgrade-store": 320,
     "dev-probe": 11,
     "probe-state": 52,
     "tcm-remove": 5377,
@@ -247,9 +262,9 @@
   "signed": false,
   "normalized_functions": {
     "stock_names": 359,
-    "candidate_names": 511,
+    "candidate_names": 507,
     "stock_symbols": 368,
-    "candidate_symbols": 513,
+    "candidate_symbols": 509,
     "matching_normalized_names": 112,
     "match": false
   },
@@ -526,7 +541,7 @@
   },
   "raw_code": {
     "unique_stock_names": 353,
-    "unique_candidate_names": 510,
+    "unique_candidate_names": 506,
     "duplicate_names_excluded": [
       [
         "syna_pal_mem_cpy",
@@ -541,7 +556,7 @@
       ]
     ],
     "shared": 353,
-    "identical": 121,
+    "identical": 120,
     "different": [
       "change_tp_state",
       "display_rotation_show",
@@ -763,6 +778,7 @@
       "tpd_zlog_check",
       "tpd_zlog_record_notify",
       "tpd_zlog_register",
+      "tpfwupgrade_store",
       "trim",
       "uf_touch_report",
       "ufp_mac_exit",

@@ -1,5 +1,27 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Testes de firmware e autoteste / Firmware staging and self-test
+
+O comando de autoteste e a preparação de firmware agora usam rotinas tipadas. As [320 comparações do comando](../validation/zte-tpd-test-cmd.json) cobrem sequência, falhas e reset. As [320 comparações de preparação](../validation/zte-tpd-fwupgrade-store.json) incluem falhas de alocação e retorno do callback. Em 24 casos, a candidata limpa o ponteiro após liberar a alocação, evitando a referência pendente observada no original. O wrapper de atualização ainda contém três diagnósticos de variáveis não inicializadas e exige revisão.
+
+A bateria soma **513.511 verificações em 105 suítes**. [Dois builds independentes](../validation/zte-tpd-reproducibility.json) coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam [85 diagnósticos em 8 arquivos](../validation/zte-tpd-strict.json). A [coleta somente de leitura](../validation/zte-tpd-device-readonly.json) confirma a identidade original. A candidata continua parcial, sem assinatura e sem instalação.
+
+The self-test command and firmware staging now use typed routines. The [320 command comparisons](../validation/zte-tpd-test-cmd.json) cover sequencing, failures and reset. The [320 staging comparisons](../validation/zte-tpd-fwupgrade-store.json) include allocation failures and callback returns. In 24 cases the candidate clears the pointer after freeing the allocation to avoid the dangling reference observed in stock. The update wrapper still has three uninitialized-variable diagnostics requiring review.
+
+The suite contains **513,511 checks across 105 suites**. [Two independent builds](../validation/zte-tpd-reproducibility.json) matched. Normalized comparison matches 112 of 359 names. [85 diagnostics remain in 8 files](../validation/zte-tpd-strict.json). The [read-only collection](../validation/zte-tpd-device-readonly.json) confirms the stock identity. The candidate remains partial, unsigned and uninstalled.
+
+
+## Registro e eventos do dispositivo / Device registration and events
+
+O registro, a leitura e a escrita do dispositivo de caracteres usam rotinas tipadas. A [criação](../validation/zte-tpd-cdev-create.json) passou em 36 cenários, a [leitura e escrita](../validation/zte-tpd-cdev-read-write.json) em 96 e a [seleção de eventos](../validation/zte-tpd-uevent.json) em 256. O original retorna `-ENOENT` quando `device_create` falha. A candidata preserva esse comportamento. Há guardas adicionais para ponteiros ausentes.
+
+A bateria soma **512.871 verificações em 103 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 85 diagnósticos rigorosos em 10 arquivos. A [consulta somente de leitura](../validation/zte-tpd-device-readonly.json) confirmou o Build ID original no aparelho. A candidata segue parcial, sem assinatura e sem instalação.
+
+Character-device registration, reading and writing now use typed routines. [Creation](../validation/zte-tpd-cdev-create.json) passed 36 scenarios, [read and write](../validation/zte-tpd-cdev-read-write.json) passed 96 and [event selection](../validation/zte-tpd-uevent.json) passed 256. Stock returns `-ENOENT` when `device_create` fails. The candidate preserves that behavior and adds guards for missing pointers.
+
+The suite contains **512,871 checks across 103 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 85 strict diagnostics remain in 10 files. The [read-only check](../validation/zte-tpd-device-readonly.json) confirmed the original Build ID on the phone. The candidate remains partial, unsigned and uninstalled.
+
+
 ## Dispositivo de caracteres / Character device
 
 A abertura, o fechamento e a remoção usam estruturas com offsets verificados e uma rotina comum para limpar a fila. As comparações simuladas de [abertura](../validation/zte-tpd-cdev-open.json), [fechamento](../validation/zte-tpd-cdev-release.json) e [remoção](../validation/zte-tpd-cdev-remove.json) passaram em 1.440, 1.440 e 640 casos. A candidata também trata ponteiros ausentes na abertura e no fechamento. A concorrência real e a remoção física seguem sem teste.

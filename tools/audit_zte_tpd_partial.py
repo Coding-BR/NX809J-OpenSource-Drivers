@@ -15,6 +15,11 @@ SUITES = {'resets': 8, 'workers': 10, 'edge': 200, 'gestures': 281, 'charger': 1
 SUITES['cdev-open'] = 1440
 SUITES['cdev-release'] = 1440
 SUITES['cdev-remove'] = 640
+SUITES['cdev-read-write'] = 96
+SUITES['cdev-create'] = 36
+SUITES['uevent'] = 256
+SUITES['test-cmd'] = 320
+SUITES['fwupgrade-store'] = 320
 SUITES['dev-probe'] = 11
 SUITES['probe-state'] = 52
 SUITES['tcm-remove'] = 5377
@@ -176,6 +181,16 @@ def main():
                 result.get('exact_matches') == count - 12 - 39)
         if suite in ('cdev-open', 'cdev-release'):
             checks[suite + '_invalid_input_guards'] = result.get('invalid_input_guards_passed') == 3
+        if suite == 'uevent':
+            checks['uevent_input_guards'] = result.get('invalid_input_guards_passed') == 6
+        if suite == 'cdev-create':
+            checks['cdev_create_input_guards'] = result.get('invalid_input_guards_passed') == 2
+        if suite == 'cdev-read-write':
+            checks['cdev_read_write_input_guards'] = result.get('invalid_input_guards_passed') == 2
+        if suite == 'test-cmd':
+            checks['test_cmd_invalid_input_guards'] = result.get('invalid_input_guards_passed') == 3
+        if suite == 'fwupgrade-store':
+            checks['fwupgrade_freed_pointer_guard'] = result.get('freed_pointer_cleared_cases') == 24
         if suite == 'v1-write':
             checks['v1_write_safety_guards'] = (result.get('safety_guards_passed') == 5 and
                                                 bool(result.get('stock_excess_stores')))

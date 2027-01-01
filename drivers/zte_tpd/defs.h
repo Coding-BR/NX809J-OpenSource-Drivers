@@ -44,6 +44,8 @@ struct poll_table_struct;
 #include "zte_tpd_testing_layout.h"
 #include "zte_tpd_syna_device_api.h"
 
+struct tcm_fw_image_view;
+
 int syna_tcm_v1_read(struct tcm_dev *, unsigned int, u8 *, unsigned int);
 
 int syna_spi_alloc_mem(unsigned int count, unsigned int length);
@@ -322,6 +324,11 @@ extern int syna_tcm_do_fw_update(struct tcm_dev *tcm_dev,
 				 unsigned int image_size,
 				 unsigned int flash_area,
 				 bool force_reflash);
+extern int syna_tcm_do_fw_update_ex(struct tcm_dev *tcm_dev,
+				    const struct tcm_fw_image_view *image,
+				    unsigned int flags, unsigned int arg3,
+				    unsigned int arg4, unsigned int delay_mode,
+				    unsigned char option);
 extern int syna_dev_do_reflash(struct syna_tcm *tcm, bool force);
 extern int syna_tcm_detect_device(struct tcm_dev *tcm_dev,
 				  unsigned int protocol, bool reinit);

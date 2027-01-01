@@ -15,13 +15,15 @@ def main():
     a = p.parse_args()
     root = Path(__file__).resolve().parent
     suites = """resets workers edge gestures charger queues spi-layout spi-power spi-probe
-    spi-transfer v1-read v1-write v1-read-message v1-limits tcm-reset ioctls tcm-command cdev-open cdev-release cdev-remove
+    spi-transfer v1-read v1-write v1-read-message v1-limits tcm-reset ioctls tcm-command cdev-open cdev-release cdev-remove cdev-read-write cdev-create uevent test-cmd fwupgrade-store
     reports disconnect dev-probe power raw-read raw-write buffer-alloc buffer-lock buffer-unlock
     buffer-unlock-second static-config set-static-config dynamic-config play-game report-rate
     touch-levels display-rotation set-touch-report clear-command bounds partition-names predict-charger config-id config-flow device-id build-id app-info info-queries identify rw-size parse-idinfo terminate pal-memory frame-data trx-bits trx-array lowpwr-gesture startup-work helper-work remove shutdown input-setup ufp-queue connect app-fw connect-queue-failure probe-state tcm-remove tcm-allocate v1-detect sysfs-debug sysfs-reset game-recovery suspend wait-report flash-access panel-register panel-select flash-caller flash-readers flash-area-caller flash-erase flash-update-mtp flash-update-lockdown flash-firmware flash-update-cs flash-check-block flash-write flash-read-boot update-block flash-mtp-config flash-boot-cs-config read-area flash-data-readers""".split()
     special = {"buffer-lock": ("buffer_lock", ["--operation", "lock"]),
                "buffer-unlock": ("buffer_lock", ["--operation", "unlock"]),
                "buffer-unlock-second": ("buffer_lock", ["--operation", "unlock-second"]),
+               "test-cmd": ("test_cmd_store", []),
+               "fwupgrade-store": ("fwupgrade_store", []),
                "buffer-alloc-fixed": ("buffer_alloc", ["--fixed"]),
                "cdev-release": ("cdev_open", ["--operation", "release"])}
     for i, suffix in enumerate(("", "-second", "-legacy", "-legacy-zero", "-legacy-one")):

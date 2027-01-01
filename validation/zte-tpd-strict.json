@@ -1,5 +1,5 @@
 {
-  "source_tree_sha256": "4ca781516dd60e5e4c22aaeee3ae8086b18da3ea644daf4a4da5873e1042e406",
+  "source_tree_sha256": "4fefd9bb0a97ec26cb700046525a349b23e515112f915f182a62714295c30d65",
   "clean": false,
   "checks": [
     "implicit-function-declaration",
@@ -14,25 +14,20 @@
     "incompatible-pointer-types-discards-qualifiers"
   ],
   "make_exit": 2,
-  "diagnostics": 89,
-  "compiler_reported_errors": 89,
+  "diagnostics": 85,
+  "compiler_reported_errors": 85,
   "output_synchronized": true,
-  "files": 12,
+  "files": 8,
   "by_type": {
-    "implicit-function-declaration": 4,
-    "incompatible-pointer-types": 13,
+    "implicit-function-declaration": 3,
+    "incompatible-pointer-types": 12,
     "incompatible-pointer-types-discards-qualifiers": 2,
-    "int-conversion": 63,
+    "int-conversion": 58,
     "pointer-to-int-cast": 2,
+    "uninitialized": 3,
     "void-pointer-to-int-cast": 5
   },
   "locations": [
-    [
-      "syna_cdev_create.c",
-      161,
-      24,
-      "int-conversion"
-    ],
     [
       "syna_cdev_ioctls.c",
       502,
@@ -449,9 +444,21 @@
     ],
     [
       "syna_tcm_do_fw_update.c",
-      77,
-      16,
-      "implicit-function-declaration"
+      63,
+      48,
+      "uninitialized"
+    ],
+    [
+      "syna_tcm_do_fw_update.c",
+      68,
+      50,
+      "uninitialized"
+    ],
+    [
+      "syna_tcm_do_fw_update.c",
+      135,
+      51,
+      "uninitialized"
     ],
     [
       "syna_tcm_preserve_touch_report_config.c",
@@ -530,37 +537,7 @@
       76,
       7,
       "int-conversion"
-    ],
-    [
-      "tpd_report_uevent.c",
-      31,
-      9,
-      "int-conversion"
-    ],
-    [
-      "tpd_report_uevent.c",
-      32,
-      22,
-      "int-conversion"
-    ],
-    [
-      "tpd_report_uevent.c",
-      32,
-      74,
-      "incompatible-pointer-types"
-    ],
-    [
-      "tpd_test_cmd_store.c",
-      45,
-      21,
-      "int-conversion"
-    ],
-    [
-      "tpfwupgrade_store.c",
-      45,
-      52,
-      "int-conversion"
     ]
   ],
-  "candidate_sha256": "e1d1c54794a8bb9e080dc4d5f3e07cc0a8af76b6578ce8a54cf7c9731898b575"
+  "candidate_sha256": "023fd65b12f3eb94ed1929e601c49ab8ecf233c000ca72fb74c477a690e179f1"
 }

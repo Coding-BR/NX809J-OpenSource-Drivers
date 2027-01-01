@@ -1,48 +1,39 @@
 int tpd_test_cmd_store(struct ztp_device *cdev)
 {
-  unsigned long a1 = (unsigned long)cdev;
-  __int64 v3; // x19
-  unsigned int v4; // w0
-  unsigned int v5; // w20
-  void *v6; // x0
-  __int64 v7; // x2
-  unsigned int v9; // w0
+	struct syna_tcm *tcm;
+	const char *message = NULL;
+	int result = 0;
 
-  v3 = *(_QWORD *)(a1 + ZTP_OFFSET(syna));
-  if ( *(_DWORD *)(v3 + 1404) == 1 )
-  {
-    printk(unk_34878, "tpd_test_cmd_store");
-    v4 = syna_testing_pt01_zte((struct syna_tcm *)v3);
-    if ( (v4 & 0x80000000) != 0 )
-    {
-      v5 = v4;
-      v6 = unk_3458E;
-    }
-    else
-    {
-      v9 = syna_testing_pt05_zte((struct syna_tcm *)v3);
-      if ( (v9 & 0x80000000) != 0 )
-      {
-        v5 = v9;
-        v6 = unk_3C89A;
-      }
-      else
-      {
-        v5 = syna_testing_pt0a_zte((struct syna_tcm *)v3);
-        if ( (v5 & 0x80000000) == 0 )
-          goto LABEL_6;
-        v6 = unk_3A6C6;
-      }
-    }
-  }
-  else
-  {
-    v5 = 0;
-    v6 = unk_3B5E0;
-  }
-  printk(v6, "tpd_test_cmd_store");
-LABEL_6:
-  syna_spi_hw_reset(*(_QWORD *)(v3 + 624));
-  printk(unk_38B8E, "tpd_test_cmd_store", v7);
-  return v5;
+	if (!cdev || !cdev->syna)
+		return -EINVAL;
+
+	tcm = cdev->syna;
+	if (!tcm->hw_if)
+		return -EINVAL;
+
+	if (tcm->power_state == 1) {
+		printk("\0016[info ] %s: enter\n", "tpd_test_cmd_store");
+		result = syna_testing_pt01_zte(tcm);
+		if (result < 0) {
+			message = "\0013[error] %s: Fail to run test pt01";
+		} else {
+			result = syna_testing_pt05_zte(tcm);
+			if (result < 0) {
+				message = "\0013[error] %s: Fail to run test pt05";
+			} else {
+				result = syna_testing_pt0a_zte(tcm);
+				if (result < 0)
+					message = "\0013[error] %s: Fail to run test pt0a";
+			}
+		}
+	} else {
+		message = "\0013[error] %s: error, change set in suspend!";
+	}
+
+	if (message)
+		printk(message, "tpd_test_cmd_store");
+
+	syna_spi_hw_reset(tcm->hw_if);
+	printk("\0016[info ] %s: end\n", "tpd_test_cmd_store");
+	return result;
 }

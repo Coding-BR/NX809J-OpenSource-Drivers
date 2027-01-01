@@ -1,5 +1,9 @@
 # Registro de drivers e fontes / Driver and source log
 
+**01/01/2027 ·** [zte_tpd](zte-tpd-reconstruction.md). Autoteste e preparação de firmware passaram em 640 cenários simulados, com 24 diferenças de segurança documentadas. Restam 85 diagnósticos em 8 arquivos. Sem instalação. / Self-test and firmware staging passed 640 simulated scenarios, with 24 documented safety differences. No installation.
+
+**01/01/2027 ·** [zte_tpd](zte-tpd-reconstruction.md). Registro, leitura, escrita e eventos passaram em 388 comparações simuladas. Restam 85 diagnósticos em 10 arquivos. O original segue ativo na consulta somente de leitura. / Registration, I/O and events passed 388 simulated comparisons. The original remains active in the read-only check.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Abertura, fechamento e remoção passaram em 3.520 comparações simuladas. Restam 89 diagnósticos em 12 arquivos. Sem instalação. / Open, release and removal passed 3,520 simulated comparisons. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitura e despacho TCM v1 passaram em 3.190 cenários simulados, com 51 diferenças de segurança documentadas. Restam 96 diagnósticos em 15 arquivos. Sem instalação. / TCM v1 reading and dispatch passed 3,190 simulated scenarios, with 51 documented safety differences. No installation.
