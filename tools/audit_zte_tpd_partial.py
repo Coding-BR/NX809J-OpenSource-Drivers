@@ -163,6 +163,7 @@ SUITES['touch-release-state'] = 8000
 SUITES['ghost-check'] = 9000
 SUITES['ghost-work'] = 256
 SUITES['syna-ghost-reset'] = 12
+SUITES['typed-getters'] = 3000
 
 
 def functions(path):
@@ -225,6 +226,9 @@ def main():
         if suite == 'protocol-state':
             checks['protocol_state_callbacks'] = (result.get('cfi_trap_cases') == 72 and
                                                   result.get('modeled_calls') == 434)
+        if suite == 'typed-getters':
+            checks['typed_getter_coverage'] = (len(result.get('cases', {})) == 15 and
+                set(result['cases'].values()) == {200})
         if suite == 'ghost-work':
             checks['ghost_work_callback_and_cfi'] = (result.get('cfi_traps') == 20 and
                                                      result.get('callbacks') == 20)

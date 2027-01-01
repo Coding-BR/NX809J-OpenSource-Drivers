@@ -1425,3 +1425,13 @@ O [resumo](../validation/zte-tpd-ghost-work-suites-20270101.json) reúne 177 su�
 O [resumo](../validation/zte-tpd-syna-ghost-reset-suites-20270101.json) reúne 178 suítes e 902.287 verificações. A [auditoria](../validation/zte-tpd-syna-ghost-reset-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. O reinício físico permanece sem validação.
 
 **English.** The modeled Synaptics reset sequence matched in 12 cases. Full equivalence and physical reset remain unverified.
+
+## Leitores de estado tipados · 01/01/2027 / Typed state getters
+
+**Parcial. Não instalar.** Quinze callbacks de leitura copiam campos tipados entre os contextos Synaptics e ZTE. Os offsets de destino são verificados na compilação. [Proveniência e hashes](../references/nx809j-zte-tpd/typed-getters-20270101.json).
+
+[3.000 casos](../validation/zte-tpd-typed-getters-state-20270101.json) coincidiram para valores de retorno e memória dos dois contextos. Os logs não foram comparados. [Duas compilações](../validation/zte-tpd-typed-getters-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-typed-getters-strict-20270101.json) ficou sem os diagnósticos selecionados. [32 layouts](../validation/zte-tpd-typed-getters-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-typed-getters-btf-build-20270101.json) reproduziu.
+
+O [resumo](../validation/zte-tpd-typed-getters-suites-20270101.json) reúne 179 suítes e 905.287 verificações. A [auditoria](../validation/zte-tpd-typed-getters-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. O comportamento físico permanece sem validação.
+
+**English.** Fifteen typed getters matched in 3,000 synthetic state comparisons. Log output and physical operation remain unverified.

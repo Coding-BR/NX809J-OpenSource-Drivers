@@ -1,9 +1,10 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
 int tpd_get_play_game(struct ztp_device *cdev)
 {
-  unsigned long a1 = (unsigned long)cdev;
-  __int64 v1; // x9
+	struct syna_tcm *tcm = cdev->syna;
 
-  v1 = *(_QWORD *)(a1 + ZTP_OFFSET(syna));
-  *(_DWORD *)(a1 + 1116) = *(_DWORD *)(v1 + 1500);
-  return 0;
+	cdev->play_game_value = tcm->play_game_mode;
+	return 0;
 }

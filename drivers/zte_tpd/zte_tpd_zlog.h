@@ -64,7 +64,9 @@ struct zlog_error_item {
 
 /* Partial overlay: only fields proven by the NX809J stock ELF/Ghidra are named. */
 struct ztp_device {
-	u8 reserved_0000[0x10];
+	u32 wake_gesture_value;
+	u8 reserved_0004[8];
+	u32 rotation_limit_value;
 	u32 touch_rotation;
 	u8 reserved_0014[7];
 	u8 one_key_enabled;
@@ -89,13 +91,28 @@ struct ztp_device {
 	u8 limit_inset_enabled;
 	u8 reserved_0039[3];
 	u16 edge_replay_ms;
-	u8 reserved_003e[0x442 - 0x3e];
+	u8 reserved_003e[2];
+	u8 sensibility_value;
+	u8 reserved_0041[0x442 - 0x41];
 	u16 max_x;
 	u16 max_y;
 	u8 syna_probe_flag_0446;
 	u8 reserved_0447;
 	u32 fw_data_position;
-	u8 reserved_044c[0x488 - 0x44c];
+	u32 single_fp_value;
+	u32 single_aod_value;
+	u32 single_game_value;
+	u32 one_key_value;
+	u32 play_game_value;
+	u32 frame_data_value;
+	u32 report_rate_value;
+	u32 follow_hand_value;
+	u32 stability_value;
+	u8 reserved_0470_gap[8];
+	u32 palm_mode_value;
+	u8 reserved_047c_gap[4];
+	u32 fake_sleep_value;
+	u32 screen_off_awake_value;
 	u8 ghost_work_pending;
 	u8 reserved_0489[3];
 	u32 active_touch_count;
@@ -218,6 +235,21 @@ struct ztp_device {
 
 static_assert(sizeof(struct zlog_mod_info) == 48);
 static_assert(sizeof(struct delayed_work) == 0x68);
+static_assert(offsetof(struct ztp_device, wake_gesture_value) == 0x0);
+static_assert(offsetof(struct ztp_device, rotation_limit_value) == 0xc);
+static_assert(offsetof(struct ztp_device, sensibility_value) == 0x40);
+static_assert(offsetof(struct ztp_device, single_fp_value) == 0x44c);
+static_assert(offsetof(struct ztp_device, single_aod_value) == 0x450);
+static_assert(offsetof(struct ztp_device, single_game_value) == 0x454);
+static_assert(offsetof(struct ztp_device, one_key_value) == 0x458);
+static_assert(offsetof(struct ztp_device, play_game_value) == 0x45c);
+static_assert(offsetof(struct ztp_device, frame_data_value) == 0x460);
+static_assert(offsetof(struct ztp_device, report_rate_value) == 0x464);
+static_assert(offsetof(struct ztp_device, follow_hand_value) == 0x468);
+static_assert(offsetof(struct ztp_device, stability_value) == 0x46c);
+static_assert(offsetof(struct ztp_device, palm_mode_value) == 0x478);
+static_assert(offsetof(struct ztp_device, fake_sleep_value) == 0x480);
+static_assert(offsetof(struct ztp_device, screen_off_awake_value) == 0x484);
 static_assert(offsetof(struct ztp_device, touch_rotation) == 0x10);
 static_assert(offsetof(struct ztp_device, edge_jitter) == 0x24);
 static_assert(offsetof(struct ztp_device, edge_replay_ms) == 0x3c);

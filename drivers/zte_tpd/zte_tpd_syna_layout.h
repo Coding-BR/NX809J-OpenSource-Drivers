@@ -191,9 +191,10 @@ struct syna_tcm {
 	struct completion reflash_ready;
 	void *managed_buffer;
 	u32 gesture_config_05b0;
-	u8 reserved_05b4[0x04];
+	u32 gesture_config_05b4;
 	u32 gesture_config_05b8;
-	u8 reserved_05bc[0x08];
+	u32 gesture_config_05bc;
+	u8 reserved_05c0[4];
 	u32 gesture_config_05c4;
 	u8 reserved_05c8[0x0c];
 	u32 resume_gesture_mode_05d4;

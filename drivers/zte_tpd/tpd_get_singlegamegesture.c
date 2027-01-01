@@ -1,11 +1,12 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
 int tpd_get_singlegamegesture(struct ztp_device *cdev)
 {
-  unsigned long a1 = (unsigned long)cdev;
-  __int64 v1; // x8
+	struct syna_tcm *tcm = cdev->syna;
 
-  v1 = *(_QWORD *)(a1 + ZTP_OFFSET(syna));
-  *(_DWORD *)(a1 + 1108) = *(_DWORD *)(v1 + 1464);
-  printk(unk_32D26, "tpd_get_singlegamegesture", *(unsigned int *)(v1 + 1468));
-  printk(unk_3CE17, "tpd_get_singlegamegesture", *(unsigned int *)(a1 + 1108));
-  return 0;
+	cdev->single_game_value = tcm->gesture_config_05b8;
+	printk(unk_32D26, __func__, tcm->gesture_config_05bc);
+	printk(unk_3CE17, __func__, cdev->single_game_value);
+	return 0;
 }
