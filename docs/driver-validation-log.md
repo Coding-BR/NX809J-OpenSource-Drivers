@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · FastRPC · seleção de sessão / session selection
+
+A seleção de sessões e a contagem de uso coincidiram em 28.976 cenários ARM64. Bloqueios e contexto de VM foram simulados. Sem instalação. [Teste](../validation/fastrpc-adsprpc-create-20270101/session-arm64.json).
+
+Session selection and use counts matched in 28,976 ARM64 scenarios. Locks and VM context were modeled. No installation.
+
 ## 2027-01-01 · FastRPC · informações de CPU / CPU information
 
 A sequência de envio na conexão raiz coincidiu em 64 cenários simulados. Sem instalação. [Teste](../validation/fastrpc-adsprpc-create-20270101/cpuinfo-arm64.json).

@@ -20,6 +20,10 @@ O envio de informações de CPU na conexão raiz coincidiu em 64 cenários ARM64
 
 Root-attach CPU information dispatch matched in 64 ARM64 scenarios covering cache, send failure, attach failure and allocation failure. Attach and DSP were modeled.
 
+A seleção de sessões coincidiu em 28.976 cenários ARM64 com o original. Os testes cobriram reutilização, pools compartilhados, sessões seguras, VM confiável, contagem de uso e limites de 50 entradas. Bloqueios foram simulados e nenhum SMMU físico foi exercitado. [Teste](../validation/fastrpc-adsprpc-create-20270101/session-arm64.json).
+
+Session selection matched stock in 28,976 ARM64 scenarios covering reuse, shared pools, secure sessions, trusted VMs, use counts and the 50-entry boundary. Locks were modeled and no physical SMMU was exercised.
+
 ## Português
 
 O [código candidato](../variants/nx809j-fastrpc-port/) combina revisões públicas OnePlus e OPPO para SM8850. O [manifesto](../variants/nx809j-fastrpc-port/sources.json) fixa URLs, hashes e adaptações. O [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) registra as alterações em texto com finais de linha normalizados. As demais fontes preservam os bytes originais.
