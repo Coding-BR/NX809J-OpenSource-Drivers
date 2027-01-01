@@ -1,5 +1,13 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Firmware e decisão de atualização / Firmware and update selection
+
+A leitura de partições e a decisão de atualização passaram em [2.971](../validation/zte-tpd-fw-image-parser.json) e [4.864](../validation/zte-tpd-fw-update-decision.json) comparações ARM64 simuladas. Foram testadas nove guardas para entradas inválidas. O leitor agora preserva o ponteiro da imagem e usa os identificadores observados no original. Cabeçalhos truncados e configurações alternativas curtas são rejeitados antes de uma leitura fora dos limites. A atualização física não foi executada.
+
+Firmware partition parsing and update selection passed 2,971 and 4,864 simulated ARM64 comparisons. Nine invalid-input guards were checked. The parser preserves the image pointer and uses the identifiers observed in stock. Truncated headers and short alternate configurations are rejected before an out-of-bounds read. No physical update was performed.
+
+Two independent builds matched. Normalized comparison matches 112 of 359 names. The strict build still reports 77 diagnostics in 5 files. The candidate remains partial, unsigned and uninstalled. The [read-only collection](../validation/zte-tpd-device-readonly.json) confirmed stock remains active.
+
 ## Testes TRX, imagem e ruído / TRX, image and noise tests
 
 As rotinas de teste e a travessia dos quadros usam tipos explícitos. O callback de limites conserva a assinatura KCFI `0xa33285f2`. As comparações de [TRX](../validation/zte-tpd-trx-selftest.json), [limites de quadro](../validation/zte-tpd-frame-bounds.json) e [imagem e ruído](../validation/zte-tpd-frame-selftests.json) cobrem resultados, argumentos, buffers e falhas simuladas. O TRX também passou em duas entradas inválidas protegidas. O sensor físico segue sem teste nesta candidata.

@@ -1,222 +1,144 @@
-#include <linux/kernel.h>
-#include <linux/string.h>
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 #include <linux/crc32.h>
-#include <linux/errno.h>
+#include <linux/unaligned.h>
 
-struct syna_tcm_partition {
-    unsigned char enabled;          // offset 0
-    unsigned char padding[7];       // offset 1-7
-    unsigned char *data_ptr;        // offset 8
-    unsigned int size;              // offset 16
-    unsigned int addr;              // offset 20
-    unsigned char id;               // offset 24
-    unsigned char padding2[3];      // offset 25-27
-    unsigned int checksum;          // offset 28
+static const u8 partition_name_lens[] = {
+	9, 15, 11, 8, 10, 12, 14, 13, 6, 6, 17, 4, 7, 4, 11, 4, 5,
+	17, 17, 17, 15, 21, 16
 };
 
-struct partition_info {
-    unsigned int image_size;        // offset 0
-    unsigned char padding[4];       // offset 4
-    unsigned char *image_data;      // offset 8
-    struct syna_tcm_partition partitions[24]; // offset 16 (0x10)
+static const char *const partition_names[] = {
+	"APP_CODE", "APP_CODE_COPRO", "APP_CONFIG", "DISPLAY", "BOOT_CODE",
+	"BOOT_CONFIG", "APP_PROD_TEST", "F35_APP_CODE", "FORCE", "GAMMA",
+	"TEMPERATURE_GAMM", "LCM", "LOOKUP", "OEM", "OPEN_SHORT", "OTP",
+	"PPDT", "ROMBOOT_APP_CODE", "TOOL_BOOT_CONFIG", "JSON_CONFIG_AREA",
+	"CUSTOM_CS_AREA", "CUSTOM_LOCKDOWN_AREA", "CUSTOM_MTP_AREA"
 };
 
-static const size_t partition_name_lens[23] = {
-    9, 15, 11, 8, 10, 12, 14, 13, 6, 6, 17, 4, 7, 4, 11, 4, 5, 17, 17, 17, 15, 21, 16
+static const char *const partition_labels[] = {
+	"APP_CODE", "APP_CODE_COPRO", "APP_CONFIG", "DISPLAY", "BOOT_CODE",
+	"BOOT_CONFIG", "APP_PROD_TEST", "F35_APP_CODE", "FORCE", "GAMMA",
+	"TEMPERATURE_GAMM", "LCM", "LOOKUP", "OEM", "OPEN_SHORT", "OTP",
+	"PPDT", "ROMBOOT_APP_CODE", "TOOL_BOOT_CONFIG", " ",
+	"CUSTOM_CS_AREA", "CUSTOM_LOCKDOWN_AREA", "CUSTOM_MTP_AREA"
 };
 
-static const char *const partition_names[23] = {
-    "APP_CODE",
-    "APP_CODE_COPRO",
-    "APP_CONFIG",
-    "DISPLAY",
-    "BOOT_CODE",
-    "BOOT_CONFIG",
-    "APP_PROD_TEST",
-    "F35_APP_CODE",
-    "FORCE",
-    "GAMMA",
-    "TEMPERATURE_GAMMA",
-    "LCM",
-    "LOOKUP",
-    "OEM",
-    "OPEN_SHORT",
-    "OTP",
-    "PPDT",
-    "ROMBOOT_APP_CODE",
-    "TOOL_BOOT_CONFIG",
-    "JSON_CONFIG_AREA",
-    "CUSTOM_CS_AREA",
-    "CUSTOM_LOCKDOWN_AREA",
-    "CUSTOM_MTP_AREA"
-};
+static_assert(ARRAY_SIZE(partition_names) == ARRAY_SIZE(partition_name_lens));
+static_assert(ARRAY_SIZE(partition_names) == ARRAY_SIZE(partition_labels));
+static_assert(ARRAY_SIZE(partition_names) < 24);
 
-// Second names table for printing
-static const char *const partition_names_alt[23] = {
-    "APP_CODE",
-    "APP_CODE_COPRO",
-    "APP_CONFIG",
-    "DISPLAY",
-    "BOOT_CODE",
-    "BOOT_CONFIG",
-    "APP_PROD_TEST",
-    "F35_APP_CODE",
-    "FORCE",
-    "GAMMA",
-    "TEMPERATURE_GAMMA",
-    "LCM",
-    "LOOKUP",
-    "OEM",
-    "OPEN_SHORT",
-    "OTP",
-    "PPDT",
-    "ROMBOOT_APP_CODE",
-    "TOOL_BOOT_CONFIG",
-    " ", // Index 19 is " "
-    "CUSTOM_CS_AREA",
-    "CUSTOM_LOCKDOWN_AREA",
-    "CUSTOM_MTP_AREA"
-};
-
-__int64 __fastcall syna_tcm_parse_fw_image(__int64 a1, _QWORD a2, _QWORD *a3)
+int syna_tcm_parse_fw_image(const u8 *image, u32 size,
+			    struct tcm_fw_image_view *parsed)
 {
-    unsigned char *image_data = (unsigned char *)a1;
-    unsigned int image_size = (unsigned int)a2;
-    struct partition_info *parsed_info = (struct partition_info *)a3;
-    unsigned int num_partitions;
-    unsigned int i;
-    int j;
-    unsigned int offset;
-    unsigned char *partition_ptr;
-    unsigned int magic;
-    unsigned int size;
-    unsigned int addr;
-    unsigned int file_checksum;
-    unsigned int calculated_crc;
-    unsigned char *data_ptr;
-    unsigned int partition_id;
-    unsigned int size_offset, data_offset;
-    const char *name;
-    size_t len;
+	u32 count, i;
 
-    if (!image_data) {
-        printk(KERN_ERR "%s: Invalid given data\n", "syna_tcm_parse_fw_image");
-        return -241; // -EINVAL
-    }
-    if (!parsed_info) {
-        printk(KERN_ERR "%s: Invalid image blob to store the parsed data\n", "syna_tcm_parse_fw_image");
-        return -241; // -EINVAL
-    }
-    if (!image_size) {
-        printk(KERN_ERR "%s: Invalid image data\n", "syna_tcm_parse_fw_image");
-        return -241; // -EINVAL
-    }
+	if (!image || !parsed || !size) {
+		printk("\0013[error] %s: %s\n", "syna_tcm_parse_fw_image",
+		       !image ? "Invalid given data" : !parsed ?
+		       "Invalid image blob to store the parsed data" : "Invalid image data");
+		return -241;
+	}
 
-    // Initialize parsed_info
-    parsed_info->image_size = image_size;
-    parsed_info->image_data = image_data;
-    memset((char *)parsed_info + 4, 0, 0x30c);
+	memset(parsed, 0, sizeof(*parsed));
+	parsed->image_size = size;
+	parsed->image_data = image;
+	/* Reject truncated headers before reading untrusted offsets. */
+	if (size < 8)
+		return -241;
+	if (get_unaligned_le32(image) != 0x4818472b) {
+		printk("\0013[error] %s: Invalid image file magic value\n",
+		       "syna_tcm_parse_fw_image");
+		return -241;
+	}
+	count = get_unaligned_le32(image + 4);
+	if (count > (size - 8) / 4)
+		return -241;
 
-    // Validate magic
-    magic = *(unsigned int *)image_data;
-    if (magic != 0x4818472B) {
-        printk(KERN_ERR "%s: Invalid image file magic value\n", "syna_tcm_parse_fw_image");
-        return -241; // -EINVAL
-    }
+	for (i = 0; i < count; i++) {
+		struct tcm_fw_partition_view *part;
+		const u8 *header, *data;
+		u32 offset = get_unaligned_le32(image + 8 + 4 * i);
+		u32 magic, length, checksum, calculated, address;
+		int index, id;
 
-    num_partitions = *(unsigned int *)(image_data + 4);
-    if (num_partitions == 0) {
-        return 0;
-    }
+		if (offset > size || size - offset < 4)
+			return -241;
+		header = image + offset;
+		magic = get_unaligned_le32(header);
+		if (magic == 0xc1fb41d8) {
+			if (size - offset < 8)
+				return -241;
+			length = get_unaligned_le32(header + 4);
+			if (length > size - offset - 8)
+				return -241;
+			part = &parsed->partitions[20];
+			part->valid = 1;
+			part->data = header + 8;
+			part->size = length;
+			part->address = 0;
+			part->id = 20;
+			printk("\0016[info ] %s: AREA_TOOL_JSON area - size:%d\n",
+			       "syna_tcm_save_flash_partition_data", length);
+			printk("\0016[info ] %s: debug area:%d, address:%p size:%d\n",
+			       "syna_tcm_parse_fw_image", 20, part, length);
+			continue;
+		}
+		if (magic != 0x7c05e516)
+			continue;
+		if (size - offset < 36)
+			return -241;
+		for (index = ARRAY_SIZE(partition_names) - 1; index >= 0; index--) {
+			size_t len = strnlen(partition_names[index], partition_name_lens[index]);
 
-    for (i = 0; i < num_partitions; i++) {
-        offset = *(unsigned int *)(image_data + 8 + i * 4);
-        partition_ptr = image_data + offset;
-        magic = *(unsigned int *)partition_ptr;
-
-        if (magic == 0x7c05e516) {
-            // Standard partition
-            partition_id = 0;
-            for (j = 22; j >= -1; j--) {
-                if (j >= 0) {
-                    name = partition_names[j];
-                    len = strnlen(name, partition_name_lens[j]);
-                } else {
-                    name = " ";
-                    len = 1;
-                }
-
-                if (strncmp((char *)(partition_ptr + 4), name, len) == 0) {
-                    if (j >= 0) {
-                        partition_id = j + 1;
-                    } else {
-                        // j == -1
-                        partition_id = 0;
-                    }
-                    break;
-                }
-            }
-
-            if (j == -2) {
-                // Not found
-                printk(KERN_WARNING "%s: Un-defined area string, %s\n", "syna_tcm_get_partition_id", partition_ptr + 4);
-                continue;
-            }
-
-            if (partition_id >= 24) {
-                continue;
-            }
-
-            size_offset = 28;
-            data_offset = 36;
-        } else if (magic == 0xc1fbc1d8) {
-            // Alternative magic
-            partition_id = 20; // JSON_CONFIG_AREA (id 20)
-            size_offset = 4;
-            data_offset = 8;
-        } else {
-            continue;
-        }
-
-        size = *(unsigned int *)(partition_ptr + size_offset);
-        data_ptr = partition_ptr + data_offset;
-
-        if (partition_id == 20) {
-            parsed_info->partitions[20].enabled = 1;
-            parsed_info->partitions[20].data_ptr = data_ptr;
-            parsed_info->partitions[20].size = size;
-            parsed_info->partitions[20].addr = 0;
-            parsed_info->partitions[20].id = 20;
-
-            printk(KERN_INFO "%s: AREA_TOOL_JSON area - size:%d\n", "syna_tcm_save_flash_partition_data", size);
-        } else {
-            file_checksum = *(unsigned int *)(partition_ptr + 32);
-            calculated_crc = ~crc32_le(~0U, data_ptr, size);
-
-            if (file_checksum != calculated_crc) {
-                const char *err_name = (partition_id > 0 && partition_id <= 23) ? partition_names_alt[partition_id - 1] : " ";
-                printk(KERN_ERR "%s: partition %s checksum error, image file: 0x%x (0x%x)\n",
-                       "syna_tcm_save_flash_partition_data", err_name, file_checksum, calculated_crc);
-                continue;
-            }
-
-            addr = *(unsigned int *)(partition_ptr + 24) * 2;
-
-            parsed_info->partitions[partition_id].enabled = 1;
-            parsed_info->partitions[partition_id].data_ptr = data_ptr;
-            parsed_info->partitions[partition_id].size = size;
-            parsed_info->partitions[partition_id].addr = addr;
-            parsed_info->partitions[partition_id].id = partition_id;
-            parsed_info->partitions[partition_id].checksum = file_checksum;
-
-            const char *ok_name = (partition_id > 0 && partition_id <= 23) ? partition_names_alt[partition_id - 1] : " ";
-            printk(KERN_INFO "%s: %s area - address:0x%08x (%d), size:%d\n",
-                   "syna_tcm_save_flash_partition_data", ok_name, addr, addr, size);
-        }
-
-        printk(KERN_INFO "%s: debug area:%d, address:%px size:%d\n",
-               "syna_tcm_parse_fw_image", partition_id, parsed_info->partitions[partition_id].data_ptr, parsed_info->partitions[partition_id].size);
-    }
-
-    return 0;
+			if (!strncmp((const char *)header + 4, partition_names[index], len))
+				break;
+		}
+		/* A single space maps to the stock sentinel and is skipped. */
+		if (index < 0) {
+			if (header[4] != ' ')
+				printk("\0014[warn ] %s: Un-defined area string, %.*s\n",
+				       "syna_tcm_save_flash_partition_data", 20, header + 4);
+			continue;
+		}
+		id = index + 1;
+		length = get_unaligned_le32(header + 28);
+		if (length > size - offset - 36)
+			return -241;
+		data = header + 36;
+		part = &parsed->partitions[id];
+		if (id == 20) {
+			part->valid = 1;
+			part->data = data;
+			part->size = length;
+			part->address = 0;
+			part->id = 20;
+			printk("\0016[info ] %s: AREA_TOOL_JSON area - size:%d\n",
+			       "syna_tcm_save_flash_partition_data", length);
+			printk("\0016[info ] %s: debug area:%d, address:%p size:%d\n",
+			       "syna_tcm_parse_fw_image", id, part, length);
+			continue;
+		}
+		checksum = get_unaligned_le32(header + 32);
+		calculated = ~crc32_le(~0U, data, length);
+		if (checksum != calculated) {
+			printk("\0013[error] %s: partition %s checksum error, image file: 0x%x (0x%x)\n",
+			       "syna_tcm_save_flash_partition_data",
+			       partition_labels[index], checksum, calculated);
+			continue;
+		}
+		address = get_unaligned_le32(header + 24) * 2U;
+		part->valid = 1;
+		part->data = data;
+		part->size = length;
+		part->address = address;
+		part->id = id;
+		part->checksum = checksum;
+		printk("\0016[info ] %s: %s area - address:0x%08x (%d), size:%d\n",
+		       "syna_tcm_save_flash_partition_data", partition_labels[index],
+		       address, address, length);
+		printk("\0016[info ] %s: debug area:%d, address:%p size:%d\n",
+		       "syna_tcm_parse_fw_image", id, part, length);
+	}
+	return 0;
 }
