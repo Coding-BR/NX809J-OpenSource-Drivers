@@ -20,6 +20,9 @@ SUITES['cdev-create'] = 36
 SUITES['uevent'] = 256
 SUITES['test-cmd'] = 320
 SUITES['fwupgrade-store'] = 320
+SUITES['trx-selftest'] = 576
+SUITES['frame-bounds'] = 5120
+SUITES['frame-selftests'] = 3456
 SUITES['dev-probe'] = 11
 SUITES['probe-state'] = 52
 SUITES['tcm-remove'] = 5377
@@ -189,6 +192,8 @@ def main():
             checks['cdev_read_write_input_guards'] = result.get('invalid_input_guards_passed') == 2
         if suite == 'test-cmd':
             checks['test_cmd_invalid_input_guards'] = result.get('invalid_input_guards_passed') == 3
+        if suite == 'trx-selftest':
+            checks['trx_selftest_input_guards'] = result.get('invalid_input_guards_passed') == 2
         if suite == 'fwupgrade-store':
             checks['fwupgrade_freed_pointer_guard'] = result.get('freed_pointer_cleared_cases') == 24
         if suite == 'v1-write':

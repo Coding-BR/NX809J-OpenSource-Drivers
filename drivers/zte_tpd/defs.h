@@ -609,8 +609,14 @@ bool syna_tcm_testing_0A00_check_upper_bound(void *data, void *limit,
                                              int column, int row);
 bool syna_tcm_testing_0A00_check_lower_bound(void *data, void *limit,
                                              int column, int row);
-__int64 syna_tcm_testing_check_frame_data(__int64 a1, unsigned __int64 a2, __int64 a3, int a4, _DWORD *a5, __int64 a6, unsigned __int64 a7);
-__int64 syna_tcm_testing_check_frame_data_0(__int64 a1, unsigned __int64 a2, __int64 a3, int a4, _DWORD *a5, __int64 a6, unsigned __int64 a7);
+typedef bool (*syna_testing_frame_check_fn)(void *data, void *limit,
+					     int column, int row);
+bool syna_tcm_testing_check_frame_data(u8 *data, size_t size, u32 rows,
+		int columns, syna_testing_frame_check_fn check, const void *limit,
+		size_t limit_size);
+bool syna_tcm_testing_check_frame_data_0(u8 *data, size_t size, u32 rows,
+		int columns, syna_testing_frame_check_fn check, const void *limit,
+		size_t limit_size);
 
 extern void tpd_id0_report_work(struct work_struct *work);
 extern void tpd_id1_report_work(struct work_struct *work);

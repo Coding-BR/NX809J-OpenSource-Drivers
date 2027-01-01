@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**01/01/2027 ·** [zte_tpd](zte-tpd-reconstruction.md). TRX, imagem, ruído e limites passaram em 9.152 comparações simuladas. Restam 77 diagnósticos em 5 arquivos. Sem instalação. / TRX, image, noise and bounds passed 9,152 simulated comparisons. No installation.
+
 **01/01/2027 ·** [zte_tpd](zte-tpd-reconstruction.md). Autoteste e preparação de firmware passaram em 640 cenários simulados, com 24 diferenças de segurança documentadas. Restam 85 diagnósticos em 8 arquivos. Sem instalação. / Self-test and firmware staging passed 640 simulated scenarios, with 24 documented safety differences. No installation.
 
 **01/01/2027 ·** [zte_tpd](zte-tpd-reconstruction.md). Registro, leitura, escrita e eventos passaram em 388 comparações simuladas. Restam 85 diagnósticos em 10 arquivos. O original segue ativo na consulta somente de leitura. / Registration, I/O and events passed 388 simulated comparisons. The original remains active in the read-only check.

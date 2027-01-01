@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Testes TRX, imagem e ruído / TRX, image and noise tests
+
+As rotinas de teste e a travessia dos quadros usam tipos explícitos. O callback de limites conserva a assinatura KCFI `0xa33285f2`. As comparações de [TRX](../validation/zte-tpd-trx-selftest.json), [limites de quadro](../validation/zte-tpd-frame-bounds.json) e [imagem e ruído](../validation/zte-tpd-frame-selftests.json) cobrem resultados, argumentos, buffers e falhas simuladas. O TRX também passou em duas entradas inválidas protegidas. O sensor físico segue sem teste nesta candidata.
+
+A bateria soma **522.663 verificações em 108 suítes**. [Dois builds independentes](../validation/zte-tpd-reproducibility.json) coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam [77 diagnósticos em 5 arquivos](../validation/zte-tpd-strict.json). A [coleta somente de leitura](../validation/zte-tpd-device-readonly.json) confirmou o original ativo. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The test wrappers and frame traversal now use explicit types. The bounds callback retains KCFI signature `0xa33285f2`. The [TRX](../validation/zte-tpd-trx-selftest.json), [frame bounds](../validation/zte-tpd-frame-bounds.json) and [image and noise](../validation/zte-tpd-frame-selftests.json) comparisons cover results, arguments, buffers and simulated failures. TRX also passed two invalid-input guards. Physical sensor testing remains pending for this candidate.
+
+The suite contains **522,663 checks across 108 suites**. [Two independent builds](../validation/zte-tpd-reproducibility.json) matched. Normalized comparison matches 112 of 359 names. [77 diagnostics remain in 5 files](../validation/zte-tpd-strict.json). The [read-only collection](../validation/zte-tpd-device-readonly.json) confirmed stock remains active. The candidate is partial, unsigned and uninstalled.
+
+
 ## Testes de firmware e autoteste / Firmware staging and self-test
 
 O comando de autoteste e a preparação de firmware agora usam rotinas tipadas. As [320 comparações do comando](../validation/zte-tpd-test-cmd.json) cobrem sequência, falhas e reset. As [320 comparações de preparação](../validation/zte-tpd-fwupgrade-store.json) incluem falhas de alocação e retorno do callback. Em 24 casos, a candidata limpa o ponteiro após liberar a alocação, evitando a referência pendente observada no original. O wrapper de atualização ainda contém três diagnósticos de variáveis não inicializadas e exige revisão.
