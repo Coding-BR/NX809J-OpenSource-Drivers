@@ -466,6 +466,9 @@ extern int syna_cdev_open(struct inode *inode, struct file *filp);
 extern int syna_cdev_release(struct inode *inode, struct file *filp);
 extern int syna_tcm_get_event_data(struct tcm_dev *tcm_dev, u8 *code,
 				   struct tcm_buffer *event_data);
+extern int syna_tcm_send_command(struct tcm_dev *tcm, u8 command, u8 *payload,
+                                  u32 length, u8 *code,
+                                  struct tcm_buffer *response, u32 delay);
 extern int syna_tcm_buf_alloc(struct tcm_buffer *buf, unsigned int size);
 extern int syna_tcm_buf_alloc_0(struct tcm_buffer *buf);
 extern int syna_tcm_buf_copy_0(struct tcm_buffer *dst, struct tcm_buffer *src);

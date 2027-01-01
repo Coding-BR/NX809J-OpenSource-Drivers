@@ -116,3 +116,7 @@ The linked disconnect tests compare 1,920 scenarios. The previous candidate fail
 O [código Synaptics no AOSP](https://android.googlesource.com/kernel/google-modules/touch/synaptics_touch/+/fe9383677e7a711ad540e080e11df876baa5f3f6/syna_gtd/syna_tcm2.c) foi consultado para comparar a sequência de conexão, configuração de firmware, desconexão e inicialização. A versão Akita difere na política de modo e em detalhes de tempo. O ELF original do NX809J determinou o comportamento reconstruído. A revisão, licença e hashes estão no manifesto. Nenhum código desse arquivo foi incorporado.
 
 The [AOSP Synaptics source](https://android.googlesource.com/kernel/google-modules/touch/synaptics_touch/+/fe9383677e7a711ad540e080e11df876baa5f3f6/syna_gtd/syna_tcm2.c) was reviewed for connection, firmware setup, disconnect and probe flow. Akita differs in mode policy and timing. The NX809J stock ELF determined reconstructed behavior. The manifest records the revision, license and hashes. No code from this file was incorporated.
+
+### Envio de mensagens / Message sending
+
+A [análise do buffer](ioctl-send-evidence.md) usa o ELF original identificado acima. The buffer analysis uses the stock ELF identified above.

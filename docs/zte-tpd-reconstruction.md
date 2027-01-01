@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Envio de mensagens / Message sending
+
+O ioctl de envio usa um `struct tcm_buffer` real, com mutex inicializado e código de resposta separado. A versão anterior tratava variáveis independentes como um buffer contíguo. As [216 comparações](../validation/zte-tpd-ioctl-send.json) cobrem respostas, limites e falhas com comandos e cópias de usuário simulados.
+
+A bateria soma **543.843 verificações em 117 suítes**. [Dois builds independentes](../validation/zte-tpd-reproducibility.json) coincidiram. Restam [31 diagnósticos em um arquivo](../validation/zte-tpd-strict.json). A candidata permanece parcial, sem assinatura e sem instalação. A última consulta ADB não encontrou o aparelho.
+
+The send ioctl now uses a real `struct tcm_buffer`, an initialized mutex and a separate response code. The previous version treated independent variables as a contiguous buffer. The 216 comparisons cover responses, limits and failures with simulated commands and user copies.
+
+The suite contains **543,843 checks across 117 suites**. Two independent builds matched. 31 diagnostics remain in one file. The candidate remains partial, unsigned and uninstalled. The latest ADB check found no device.
+
 ## Esperas e limpeza da fila / Waits and FIFO clearing
 
 Os comandos de quadro usam o objeto de espera tipado e a rotina compartilhada de limpeza. [80 comparações](../validation/zte-tpd-ioctl-wait.json) cobrem espera, tempo esgotado, sinais e notificação com lista vazia. [35 comparações](../validation/zte-tpd-cdev-clear.json) conferem listas válidas, contadores e liberações.

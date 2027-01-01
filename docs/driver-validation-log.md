@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · envio / send
+
+O buffer tipado passou em 216 comparações simuladas. A bateria soma 543.843 verificações em 117 suítes. Restam 31 diagnósticos em um arquivo. Dois builds coincidiram. Sem instalação. [Relatório](zte-tpd-reconstruction.md)
+
+The typed buffer passed 216 simulated comparisons. Two builds matched. 31 diagnostics remain in one file. No installation.
+
 
 ## 2027-01-01 · zte_tpd · espera e limpeza / wait and clear
 

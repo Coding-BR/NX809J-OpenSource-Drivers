@@ -23,6 +23,7 @@ SUITES['fwupgrade-store'] = 320
 SUITES['trx-selftest'] = 576
 SUITES['frame-bounds'] = 5120
 SUITES['frame-selftests'] = 3456
+SUITES['ioctl-send'] = 216
 SUITES['ioctl-wait'] = 80
 SUITES['cdev-clear'] = 35
 SUITES['process-reports'] = 6490
@@ -200,6 +201,8 @@ def main():
             checks['cdev_read_write_input_guards'] = result.get('invalid_input_guards_passed') == 2
         if suite == 'test-cmd':
             checks['test_cmd_invalid_input_guards'] = result.get('invalid_input_guards_passed') == 3
+        if suite == 'ioctl-send':
+            checks['ioctl_send_command_path'] = result.get('commands_exercised', 0) > 0
         if suite == 'ioctl-wait':
             checks['ioctl_wait_coverage'] = result.get('coverage_complete') is True
         if suite == 'cdev-clear':
