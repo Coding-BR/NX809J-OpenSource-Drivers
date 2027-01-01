@@ -1,250 +1,167 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+static inline bool ztp_read_u32(struct device_node *node, const char *name,
+				u32 *value)
+{
+	return of_property_read_variable_u32_array(node, name, value, 1, 0) >= 0;
+}
+
+static __always_inline void ztp_read_touch_properties(struct ztp_device *ztp,
+				      struct device_node *node)
+{
+	u32 value;
+
+	ztp->algo_open = !!of_find_property(node, "zte,tp_algo", NULL);
+	ztp->edge_enabled = !!of_find_property(node, "zte,tp_long_press", NULL);
+	if (ztp->edge_enabled) {
+		if (ztp_read_u32(node, "zte,tp_long_press_timer", &value))
+			ztp->edge_replay_ms = value;
+		if (ztp_read_u32(node, "zte,tp_long_press_left_v", &value))
+			ztp->long_press_pixels[0] = value;
+		if (ztp_read_u32(node, "zte,tp_long_press_right_v", &value))
+			ztp->long_press_pixels[1] = value;
+		if (ztp_read_u32(node, "zte,tp_long_press_left_h", &value))
+			ztp->long_press_pixels[2] = value;
+		if (ztp_read_u32(node, "zte,tp_long_press_right_h", &value))
+			ztp->long_press_pixels[3] = value;
+	}
+
+	ztp->ghost_enabled = !!of_find_property(node, "zte,ghost_check_config", NULL);
+	if (ztp->ghost_enabled) {
+		ztp->ghost_single_time = ztp_read_u32(node, "zte,ghost_check_single_time", &value) ? value : 25;
+		ztp->ghost_multi_time = ztp_read_u32(node, "zte,ghost_check_multi_time", &value) ? value : 20;
+		ztp->ghost_single_count = ztp_read_u32(node, "zte,ghost_check_single_count", &value) ? value : 5;
+		ztp->ghost_multi_count = ztp_read_u32(node, "zte,ghost_check_multi_count", &value) ? value : 8;
+		ztp->ghost_start_time = ztp_read_u32(node, "zte,ghost_check_start_time", &value) ? value : 35;
+		ztp->ghost_ignore_id = ztp_read_u32(node, "zte,ghost_check_ignore_id", &value) ? value : (u32)-1;
+		ztp->ghost_margin = ztp_read_u32(node, "zte,ghost_check_ignore_edge_area", &value) ? value : 5121;
+		ztp->ghost_inner = ztp_read_u32(node, "zte,ghost_check_ignore_corner_x", &value) ? value : 801;
+		ztp->ghost_outer = ztp_read_u32(node, "zte,ghost_check_ignore_corner_y", &value) ? value : 801;
+	} else {
+		ztp->ghost_single_time = 25;
+		ztp->ghost_multi_time = 20;
+		ztp->ghost_single_count = 5;
+		ztp->ghost_multi_count = 8;
+		ztp->ghost_start_time = 35;
+		ztp->ghost_ignore_id = (u32)-1;
+		ztp->ghost_margin = 3201;
+		ztp->ghost_inner = 801;
+		ztp->ghost_outer = 801;
+	}
+
+	if (ztp_read_u32(node, "zte,tp_jitter_check", &value)) {
+		ztp->edge_jitter = value;
+		if (ztp->edge_jitter && ztp_read_u32(node, "zte,tp_jitter_timer", &value))
+			ztp->jitter_timer = value;
+	}
+	if (ztp_read_u32(node, "zte,tp_edge_click_suppression_pixel", &value)) {
+		ztp->click_pixel = value;
+		ztp->limit_left = ztp->click_pixel;
+		ztp->limit_right = ztp->click_pixel;
+		ztp->limit_top = ztp->click_pixel;
+		ztp->limit_bottom = ztp->click_pixel;
+	}
+	ztp->ufp_enabled = !!of_find_property(node, "zte,ufp_enable", NULL);
+	if (ztp->ufp_enabled) {
+		if (ztp_read_u32(node, "zte,ufp_circle_center_x", &value))
+			ztp->ufp_center_x = value;
+		if (ztp_read_u32(node, "zte,ufp_circle_center_y", &value))
+			ztp->ufp_center_y = value;
+		if (ztp_read_u32(node, "zte,ufp_circle_radius", &value))
+			ztp->ufp_radius = value;
+	}
+}
+
+static __always_inline void ztp_create_proc_entries(void)
+{
+	tpd_proc_dir = proc_mkdir("touchscreen", NULL);
+	if (!tpd_proc_dir) {
+		pr_warn("tpd: cannot create touchscreen proc directory\n");
+		return;
+	}
+#define ZTP_CREATE_PROC(name, ops) do { \
+	if (!proc_create(name, 0664, tpd_proc_dir, &ops)) \
+		pr_warn("tpd: cannot create proc entry %s\n", name); \
+} while (0)
+	ZTP_CREATE_PROC("ts_information", proc_ops_tp_module_Info);
+	ZTP_CREATE_PROC("wake_gesture", proc_ops_wake_gesture);
+	ZTP_CREATE_PROC("smart_cover", proc_ops_smart_cover);
+	ZTP_CREATE_PROC("glove_mode", proc_ops_glove);
+	ZTP_CREATE_PROC("FW_upgrade", proc_ops_tpfwupgrade);
+	ZTP_CREATE_PROC("suspend", proc_ops_suspend);
+	ZTP_CREATE_PROC("headset_state", proc_ops_headset_state);
+	ZTP_CREATE_PROC("rotation_limit_level", proc_ops_rotation_limit_level);
+	ZTP_CREATE_PROC("mRotation", proc_ops_mrotation);
+	ZTP_CREATE_PROC("single_tap", proc_ops_single_tap);
+	ZTP_CREATE_PROC("single_aod", proc_ops_single_aod);
+	ZTP_CREATE_PROC("single_game", proc_ops_single_game);
+	ZTP_CREATE_PROC("get_noise", proc_ops_get_noise);
+	ZTP_CREATE_PROC("edge_report_limit", proc_ops_edge_report_limit);
+	ZTP_CREATE_PROC("one_key", proc_ops_onekey);
+	ZTP_CREATE_PROC("play_game", proc_ops_playgame);
+	ZTP_CREATE_PROC("tp_report_rate", proc_ops_tp_report_rate);
+	ZTP_CREATE_PROC("follow_hand_level", proc_ops_follow_hand_level);
+	ZTP_CREATE_PROC("stability_level", proc_ops_stability_level);
+	ZTP_CREATE_PROC("sensibility", proc_ops_sensibility_level);
+	ZTP_CREATE_PROC("game_partition", proc_ops_game_partition);
+	ZTP_CREATE_PROC("pen_only", proc_ops_pen_only);
+	ZTP_CREATE_PROC("finger_lock_flag", proc_ops_finger_lock_flag);
+	ZTP_CREATE_PROC("tp_self_test", proc_ops_tp_self_test);
+	ZTP_CREATE_PROC("tp_palm_mode", proc_ops_palm_mode);
+	ZTP_CREATE_PROC("fold_state", proc_ops_fold_state);
+	ZTP_CREATE_PROC("fake_sleep", proc_ops_fake_sleep);
+	ZTP_CREATE_PROC("screen_off_awake", proc_ops_screen_off_awake);
+	ZTP_CREATE_PROC("zlog_debug", proc_ops_zlog_debug);
+	ZTP_CREATE_PROC("ghost_debug", proc_ops_ghost_debug);
+	ZTP_CREATE_PROC("BBAT_test", proc_ops_BBAT_test);
+	ZTP_CREATE_PROC("tp_test", proc_ops_tp_test);
+	ZTP_CREATE_PROC("frame_data", proc_ops_frame_data);
+#undef ZTP_CREATE_PROC
+}
+
 int zte_touch_probe(struct platform_device *pdev)
 {
-  struct ztp_device *ztp;
-  __int64 v5; // x19
-  struct device_node *v6;
-  struct property *property; // x0
-  struct property *v10; // x0
-  struct property *v13; // x0
-  char v16; // w8
-  char v17; // w8
-  char v18; // w8
-  char v19; // w8
-  char v20; // w8
-  int v21; // w8
-  int v22; // w8
-  int v23; // w8
-  int v24; // w0
-  int v25; // w8
-  struct property *v37; // x0
-  struct proc_dir_entry *v40;
-  u32 v129; // [xsp+4h] [xbp-Ch] BYREF
+	struct ztp_device *ztp;
 
-  /* The stock entry logs before allocating the device state. */
-  pr_notice("tpd: enter %s, %d\n", __func__, 2858);
+	pr_notice("tpd: enter %s, %d\n", __func__, 2858);
+	ztp = devm_kzalloc(&pdev->dev, sizeof(*ztp), GFP_KERNEL);
+	if (!ztp)
+		return -ENOMEM;
+	ztp->pdev = pdev;
+	zte_touch_deinit_ztp_release = 0;
+	tpd_cdev = (long)ztp;
+	platform_set_drvdata(pdev, ztp);
+	zte_touch_pdev_register();
 
-  ztp = devm_kzalloc(&pdev->dev, sizeof(*ztp), GFP_KERNEL);
-  if (ztp)
-  {
-    v5 = (__int64)ztp;
-    ztp->pdev = pdev;
-    zte_touch_deinit_ztp_release = 0;
-    tpd_cdev = v5;
-    platform_set_drvdata(pdev, ztp);
-    zte_touch_pdev_register();
-    v6 = pdev->dev.of_node;
-    v129 = 0;
-    property = of_find_property(v6, "zte,tp_algo", 0);
-    *(_BYTE *)(v5 + 27) = property != 0;
-    v10 = of_find_property(v6, "zte,tp_long_press", 0);
-    *(_BYTE *)(v5 + 37) = v10 != 0;
-    if ( v10 )
-    {
-      if ( (of_property_read_variable_u32_array(v6, "zte,tp_long_press_timer", &v129, 1, 0) & 0x80000000) == 0 )
-        *(_WORD *)(v5 + 60) = v129;
-      if ( (of_property_read_variable_u32_array(v6, "zte,tp_long_press_left_v", &v129, 1, 0) & 0x80000000) == 0 )
-        *(_BYTE *)(v5 + 52) = v129;
-      if ( (of_property_read_variable_u32_array(v6, "zte,tp_long_press_right_v", &v129, 1, 0) & 0x80000000) == 0 )
-        *(_BYTE *)(v5 + 53) = v129;
-      if ( (of_property_read_variable_u32_array(v6, "zte,tp_long_press_left_h", &v129, 1, 0) & 0x80000000) == 0 )
-        *(_BYTE *)(v5 + 54) = v129;
-      if ( (of_property_read_variable_u32_array(v6, "zte,tp_long_press_right_h", &v129, 1, 0) & 0x80000000) == 0 )
-        *(_BYTE *)(v5 + 55) = v129;
-    }
-    v13 = of_find_property(v6, "zte,ghost_check_config", 0);
-    *(_BYTE *)(v5 + 1168) = v13 != 0;
-    if ( v13 )
-    {
-      if ( (int)of_property_read_variable_u32_array(v6, "zte,ghost_check_single_time", &v129, 1, 0) < 0 )
-        v16 = 25;
-      else
-        v16 = v129;
-      *(_BYTE *)(v5 + 1169) = v16;
-      if ( (int)of_property_read_variable_u32_array(v6, "zte,ghost_check_multi_time", &v129, 1, 0) < 0 )
-        v17 = 20;
-      else
-        v17 = v129;
-      *(_BYTE *)(v5 + 1170) = v17;
-      if ( (int)of_property_read_variable_u32_array(v6, "zte,ghost_check_single_count", &v129, 1, 0) < 0 )
-        v18 = 5;
-      else
-        v18 = v129;
-      *(_BYTE *)(v5 + 1171) = v18;
-      if ( (int)of_property_read_variable_u32_array(v6, "zte,ghost_check_multi_count", &v129, 1, 0) < 0 )
-        v19 = 8;
-      else
-        v19 = v129;
-      *(_BYTE *)(v5 + 1172) = v19;
-      if ( (int)of_property_read_variable_u32_array(v6, "zte,ghost_check_start_time", &v129, 1, 0) < 0 )
-        v20 = 35;
-      else
-        v20 = v129;
-      *(_BYTE *)(v5 + 1173) = v20;
-      if ( (int)of_property_read_variable_u32_array(v6, "zte,ghost_check_ignore_id", &v129, 1, 0) < 0 )
-        v21 = -1;
-      else
-        v21 = v129;
-      *(_DWORD *)(v5 + 1176) = v21;
-      if ( (int)of_property_read_variable_u32_array(v6, "zte,ghost_check_ignore_edge_area", &v129, 1, 0) < 0 )
-        v22 = 5121;
-      else
-        v22 = v129;
-      *(_DWORD *)(v5 + 1180) = v22;
-      if ( (int)of_property_read_variable_u32_array(v6, "zte,ghost_check_ignore_corner_x", &v129, 1, 0) < 0 )
-        v23 = 801;
-      else
-        v23 = v129;
-      *(_DWORD *)(v5 + 1184) = v23;
-      v24 = of_property_read_variable_u32_array(v6, "zte,ghost_check_ignore_corner_y", &v129, 1, 0);
-      v25 = v129;
-      if ( v24 < 0 )
-        v25 = 801;
-    }
-    else
-    {
-      *(_BYTE *)(v5 + 1173) = 35;
-      *(_DWORD *)(v5 + 1169) = 134550553;
-      *(_QWORD *)(v5 + 1176) = 0xC81FFFFFFFFLL;
-      v25 = 801;
-      *(_DWORD *)(v5 + 1184) = 801;
-    }
-    *(_DWORD *)(v5 + 1188) = v25;
-    if ( (of_property_read_variable_u32_array(v6, "zte,tp_jitter_check", &v129, 1, 0) & 0x80000000) == 0 )
-    {
-      *(_BYTE *)(v5 + 36) = v129;
-      if ( *(_BYTE *)(v5 + 36) )
-      {
-        if ( (of_property_read_variable_u32_array(v6, "zte,tp_jitter_timer", &v129, 1, 0) & 0x80000000) == 0 )
-        {
-          *(_WORD *)(v5 + 62) = v129;
-        }
-      }
-    }
-    if ( (of_property_read_variable_u32_array(v6, "zte,tp_edge_click_suppression_pixel", &v129, 1, 0) & 0x80000000) == 0 )
-    {
-      *(_BYTE *)(v5 + 38) = v129;
-      *(_DWORD *)(v5 + 39) = 16843009 * *(unsigned __int8 *)(v5 + 38);
-    }
-    v37 = of_find_property(v6, "zte,ufp_enable", 0);
-    *(_BYTE *)(v5 + 28) = v37 != 0;
-    if ( v37 )
-    {
-      if ( (of_property_read_variable_u32_array(v6, "zte,ufp_circle_center_x", &v129, 1, 0) & 0x80000000) == 0 )
-      {
-        *(_WORD *)(v5 + 30) = v129;
-      }
-      if ( (of_property_read_variable_u32_array(v6, "zte,ufp_circle_center_y", &v129, 1, 0) & 0x80000000) == 0 )
-      {
-        *(_WORD *)(v5 + 32) = v129;
-      }
-      if ( (of_property_read_variable_u32_array(v6, "zte,ufp_circle_radius", &v129, 1, 0) & 0x80000000) == 0 )
-      {
-        *(_WORD *)(v5 + 34) = v129;
-      }
-    }
-    mutex_init(&ztp->cmd_mutex);
-    mutex_init(&ztp->report_mutex);
-    mutex_init(&ztp->tp_resume_mutex);
-    v40 = proc_mkdir("touchscreen", 0);
-    tpd_proc_dir = v40;
-    if ( v40 )
-    {
-      if ( !proc_create("ts_information", 436, v40, &proc_ops_tp_module_Info) )
-        pr_warn("tpd: cannot create proc entry ts_information\n");
-      if ( !proc_create("wake_gesture", 436, tpd_proc_dir, &proc_ops_wake_gesture) )
-        pr_warn("tpd: cannot create proc entry wake_gesture\n");
-      if ( !proc_create("smart_cover", 436, tpd_proc_dir, &proc_ops_smart_cover) )
-        pr_warn("tpd: cannot create proc entry smart_cover\n");
-      if ( !proc_create("glove_mode", 436, tpd_proc_dir, &proc_ops_glove) )
-        pr_warn("tpd: cannot create proc entry glove_mode\n");
-      if ( !proc_create("FW_upgrade", 436, tpd_proc_dir, &proc_ops_tpfwupgrade) )
-        pr_warn("tpd: cannot create proc entry FW_upgrade\n");
-      if ( !proc_create("suspend", 436, tpd_proc_dir, &proc_ops_suspend) )
-        pr_warn("tpd: cannot create proc entry suspend\n");
-      if ( !proc_create("headset_state", 436, tpd_proc_dir, &proc_ops_headset_state) )
-        pr_warn("tpd: cannot create proc entry headset_state\n");
-      if ( !proc_create("rotation_limit_level", 436, tpd_proc_dir, &proc_ops_rotation_limit_level) )
-        pr_warn("tpd: cannot create proc entry rotation_limit_level\n");
-      if ( !proc_create("mRotation", 436, tpd_proc_dir, &proc_ops_mrotation) )
-        pr_warn("tpd: cannot create proc entry mRotation\n");
-      if ( !proc_create("single_tap", 436, tpd_proc_dir, &proc_ops_single_tap) )
-        pr_warn("tpd: cannot create proc entry single_tap\n");
-      if ( !proc_create("single_aod", 436, tpd_proc_dir, &proc_ops_single_aod) )
-        pr_warn("tpd: cannot create proc entry single_aod\n");
-      if ( !proc_create("single_game", 436, tpd_proc_dir, &proc_ops_single_game) )
-        pr_warn("tpd: cannot create proc entry single_game\n");
-      if ( !proc_create("get_noise", 436, tpd_proc_dir, &proc_ops_get_noise) )
-        pr_warn("tpd: cannot create proc entry get_noise\n");
-      if ( !proc_create("edge_report_limit", 436, tpd_proc_dir, &proc_ops_edge_report_limit) )
-        pr_warn("tpd: cannot create proc entry edge_report_limit\n");
-      if ( !proc_create("one_key", 436, tpd_proc_dir, &proc_ops_onekey) )
-        pr_warn("tpd: cannot create proc entry one_key\n");
-      if ( !proc_create("play_game", 436, tpd_proc_dir, &proc_ops_playgame) )
-        pr_warn("tpd: cannot create proc entry play_game\n");
-      if ( !proc_create("tp_report_rate", 436, tpd_proc_dir, &proc_ops_tp_report_rate) )
-        pr_warn("tpd: cannot create proc entry tp_report_rate\n");
-      if ( !proc_create("follow_hand_level", 436, tpd_proc_dir, &proc_ops_follow_hand_level) )
-        pr_warn("tpd: cannot create proc entry follow_hand_level\n");
-      if ( !proc_create("stability_level", 436, tpd_proc_dir, &proc_ops_stability_level) )
-        pr_warn("tpd: cannot create proc entry stability_level\n");
-      if ( !proc_create("sensibility", 436, tpd_proc_dir, &proc_ops_sensibility_level) )
-        pr_warn("tpd: cannot create proc entry sensibility\n");
-      if ( !proc_create("game_partition", 436, tpd_proc_dir, &proc_ops_game_partition) )
-        pr_warn("tpd: cannot create proc entry game_partition\n");
-      if ( !proc_create("pen_only", 436, tpd_proc_dir, &proc_ops_pen_only) )
-        pr_warn("tpd: cannot create proc entry pen_only\n");
-      if ( !proc_create("finger_lock_flag", 436, tpd_proc_dir, &proc_ops_finger_lock_flag) )
-        pr_warn("tpd: cannot create proc entry finger_lock_flag\n");
-      if ( !proc_create("tp_self_test", 436, tpd_proc_dir, &proc_ops_tp_self_test) )
-        pr_warn("tpd: cannot create proc entry tp_self_test\n");
-      if ( !proc_create("tp_palm_mode", 436, tpd_proc_dir, &proc_ops_palm_mode) )
-        pr_warn("tpd: cannot create proc entry tp_palm_mode\n");
-      if ( !proc_create("fold_state", 436, tpd_proc_dir, &proc_ops_fold_state) )
-        pr_warn("tpd: cannot create proc entry fold_state\n");
-      if ( !proc_create("fake_sleep", 436, tpd_proc_dir, &proc_ops_fake_sleep) )
-        pr_warn("tpd: cannot create proc entry fake_sleep\n");
-      if ( !proc_create("screen_off_awake", 436, tpd_proc_dir, &proc_ops_screen_off_awake) )
-        pr_warn("tpd: cannot create proc entry screen_off_awake\n");
-      if ( !proc_create("zlog_debug", 436, tpd_proc_dir, &proc_ops_zlog_debug) )
-        pr_warn("tpd: cannot create proc entry zlog_debug\n");
-      if ( !proc_create("ghost_debug", 436, tpd_proc_dir, &proc_ops_ghost_debug) )
-        pr_warn("tpd: cannot create proc entry ghost_debug\n");
-      if ( !proc_create("BBAT_test", 436, tpd_proc_dir, &proc_ops_BBAT_test) )
-        pr_warn("tpd: cannot create proc entry BBAT_test\n");
-      if ( !proc_create("tp_test", 436, tpd_proc_dir, &proc_ops_tp_test) )
-        pr_warn("tpd: cannot create proc entry tp_test\n");
-      if ( !proc_create("frame_data", 436, tpd_proc_dir, &proc_ops_frame_data) )
-        pr_warn("tpd: cannot create proc entry frame_data\n");
-    }
-    else
-    {
-      pr_warn("tpd: cannot create touchscreen proc directory\n");
-    }
-    if (ztp->touch_pdev) {
-      ztp->fw_kobj = kobject_create_and_add("fwupdate", &ztp->touch_pdev->dev.kobj);
-      if (ztp->fw_kobj && sysfs_create_bin_file(ztp->fw_kobj, &fwimage_attr)) {
-        kobject_put(ztp->fw_kobj);
-        ztp->fw_kobj = NULL;
-      }
-    }
-    tpd_clean_all_event();
-    ghost_check_reset();
-    /* The stock probe attempts the workqueue even if UFP initialization fails. */
-    ufp_mac_init();
-    if (tpd_workqueue_init()) {
-      zte_touch_deinit();
-      platform_set_drvdata(pdev, NULL);
-      return -ENOMEM;
-    }
-    queue_delayed_work(ztp->control_queue, &ztp->probe_work, 375);
-    tpd_zlog_init();
-    queue_delayed_work(ztp->report_queue, &ztp->zlog_register_work, 1250);
-    *(_BYTE *)(v5 + 29) = 0;
-    ztp->probe_fail_chip_id = -1;
-    *(_DWORD *)(v5 + 1192) = 0;
-    init_completion(&ztp->ready);
-    *(_BYTE *)(v5 + 3585) = 0;
-    return 0;
-  }
-  return -ENOMEM;
+	ztp_read_touch_properties(ztp, pdev->dev.of_node);
+	mutex_init(&ztp->cmd_mutex);
+	mutex_init(&ztp->report_mutex);
+	mutex_init(&ztp->tp_resume_mutex);
+	ztp_create_proc_entries();
+
+	if (ztp->touch_pdev) {
+		ztp->fw_kobj = kobject_create_and_add("fwupdate", &ztp->touch_pdev->dev.kobj);
+		if (ztp->fw_kobj && sysfs_create_bin_file(ztp->fw_kobj, &fwimage_attr)) {
+			kobject_put(ztp->fw_kobj);
+			ztp->fw_kobj = NULL;
+		}
+	}
+	tpd_clean_all_event();
+	ghost_check_reset();
+	ufp_mac_init();
+	if (tpd_workqueue_init()) {
+		zte_touch_deinit();
+		platform_set_drvdata(pdev, NULL);
+		return -ENOMEM;
+	}
+	queue_delayed_work(ztp->control_queue, &ztp->probe_work, 375);
+	tpd_zlog_init();
+	queue_delayed_work(ztp->report_queue, &ztp->zlog_register_work, 1250);
+	ztp->syna_probe_flag_001d = 0;
+	ztp->probe_fail_chip_id = -1;
+	ztp->ghost_reset_count = 0;
+	init_completion(&ztp->ready);
+	ztp->reserved_e00[1] = 0;
+	return 0;
 }

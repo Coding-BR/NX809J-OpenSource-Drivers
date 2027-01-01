@@ -1673,3 +1673,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Limites de borda · 01/01/2027
 
 [280 leituras](../validation/zte-tpd-edge-commands-read-20270101.json) e [288 escritas](../validation/zte-tpd-edge-commands-write-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-edge-commands-suites-20270101.json) reuniu 206 suítes. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Inicialização da plataforma · 01/01/2027
+
+[Entrada](../validation/zte-tpd-platform-probe-entry-20270101.json), [propriedades](../validation/zte-tpd-platform-probe-dt-20270101.json), [recursos](../validation/zte-tpd-platform-probe-resources-20270101.json) e [finalização](../validation/zte-tpd-platform-probe-tail-20270101.json) foram comparados em simulação. Há diferenças de limpeza documentadas. [Regressão](../validation/zte-tpd-platform-probe-suites-20270101.json) com 206 suítes. Sem instalação ou teste físico. / Physical validation remains pending.

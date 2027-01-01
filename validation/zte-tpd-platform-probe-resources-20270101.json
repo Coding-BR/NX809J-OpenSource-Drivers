@@ -1,0 +1,15 @@
+{
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "candidate_sha256": "267b133294fee35c1e1781c14d958f311c318d2b4b68b61c1ee13fc2847bd963",
+  "case_count": 120,
+  "passed": 120,
+  "match": false,
+  "exact_matches": 100,
+  "intentional_differences": 20,
+  "unexpected_differences": 0,
+  "difference": "Candidate clears fw_kobj after failed sysfs creation and kobject_put; stock retains it.",
+  "proc_create_calls": 3168,
+  "sysfs_create_calls": 40,
+  "device_access": false,
+  "scope": "Modeled proc entries, firmware sysfs setup and failure paths before touch reset."
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "Platform probe, device-tree properties and resource registration.",
+  "baseline_revision": "88416167dad507215583bc71aa045f66d2ed5c8b",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/zte_touch_probe.c": {
+      "sha256": "ec4f229f5aab6a65d15237fb0810e3cf7ca601fd4313afd01c1080eb9d5a3e0e",
+      "previous_sha256": "41d1c2afeb8da8ce74a8bbf37c992964505781c6864817311be706b4d74265fc"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "sha256": "882cdca98de11707221d490bb116b08a9576405451c2160c7ef033300cafecfb",
+      "previous_sha256": "614a4c7c2cbd870095f2a7f048d43a1305f18384befaa5a469e137537db434c8"
+    },
+    "tools/audit_zte_tpd_platform_probe.py": {
+      "sha256": "ffe4e4c82594df4df123562af2941e5120ef370bddaaed0453e00bab7bb1e1ad"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled kernel services. No new external source used.",
+  "limitations": "Sysfs failure clears the released kobject; workqueue failure performs cleanup. These differ from stock. No device access."
+}

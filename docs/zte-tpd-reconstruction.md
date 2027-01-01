@@ -1686,3 +1686,13 @@ Os [432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidir
 A [regressão](../validation/zte-tpd-edge-commands-suites-20270101.json) reuniu 206 suítes e 919.576 verificações. A [auditoria](../validation/zte-tpd-edge-commands-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-edge-commands-strict-20270101.json), a [verificação limpa](../validation/zte-tpd-edge-commands-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-edge-commands-btf-layouts-20270101.json) passaram. A [revisão de instalação](../validation/zte-tpd-edge-commands-trial-20270101.json) permanece pendente. Código e vermagic diferem do original. Logs e operação física seguem sem verificação integral.
 
 **English.** Edge-limit handlers passed modeled read and write cases. Full equivalence and physical operation remain unverified.
+
+## Inicialização da plataforma · 01/01/2027 / Platform probe
+
+**Parcial. Não instalar.** A inicialização usa campos tipados para propriedades da árvore de dispositivos, registra 33 entradas proc e configura o sysfs de firmware e as filas de trabalho. A correção do valor padrão de rejeição de toque fantasma foi confirmada nos testes. [Proveniência](../references/nx809j-zte-tpd/platform-probe-20270101.json).
+
+[10 casos de entrada](../validation/zte-tpd-platform-probe-entry-20270101.json) e [264 casos de propriedades](../validation/zte-tpd-platform-probe-dt-20270101.json) coincidiram em simulação. Nos [120 casos de recursos](../validation/zte-tpd-platform-probe-resources-20270101.json), 20 diferem porque a candidata limpa o ponteiro após liberar o objeto de sysfs. Nos [4 casos finais](../validation/zte-tpd-platform-probe-tail-20270101.json), 2 diferem pela limpeza na falha da fila de trabalho. Não houve diferenças inesperadas nesses modelos.
+
+A [regressão](../validation/zte-tpd-platform-probe-suites-20270101.json) reuniu 206 suítes e 919.576 verificações. A [auditoria](../validation/zte-tpd-platform-probe-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-platform-probe-strict-20270101.json), a [verificação limpa](../validation/zte-tpd-platform-probe-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-platform-probe-btf-layouts-20270101.json) passaram. A [revisão de instalação](../validation/zte-tpd-platform-probe-trial-20270101.json) permanece pendente. Código e vermagic diferem do original. Não houve teste físico.
+
+**English.** Platform initialization passed modeled checks with two documented cleanup differences. Full equivalence and physical operation remain unverified.

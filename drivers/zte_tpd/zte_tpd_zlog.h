@@ -76,9 +76,12 @@ struct ztp_device {
 	u8 ignore_tp_irq;
 	u8 reserved_0019[2];
 	union { u8 one_key_enabled; u8 algo_open; };
-	u8 reserved_001c;
+	union { u8 reserved_001c; u8 ufp_enabled; };
 	u8 syna_probe_flag_001d;
-	u8 reserved_001e[0x24 - 0x1e];
+	union {
+		u8 reserved_001e[0x24 - 0x1e];
+		struct { u16 ufp_center_x, ufp_center_y, ufp_radius; };
+	};
 	u8 edge_jitter;
 	u8 edge_enabled;
 	union { u8 reserved_0026; u8 click_pixel; };
@@ -129,7 +132,7 @@ struct ztp_device {
 	u8 ghost_work_pending;
 	u8 reserved_0489[3];
 	u32 active_touch_count;
-	u8 reserved_0490;
+	union { u8 reserved_0490; u8 ghost_enabled; };
 	u8 ghost_single_time;
 	u8 ghost_multi_time;
 	u8 ghost_single_count;
