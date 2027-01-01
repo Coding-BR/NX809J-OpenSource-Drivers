@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · BAM DMA · identidade em execução / running identity
+
+A [coleta de leitura](../validation/bam-dma-descriptor-20270101/live-identity.json) confirmou o módulo assinado do ensaio anterior em execução. A [comparação](../validation/bam-dma-descriptor-20270101/previous-equivalence.json) encontrou seções de execução, 33 funções, 27 prefixos KCFI e versões coincidentes com a nova compilação. O `vermagic` e o Build ID diferem. Sem gravação ou teste físico.
+
+Read-only collection confirmed the previous signed trial in use. Runtime sections, 33 functions, 27 KCFI prefixes and versions matched the new build. Vermagic and Build ID differ. No write or physical test.
+
 ## 2027-01-01 · BAM DMA · filas / queues
 
 [360 cenários](../validation/bam-dma-descriptor-20270101/issue.json) de filas pendentes passaram com energia e registradores simulados. Sem instalação.

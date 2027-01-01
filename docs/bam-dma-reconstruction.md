@@ -4,6 +4,8 @@
 
 ## Português
 
+**Comparação com o módulo em uso.** A [coleta de leitura](../validation/bam-dma-descriptor-20270101/live-identity.json) confirmou o SHA-256 do módulo assinado e o Build ID do ensaio anterior em execução. A [comparação offline](../validation/bam-dma-descriptor-20270101/previous-equivalence.json) com o conteúdo desse módulo encontrou 33/33 funções brutas, 27/27 prefixos KCFI, versões e seções de execução coincidentes. A nova compilação tem `vermagic` e Build ID diferentes e está sem assinatura. Não foi instalada. A identidade em execução não comprova transferências físicas.
+
 **Filas pendentes.** [360 cenários](../validation/bam-dma-descriptor-20270101/issue.json) verificaram a movimentação de filas e o início da operação. Foram observados 72 casos vazios, 96 com FIFO ocupado, 64 com falha de energia simulada e 128 inícios. A execução concorrente continua sem teste.
 
 **Alocação e preparação.** A comparação ARM64 passou em 48 cenários de alocação de canais e 960 de preparação de listas scatter/gather. Houve 288 preparações bem-sucedidas e 144 transferências divididas em blocos. O teste verifica os descritores gerados, os callbacks e a lista de alocação, com 9 constantes de layout conferidas. Os 27 prefixos KCFI identificáveis coincidem. [KCFI](../validation/bam-dma-descriptor-20270101/kcfi.json). A passagem de DMA pelo hardware segue pendente. [Resultados](../validation/bam-dma-descriptor-20270101/prep.json).
@@ -21,6 +23,8 @@ O candidato desta rodada não foi assinado nem instalado. O [ensaio histórico n
 A [variante opcional de energia](../references/nx809j-bam-dma/runtime-pm.patch) substitui cinco chamadas de `pm_runtime_get_sync` por `pm_runtime_resume_and_get`. Essa alteração equilibra a referência quando a retomada falha e muda o comportamento observado em 2.112 cenários simulados. Ela não é a variante de correspondência com o original.
 
 ## English
+
+**Comparison with the running module.** The [read-only collection](../validation/bam-dma-descriptor-20270101/live-identity.json) confirmed the signed module hash and the previous trial Build ID in use. The [offline comparison](../validation/bam-dma-descriptor-20270101/previous-equivalence.json) against that module's payload matched 33/33 raw functions, 27/27 KCFI prefixes, versions and runtime sections. The fresh build has a different `vermagic` and Build ID and is unsigned. It was not installed. Runtime identity does not establish physical transfers.
 
 **Pending queues.** [360 scenarios](../validation/bam-dma-descriptor-20270101/issue.json) checked queue movement and operation start. The cases include 72 empty queues, 96 busy FIFOs, 64 modeled power failures and 128 starts. Concurrent execution remains untested.
 
@@ -75,4 +79,11 @@ Para incluir alocação e preparação na reprodução, execute o script abaixo.
 KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build SYMVERS=/path/diagnostic.symvers \
 STOCK=/path/bam_dma.ko OUT=/path/new-prep-output \
 TEST_PYTHON=/path/venv/bin/python bash tools/build_bam_dma_prep_review.sh
+~~~
+
+A comparação com o ensaio anterior pode ser repetida com o arquivo assinado preservado e o novo módulo. / Repeat the previous-trial comparison using the preserved signed file and the new module.
+
+~~~sh
+python3 tools/audit_bam_dma_previous.py --previous-signed /path/previous-signed.ko --candidate /path/new/bam_dma.ko
+python3 tools/collect_bam_dma_identity.py --adb /path/adb
 ~~~
