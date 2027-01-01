@@ -1,4 +1,6 @@
-ssize_t headset_state_store(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
+#include "zte_tpd_cfi.h"
+
+__nocfi ssize_t headset_state_store(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
 {
   __int64 a2 = (__int64)buffer;
   __int64 a3 = (__int64)count;
@@ -8,8 +10,7 @@ ssize_t headset_state_store(struct file *file, const char __user *buffer, size_t
   __int64 v4; // x20
   size_t v5; // x19
   _BOOL8 v7; // x2
-  void (__fastcall *v8)(__int64, _BOOL8); // x8
-  _BOOL8 v9; // x1
+  typeof(((struct ztp_device *)0)->slot_headset_write) v8; // x1
   _BOOL4 v10; // [xsp+4h] [xbp-1Ch] BYREF
   struct __attribute__((packed)) {
     __int64 low;
@@ -33,12 +34,12 @@ ssize_t headset_state_store(struct file *file, const char __user *buffer, size_t
   {
     v7 = v10;
     printk(unk_31DA7, "headset_state_store", v7);
-    v8 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + ZTP_OFFSET(slot_headset_write));
+    v8 = *(typeof(v8) *)(v4 + ZTP_OFFSET(slot_headset_write));
     if ( v8 )
     {
-      v9 = v10;
-      /* CFI check removed */
-      v8(v4, v9);
+      if (*(u32 *)((char *)v8 - sizeof(u32)) != 0x6af8b499)
+        zte_tpd_cfi_fail_x8(v8, 0x6af8b499);
+      v8((struct ztp_device *)v4, !!v10);
     }
   }
   _ReadStatusReg(SP_EL0);

@@ -7,8 +7,7 @@ ssize_t tp_module_info_read(struct file *file, char __user *buffer, size_t count
   (void)file;
   __int64 result; // x0
   __int64 v7; // x22
-  void (__fastcall *v9)(_QWORD); // x8
-  __int64 v10; // x0
+  typeof(((struct ztp_device *)0)->cb_init_tpinfo) v9;
   unsigned int v11; // w0
   __int64 v12; // x24
   int v13; // w0
@@ -25,13 +24,11 @@ ssize_t tp_module_info_read(struct file *file, char __user *buffer, size_t count
   if ( !*a4 )
   {
     v7 = tpd_cdev;
-    v9 = *(void (__fastcall **)(_QWORD))(tpd_cdev + ZTP_OFFSET(cb_init_tpinfo));
+    v9 = *(typeof(v9) *)(tpd_cdev + ZTP_OFFSET(cb_init_tpinfo));
     memset(v21, 0, 200);
     if ( v9 )
     {
-      v10 = tpd_cdev;
-      /* CFI check removed */
-      v9(v10);
+      v9((struct ztp_device *)tpd_cdev);
     }
     v11 = snprintf((char *)v21, 0xC8u, "TP module: %s(0x%x)\n", (const char *)(v7 + ZTP_OFFSET(module_name)), *(_DWORD *)(v7 + ZTP_OFFSET(module_id)));
     if ( v11 <= 0xC8 )
@@ -91,7 +88,9 @@ LABEL_27:
       }
     }
 LABEL_29:
-    __break(0x5512u);
+    /* The stock arm64 path stops on an exceeded formatting bound. */
+  asm volatile("brk #0x5512" ::: "memory");
+  __builtin_unreachable();
   }
   result = 0;
 LABEL_28:

@@ -128,7 +128,7 @@ struct ztp_device {
 	typeof(&tpd_get_palm_mode) slot_suspend_read;
 	unsigned long slot_suspend_write;
 	unsigned long slot_need_awake;
-	unsigned long slot_headset_write;
+	typeof(&tpd_set_palm_mode) slot_headset_write;
 	typeof(&tpd_get_palm_mode) slot_headset_read;
 	typeof(&tpd_set_rotation_limit_level) cb_set_rotation_limit_level;
 	typeof(&tpd_get_rotation_limit_level) cb_get_rotation_limit_level;

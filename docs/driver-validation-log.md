@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · informações e headset / module information and headset
+
+[72 cenários de escrita e 2.304 de informações](../validation/zte-tpd-info-headset-20270101/) passaram após corrigir os callbacks e o tratamento do limite de formatação. A bateria soma 656.260 verificações em 147 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. Sem instalação.
+
+The modeled tests passed after correcting callback types and formatting-bound behavior. The candidate remains partial and uninstalled.
+
 ## 2027-01-01 · zte_tpd · caneta, headset e suspensão / pen, headset and suspend
 
 [1.215 cenários](../validation/zte-tpd-state-reads-20270101/) passaram após corrigir 270 divergências de tipo. A bateria soma 653.884 verificações em 145 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. Sem instalação.

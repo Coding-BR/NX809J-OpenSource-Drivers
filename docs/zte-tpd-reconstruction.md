@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Informações e escrita de headset / Module information and headset write
+
+A escrita de headset e a leitura de informações agora usam os tipos declarados dos callbacks. A comparação também encontrou uma diferença no limite de formatação. O original interrompe esse caminho com `brk #0x5512`; a candidata anterior apenas emitia um aviso. Os testes corrigidos passaram em 72 cenários de headset e 2.304 de informações, incluindo 99 interrupções simuladas. [Origem](../references/nx809j-zte-tpd/info-headset-evidence.md) · [Resultados](../validation/zte-tpd-info-headset-20270101/).
+
+A bateria soma **656.260 verificações em 147 suítes**. Dois builds independentes produziram SHA-256 `b3be16a93cfaf37a651fb2780f3d108c4af883faf9937309e8b0abf8c115964a`. A compilação estrita terminou sem diagnósticos. A comparação normalizada permanece em 112 de 359 nomes. A candidata continua parcial, sem assinatura e sem instalação.
+
+The corrected headset and module-information paths passed 72 and 2,304 modeled cases respectively. Two builds matched and strict compilation reported no diagnostics. Full equivalence and physical operation remain unverified.
+
 ## Leitura de caneta, headset e suspensão / Pen, headset and suspend reads
 
 Os três leitores agora usam o tipo declarado dos callbacks. A candidata anterior divergiu em 270 de 1.215 cenários. A versão corrigida passou nos 1.215 com serviços simulados. [Origem](../references/nx809j-zte-tpd/state-reader-cfi-evidence.md) · [Resultados](../validation/zte-tpd-state-reads-20270101/).

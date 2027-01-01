@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "c25cf5c0a724e5fb1e33521762b8073436ca51928f6909ab65392316bb3f6ef3",
+  "candidate_sha256": "b3be16a93cfaf37a651fb2780f3d108c4af883faf9937309e8b0abf8c115964a",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "2ad82b3448029a47db181e515510fb363bd74687",
+  "candidate_build_id": "b180b71fe892ec2dd2b3056bfdb4acc229805aa8",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -215,6 +215,10 @@
     "cover_read_callbacks_and_cfi": true,
     "state-reads": true,
     "state_read_callbacks_and_cfi": true,
+    "headset-write": true,
+    "headset_write_callbacks_and_cfi": true,
+    "module-info": true,
+    "module_info_callbacks_and_bounds": true,
     "function_comparison_evidence": true,
     "function_comparator_test": true
   },
@@ -363,7 +367,9 @@
     "ufp-events": 256,
     "cover-writes": 84,
     "cover-reads": 648,
-    "state-reads": 1215
+    "state-reads": 1215,
+    "headset-write": 72,
+    "module-info": 2304
   },
   "device_tested": false,
   "approved_for_installation": false,

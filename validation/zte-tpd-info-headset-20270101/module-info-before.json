@@ -1,0 +1,153 @@
+{
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "candidate_sha256": "c25cf5c0a724e5fb1e33521762b8073436ca51928f6909ab65392316bb3f6ef3",
+  "case_count": 2304,
+  "passed": 1488,
+  "match": false,
+  "differences": 816,
+  "examples": [
+    {
+      "case": [
+        0,
+        false,
+        1,
+        0,
+        0
+      ],
+      "stock_trap": null,
+      "candidate_trap": [
+        33320,
+        true,
+        3113234830
+      ],
+      "stock_return": 0,
+      "candidate_return": null,
+      "stock_events": [
+        [
+          "init"
+        ],
+        [
+          "format",
+          "TP module: %s(0x%x)\n",
+          200,
+          "5450206d6f64756c653a206d6f64756c65283078313233290a"
+        ],
+        [
+          "format",
+          "IC type : %s\n",
+          175,
+          "49432074797065203a20636869700a"
+        ],
+        [
+          "format",
+          "Firmware version : %d\n",
+          160,
+          "4669726d776172652076657273696f6e203a20343636300a"
+        ],
+        [
+          "read",
+          0,
+          64
+        ]
+      ],
+      "candidate_events": []
+    },
+    {
+      "case": [
+        0,
+        false,
+        1,
+        8,
+        0
+      ],
+      "stock_trap": null,
+      "candidate_trap": [
+        33320,
+        true,
+        3113234830
+      ],
+      "stock_return": 8,
+      "candidate_return": null,
+      "stock_events": [
+        [
+          "init"
+        ],
+        [
+          "format",
+          "TP module: %s(0x%x)\n",
+          200,
+          "5450206d6f64756c653a206d6f64756c65283078313233290a"
+        ],
+        [
+          "format",
+          "IC type : %s\n",
+          175,
+          "49432074797065203a20636869700a"
+        ],
+        [
+          "format",
+          "Firmware version : %d\n",
+          160,
+          "4669726d776172652076657273696f6e203a20343636300a"
+        ],
+        [
+          "read",
+          8,
+          64
+        ]
+      ],
+      "candidate_events": []
+    },
+    {
+      "case": [
+        0,
+        false,
+        1,
+        200,
+        0
+      ],
+      "stock_trap": null,
+      "candidate_trap": [
+        33320,
+        true,
+        3113234830
+      ],
+      "stock_return": 64,
+      "candidate_return": null,
+      "stock_events": [
+        [
+          "init"
+        ],
+        [
+          "format",
+          "TP module: %s(0x%x)\n",
+          200,
+          "5450206d6f64756c653a206d6f64756c65283078313233290a"
+        ],
+        [
+          "format",
+          "IC type : %s\n",
+          175,
+          "49432074797065203a20636869700a"
+        ],
+        [
+          "format",
+          "Firmware version : %d\n",
+          160,
+          "4669726d776172652076657273696f6e203a20343636300a"
+        ],
+        [
+          "read",
+          200,
+          64
+        ]
+      ],
+      "candidate_events": []
+    }
+  ],
+  "callback_cases": 384,
+  "cfi_trap_cases": 384,
+  "overflow_cases": 99,
+  "device_access": false,
+  "scope": "Module information with modeled formatting, callback and user reads."
+}
