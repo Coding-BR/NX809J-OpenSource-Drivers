@@ -200,6 +200,7 @@ SUITES['info-buffer'] = 576
 SUITES['config-reply'] = 10368
 SUITES['config-apply'] = 1416
 SUITES['config-buffer'] = 432
+SUITES['queue-wait'] = 112
 
 
 def functions(path):

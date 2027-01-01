@@ -176,6 +176,57 @@ static __always_inline u8 *syna_cdev_prepare_config_buffer(void)
 	return buffer;
 }
 
+/* Register only entries whose report type is exactly one. */
+static __always_inline int syna_cdev_register_queued(struct syna_tcm *state,
+                                                      const u8 *types)
+{
+	unsigned int index;
+
+	for (index = 0; index < 256; index++) {
+		int ret;
+
+		if (types[index] != 1)
+			continue;
+		ret = syna_tcm_set_data_duplicator(state->tcm_dev, index,
+						syna_cdev_process_reports, state);
+		if (ret < 0) {
+			printk(unk_3AA0E, "syna_cdev_ioctl_set_queued_types", index);
+			return ret;
+		}
+	}
+	return 0;
+}
+
+/* Preserve the driver's timeout and signal handling for an empty report list. */
+static __always_inline int syna_cdev_wait_frame(struct syna_cdev_state_view *state,
+                                                unsigned int milliseconds)
+{
+	wait_queue_entry_t wait;
+	unsigned long timeout;
+	long result;
+
+	if (!list_empty(&state->reports))
+		return 0;
+	timeout = msecs_to_jiffies(milliseconds);
+	if (READ_ONCE(state->report_count))
+		return 0;
+	if (!timeout)
+		return -ETIMEDOUT;
+	timeout = msecs_to_jiffies(milliseconds);
+	init_wait_entry(&wait, 0);
+	result = prepare_to_wait_event(&state->wait, &wait, TASK_INTERRUPTIBLE);
+	while (!result && !READ_ONCE(state->report_count) && timeout) {
+		timeout = schedule_timeout(timeout);
+		result = prepare_to_wait_event(&state->wait, &wait, TASK_INTERRUPTIBLE);
+	}
+	if (READ_ONCE(state->report_count) || !timeout) {
+		finish_wait(&state->wait, &wait);
+		if (!timeout && !READ_ONCE(state->report_count))
+			return -ETIMEDOUT;
+	}
+	return 0;
+}
+
 __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __int64 a3)
 {
   u8 queued_types[256];
@@ -213,14 +264,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   size_t v42; // x2
   unsigned __int64 v43; // x8
   unsigned __int64 v45; // x9
-  unsigned int v46; // w23
-  __int64 v47; // x0
-  int v48; // w8
-  __int64 v50; // x23
-  int v51; // w8
-  bool v52; // zf
-  int v53; // w8
-  bool v54; // zf
   char v55; // w9
   unsigned __int64 v56; // x8
   unsigned __int64 v57; // x8
@@ -303,8 +346,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v168; // x9
   unsigned __int64 v169; // x8
   unsigned __int64 v171; // x9
-  __int64 v172; // x21
-  int v173; // w0
   char *v180; // x23
   unsigned __int64 v181; // x8
   void *v183; // x0
@@ -1143,20 +1184,7 @@ LABEL_453:
         _WriteStatusReg(DAIF, v169);
         if ( !v165 )
         {
-          v172 = 0;
-          while ( 1 )
-          {
-            if ( queued_types[v172] == 1 )
-            {
-              v173 = syna_tcm_set_data_duplicator(((struct syna_tcm *)v5)->tcm_dev, (unsigned int)v172, syna_cdev_process_reports, v5);
-              if ( v173 < 0 )
-                break;
-            }
-            if ( ++v172 == 256 )
-              goto LABEL_302;
-          }
-          LODWORD(v6) = v173;
-          printk(unk_3AA0E, "syna_cdev_ioctl_set_queued_types", (unsigned int)v172);
+          LODWORD(v6) = syna_cdev_register_queued((struct syna_tcm *)v5, queued_types);
           goto LABEL_350;
         }
       }
@@ -1223,66 +1251,10 @@ LABEL_400:
         _WriteStatusReg(DAIF, v43);
         if ( !v42 )
         {
-          v46 = v284;
-          if ( (_QWORD *)v5[159] == v5 + 159 )
-          {
-            v47 = msecs_to_jiffies(v284);
-            v48 = *((_DWORD *)v5 + 316);
-            if ( v47 )
-              _ZF = 1;
-            else
-              _ZF = v48 == 0;
-            if ( !_ZF )
-              v47 = 1;
-            if ( !v48 && v47 )
-            {
-              v288 = 0;
-              v289 = 0;
-              n = 0;
-              v287 = 0;
-              src = 0;
-              v50 = msecs_to_jiffies(v46);
-              init_wait_entry(&u_src.wait, 0);
-              v47 = prepare_to_wait_event(&((struct syna_cdev_state_view *)v5)->wait, &u_src.wait, 1);
-              v51 = *((_DWORD *)v5 + 316);
-              if ( v50 )
-                v52 = 1;
-              else
-                v52 = v51 == 0;
-              if ( !v52 )
-                v50 = 1;
-              if ( v51 || !v50 )
-              {
-LABEL_79:
-                finish_wait(&((struct syna_cdev_state_view *)v5)->wait, &u_src.wait);
-                LODWORD(v47) = v50;
-              }
-              else
-              {
-                while ( !v47 )
-                {
-                  v50 = schedule_timeout(v50);
-                  v47 = prepare_to_wait_event(&((struct syna_cdev_state_view *)v5)->wait, &u_src.wait, 1);
-                  v53 = *((_DWORD *)v5 + 316);
-                  if ( v50 )
-                    v54 = 1;
-                  else
-                    v54 = v53 == 0;
-                  if ( !v54 )
-                    v50 = 1;
-                  if ( v53 || !v50 )
-                    goto LABEL_79;
-                }
-              }
-            }
-            if ( !(_DWORD)v47 )
-            {
-              LODWORD(v6) = -110;
-              goto LABEL_350;
-            }
-          }
-          if ( (int)v6 < 1 )
+          if (syna_cdev_wait_frame((struct syna_cdev_state_view *)v5, v284)) {
+            LODWORD(v6) = -110;
             goto LABEL_350;
+          }
           v55 = *(_BYTE *)(StatusReg + 70);
           v284 = *((_DWORD *)v5 + 316);
           if ( (v55 & 0x20) != 0 || (v56 = v27, (*(_QWORD *)StatusReg & 0x4000000) != 0) )
@@ -1585,9 +1557,6 @@ LABEL_382:
       goto LABEL_280;
   }
 
-LABEL_302:
-  v6 = 0;
-  goto LABEL_350;
 LABEL_350:
                     if ( (v6 & 0x80000000) != 0 )
                       goto LABEL_357;

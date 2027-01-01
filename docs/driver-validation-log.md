@@ -1709,3 +1709,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Buffer compartilhado de configuração · 01/01/2027
 
 [432 cenários](../validation/zte-tpd-config-buffer-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-config-buffer-suites-20270101.json) reuniu 215 suítes. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Registro e espera de quadros · 01/01/2027
+
+[112 cenários](../validation/zte-tpd-queue-wait-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-queue-wait-suites-20270101.json) reuniu 216 suítes. A [sondagem](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original em execução. Sem instalação ou teste físico. / Physical validation remains pending.

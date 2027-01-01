@@ -1764,3 +1764,13 @@ A [coleta somente de leitura](../validation/zte-tpd-device-readonly-20270101.jso
 Código e vermagic diferem do original. O kernel preparado não contém o Module.symvers completo. A ligação usa a tabela restrita de 156 versões verificadas descrita acima, com classes e namespaces da tabela diagnóstica. O BTF foi comparado separadamente. A operação física segue sem teste.
 
 **English.** Shared buffer handling passed modeled checks. The candidate remains partial and uninstalled. The complete kernel Module.symvers is unavailable and physical operation remains unverified.
+
+## Registro e espera de quadros · 01/01/2027 / Queue registration and frame wait
+
+**Parcial. Não instalar.** O registro de tipos e a espera por quadros agora usam rotinas tipadas. [Proveniência](../references/nx809j-zte-tpd/queue-wait-20270101.json).
+
+[112 cenários adicionais](../validation/zte-tpd-queue-wait-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-queue-wait-suites-20270101.json) reuniu 216 suítes e 940.395 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-queue-wait-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-queue-wait-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-queue-wait-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-queue-wait-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-queue-wait-trial-20270101.json) mantém a instalação pendente. O código e vermagic diferem do original. O Module.symvers completo continua indisponível.
+
+A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original em execução, com vínculo SPI e entrada de toque registrada. Não houve teste físico da candidata.
+
+**English.** Queue registration and frame waits passed modeled checks. The original is running on the device. The candidate remains partial and uninstalled.

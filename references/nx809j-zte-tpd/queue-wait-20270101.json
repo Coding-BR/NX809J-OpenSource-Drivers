@@ -1,0 +1,29 @@
+{
+  "scope": "Typed queued report registration and frame waiting.",
+  "baseline_revision": "b69a3e93cb13a13edbd2c55e6ca0da4ec67185a5",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/syna_cdev_ioctls.c": {
+      "sha256": "cb15c7c41fca26bc5b98d89a1f30024ed6f57b8f29fb58904ffad98c0ce0aba5",
+      "previous_sha256": "a490ffe329ed6bfe6a73ddb0d59e914fb30848bdd870bc79d25b4482c483cea9"
+    },
+    "tools/audit_zte_tpd_partial.py": {
+      "sha256": "0d01f6f8faaf2f7df50dc17446655b3c130d49554e440736bf58fd02873e6b4e",
+      "previous_sha256": "bd53254518e3e597af1a50aecf41029234be26e6d9fb7653108f65fe172b692f"
+    },
+    "tools/run_zte_tpd_suites.py": {
+      "sha256": "6d9480d0054fd31ffba9235dcc1b4b085588fc33acb865c95af6846f77df1192",
+      "previous_sha256": "881bc7ffac324548bd000ed4891696dde617625344908e7b979e7b75921f691a"
+    },
+    "tools/audit_zte_tpd_queue_wait.py": {
+      "sha256": "612233f9ce3684fbf3f939f205da9dc26082308c532722b3fe25a62cb957fb62"
+    },
+    "tools/test_zte_tpd_queue_wait.py": {
+      "sha256": "7103b105256828b563eb7668e30c415f91f39d87db6a3fc0df2bc2f116b5e657"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled callback and wait boundaries.",
+  "limitations": "Physical operation and full binary equivalence remain unverified. No candidate installed."
+}
