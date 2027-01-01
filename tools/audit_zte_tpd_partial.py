@@ -186,6 +186,7 @@ SUITES['noise'] = 288
 SUITES['cached-reads'] = 120
 SUITES['fw-buffer'] = 123
 SUITES['fw-sysfs'] = 432
+SUITES['gpio'] = 80
 
 
 def functions(path):

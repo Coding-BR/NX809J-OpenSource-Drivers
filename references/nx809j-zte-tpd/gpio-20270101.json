@@ -1,0 +1,27 @@
+{
+  "scope": "GPIO mode and reset callbacks, and display interrupt state.",
+  "baseline_revision": "5e9d2ff40d403fcd9e60f239a969559a8617b88f",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/set_gpio_mode.c": {
+      "previous_sha256": "834b316c2674bc960df926842eec90128b90c24a48bb9c3980259cd88d1a3792",
+      "sha256": "588d1ce80bcca583ea2d1073777f3dd4cbc19b6fbbe2d521a22cbfb575612eb1"
+    },
+    "drivers/zte_tpd/tpd_reset_gpio_output.c": {
+      "previous_sha256": "ecd7f7623fa510e5ea480b6c211ec42961edbc293bb81aa04baeaf1bf13d5374",
+      "sha256": "425ada2e34a213c4e69d65d746c8b358e90b0a5d705446acb7d70aad5c9f8fc6"
+    },
+    "drivers/zte_tpd/set_lcd_reset_processing.c": {
+      "previous_sha256": "726395e315fe7220ed9565215df38a2e1796c03e5a541fec469abaf056733200",
+      "sha256": "7a2e1555897281d47974fd476990e408fbd393a6dc6c2fa95a720c16279577ad"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "previous_sha256": "605bb213febf3b843b10979982bf0ead1550e3b3e1ee03b189a83be4c5faad90",
+      "sha256": "ee0006247f0ddee136d1bc1087ac1b94d1a9ec8d847c4b5143bf1a2397a3be95"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, symbol disassembly and modeled execution. No new external source was used.",
+  "limitations": "Callback source-level types are inferred from observed CFI tags. The GPIO and display behavior remains unverified on hardware."
+}

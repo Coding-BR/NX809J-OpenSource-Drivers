@@ -1629,3 +1629,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Transferências sysfs de firmware · 01/01/2027
 
 [432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-fw-sysfs-suites-20270101.json) reuniu 201 suítes. A [compilação rigorosa](../validation/zte-tpd-fw-sysfs-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## GPIO e interrupção da tela · 01/01/2027
+
+[80 cenários](../validation/zte-tpd-gpio-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-gpio-suites-20270101.json) reuniu 202 suítes. A [compilação rigorosa](../validation/zte-tpd-gpio-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.

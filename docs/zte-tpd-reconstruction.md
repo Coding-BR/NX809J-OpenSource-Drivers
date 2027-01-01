@@ -2,9 +2,9 @@
 
 ## Estado atual / Current status
 
-**Reconstrução parcial.** A comparação atual coincide em 106 de 359 nomes de funções do original. A métrica compara código normalizado e não mede a porcentagem de funcionamento. A candidata atual não foi instalada. Uma coleta anterior somente de leitura confirmou o módulo original no aparelho. [Identidade verificada](../validation/nx809j-tpd-fastrpc-live-identity.json).
+**Reconstrução parcial.** A comparação atual coincide em 108 de 359 nomes de funções do original. A métrica compara código normalizado e não mede a porcentagem de funcionamento. A candidata atual não foi instalada. Uma coleta anterior somente de leitura confirmou o módulo original no aparelho. [Identidade verificada](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
-**Partial reconstruction.** The current normalized comparison matches 106 of 359 stock function names. This does not measure functional completeness. The current candidate has not been installed. A prior read-only collection confirmed the stock module on the device.
+**Partial reconstruction.** The current normalized comparison matches 108 of 359 stock function names. This does not measure functional completeness. The current candidate has not been installed. A prior read-only collection confirmed the stock module on the device.
 
 ## Diagnóstico de logs / Log diagnostics
 
@@ -1598,3 +1598,11 @@ Os [123 cenários](../validation/zte-tpd-fw-buffer-state-20270101.json) passaram
 Os [432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidiram em simulação com cópias e bloqueios modelados. A [regressão](../validation/zte-tpd-fw-sysfs-suites-20270101.json) reuniu 201 suítes e 919.339 verificações. A [auditoria](../validation/zte-tpd-fw-sysfs-build-20270101.json), a [verificação limpa](../validation/zte-tpd-fw-sysfs-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-fw-sysfs-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-fw-sysfs-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-fw-sysfs-trial-20270101.json) mantém a revisão pendente. Concorrência real e funcionamento físico seguem sem teste. Código e `vermagic` diferem do original.
 
 **English.** Firmware sysfs transfers matched the modeled cases. Concurrent access and physical operation remain unverified.
+
+## GPIO e interrupção da tela · 01/01/2027 / GPIO and display interrupt
+
+**Parcial. Não instalar.** Os callbacks de modo e reset GPIO agora usam campos tipados. O estado de interrupção da tela preserva o byte recebido. Os tipos de origem dos callbacks são inferidos dos identificadores CFI observados. [Proveniência](../references/nx809j-zte-tpd/gpio-20270101.json).
+
+[80 cenários](../validation/zte-tpd-gpio-state-20270101.json) passaram em simulação, incluindo argumentos e verificações CFI. A seleção do registrador no trap foi normalizada na comparação. A [regressão](../validation/zte-tpd-gpio-suites-20270101.json) reuniu 202 suítes e 919.419 verificações. A [auditoria](../validation/zte-tpd-gpio-build-20270101.json), a [verificação limpa](../validation/zte-tpd-gpio-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-gpio-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-gpio-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-gpio-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original.
+
+**English.** GPIO callback dispatch and the display interrupt flag passed modeled checks. Callback source-level types and physical operation remain unverified.

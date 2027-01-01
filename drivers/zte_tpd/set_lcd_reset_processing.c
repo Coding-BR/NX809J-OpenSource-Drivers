@@ -1,5 +1,10 @@
-void set_lcd_reset_processing(unsigned char value)
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+void set_lcd_reset_processing(u8 value)
 {
-  *(_BYTE *)(tpd_cdev + 24) = value;
-  printk(unk_38D27, value & 1);
+	struct ztp_device *dev = (struct ztp_device *)tpd_cdev;
+
+	dev->ignore_tp_irq = value;
+	pr_info("tpd: cdev->ignore_tp_irq is %d.\n", value & 1);
 }

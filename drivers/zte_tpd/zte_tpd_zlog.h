@@ -73,7 +73,8 @@ struct ztp_device {
 	u8 suspend_value;
 	u8 suspend_request_value;
 	u8 headset_value;
-	u8 reserved_0018[3];
+	u8 ignore_tp_irq;
+	u8 reserved_0019[2];
 	u8 one_key_enabled;
 	u8 reserved_001c;
 	u8 syna_probe_flag_001d;
@@ -197,7 +198,7 @@ struct ztp_device {
 	typeof(&tpd_get_rotation_limit_level) cb_get_rotation_limit_level;
 	typeof(&tpd_set_display_rotation) cb_set_display_rotation;
 	u8 reserved_e98[24];
-	unsigned long slot_reset_gpio;
+	typeof(&tpd_reset_gpio_output) slot_reset_gpio;
 	typeof(&tpd_get_singlefpgesture) cb_get_singlefpgesture;
 	typeof(&tpd_set_singlefpgesture) cb_set_singlefpgesture;
 	typeof(&tpd_get_singleaodgesture) cb_get_singleaodgesture;
@@ -217,7 +218,7 @@ struct ztp_device {
 	typeof(&tpd_get_stability_level) cb_get_stability_level;
 	u8 reserved_f40[16];
 	typeof(&tpd_set_game_partition) cb_set_game_partition;
-	u8 reserved_f58[8];
+	typeof(&tpd_set_sensibility_level) slot_gpio_mode;
 	typeof(&tpd_get_sensibility_level) cb_get_sensibility_level;
 	typeof(&tpd_set_sensibility_level) cb_set_sensibility_level;
 	u8 reserved_f70[16];
@@ -337,7 +338,9 @@ static_assert(offsetof(struct ztp_device, slot_headset_read) == 0xe78);
 static_assert(offsetof(struct ztp_device, cb_set_rotation_limit_level) == 0xe80);
 static_assert(offsetof(struct ztp_device, cb_get_rotation_limit_level) == 0xe88);
 static_assert(offsetof(struct ztp_device, cb_set_display_rotation) == 0xe90);
+static_assert(offsetof(struct ztp_device, ignore_tp_irq) == 0x18);
 static_assert(offsetof(struct ztp_device, slot_reset_gpio) == 0xeb0);
+static_assert(offsetof(struct ztp_device, slot_gpio_mode) == 0xf58);
 static_assert(offsetof(struct ztp_device, cb_get_singlefpgesture) == 0xeb8);
 static_assert(offsetof(struct ztp_device, cb_set_singlefpgesture) == 0xec0);
 static_assert(offsetof(struct ztp_device, cb_get_singleaodgesture) == 0xec8);
