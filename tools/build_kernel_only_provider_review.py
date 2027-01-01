@@ -27,10 +27,12 @@ def main():
     p.add_argument("--provider", choices=("llcc-qcom", "gh_msgq"), required=True)
     for name in ("kernel", "kernel-out", "stock", "kernel-crcs", "output"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--plan", type=Path, help="Override the pinned kernel CRC plan")
     a = p.parse_args()
     kernel, build, out = (x.resolve() for x in (a.kernel, a.kernel_out, a.output))
     slug = "llcc" if a.provider == "llcc-qcom" else "gh-msgq"
-    plan = json.loads((REF / (slug + "-kernel-crc-plan.json")).read_text())
+    plan_path = a.plan or REF / (slug + "-kernel-crc-plan.json")
+    plan = json.loads(plan_path.read_text())
     spec = json.loads((REF / "provider-plan.json").read_text())["providers"][a.provider]
     if out.exists() or any(c in str(out) for c in " ()"):
         raise SystemExit("Use a new output directory without spaces or parentheses")
@@ -64,6 +66,8 @@ def main():
     extra.write_bytes(a.kernel_crcs.read_bytes())
     cmd = ["make", "-j8", "-C", str(kernel), "O=" + str(build), "ARCH=arm64", "LLVM=1",
            "KBUILD_GENDWARFKSYMS_STABLE=1", "M=" + str(dest), "KBUILD_EXTRA_SYMBOLS=" + str(extra), "modules"]
+    if a.provider == "llcc-qcom":
+        cmd.insert(-1, "KCFLAGS=-ffile-prefix-map=" + str(dest) + "=../soc-repo")
     if a.provider == "gh_msgq":
         cmd.insert(-1, "KCFLAGS=-fmacro-prefix-map=" + str(dest) + "=../soc-repo")
     with (out / "build.log").open("w") as log:

@@ -38,9 +38,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for n in ("kernel", "kernel-out", "stock-dir", "kernel-crcs", "output"):
         p.add_argument("--" + n, type=Path, required=True)
+    p.add_argument("--plan", type=Path, help="Override the pinned kernel CRC plan")
     a = p.parse_args()
     kernel, build, stock, out = (x.resolve() for x in (a.kernel, a.kernel_out, a.stock_dir, a.output))
-    plan = json.loads((REF / "mmrm-kernel-crc-plan.json").read_text())
+    plan = json.loads((a.plan or REF / "mmrm-kernel-crc-plan.json").read_text())
     spec = json.loads((REF / "provider-plan.json").read_text())["providers"]["msm-mmrm"]
     clock = json.loads((ROOT / "references/nx809j-partial-candidates/clk-qcom.json").read_text())
     original = stock / "msm-mmrm.ko"
@@ -112,7 +113,7 @@ def main():
     (dest / "Kbuild").write_bytes(kbuild.read_bytes())
     cmd = ["make", "-j8", "-C", str(kernel), "O=" + str(build), "ARCH=arm64", "LLVM=1",
            "KBUILD_GENDWARFKSYMS_STABLE=1", "M=" + str(dest),
-           "KCFLAGS=-fmacro-prefix-map=" + str(dest) + "=../vendor/qcom/opensource/mmrm-driver/driver",
+           "KCFLAGS=-ffile-prefix-map=" + str(dest) + "=../vendor/qcom/opensource/mmrm-driver/driver",
            "KBUILD_EXTRA_SYMBOLS=" + str(extra), "modules"]
     with (out / "build.log").open("w") as log:
         subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, check=True)

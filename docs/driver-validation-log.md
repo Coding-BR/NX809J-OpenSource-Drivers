@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · LLCC e MMRM · configuração do aparelho
+
+[LLCC e MMRM](llcc-mmrm-device-config-review.md) coincidiram nos 27 e 44 CRCs de importação, nas exportações e nas funções comparadas. Duas compilações de cada módulo produziram arquivos idênticos após mapear caminhos. O `vermagic` difere. Sem assinatura ou instalação nesta rodada.
+
+Both candidates reproduced byte-for-byte across two builds. Physical validation remains pending.
+
 ## 2027-01-01 · zte_tpd · estados do protocolo / protocol states
 
 [1.200 cenários](../validation/zte-tpd-protocol-state-20270101/) passaram após corrigir recalibração e a leitura do bit de IRQ. A bateria soma 659.620 verificações em 150 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. Sem instalação.

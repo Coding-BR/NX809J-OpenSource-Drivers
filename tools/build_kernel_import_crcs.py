@@ -17,6 +17,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for arg in ("kernel", "build", "stock", "plan", "output"):
         p.add_argument("--" + arg, type=Path, required=True)
+    p.add_argument("--serial-targets", action="store_true", help="Build targets separately with one job to avoid shared Kbuild races")
     a = p.parse_args()
     kernel, build = a.kernel.resolve(), a.build.resolve()
     plan = json.loads(a.plan.read_text())
@@ -37,7 +38,13 @@ def main():
     cmd = ["make", "-C", str(kernel), "O=" + str(build), "ARCH=arm64", "LLVM=1",
            "KBUILD_GENDWARFKSYMS_STABLE=1", "KBUILD_SYMTYPES=1",
            "CONFIG_DEBUG_INFO_BTF=", "CONFIG_DEBUG_INFO_BTF_MODULES=", "-j8"]
-    subprocess.run(cmd + [o["target"] for o in plan["objects"]], check=True)
+    targets = [o["target"] for o in plan["objects"]]
+    if a.serial_targets:
+        cmd[-1] = "-j1"
+        for target in targets:
+            subprocess.run(cmd + [target], check=True)
+    else:
+        subprocess.run(cmd + targets, check=True)
     result, mismatches = {}, []
     with tempfile.TemporaryDirectory(prefix="nx809j-kernel-modpost-") as tmp:
         tmp = Path(tmp)
