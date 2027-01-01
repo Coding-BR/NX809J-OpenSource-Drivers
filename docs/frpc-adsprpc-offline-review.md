@@ -16,6 +16,10 @@ A conexão FastRPC foi comparada em 1.600 cenários ARM64. A busca do domínio d
 
 FastRPC attach matched in 1,600 ARM64 scenarios. Sensor-domain lookup ran in native code, including mismatched names, every slot and unavailable domains. Session allocation, DSP invocation and debugfs were modeled. Hardware was not tested. [Attach](../validation/fastrpc-adsprpc-create-20270101/attach-arm64.json).
 
+O envio de informações de CPU na conexão raiz coincidiu em 64 cenários ARM64. Foram cobertos cache, falha de envio, falha de conexão e falta de memória. A conexão e o DSP foram simulados. [Teste](../validation/fastrpc-adsprpc-create-20270101/cpuinfo-arm64.json).
+
+Root-attach CPU information dispatch matched in 64 ARM64 scenarios covering cache, send failure, attach failure and allocation failure. Attach and DSP were modeled.
+
 ## Português
 
 O [código candidato](../variants/nx809j-fastrpc-port/) combina revisões públicas OnePlus e OPPO para SM8850. O [manifesto](../variants/nx809j-fastrpc-port/sources.json) fixa URLs, hashes e adaptações. O [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) registra as alterações em texto com finais de linha normalizados. As demais fontes preservam os bytes originais.

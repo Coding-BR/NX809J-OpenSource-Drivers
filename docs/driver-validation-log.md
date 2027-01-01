@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · FastRPC · informações de CPU / CPU information
+
+A sequência de envio na conexão raiz coincidiu em 64 cenários simulados. Sem instalação. [Teste](../validation/fastrpc-adsprpc-create-20270101/cpuinfo-arm64.json).
+
+Root-attach dispatch matched in 64 simulated scenarios. No installation.
+
 ## 2027-01-01 · FastRPC · conexão de sensores / sensor attach
 
 A rotina de conexão e a busca de domínio coincidiram em 1.600 cenários ARM64. Sessão, DSP e debugfs foram simulados. Sem instalação. [Teste](../validation/fastrpc-adsprpc-create-20270101/attach-arm64.json).

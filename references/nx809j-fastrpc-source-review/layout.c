@@ -115,3 +115,8 @@ const unsigned long nx_layout_type_sdsp = FASTRPC_SDSP;
 const unsigned long nx_layout_msg_zero_pid = KERNEL_MSG_WITH_ZERO_PID;
 const unsigned long nx_layout_init_handle = FASTRPC_INIT_HANDLE;
 const unsigned long nx_layout_init_attach_scalar = FASTRPC_SCALARS(FASTRPC_RMID_INIT_ATTACH, 1, 0);
+OFFSET(nx_layout_channel_cpuinfo, fastrpc_channel_ctx, cpuinfo_todsp);
+OFFSET(nx_layout_channel_cpuinfo_status, fastrpc_channel_ctx, cpuinfo_status);
+const unsigned long nx_layout_cpuinfo_handle = FASTRPC_DSP_UTILITIES_HANDLE;
+const unsigned long nx_layout_cpuinfo_scalar = FASTRPC_SCALARS(1, 1, 0);
+const unsigned long nx_layout_pd_root = ROOT_PD;
