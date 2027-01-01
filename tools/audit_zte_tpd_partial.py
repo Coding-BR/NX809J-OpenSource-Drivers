@@ -131,6 +131,9 @@ SUITES['setting-writes'] = 288
 SUITES['gesture-writes'] = 216
 SUITES['game-partition-write'] = 12
 SUITES['display-setting'] = 36
+SUITES['finger-lock'] = 168
+SUITES['shared-gesture'] = 40
+SUITES['free-input-flags'] = 12
 
 
 def functions(path):
@@ -305,6 +308,13 @@ def main():
             checks['flash_erase_input_guard'] = result.get('invalid_input_safety_cases') == 3
         if suite == 'flash-readers':
             checks['flash_readers_boot_guard'] = result.get('missing_boot_info_guard_cases') == 1
+        if suite == 'finger-lock':
+            checks['finger_lock_shared_completion'] = result.get('completions') == 24
+            checks['finger_lock_notifications'] = result.get('notifications') == 36
+        if suite == 'shared-gesture':
+            checks['shared_gesture_waits'] = result.get('waits') == 8
+        if suite == 'free-input-flags':
+            checks['free_input_shared_flags'] = result.get('marked') == 4
         tests[suite] = result['passed']
     normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
     comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())

@@ -31,7 +31,7 @@ int syna_dev_resume(struct device *dev)
     goto LABEL_10;
   }
   v25[0] = 0;
-  if ( (unsigned __int8)word_314C0 == 1 )
+  if ( ufp_tp_ops.field_a0 == 1 )
   {
     if ( *((_DWORD *)v3 + 373) )
     {
@@ -40,9 +40,9 @@ int syna_dev_resume(struct device *dev)
     else
     {
       printk(unk_37652, "syna_dev_resume");
-      if ( !wait_for_completion_timeout(&dword_314A0, 625) )
+      if ( !wait_for_completion_timeout(&ufp_tp_ops.gesture_complete, 625) )
         printk(unk_3A355, "syna_dev_resume");
-      LOBYTE(word_314C0) = 0;
+      ufp_tp_ops.field_a0 = 0;
       report_ufp_uevent(0);
     }
   }
@@ -58,7 +58,7 @@ int syna_dev_resume(struct device *dev)
     if ( platform->enable_irq )
       platform->enable_irq(platform, false);
   }
-  if ( *((_DWORD *)v3 + 373) && HIBYTE(word_314C0) | (unsigned __int8)word_314C0 )
+  if ( *((_DWORD *)v3 + 373) && ufp_tp_ops.field_a1 | ufp_tp_ops.field_a0 )
   {
     printk(unk_360CF, "syna_dev_resume");
     if ( (syna_dev_enter_normal_sensing(tcm) & 0x80000000) != 0 )
@@ -157,8 +157,8 @@ LABEL_40:
     }
     goto LABEL_44;
   }
-  byte_314C2 = 0;
-  word_314C0 = 0;
+  ufp_tp_ops.field_a2 = 0;
+  ufp_tp_ops.pending_flags = 0;
   printk(unk_39D7B, "syna_dev_resume");
   if ( (*(_BYTE *)(v4 + 188) & 1) == 0 )
     goto LABEL_40;

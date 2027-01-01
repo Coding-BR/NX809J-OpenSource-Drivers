@@ -19,9 +19,9 @@ void syna_dev_free_input_events(struct syna_tcm *tcm)
     }
     input_event(v1, 1, 330, 0);
     input_event(v1, 1, 325, 0);
-    if ( HIBYTE(word_314C0) | (unsigned __int8)word_314C0 )
+    if ( ufp_tp_ops.field_a1 | ufp_tp_ops.field_a0 )
     {
-      byte_314C2 = 1;
+      ufp_tp_ops.field_a2 = 1;
       printk(unk_3A18D, "syna_dev_free_input_events");
     }
     report_ufp_uevent(0);

@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · estado compartilhado / shared state
+
+Indicadores, conclusão e retomada passaram a usar a estrutura compartilhada do original. Três testes passaram em 220 cenários após corrigir também a normalização do bloqueio de dedo. A bateria soma 651.681 verificações em 141 suítes. Dois builds coincidiram, com compilação estrita limpa. A candidata continua parcial e não foi instalada. [Relatório](zte-tpd-reconstruction.md) · [Evidências](../validation/zte-tpd-shared-gesture-20270101/).
+
+Shared flags, completion and resume now use the stock-aligned structure. Three modeled tests passed 220 scenarios. The candidate remains partial and uninstalled.
+
 ## 2027-01-01 · BAM DMA · identidade em execução / running identity
 
 A [coleta de leitura](../validation/bam-dma-descriptor-20270101/live-identity.json) confirmou o módulo assinado do ensaio anterior em execução. A [comparação](../validation/bam-dma-descriptor-20270101/previous-equivalence.json) encontrou seções de execução, 33 funções, 27 prefixos KCFI e versões coincidentes com a nova compilação. O `vermagic` e o Build ID diferem. Sem gravação ou teste físico.

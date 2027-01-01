@@ -35,7 +35,6 @@ uint64_t qword_D50 = 0;
 
 // dwords definitions
 uint32_t dword_31428 = 0;
-struct completion dword_314A0;
 uint32_t dword_C40 = 0;
 uint32_t dword_C44 = 0;
 uint32_t dword_C48 = 0;
@@ -63,10 +62,8 @@ uint32_t dword_D4C = 0;
 uint32_t dword_D58 = 0;
 
 // words definitions
-uint16_t word_314C0 = 0;
 
 // bytes definitions
-uint8_t byte_314C2 = 0;
 uint8_t byte_3F0 = 0;
 uint8_t byte_400 = 0;
 uint8_t byte_410 = 0;

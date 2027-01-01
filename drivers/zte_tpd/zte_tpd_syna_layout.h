@@ -212,8 +212,13 @@ struct ufp_tp_ops_struct {
 		struct {
 			u8 reserved_0000[0x80];
 			struct completion gesture_complete;
-			u8 field_a0;
-			u8 field_a1;
+			union {
+				struct {
+					u8 field_a0;
+					u8 field_a1;
+				};
+				u16 pending_flags;
+			};
 			u8 field_a2;
 		};
 		u8 opaque[0xa8];
@@ -350,6 +355,7 @@ static_assert(offsetof(struct ufp_tp_ops_struct, single_tap_pending) == 0x08);
 static_assert(offsetof(struct ufp_tp_ops_struct, single_tap_work) == 0x10);
 static_assert(offsetof(struct ufp_tp_ops_struct, single_tap_queue) == 0x78);
 static_assert(offsetof(struct ufp_tp_ops_struct, gesture_complete) == 0x80);
+static_assert(offsetof(struct ufp_tp_ops_struct, pending_flags) == 0xa0);
 static_assert(offsetof(struct ufp_tp_ops_struct, field_a0) == 0xa0);
 static_assert(offsetof(struct ufp_tp_ops_struct, field_a1) == 0xa1);
 static_assert(offsetof(struct ufp_tp_ops_struct, field_a2) == 0xa2);

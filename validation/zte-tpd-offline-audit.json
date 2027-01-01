@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "5f3f6c524de7d33f580d92dfb422b3246b44f4b494c2fe387dd0fd5068553058",
+  "candidate_sha256": "472d2d578f26c44d80a368e78f1f92ca24b4cb95479ea07d5f047528299fa966",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "6cdbd95036236a3f615bb9ccb1188db79aeb6971",
+  "candidate_build_id": "c3c67ecbdd0d4b404d5d84401d90579d8eec5a94",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -200,6 +200,13 @@
     "gesture-writes": true,
     "game-partition-write": true,
     "display-setting": true,
+    "finger-lock": true,
+    "finger_lock_shared_completion": true,
+    "finger_lock_notifications": true,
+    "shared-gesture": true,
+    "shared_gesture_waits": true,
+    "free-input-flags": true,
+    "free_input_shared_flags": true,
     "function_comparison_evidence": true,
     "function_comparator_test": true
   },
@@ -341,7 +348,10 @@
     "setting-writes": 288,
     "gesture-writes": 216,
     "game-partition-write": 12,
-    "display-setting": 36
+    "display-setting": 36,
+    "finger-lock": 168,
+    "shared-gesture": 40,
+    "free-input-flags": 12
   },
   "device_tested": false,
   "approved_for_installation": false,

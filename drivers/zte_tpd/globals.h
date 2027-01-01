@@ -32,7 +32,6 @@ extern uint64_t qword_D50;
 // dwords
 extern uint32_t dword_31428;
 struct completion;
-extern struct completion dword_314A0;
 extern uint32_t dword_C40;
 extern uint32_t dword_C44;
 extern uint32_t dword_C48;
@@ -60,10 +59,8 @@ extern uint32_t dword_D4C;
 extern uint32_t dword_D58;
 
 // words
-extern uint16_t word_314C0;
 
 // bytes
-extern uint8_t byte_314C2;
 extern uint8_t byte_3F0;
 extern uint8_t byte_400;
 extern uint8_t byte_410;

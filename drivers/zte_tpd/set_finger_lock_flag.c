@@ -22,14 +22,15 @@ ssize_t set_finger_lock_flag(struct file *file, const char __user *buffer, size_
   }
   else
   {
+    v8 = !!v8;
     v6 = v8;
     printk(unk_374F7, "set_finger_lock_flag", v6);
     v7 = v8;
     *(_DWORD *)(v4 + 1140) = v8;
     if ( v7 )
     {
-      if ( (unsigned __int8)word_314C0 == 1 )
-        complete(&dword_314A0);
+      if ( ufp_tp_ops.field_a0 == 1 )
+        complete(&ufp_tp_ops.gesture_complete);
       if ( !*(_DWORD *)(v4 + 1112) )
       {
         msleep(100);
