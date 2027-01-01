@@ -1,13 +1,14 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
 int syna_ghost_check_reset(struct ztp_device *cdev)
 {
-  unsigned long a1 = (unsigned long)cdev;
-  __int64 v1; // x19
+	struct syna_tcm *tcm = cdev->syna;
 
-  v1 = *(_QWORD *)(a1 + ZTP_OFFSET(syna));
-  syna_dev_free_input_events((struct syna_tcm *)v1);
-  syna_spi_hw_reset(*(struct syna_hw_interface **)(v1 + 624));
-  syna_recovery_game_mode_after_reset((struct syna_tcm *)v1);
-  syna_dev_set_screen_on_fp_mode((struct syna_tcm *)v1, 0);
-  printk("%s", (const char *)unk_3AEDE);
-  return 0;
+	syna_dev_free_input_events(tcm);
+	syna_spi_hw_reset(tcm->hw_if);
+	syna_recovery_game_mode_after_reset(tcm);
+	syna_dev_set_screen_on_fp_mode(tcm, 0);
+	printk(KERN_INFO "[info ] %s: SYNA_ghost_reset success", __func__);
+	return 0;
 }

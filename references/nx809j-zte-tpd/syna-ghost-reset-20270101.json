@@ -1,0 +1,16 @@
+{
+  "scope": "Typed Synaptics ghost reset call sequence.",
+  "baseline_revision": "681f573f52d043282d8fb12e7044c22b25063fb7",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/681f573f52d043282d8fb12e7044c22b25063fb7/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/syna_ghost_check_reset.c": {
+      "previous_sha256": "3d05649f6ddd1da669d3fd2d93d7894d4a3852b32e495a2bc982782f66b71198",
+      "sha256": "27fe21033beba7d8fcb2543ff7075b6501d8edb21371055b10b9058206a37195"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module and existing typed Synaptics hardware interface layout.",
+  "limitations": "Kernel calls were modeled. Actual hardware reset and full module equivalence remain unverified."
+}

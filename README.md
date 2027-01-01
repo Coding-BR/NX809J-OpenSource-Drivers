@@ -2145,3 +2145,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`zte_tpd` · contatos fantasma / ghost contacts.** [9.000 casos](validation/zte-tpd-ghost-check-state-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **`zte_tpd` · reinício de contatos fantasma / ghost reset work.** [256 casos](validation/zte-tpd-ghost-work-state-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**`zte_tpd` · recuperação Synaptics / Synaptics ghost reset.** [12 cenários](validation/zte-tpd-syna-ghost-reset-state-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).

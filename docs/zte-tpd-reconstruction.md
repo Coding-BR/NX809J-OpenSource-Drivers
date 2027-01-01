@@ -1415,3 +1415,13 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 O [resumo](../validation/zte-tpd-ghost-work-suites-20270101.json) reúne 177 suítes e 902.275 verificações. A [auditoria](../validation/zte-tpd-ghost-work-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. Reinício físico e concorrência permanecem sem validação.
 
 **English.** Reset counting and callback dispatch matched in 256 synthetic cases. Hardware reset and full module equivalence remain unverified.
+
+## Recuperação Synaptics · 01/01/2027 / Synaptics ghost reset
+
+**Parcial. Não instalar.** A sequência usa o contexto e a interface tipados. [Proveniência](../references/nx809j-zte-tpd/syna-ghost-reset-20270101.json).
+
+[12 cenários](../validation/zte-tpd-syna-ghost-reset-state-20270101.json) coincidiram em simulação, incluindo a ordem das chamadas e os valores de retorno ignorados. [Duas compilações](../validation/zte-tpd-syna-ghost-reset-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-syna-ghost-reset-strict-20270101.json) ficou sem os diagnósticos selecionados. [32 layouts](../validation/zte-tpd-syna-ghost-reset-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-syna-ghost-reset-btf-build-20270101.json) reproduziu.
+
+O [resumo](../validation/zte-tpd-syna-ghost-reset-suites-20270101.json) reúne 178 suítes e 902.287 verificações. A [auditoria](../validation/zte-tpd-syna-ghost-reset-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. O reinício físico permanece sem validação.
+
+**English.** The modeled Synaptics reset sequence matched in 12 cases. Full equivalence and physical reset remain unverified.

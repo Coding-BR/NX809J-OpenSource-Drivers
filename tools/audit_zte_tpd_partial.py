@@ -162,6 +162,7 @@ SUITES['touch-press-state'] = 6000
 SUITES['touch-release-state'] = 8000
 SUITES['ghost-check'] = 9000
 SUITES['ghost-work'] = 256
+SUITES['syna-ghost-reset'] = 12
 
 
 def functions(path):
