@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · gh_msgq · configuração do aparelho
+
+[Dois builds idênticos](gh-msgq-offline-review.md) coincidiram nos 24 CRCs de importação, sete exportações, 13 funções e 12 marcas KCFI. O `vermagic` difere. Sem instalação nesta rodada.
+
+Both builds matched each other. Physical communication remains untested.
+
 ## 2027-01-01 · LLCC e MMRM · configuração do aparelho
 
 [LLCC e MMRM](llcc-mmrm-device-config-review.md) coincidiram nos 27 e 44 CRCs de importação, nas exportações e nas funções comparadas. Duas compilações de cada módulo produziram arquivos idênticos após mapear caminhos. O `vermagic` difere. Sem assinatura ou instalação nesta rodada.

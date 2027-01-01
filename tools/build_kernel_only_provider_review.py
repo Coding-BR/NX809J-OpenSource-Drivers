@@ -69,7 +69,7 @@ def main():
     if a.provider == "llcc-qcom":
         cmd.insert(-1, "KCFLAGS=-ffile-prefix-map=" + str(dest) + "=../soc-repo")
     if a.provider == "gh_msgq":
-        cmd.insert(-1, "KCFLAGS=-fmacro-prefix-map=" + str(dest) + "=../soc-repo")
+        cmd.insert(-1, "KCFLAGS=-ffile-prefix-map=" + str(dest) + "=../soc-repo")
     with (out / "build.log").open("w") as log:
         subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, check=True)
     ko = dest / (spec["owner"] + ".ko")

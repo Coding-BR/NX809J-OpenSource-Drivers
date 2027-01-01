@@ -58,6 +58,8 @@
 
 **LLCC e MMRM · revisão offline / offline review.** [Duas compilações idênticas de cada módulo](docs/llcc-mmrm-device-config-review.md) com a configuração do aparelho. Os 27 e 44 CRCs de importação coincidem. O `vermagic` difere e a validação física permanece pendente. Sem instalação nesta rodada. / Device validation remains pending.
 
+**gh_msgq · revisão offline / offline review.** [Duas compilações idênticas](docs/gh-msgq-offline-review.md) com a configuração do aparelho. 24/24 CRCs de importação coincidem. O `vermagic` difere. Sem instalação nesta rodada. / Physical validation remains pending.
+
 ## Integração do kernel / Kernel integration
 
 Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.

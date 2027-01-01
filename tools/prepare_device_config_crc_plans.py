@@ -26,7 +26,7 @@ def main():
     if a.output.exists():
         raise SystemExit("Output directory must be new")
     plans = {}
-    for name in ("llcc", "mmrm"):
+    for name in ("llcc", "mmrm", "gh-msgq"):
         data = (REF / (name + "-kernel-crc-plan.json")).read_bytes()
         plan = json.loads(data)
         if plan["kernel_config_sha256"] != BASE_CONFIG_SHA256:
