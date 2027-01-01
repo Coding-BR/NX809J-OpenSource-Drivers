@@ -68,10 +68,13 @@ def main():
     stock, candidate = FlashReader(a.stock), FlashReader(a.candidate)
     count = failures = 0
     coverage, examples = Counter(), []
-    for case in itertools.product(
+    even = itertools.product(
         (1, 2), (8, 10, 16, 32, 70, 256), (2, 8, 16, 32, 64, 128),
-        (0, 1, 1000, 4000), (0, 1, 2), (0, 1, 2), (0, 16, 256),
-    ):
+        (0, 1, 1000, 4000), (0, 1, 2), (0, 1, 2), (0, 16, 256))
+    odd = itertools.product(
+        (1, 2), (9, 11, 17, 31, 71), (1, 3, 7, 9, 15, 17, 63, 65, 129),
+        (0, 1, 1000, 4000), (0, 1, 2), (0, 1, 2), (0, 16, 256))
+    for case in itertools.chain(even, odd):
         x, y = stock.read(*case), candidate.read(*case)
         count += 1
         coverage['multi_chunk'] += len(x[1]) > 1

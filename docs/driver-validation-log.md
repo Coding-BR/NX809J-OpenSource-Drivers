@@ -2,9 +2,9 @@
 
 ## 2027-01-01 · zte_tpd · leitura de flash / flash reads
 
-A leitura em blocos passou em 7.776 cenários simulados. A auditoria soma 633.603 verificações em 126 suítes. Sem alteração da candidata ou instalação. [Comparação](../validation/zte-tpd-flash-chunks.json).
+A leitura em blocos passou em 17.496 cenários simulados. A auditoria soma 643.323 verificações em 126 suítes. Sem alteração da candidata ou instalação. [Comparação](../validation/zte-tpd-flash-chunks.json).
 
-Chunked reads passed 7,776 simulated scenarios. The audit totals 633,603 checks across 126 suites. No candidate changes or installation.
+Chunked reads passed 17,496 simulated scenarios. The audit totals 643,323 checks across 126 suites. No candidate changes or installation.
 
 
 ## 2027-01-01 · zte_tpd · contatos ativos / active contacts
