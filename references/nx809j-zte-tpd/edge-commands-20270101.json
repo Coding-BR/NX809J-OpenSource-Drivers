@@ -1,0 +1,30 @@
+{
+  "scope": "Edge-limit read and write handlers and field aliases.",
+  "baseline_revision": "9e2fdd1f139a69ce39bd58a01c1ac7c428e75456",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/tp_edge_report_limit_read.c": {
+      "sha256": "39dfbb23e432e5a87c7cd5f80b9dc4c1f0f75a2ac9fae2de9e4e84bf5be80730",
+      "previous_sha256": "3999c5ba2f7fb1977aceee764e0e102eddf5cdb2f85d89965733a24c22766f62"
+    },
+    "drivers/zte_tpd/tp_edge_report_limit_write.c": {
+      "sha256": "c68fbf87fbc436a8f82852cf7c5c262c1c70c4a0665cff34df6d6d76b8436d3d",
+      "previous_sha256": "1e047085bb4e5ca80e7c9610a26355cb1d14c163d26391124df66021f0ae51f2"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "sha256": "614a4c7c2cbd870095f2a7f048d43a1305f18384befaa5a469e137537db434c8",
+      "previous_sha256": "8c67ee5467403b5405f9a874a4eb74e50601f8e4cf18039adf68a154bcc5be55"
+    },
+    "tools/test_zte_tpd_edge_limit_write.py": {
+      "sha256": "04d771ba5dc690ff14e6025306bb75b13cc21ea8f9dba7b0bf70fb25865ccca6",
+      "previous_sha256": "d70e7512e433a7497a1ce5e37c789d20dbbad4f9b1cdd7f7d73d2eb1ac03e613"
+    },
+    "tools/audit_zte_tpd_edge_commands.py": {
+      "sha256": "1eb1727523112825109cecadd5ff9d36c8574b8609ff02cac91fba9cb5f13ceb"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled kernel services. No new external source used.",
+  "limitations": "Log text and physical operation not fully verified."
+}

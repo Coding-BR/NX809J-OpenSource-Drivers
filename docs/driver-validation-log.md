@@ -1669,3 +1669,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Energia e identificação · 01/01/2027
 
 [9 cenários adicionais](../validation/zte-tpd-power-workers-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-power-workers-suites-20270101.json) reuniu 206 suítes. A [compilação rigorosa](../validation/zte-tpd-power-workers-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Limites de borda · 01/01/2027
+
+[280 leituras](../validation/zte-tpd-edge-commands-read-20270101.json) e [288 escritas](../validation/zte-tpd-edge-commands-write-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-edge-commands-suites-20270101.json) reuniu 206 suítes. Sem instalação ou teste físico. / Physical validation remains pending.

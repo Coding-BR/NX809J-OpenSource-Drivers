@@ -1,196 +1,56 @@
-ssize_t tp_edge_report_limit_write(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+ssize_t tp_edge_report_limit_write(struct file *file, const char __user *buffer,
+				    size_t count, loff_t *pos)
 {
-  __int64 a2 = (__int64)buffer;
-  __int64 a3 = (__int64)count;
+	struct ztp_device *dev = (struct ztp_device *)tpd_cdev;
+	char text[101] = { 0 };
+	char *value, *token;
+	unsigned int number;
+	size_t length = min_t(size_t, count, 100);
+	int item, index;
+	u32 distance;
 
-  (void)file;
-  (void)offset;
-  __int64 v4; // x21
-  size_t v5; // x19
-  int tp_algo_item_id; // w0
-  int v9; // w8
-  __int64 result; // x0
-  __int64 v11; // x1
-  unsigned int v12; // w8
-  unsigned int v13; // w8
-  int v14; // w22
-  char *v15; // x20
-  _BOOL8 v20; // x1
-  __int64 v22; // x1
-  unsigned __int64 v23; // x22
-  char *v24; // x0
-  unsigned __int8 v25; // w8
-  __int64 v27; // x1
-  char v28; // w8
-  __int64 v30; // x1
-  __int64 v32; // x1
-  _BOOL8 v34; // x1
-  __int64 v35; // [xsp+0h] [xbp-80h] BYREF
-  char *stringp; // [xsp+8h] [xbp-78h] BYREF
-  char s[32]; // [xsp+10h] [xbp-70h] BYREF
-  __int64 v38; // [xsp+18h] [xbp-68h]
-  __int64 v39; // [xsp+20h] [xbp-60h]
-  __int64 v40; // [xsp+28h] [xbp-58h]
-  __int64 v41; // [xsp+30h] [xbp-50h]
-  __int64 v42; // [xsp+38h] [xbp-48h]
-  __int64 v43; // [xsp+40h] [xbp-40h]
-  __int64 v44; // [xsp+48h] [xbp-38h]
-  __int64 v45; // [xsp+50h] [xbp-30h]
-  __int64 v46; // [xsp+58h] [xbp-28h]
-  __int64 v47; // [xsp+60h] [xbp-20h]
-  __int64 v48; // [xsp+68h] [xbp-18h]
-  int v49; // [xsp+70h] [xbp-10h]
-  __int64 v50; // [xsp+78h] [xbp-8h]
+	if (buffer && copy_from_user(text, buffer, length))
+		return -EINVAL;
+	item = get_tp_algo_item_id(text);
+	if (item >= 0) {
+		value = strchr(text, ':');
+		if (!value)
+			return length;
+		value++;
+		if (item == 6) {
+			for (index = 0; index < 4 && (token = strsep(&value, ",")); ) {
+				if (!kstrtouint(token, 10, &number))
+					dev->long_press_pixels[index++] = number;
+			}
+		} else if (!kstrtouint(value, 10, &number)) {
+			switch (item) {
+			case 0: dev->algo_open = !!number; break;
+			case 1: dev->edge_jitter = number; break;
+			case 2: dev->jitter_timer = number; break;
+			case 3:
+				dev->click_pixel = number;
+				dev->limit_left = dev->limit_right = number;
+				dev->limit_top = dev->limit_bottom = number;
+				break;
+			case 4: dev->edge_enabled = !!number; break;
+			case 5: dev->edge_replay_ms = number; break;
+			}
+		}
+		return length;
+	}
 
-  v50 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v4 = tpd_cdev;
-  v49 = 0;
-  if ( a3 >= 0x64 )
-    v5 = 100;
-  else
-    v5 = a3;
-  v47 = 0;
-  v48 = 0;
-  v45 = 0;
-  v46 = 0;
-  v43 = 0;
-  v44 = 0;
-  v41 = 0;
-  v42 = 0;
-  v39 = 0;
-  v40 = 0;
-  *(_QWORD *)s = 0;
-  v38 = 0;
-  v35 = 0;
-  if ( a2 && zte_inline_copy_from_user(s, (const void __user *)a2, v5) )
-  {
-    printk("%s", (const char *)unk_33B59);
-    result = -22;
-  }
-  else
-  {
-    tp_algo_item_id = get_tp_algo_item_id(s);
-    if ( (tp_algo_item_id & 0x80000000) == 0 )
-    {
-      v14 = tp_algo_item_id;
-      v15 = strchr(s, 58) + 1;
-      stringp = v15;
-      printk("%s", (const char *)unk_31887);
-      if ( v14 <= 2 )
-      {
-        switch ( v14 )
-        {
-          case 0:
-            if ( !(unsigned int)kstrtouint(v15, 10, (char *)&v35 + 4) )
-            {
-              v34 = HIDWORD(v35) != 0;
-              HIDWORD(v35) = HIDWORD(v35) != 0;
-              *(_BYTE *)(v4 + 27) = v34;
-              printk("%s", (const char *)unk_37521);
-            }
-            goto LABEL_19;
-          case 1:
-            if ( !(unsigned int)kstrtouint(v15, 10, (char *)&v35 + 4) )
-            {
-              v32 = BYTE4(v35);
-              *(_BYTE *)(v4 + 36) = BYTE4(v35);
-              printk("%s", (const char *)unk_39CF4);
-            }
-            goto LABEL_19;
-          case 2:
-            if ( !(unsigned int)kstrtouint(v15, 10, (char *)&v35 + 4) )
-            {
-              v22 = WORD2(v35);
-              *(_WORD *)(v4 + 62) = WORD2(v35);
-              printk("%s", (const char *)unk_33421);
-            }
-            goto LABEL_19;
-        }
-      }
-      else
-      {
-        if ( v14 <= 4 )
-        {
-          if ( v14 == 3 )
-          {
-            if ( !(unsigned int)kstrtouint(v15, 10, (char *)&v35 + 4) )
-            {
-              v27 = BYTE4(v35);
-              *(_BYTE *)(v4 + 38) = BYTE4(v35);
-              printk("%s", (const char *)unk_38CA5);
-              v28 = *(_BYTE *)(v4 + 38);
-              result = v5;
-              *(_BYTE *)(v4 + 39) = v28;
-              *(_BYTE *)(v4 + 40) = v28;
-              *(_BYTE *)(v4 + 41) = v28;
-              *(_BYTE *)(v4 + 42) = v28;
-              goto LABEL_20;
-            }
-          }
-          else if ( !(unsigned int)kstrtouint(v15, 10, (char *)&v35 + 4) )
-          {
-            v20 = HIDWORD(v35) != 0;
-            HIDWORD(v35) = HIDWORD(v35) != 0;
-            *(_BYTE *)(v4 + 37) = v20;
-            printk("%s", (const char *)unk_380F6);
-          }
-          goto LABEL_19;
-        }
-        if ( v14 == 5 )
-        {
-          if ( !(unsigned int)kstrtouint(v15, 10, (char *)&v35 + 4) )
-          {
-            v30 = WORD2(v35);
-            *(_WORD *)(v4 + 60) = WORD2(v35);
-            printk("%s", (const char *)unk_37521);
-          }
-          goto LABEL_19;
-        }
-        if ( v14 == 6 )
-        {
-          v23 = 0;
-          do
-          {
-            v24 = strsep(&stringp, ",");
-            if ( !v24 )
-              break;
-            if ( !(unsigned int)kstrtouint(v24, 10, (char *)&v35 + 4) )
-            {
-              v25 = BYTE4(v35);
-              *(_BYTE *)(v4 + 52 + v23) = BYTE4(v35);
-              printk(unk_3CA2F, (unsigned __int16)v23++, v25);
-            }
-          }
-          while ( v23 <= 3 );
-          goto LABEL_19;
-        }
-      }
-      printk("%s", (const char *)unk_3B681);
-LABEL_19:
-      result = v5;
-      goto LABEL_20;
-    }
-    v9 = kstrtouint_from_user(a2, v5, 10, &v35);
-    result = -22;
-    if ( !v9 )
-    {
-      v11 = (unsigned int)v35;
-      if ( (unsigned int)v35 <= 0xA )
-      {
-        v12 = *(unsigned __int16 *)(v4 + 1090);
-        *(_BYTE *)(v4 + 56) = v35;
-        if ( (unsigned int)v11 > 5 )
-          v13 = ((4294968 * (unsigned __int64)(35 * v12)) >> 32) + (v11 + 65531) * ((33555 * (v12 >> 1)) >> 22);
-        else
-          v13 = 7 * (unsigned int)v11 * v12 / 0x3E8;
-        *(_WORD *)(v4 + 44) = v13;
-        *(_WORD *)(v4 + 46) = 0;
-        printk(unk_328F9, v11, (unsigned __int16)v13);
-        goto LABEL_19;
-      }
-    }
-  }
-LABEL_20:
-  _ReadStatusReg(SP_EL0);
-  return result;
+	if (kstrtouint_from_user(buffer, length, 10, &number) || number > 10)
+		return -EINVAL;
+	dev->limit_inset_enabled = number;
+	if (number > 5)
+		distance = ((4294968ULL * (35 * dev->max_x)) >> 32) +
+			   (number + 65531) * ((33555 * (dev->max_x >> 1)) >> 22);
+	else
+		distance = 7 * number * dev->max_x / 1000;
+	dev->limit_inset = distance;
+	dev->limit_y_start = 0;
+	return length;
 }

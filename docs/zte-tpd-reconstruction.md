@@ -1678,3 +1678,11 @@ Os [432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidir
 [9 cenários adicionais](../validation/zte-tpd-power-workers-state-20270101.json) passaram em simulação. Os testes de identificação e callbacks também passaram. A [regressão](../validation/zte-tpd-power-workers-suites-20270101.json) reuniu 206 suítes e 919.576 verificações. A [auditoria](../validation/zte-tpd-power-workers-build-20270101.json), a [verificação limpa](../validation/zte-tpd-power-workers-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-power-workers-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-power-workers-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-power-workers-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original. Suspensão e retomada físicas seguem pendentes.
 
 **English.** Power wrappers and identification passed modeled checks. Physical suspend and resume remain unverified.
+
+## Limites de borda · 01/01/2027 / Edge limits
+
+**Parcial. Não instalar.** A leitura e a escrita usam campos tipados para os limites e parâmetros de toque prolongado. A saída de ajuda e os valores foram comparados com o original em 280 cenários de leitura e 288 de escrita. [Proveniência](../references/nx809j-zte-tpd/edge-commands-20270101.json).
+
+A [regressão](../validation/zte-tpd-edge-commands-suites-20270101.json) reuniu 206 suítes e 919.576 verificações. A [auditoria](../validation/zte-tpd-edge-commands-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-edge-commands-strict-20270101.json), a [verificação limpa](../validation/zte-tpd-edge-commands-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-edge-commands-btf-layouts-20270101.json) passaram. A [revisão de instalação](../validation/zte-tpd-edge-commands-trial-20270101.json) permanece pendente. Código e vermagic diferem do original. Logs e operação física seguem sem verificação integral.
+
+**English.** Edge-limit handlers passed modeled read and write cases. Full equivalence and physical operation remain unverified.

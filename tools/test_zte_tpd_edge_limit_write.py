@@ -46,7 +46,8 @@ class EdgeWrite(Touch):
     functions = ("tp_edge_report_limit_write",)
     services = dict.fromkeys(("_printk", "__check_object_size", "_inline_copy_from_user",
                               "get_tp_algo_item_id", "kstrtouint", "kstrtouint_from_user",
-                              "strchr", "strsep", "__stack_chk_fail"), 0)
+                              "strchr", "strsep", "__stack_chk_fail", "__arch_copy_from_user",
+                              "_copy_from_user", "copy_from_user", "__fortify_panic", "memset"), 0)
 
     def __init__(self, path):
         super().__init__(path)
@@ -101,12 +102,15 @@ class EdgeWrite(Touch):
         name = self.stubs[pc]
         x, y, z, w = (self.x(i) for i in range(4))
         result = 0
-        if name == "_inline_copy_from_user":
+        if name in ("_inline_copy_from_user", "__arch_copy_from_user", "_copy_from_user", "copy_from_user"):
             assert y == USER and z == min(len(self.data), 100)
             if self.fail:
                 result = z or 1
             elif z:
                 uc.mem_write(x, bytes(uc.mem_read(y, z)))
+        elif name == "memset":
+            uc.mem_write(x, bytes([y & 255]) * z)
+            result = x
         elif name == "get_tp_algo_item_id":
             text = self.cstring(x)
             result = next((i for i, key in enumerate(KEYS) if key in text), -5)
@@ -135,7 +139,7 @@ class EdgeWrite(Touch):
                     uc.mem_write(pointer+pos, b"\0")
                 uc.mem_write(x, struct.pack("<Q", pointer+pos+1 if pos >= 0 else 0))
                 result = pointer
-        elif name == "__stack_chk_fail":
+        elif name in ("__stack_chk_fail", "__fortify_panic"):
             raise AssertionError("Stack check failed")
         elif name not in ("_printk", "__check_object_size"):
             raise AssertionError(name)
