@@ -1,0 +1,23 @@
+{
+  "scope": "Touch self-test proc read and write and status formatting.",
+  "baseline_revision": "7575a2587e1feff21b37b2108284b7deaf4d142f",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tp_self_test_read.c": {
+      "previous_sha256": "54f1062a54ea304cecb749acb2e7e158e71cb9f249e3ab811206fffd6305f299",
+      "sha256": "d7d48c1ffdd4d2dfdec23788d9ba8e530694b43033b6f56e5f4a12062632682b"
+    },
+    "drivers/zte_tpd/tp_self_test_write.c": {
+      "previous_sha256": "a877189692e87319902cfceb373ff325676aa6ebbf65ba5b9ae934ce8622179b",
+      "sha256": "d961992faed78ffcc025421d058ad418195f195e71e4fd0c5ef4fc62b8a4215c"
+    },
+    "drivers/zte_tpd/tpd_test_cmd_show.c": {
+      "previous_sha256": "c7b3afb614f13c6ff2905d9ca2b0bb3288301443951ca849c364eb02b1fc1aab",
+      "sha256": "1987419cbdb186344f9bf6c3a8f62361cd244728bd978a92e186114ace568a04"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, symbol disassembly and modeled execution. No new external source was used.",
+  "limitations": "The candidate frees its allocation when the shared read offset changes during allocation. This differs from the observed stock path. Logs and physical self-test are unverified."
+}

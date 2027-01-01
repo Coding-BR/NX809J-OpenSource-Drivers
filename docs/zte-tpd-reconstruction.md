@@ -1654,3 +1654,11 @@ Os [432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidir
 [2.304 cenários](../validation/zte-tpd-module-info-state-20270101.json) passaram em simulação, incluindo 384 casos de callback e 99 de limite de formatação. A [regressão](../validation/zte-tpd-module-info-suites-20270101.json) reuniu 205 suítes e 919.567 verificações. A [auditoria](../validation/zte-tpd-module-info-build-20270101.json), a [verificação limpa](../validation/zte-tpd-module-info-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-module-info-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-module-info-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-module-info-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original.
 
 **English.** Module information formatting and callbacks passed modeled checks. Physical operation remains unverified.
+
+## Autoteste · 01/01/2027 / Self-test
+
+**Parcial. Não instalar.** A leitura e a escrita usam os callbacks tipados e a gestão de memória de firmware. A candidata libera a alocação se o deslocamento mudar durante a alocação. Esse caminho difere do original observado. [Proveniência](../references/nx809j-zte-tpd/self-test-handlers-20270101.json).
+
+[1.620 casos exatos e 108 diferenças de limpeza](../validation/zte-tpd-self-test-handlers-state-20270101.json) passaram na comparação simulada. A [regressão](../validation/zte-tpd-self-test-handlers-suites-20270101.json) reuniu 205 suítes e 919.567 verificações. A [auditoria](../validation/zte-tpd-self-test-handlers-build-20270101.json), a [verificação limpa](../validation/zte-tpd-self-test-handlers-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-self-test-handlers-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-self-test-handlers-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-self-test-handlers-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original. O autoteste físico segue pendente.
+
+**English.** Self-test handlers matched 1,620 modeled cases. In 108 offset-race cases the candidate releases the allocation. Physical operation remains unverified.

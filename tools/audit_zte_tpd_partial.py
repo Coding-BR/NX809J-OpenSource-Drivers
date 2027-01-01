@@ -438,6 +438,9 @@ def main():
             checks['flash_erase_input_guard'] = result.get('invalid_input_safety_cases') == 3
         if suite == 'flash-readers':
             checks['flash_readers_boot_guard'] = result.get('missing_boot_info_guard_cases') == 1
+        if suite == 'self-test-io':
+            checks['self_test_offset_race_cleanup'] = (result.get('intentional_race_cleanups') == 108
+                and result.get('exact_matches') == count - 108)
         if suite == 'finger-lock':
             checks['finger_lock_shared_completion'] = result.get('completions') == 24
             checks['finger_lock_notifications'] = result.get('notifications') == 36

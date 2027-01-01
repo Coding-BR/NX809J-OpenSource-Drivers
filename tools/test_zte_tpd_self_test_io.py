@@ -24,7 +24,11 @@ class SelfTestIO(CoverReaders):
     extra_sections = ((".codetag.alloc_tags", 0xe00000),)
 
     def __init__(self, path):
+        # Include the candidate cleanup helpers in the emulated text section.
+        self.functions = (*type(self).functions, "tp_free_tp_firmware_data",
+                          "tpd_reset_fw_data_pos_and_size")
         super().__init__(path)
+        del self.functions
         self.uc.mem_map(BUF, 0x5000)
         self.uc.mem_map(CACHE, 0x2000)
         self.uc.mem_write(CACHE + 0x60, struct.pack("<Q", CACHE + 0x1000))
@@ -114,7 +118,7 @@ def main():
     p.add_argument("--report-only", action="store_true")
     a = p.parse_args()
     stock, candidate = (SelfTestIO(path) for path in (a.stock, a.candidate))
-    cases = calls = traps = 0
+    cases = calls = traps = race_cleanups = 0
     differences = []
     for case in itertools.product(SelfTestIO.functions, (False, True), (False, True),
                                   (False, True), (False, True), (0, 1, 2), (0, 3, 16),
@@ -149,7 +153,11 @@ def main():
         else:
             expected = (("alloc_firmware",),) + ((("callback", name),) if present else ())
             assert x[0] == count and events == expected and not x[2]
-        if x != y:
+        if (name == "tp_self_test_read" and race and not fail and not offset
+                and y[1] == x[1] + (("kfree", BUF),)
+                and x[:1] + x[2:] == y[:1] + y[2:]):
+            race_cleanups += 1
+        elif x != y:
             differences.append(dict(case=case, stock_return=x[0], candidate_return=y[0],
                                     stock_events=x[1], candidate_events=y[1],
                                     stock_trap=x[2], candidate_trap=y[2]))
@@ -160,9 +168,10 @@ def main():
     print(json.dumps(dict(stock_sha256=hashlib.sha256(a.stock.read_bytes()).hexdigest(),
                           candidate_sha256=hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
                           case_count=cases, passed=cases-len(differences), match=not differences,
+                          intentional_race_cleanups=race_cleanups, exact_matches=cases-race_cleanups-len(differences),
                           differences=len(differences), examples=differences[:6], callback_cases=calls,
                           cfi_trap_cases=traps, device_access=False,
-                          scope="Self-test I/O with modeled allocation, callbacks and cleanup."), indent=2))
+                          scope="Self-test I/O with modeled allocation, callbacks and cleanup. The candidate frees the allocation on an offset race."), indent=2))
     if differences and not a.report_only:
         raise SystemExit(1)
 
