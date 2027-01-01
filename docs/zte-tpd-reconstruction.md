@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Ciclo de autoteste / Self-test lifecycle
+
+A comparação de leitura e escrita passou em 1.728 cenários com alocação, callbacks, cópia e liberação simulados. O retorno de leitura segue o comprimento do callback no original, inclusive em cópias parciais. [Evidência](../references/nx809j-zte-tpd/self-test-io-evidence.md) · [Resultado](../validation/zte-tpd-self-test-io-20270101/self-test-io.json).
+
+A bateria soma **657.988 verificações em 148 suítes**. O código da candidata não mudou nesta verificação. O autoteste físico permanece pendente.
+
+The modeled read and write lifecycle matched in 1,728 cases. The candidate code was unchanged. Physical self-test remains unverified.
+
 ## Informações e escrita de headset / Module information and headset write
 
 A escrita de headset e a leitura de informações agora usam os tipos declarados dos callbacks. A comparação também encontrou uma diferença no limite de formatação. O original interrompe esse caminho com `brk #0x5512`; a candidata anterior apenas emitia um aviso. Os testes corrigidos passaram em 72 cenários de headset e 2.304 de informações, incluindo 99 interrupções simuladas. [Origem](../references/nx809j-zte-tpd/info-headset-evidence.md) · [Resultados](../validation/zte-tpd-info-headset-20270101/).

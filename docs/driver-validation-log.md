@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · ciclo de autoteste / self-test lifecycle
+
+[1.728 cenários](../validation/zte-tpd-self-test-io-20270101/self-test-io.json) de leitura e escrita coincidiram com alocação e liberação simuladas. A bateria soma 657.988 verificações em 148 suítes. Sem alteração da candidata ou instalação.
+
+The modeled self-test lifecycle matched in 1,728 cases. No candidate change or installation.
+
 ## 2027-01-01 · zte_tpd · informações e headset / module information and headset
 
 [72 cenários de escrita e 2.304 de informações](../validation/zte-tpd-info-headset-20270101/) passaram após corrigir os callbacks e o tratamento do limite de formatação. A bateria soma 656.260 verificações em 147 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. Sem instalação.
