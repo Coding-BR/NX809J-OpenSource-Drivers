@@ -1513,3 +1513,11 @@ As [interrupções](../validation/zte-tpd-sysfs-irq-state-20270101.json) coincid
 [864 cenários](../validation/zte-tpd-sysfs-fw-update-state-20270101.json) coincidiram com serviços de firmware simulados. A [regressão](../validation/zte-tpd-sysfs-fw-update-suites-20270101.json) passou em 189 suítes com 913.844 verificações. A [compilação rigorosa](../validation/zte-tpd-sysfs-fw-update-strict-20270101.json), os [32 layouts](../validation/zte-tpd-sysfs-fw-update-btf-layouts-20270101.json) e a [verificação limpa](../validation/zte-tpd-sysfs-fw-update-clean-verification-20270101.json) passaram. Nenhum firmware foi gravado e o funcionamento físico permanece pendente.
 
 **English.** Firmware command dispatch matched in 864 modeled cases. The full offline regression passed. No firmware was written and physical operation remains unverified.
+
+## Diretórios sysfs · 01/01/2027 / Sysfs directories
+
+**Parcial. Não instalar.** A criação e a remoção dos grupos sysfs preservam a ordem de limpeza observada. A [proveniência](../references/nx809j-zte-tpd/sysfs-dirs-20270101.json) registra os arquivos.
+
+[26 cenários](../validation/zte-tpd-sysfs-dirs-state-20270101.json) coincidiram com serviços de kernel simulados. A [regressão](../validation/zte-tpd-sysfs-dirs-suites-20270101.json) passou em 190 suítes com 913.870 verificações. A [compilação rigorosa](../validation/zte-tpd-sysfs-dirs-strict-20270101.json), os [32 layouts](../validation/zte-tpd-sysfs-dirs-btf-layouts-20270101.json) e a [verificação limpa](../validation/zte-tpd-sysfs-dirs-clean-verification-20270101.json) passaram. A operação física permanece sem teste.
+
+**English.** Directory creation and removal matched in 26 modeled cases. The full offline regression passed. Physical operation remains unverified.

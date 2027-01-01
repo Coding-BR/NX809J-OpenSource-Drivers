@@ -174,6 +174,7 @@ SUITES['sysfs-info'] = 96
 SUITES['sysfs-power'] = 1152
 SUITES['sysfs-irq'] = 768
 SUITES['sysfs-fw-update'] = 864
+SUITES['sysfs-dirs'] = 26
 
 
 def functions(path):

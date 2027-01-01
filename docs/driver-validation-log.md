@@ -1593,3 +1593,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ## Firmware sysfs · 01/01/2027
 
 [864 cenários](../validation/zte-tpd-sysfs-fw-update-state-20270101.json) coincidiram com serviços simulados. A [regressão](../validation/zte-tpd-sysfs-fw-update-suites-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-sysfs-fw-update-strict-20270101.json) passaram. Nenhum firmware foi gravado.
+
+## Diretórios sysfs · 01/01/2027
+
+[26 cenários](../validation/zte-tpd-sysfs-dirs-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-sysfs-dirs-suites-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-sysfs-dirs-strict-20270101.json) passaram. A revisão permanece sem teste físico.

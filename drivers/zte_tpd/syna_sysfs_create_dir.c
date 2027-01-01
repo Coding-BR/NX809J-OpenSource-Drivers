@@ -1,39 +1,30 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/kobject.h>
+#include "defs.h"
+
 int syna_sysfs_create_dir(struct syna_tcm *tcm, struct platform_device *parent)
 {
-#ifdef __aarch64__
-	register const char *message __asm__("x8");
-#else
-	const char *message;
-#endif
-	int result;
+	int ret;
 
 	tcm->sysfs_dir = kobject_create_and_add("sysfs", &parent->dev.kobj);
 	if (!tcm->sysfs_dir) {
-		printk("\0013[error] %s: Fail to create sysfs directory\n",
-		       "syna_sysfs_create_dir");
-		return -20;
+		pr_err("%s: Fail to create sysfs directory\n", __func__);
+		return -ENOTDIR;
 	}
-
-	result = sysfs_create_group(tcm->sysfs_dir, &attr_group);
-	if (result < 0) {
-		message = "\0013[error] %s: Fail to create sysfs group\n";
-		__asm__("" : "+r"(message), "+r"(result));
-		printk(message, "syna_sysfs_create_dir");
-		goto put_sysfs_dir;
+	ret = sysfs_create_group(tcm->sysfs_dir, &attr_group);
+	if (ret < 0) {
+		pr_err("%s: Fail to create sysfs group\n", __func__);
+		goto put_dir;
 	}
-
-	result = syna_testing_create_dir(tcm);
-	if (result < 0) {
-		message = "\0013[error] %s: Fail to create testing sysfs\n";
-		__asm__("" : "+r"(message), "+r"(result));
-		printk(message, "syna_sysfs_create_dir");
+	ret = syna_testing_create_dir(tcm);
+	if (ret < 0) {
+		pr_err("%s: Fail to create testing sysfs\n", __func__);
 		sysfs_remove_group(tcm->sysfs_dir, &attr_group);
-		goto put_sysfs_dir;
+		goto put_dir;
 	}
-
 	return 0;
 
-put_sysfs_dir:
+put_dir:
 	kobject_put(tcm->sysfs_dir);
-	return result;
+	return ret;
 }

@@ -1,0 +1,47 @@
+{
+  "candidate_imports": 156,
+  "candidate_vermagic": "6.12.23-4k SMP preempt mod_unload modversions aarch64",
+  "changed_allocated_relocations": [
+    ".rela.codetag.alloc_tags",
+    ".rela.data",
+    ".rela.init.eh_frame",
+    ".rela.init.text",
+    ".rela.rodata",
+    ".rela.text",
+    ".rela__jump_table"
+  ],
+  "changed_allocated_sections": [
+    ".init.eh_frame",
+    ".rodata.str1.1",
+    ".text"
+  ],
+  "checks": {
+    "exports_match_stock": true,
+    "imports_unchanged": true,
+    "reproducible": true,
+    "stock_imports_match": true
+  },
+  "first_sha256": "aacca60530fa7dfff12e4e009251a7f7027cfc03a699334988ff47c2c55ca3f7",
+  "hardware_tested": false,
+  "normalized_function_names": {
+    "candidate_names": 507,
+    "match": false,
+    "matching_normalized_names": 109,
+    "stock_names": 359
+  },
+  "previous_sha256": "044c5616020673a00b69fed0e8ee661694d440eb972820a01e6df78eb643f029",
+  "scope": "Diagnostic build and selected ABI checks. Code changes are expected. No device acceptance or full equivalence is established.",
+  "second_sha256": "aacca60530fa7dfff12e4e009251a7f7027cfc03a699334988ff47c2c55ca3f7",
+  "signed": false,
+  "source_sha256": {
+    "syna_sysfs_create_dir.c": "e4e93c137fc482f369fd14ecba8aa104aa0a0cdd196bbe2a7c58a881881399d7",
+    "syna_sysfs_fw_update_store.c": "f31e917296b95ba8344d273dedbdefef4236a9aad58475d389eba8629e8368ff",
+    "syna_sysfs_info_show.c": "38506e35114caf4ab9ac0b5dda688f384b98c5e51b0487bbe27ec8dc6add4551",
+    "syna_sysfs_irq_en_store.c": "7b47e80b478ba60ae6e97d77a7e70e6d30e8bd6e3b6be6c3a1ab14d1b8e695e1",
+    "syna_sysfs_pwr_store.c": "e24a370f60dc604c733b2570af9f477e965800b7302aa2592f1743d827fd242e",
+    "syna_sysfs_remove_dir.c": "e79ab9695bca29c8b00cf79e13f1ffcf5c865610ed6de16a475af10e336f9753"
+  },
+  "stock_imports": 153,
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}

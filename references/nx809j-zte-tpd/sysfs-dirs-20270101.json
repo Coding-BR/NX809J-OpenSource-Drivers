@@ -1,0 +1,19 @@
+{
+  "scope": "Typed sysfs directory setup and teardown.",
+  "baseline_revision": "6b6bdc3df10ad2f14ac14519e1823633f6036e79",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/syna_sysfs_create_dir.c": {
+      "previous_sha256": "ded3023bbc829cecb3d2e208b0ccf7f8092b9102776fa9106d0249140f304f13",
+      "sha256": "e4e93c137fc482f369fd14ecba8aa104aa0a0cdd196bbe2a7c58a881881399d7"
+    },
+    "drivers/zte_tpd/syna_sysfs_remove_dir.c": {
+      "previous_sha256": "94aad7c6fdccb276daca2473bef17bcab242693569df8ceaeb223508a0b6a061",
+      "sha256": "e79ab9695bca29c8b00cf79e13f1ffcf5c865610ed6de16a475af10e336f9753"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module and modeled kernel directory services.",
+  "limitations": "No physical sysfs operations were performed. Kernel log text is excluded."
+}
