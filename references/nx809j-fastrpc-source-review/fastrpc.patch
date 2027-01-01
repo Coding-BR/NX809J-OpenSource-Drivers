@@ -78,17 +78,22 @@
  		return err;
  	}
  	spin_unlock_irqrestore(&fl->dspsignals_lock, irq_flags);
-@@ -6377,8 +6390,7 @@
- 		err = fastrpc_device_create(fl);
- 		if (err)
- 			atomic_set(&fl->state, DEFAULT_PROC_STATE);
--		else
--			atomic_set(&fl->state, DSP_CREATE_COMPLETE);
-+
+@@ -6373,13 +6386,8 @@
+ 		break;
  	}
  
+-	if (process_init && !err) {
++	if (process_init && !err)
+ 		err = fastrpc_device_create(fl);
+-		if (err)
+-			atomic_set(&fl->state, DEFAULT_PROC_STATE);
+-		else
+-			atomic_set(&fl->state, DSP_CREATE_COMPLETE);
+-	}
+ 
  	spin_lock_irqsave(&cctx->lock, flags);
-@@ -6786,6 +6798,9 @@
+ 	fastrpc_channel_update_invoke_cnt(cctx, false);
+@@ -6786,6 +6794,9 @@
  	frpc_dev->fl = fl;
  	frpc_dev->handle = fl->tgid_frpc;
  	fl->device = frpc_dev;
@@ -98,7 +103,7 @@
  	return err;
  }
  
-@@ -8078,3 +8093,81 @@
+@@ -8078,3 +8089,81 @@
  #else
  MODULE_IMPORT_NS(DMA_BUF);
  #endif

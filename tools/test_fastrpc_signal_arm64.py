@@ -95,8 +95,9 @@ def main():
     layout = verify_layout(a.layout)
     stock, candidate = (SignalModule(path, large_sections=True) for path in (a.stock, a.candidate))
     cases = 0
-    for case in itertools.product((0, 1, 255, 256, 1023, 1024, 0xffffffff), range(5),
-                                  (False, True), (-512, -4, 0, 1, 2), range(5),
+    states = (0, 1, 2, 3, 4, 0x7fffffff, 0x80000000, 0xffffffff)
+    for case in itertools.product((0, 1, 255, 256, 1023, 1024, 0xffffffff), states,
+                                  (False, True), (-512, -4, 0, 1, 2), states,
                                   (0, 1, 100, 0x7fffffff, 0xffffffff)):
         old, new = stock.scenario(*case), candidate.scenario(*case)
         if old != new:

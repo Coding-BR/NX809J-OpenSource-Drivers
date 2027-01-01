@@ -1,0 +1,56 @@
+{
+  "cached_info_cases": 54,
+  "candidate_sha256": "53918225b4aff0e65eebbec3ca573967f87b9c4f7381e28d8339a5cb2597af35",
+  "cases": 480,
+  "commands": {
+    "ALLOC_DMA_BUFF": 3222295041,
+    "FREE_DMA_BUFF": 3221508610,
+    "GET_DSP_INFO": 3223081485,
+    "INIT_ATTACH": 20996,
+    "INIT_ATTACH_SNS": 21000,
+    "INIT_CREATE": 3222819333,
+    "INIT_CREATE_STATIC": 3222295049,
+    "INVOKE": 3222295043,
+    "MEM_MAP": 3225440778,
+    "MEM_UNMAP": 3224392203,
+    "MMAP": 3223343622,
+    "MULTIMODE_INVOKE": 3224916492,
+    "MUNMAP": 3222295047
+  },
+  "differences": 0,
+  "dispatch_error_cases": 40,
+  "layout": {
+    "nx_layout_channel_attributes": 51672,
+    "nx_layout_channel_dev": 168,
+    "nx_layout_channel_invoke_count": 64180,
+    "nx_layout_channel_lock": 51600,
+    "nx_layout_channel_refcount": 51664,
+    "nx_layout_channel_teardown": 64136,
+    "nx_layout_channel_valid_attributes": 51668,
+    "nx_layout_channel_wait_queue": 64216,
+    "nx_layout_file_private": 32,
+    "nx_layout_request_id": 4,
+    "nx_layout_request_timeout": 8,
+    "nx_layout_signal_comp": 0,
+    "nx_layout_signal_size": 40,
+    "nx_layout_signal_state": 32,
+    "nx_layout_user_cctx": 128,
+    "nx_layout_user_groups": 504,
+    "nx_layout_user_lock": 324,
+    "nx_layout_user_refcount": 664
+  },
+  "limitations": [
+    "Covers unknown commands, teardown, dead users, failing SNS attach, cached legacy-domain queries and selected early dispatch failures.",
+    "Reference releases, locking, attach, user copies and wakeups are modeled. Uncached DSP queries, other successful dispatch and hardware are untested."
+  ],
+  "observed_services": [
+    "__arch_copy_to_user",
+    "__wake_up",
+    "_dev_err",
+    "_inline_copy_from_user",
+    "fastrpc_channel_ctx_put",
+    "fastrpc_file_put",
+    "fastrpc_init_attach"
+  ],
+  "stock_sha256": "b13320ede72705a0c83991ecca889e41797db847012910b83922698a9dcf1935"
+}

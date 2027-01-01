@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · FastRPC · criação do dispositivo / device creation
+
+O estado após falha de alocação foi alinhado ao original. Passaram 60 cenários de criação e 22.400 de espera simulada, além das baterias anteriores. Quatro builds produziram o mesmo hash. A função de espera e seções do runtime ainda diferem. Sem instalação. [Relatório](frpc-adsprpc-offline-review.md) · [Criação](../validation/fastrpc-adsprpc-create-20270101/create-arm64.json).
+
+Allocation-failure state now matches stock. 60 creation and 22,400 wait scenarios passed in simulation, along with earlier tests. Four builds produced the same hash. The wait function and runtime sections still differ. No installation.
+
 ## 2027-01-01 · zte_tpd · agendamento e falhas / scheduling and failures
 
 A ordem de UFP, fila, zlog e trabalhos atrasados foi corrigida. Quatro combinações foram testadas, com duas diferenças de limpeza intencionais. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. A bateria soma 643.721 verificações em 130 suítes. Sem instalação. [Teste](../validation/zte-tpd-probe-tail.json).

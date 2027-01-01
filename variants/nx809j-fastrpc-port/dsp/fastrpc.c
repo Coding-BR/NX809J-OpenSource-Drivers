@@ -6386,12 +6386,8 @@ static long fastrpc_device_ioctl(struct file *file, unsigned int cmd,
 		break;
 	}
 
-	if (process_init && !err) {
+	if (process_init && !err)
 		err = fastrpc_device_create(fl);
-		if (err)
-			atomic_set(&fl->state, DEFAULT_PROC_STATE);
-
-	}
 
 	spin_lock_irqsave(&cctx->lock, flags);
 	fastrpc_channel_update_invoke_cnt(cctx, false);

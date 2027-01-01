@@ -87,3 +87,16 @@ const unsigned long nx_layout_common_domains_size =
 	sizeof(((struct nx_common_prefix *)0)->fastrpc_domains_table);
 OFFSET(nx_layout_domain_node, fastrpc_domain, node);
 OFFSET(nx_layout_domain_id, fastrpc_domain, id);
+OFFSET(nx_layout_user_state, fastrpc_user, state);
+OFFSET(nx_layout_user_device, fastrpc_user, device);
+OFFSET(nx_layout_user_tgid_frpc, fastrpc_user, tgid_frpc);
+OFFSET(nx_layout_user_pd_type, fastrpc_user, pd_type);
+OFFSET(nx_layout_device_fl, fastrpc_device, fl);
+OFFSET(nx_layout_device_handle, fastrpc_device, handle);
+SIZE(nx_layout_device_size, fastrpc_device);
+const unsigned long nx_layout_state_default = DEFAULT_PROC_STATE;
+const unsigned long nx_layout_state_complete = DSP_CREATE_COMPLETE;
+const unsigned long nx_layout_pd_sensors = SENSORS_STATICPD;
+const unsigned long nx_layout_pd_user = USERPD;
+const unsigned long nx_layout_pd_unsigned = USER_UNSIGNEDPD_POOL;
+OFFSET(nx_layout_channel_domain, fastrpc_channel_ctx, domain);
