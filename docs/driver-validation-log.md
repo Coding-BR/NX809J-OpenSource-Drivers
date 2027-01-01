@@ -1585,3 +1585,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ### 01/01/2027 · zte_tpd · abertura e fechamento / open and release
 
 [12 cenários](../validation/zte-tpd-open-release-state-20270101.json) coincidiram em simulação. [Duas compilações incrementais](../validation/zte-tpd-open-release-incremental-20270101.json) reproduziram. [Regressão da revisão anterior](../validation/zte-tpd-frame-ioctl-suites-20270101.json) concluída. Revisão atual sem regressão completa ou teste físico.
+
+## Touchscreen sysfs · 01/01/2027
+
+[Informações e energia](../validation/zte-tpd-sysfs-power-clean-suites-20270101.json) passaram na regressão offline e em duas compilações limpas. [Interrupções](../validation/zte-tpd-sysfs-irq-state-20270101.json) coincidiram em 768 cenários simulados. A [auditoria incremental](../validation/zte-tpd-sysfs-irq-build-20270101.json) passou nos CRCs verificados. A revisão de interrupções permanece parcial e sem teste físico.

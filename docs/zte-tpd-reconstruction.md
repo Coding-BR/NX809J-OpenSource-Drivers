@@ -1492,6 +1492,16 @@ A [regressão da interface de quadros](../validation/zte-tpd-frame-ioctl-suites-
 
 **Parcial. Não instalar.** A abertura converte o ponteiro do dispositivo misc para o contexto Synaptics. O fechamento preserva o retorno observado. [Proveniência](../references/nx809j-zte-tpd/open-release-20270101.json).
 
-[12 cenários](../validation/zte-tpd-open-release-state-20270101.json) coincidiram em simulação. [Duas compilações incrementais](../validation/zte-tpd-open-release-incremental-20270101.json) produziram os mesmos bytes após recompilar os dois objetos. A [auditoria de compilação](../validation/zte-tpd-open-release-build-20270101.json) mantém os CRCs verificados. Compilações limpas, regressão completa e teste físico desta revisão permanecem pendentes.
+[12 cenários](../validation/zte-tpd-open-release-state-20270101.json) coincidiram em simulação. [Duas compilações incrementais](../validation/zte-tpd-open-release-incremental-20270101.json) produziram os mesmos bytes após recompilar os dois objetos. A [auditoria de compilação](../validation/zte-tpd-open-release-build-20270101.json) mantém os CRCs verificados. As [compilações limpas](../validation/zte-tpd-open-release-clean-build-20270101.json) reproduziram e a [compilação rigorosa](../validation/zte-tpd-open-release-clean-strict-20270101.json) passou. O teste físico permanece pendente.
 
-**English.** Open and release matched in 12 modeled cases. Incremental builds reproduced. Clean builds, full regression and physical validation remain pending.
+**English.** Open and release matched in 12 modeled cases. Incremental builds reproduced. Clean builds and the strict build passed. Physical validation remains pending.
+
+## Informações, energia e interrupções sysfs · 01/01/2027 / Sysfs information, power and interrupts
+
+**Parcial. Não instalar.** A formatação das informações, os comandos de energia e a habilitação de interrupções usam estruturas e callbacks tipados. A [origem das informações e energia](../references/nx809j-zte-tpd/sysfs-info-power-20270101.json) e a [origem das interrupções](../references/nx809j-zte-tpd/sysfs-irq-20270101.json) registram os arquivos e hashes.
+
+As [informações e energia](../validation/zte-tpd-sysfs-power-clean-suites-20270101.json) passaram em 187 suítes com 912.212 verificações, incluindo diferenças de escopo documentadas. [Duas compilações limpas](../validation/zte-tpd-sysfs-power-clean-build-20270101.json) reproduziram e a [compilação rigorosa](../validation/zte-tpd-sysfs-power-clean-strict-20270101.json) passou. [32 layouts](../validation/zte-tpd-sysfs-power-clean-btf-layouts-20270101.json) coincidiram.
+
+As [interrupções](../validation/zte-tpd-sysfs-irq-state-20270101.json) coincidiram em 768 cenários simulados. [Duas ligações incrementais](../validation/zte-tpd-sysfs-irq-build-20270101.json) reproduziram os bytes e os CRCs verificados. Os [32 layouts](../validation/zte-tpd-sysfs-irq-btf-layouts-20270101.json) coincidiram. A regressão completa, a compilação rigorosa e a verificação limpa desta última revisão ainda estão em andamento. Nenhuma destas revisões foi instalada ou validada fisicamente.
+
+**English.** Sysfs information, power and interrupt command handling matched the modeled cases. The latest revision remains partial and unapproved for installation. Full regression and physical validation remain pending.

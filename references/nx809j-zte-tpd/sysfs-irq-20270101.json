@@ -1,0 +1,15 @@
+{
+  "scope": "Typed sysfs interrupt enable command dispatch.",
+  "baseline_revision": "c7de884faab40a047e490cf36e7bc76125ebda67",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/syna_sysfs_irq_en_store.c": {
+      "previous_sha256": "dc403140f01f1d9d548e6cc0195bbf0a0032894f391e1e5384c9d2f50dc76323",
+      "sha256": "7b47e80b478ba60ae6e97d77a7e70e6d30e8bd6e3b6be6c3a1ab14d1b8e695e1"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, typed platform callback and modeled command dispatch.",
+  "limitations": "No physical interrupt or suspend/resume validation. Kernel log text is excluded."
+}

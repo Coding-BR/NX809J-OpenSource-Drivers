@@ -1,81 +1,34 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/device.h>
+#include <linux/kobject.h>
+#include "defs.h"
+
 ssize_t syna_sysfs_irq_en_store(struct kobject *kobj,
-                                struct kobj_attribute *attr,
-                                const char *buf, size_t count)
+			       struct kobj_attribute *attr,
+			       const char *buf, size_t count)
 {
-  __int64 a1 = (__int64)kobj;
-  __int64 a3 = (__int64)buf;
-  __int64 a4 = (__int64)count;
-  __int64 v5; // x9
-  __int64 v6; // x20
-  __int64 v7; // x21
-  __int64 (*v9)(void); // x8
-  int v10; // w0
-  int v12; // w20
-  void *v13; // x0
-  int v14; // w0
-  unsigned int v16; // [xsp+4h] [xbp-Ch] BYREF
-  __int64 v17; // [xsp+8h] [xbp-8h]
+	struct syna_tcm *tcm = dev_get_drvdata(kobj_to_dev(kobj->parent->parent));
+	struct syna_hw_interface *hw = tcm->hw_if;
+	unsigned int enable = 0;
+	int ret;
 
-  (void)attr;
+	if (kstrtouint(buf, 10, &enable))
+		return -EINVAL;
+	if (!hw || !hw->tcm_platform.enable_irq)
+		return 0;
+	if (!(tcm->connected & 1)) {
+		pr_warn("%s: Device is NOT connected\n", __func__);
+		return count;
+	}
+	if (tcm->power_state == 3) {
+		pr_warn("%s: Device in BARE connection\n", __func__);
+		return (s32)count;
+	}
+	if (enable > 1)
+		return -EINVAL;
 
-  v17 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v5 = *(_QWORD *)(a1 + 24);
-  v16 = 0;
-  v6 = *(_QWORD *)(*(_QWORD *)(v5 + 24) + 152LL);
-  v7 = *(_QWORD *)(v6 + 624);
-  if ( !(unsigned int)kstrtouint(a3, 10, &v16) )
-  {
-    if ( v7 == -8 || (v9 = *(__int64 (**)(void))(v7 + 64)) == nullptr )
-    {
-      a4 = 0;
-      goto LABEL_19;
-    }
-    if ( (*(_BYTE *)(v6 + 1410) & 1) == 0 )
-    {
-      printk("%s", (const char *)unk_35C01);
-      goto LABEL_19;
-    }
-    if ( *(_DWORD *)(v6 + 1404) == 3 )
-    {
-      printk("%s", unk_382A7);
-    }
-    else if ( v16 == 1 )
-    {
-      /* CFI check removed */
-      v14 = v9();
-      if ( v14 < 0 )
-      {
-        v12 = v14;
-        v13 = unk_33CD2;
-        goto LABEL_24;
-      }
-    }
-    else
-    {
-      if ( v16 )
-      {
-        printk(unk_32624, "syna_sysfs_irq_en_store", v16);
-        v12 = -22;
-        goto LABEL_18;
-      }
-      /* CFI check removed */
-      v10 = v9();
-      if ( v10 < 0 )
-      {
-        v12 = v10;
-        v13 = unk_33001;
-LABEL_24:
-        printk("%s", (const char *)v13);
-        goto LABEL_18;
-      }
-    }
-    v12 = a4;
-LABEL_18:
-    a4 = v12;
-    goto LABEL_19;
-  }
-  a4 = -22;
-LABEL_19:
-  _ReadStatusReg(SP_EL0);
-  return a4;
+	ret = hw->tcm_platform.enable_irq(&hw->tcm_platform, enable);
+	if (ret < 0)
+		return ret;
+	return (s32)count;
 }

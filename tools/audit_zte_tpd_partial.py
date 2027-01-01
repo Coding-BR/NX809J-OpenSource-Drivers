@@ -170,6 +170,9 @@ SUITES['reflash'] = 217
 SUITES['panel-callback'] = 288
 SUITES['frame-ioctl'] = 864
 SUITES['open-release'] = 12
+SUITES['sysfs-info'] = 96
+SUITES['sysfs-power'] = 1152
+SUITES['sysfs-irq'] = 768
 
 
 def functions(path):

@@ -1,0 +1,19 @@
+{
+  "scope": "Typed sysfs information formatting and power command dispatch.",
+  "baseline_revision": "c7de884faab40a047e490cf36e7bc76125ebda67",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/syna_sysfs_info_show.c": {
+      "previous_sha256": "e31bf787c49c1247a3075ee89e534e6e44eabc3845c251bdd934276348dc57c9",
+      "sha256": "38506e35114caf4ab9ac0b5dda688f384b98c5e51b0487bbe27ec8dc6add4551"
+    },
+    "drivers/zte_tpd/syna_sysfs_pwr_store.c": {
+      "previous_sha256": "ed00f10f9912ce09fb7fe3a393ce1a1da7d59bacc682f141794251daa37f148b",
+      "sha256": "e24a370f60dc604c733b2570af9f477e965800b7302aa2592f1743d827fd242e"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, typed layout offsets and modeled sysfs formatting and callbacks.",
+  "limitations": "No physical sysfs, suspend or resume validation. Kernel log text is excluded from comparisons."
+}
