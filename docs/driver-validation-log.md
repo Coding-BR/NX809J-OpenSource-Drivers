@@ -1680,4 +1680,8 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 
 ## Diagnóstico de toque fantasma · 01/01/2027
 
-[280 leituras](../validation/zte-tpd-ghost-debug-read-20270101.json) e [36 escritas](../validation/zte-tpd-ghost-debug-write-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-ghost-debug-suites-20270101.json) reuniu 206 suítes. Sem instalação ou teste físico. / Physical validation remains pending.
+[280 leituras](../validation/zte-tpd-ghost-debug-read-20270101.json) e [40 escritas](../validation/zte-tpd-ghost-debug-write-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-ghost-debug-suites-20270101.json) reuniu 206 suítes. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Comandos antigos do dispositivo de caracteres · 01/01/2027
+
+[107 cenários](../validation/zte-tpd-legacy-ioctl-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-legacy-ioctl-suites-20270101.json) reuniu 209 suítes, incluindo os diagnósticos de toque fantasma. A documentação anterior indicava 36 escritas de diagnóstico e foi corrigida para 40 conforme o relatório. Sem instalação ou teste físico. / Physical validation remains pending.

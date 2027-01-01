@@ -31,8 +31,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v31; // x1
   const char *v32; // x1
   __int64 v33; // x2
-  int (*v35)(struct syna_tcm *);
-  void *v36; // x0
   char v37; // w8
   unsigned __int64 v38; // x8
   unsigned __int64 v39; // x8
@@ -293,84 +291,59 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   v5 = *(_QWORD **)(g_cdev_data + 168);
   mutex_lock(&qword_316A0);
   v6 = a2;
-  if ( a2 <= 0xFu )
-  {
-    if ( a2 <= 1u )
-    {
-      if ( a2 )
-      {
-        v7 = v5[78];
-        v8 = ((struct syna_hw_interface *)v7)->tcm_platform.enable_irq;
-        if ( v8 )
-        {
-          if ( a3 == 1 )
-          {
-            v9 = v7 + 8;
-            v10 = 1;
-            goto LABEL_44;
-          }
-          if ( !a3 )
-          {
-            v9 = v7 + 8;
-            v10 = 0;
-LABEL_44:
-            LODWORD(v6) = v8((struct tcm_hw_platform *)v9, v10 != 0);
-            goto LABEL_357;
-          }
-          goto LABEL_356;
-        }
-        LODWORD(v6) = -22;
+  /* Legacy commands do not use the 16-byte ioctl parameter block. */
+  if (a2 <= 16) {
+    struct syna_tcm *state = (struct syna_tcm *)v5;
+    int ret = 0;
+
+    switch (a2) {
+    case 0:
+      ret = syna_tcm_reset(state->tcm_dev, state->tcm_dev->command_delay_ms);
+      if (ret < 0) {
+        printk(unk_39948, "syna_cdev_ioctl_old_dispatch", ret);
+      } else if (state->tcm_dev->firmware_mode == 1) {
+        ret = state->set_up_app_fw(state);
+        if (ret < 0)
+          printk(unk_324EB, "syna_cdev_ioctl_old_dispatch", ret);
       }
+      v6 = ret;
+      goto LABEL_357;
+    case 1: {
+      struct tcm_hw_platform *platform = &state->hw_if->tcm_platform;
+      if (!platform->enable_irq)
+        v6 = -EINVAL;
+      else if (a3 <= 1)
+        v6 = platform->enable_irq(platform, a3 != 0);
       else
-      {
-        LODWORD(v6) = syna_tcm_reset((struct tcm_dev *)*v5,
-                                    *(unsigned int *)(*v5 + 524LL));
-        if ( (v6 & 0x80000000) != 0 )
-        {
-          v36 = unk_39948;
-        }
-        else
-        {
-          if ( *(_BYTE *)(*v5 + 9LL) != 1 )
-            goto LABEL_357;
-          v35 = (int (*)(struct syna_tcm *))v5[215];
-          LODWORD(v6) = v35((struct syna_tcm *)v5);
-          if ( (v6 & 0x80000000) == 0 )
-            goto LABEL_357;
-          v36 = unk_324EB;
-        }
-        printk(v36, "syna_cdev_ioctl_old_dispatch", (int)v6);
-      }
-LABEL_357:
-      mutex_unlock(&qword_316A0);
-      _ReadStatusReg(SP_EL0);
-      return (int)v6;
-    }
-    if ( a2 != 2 )
-    {
-      if ( a2 == 3 )
-      {
-        LODWORD(v6) = 0;
-        *((_BYTE *)v5 + 1412) = 1;
-      }
-      else
-      {
-        v198 = "syna_cdev_ioctl_old_dispatch";
-LABEL_280:
-        printk(unk_3550D, v198, (unsigned int)v6);
-        LODWORD(v6) = -22;
-      }
+        v6 = 0;
       goto LABEL_357;
     }
+    case 2:
+      goto LABEL_356;
+    case 3:
+      state->report_block_override = 1;
+      goto LABEL_356;
+    case 16:
+      v6 = 1;
+      goto LABEL_357;
+    default:
+      v198 = "syna_cdev_ioctl_old_dispatch";
+      goto LABEL_280;
+    }
+  }
+  goto modern_dispatch;
+LABEL_280:
+  printk(unk_3550D, v198, (unsigned int)v6);
+  v6 = -EINVAL;
+  goto LABEL_357;
 LABEL_356:
-    LODWORD(v6) = 0;
-    goto LABEL_357;
-  }
-  if ( a2 == 16 )
-  {
-    LODWORD(v6) = 1;
-    goto LABEL_357;
-  }
+  v6 = 0;
+  goto LABEL_357;
+LABEL_357:
+  mutex_unlock(&qword_316A0);
+  _ReadStatusReg(SP_EL0);
+  return (int)v6;
+modern_dispatch:
   StatusReg = _ReadStatusReg(SP_EL0);
   v12 = a3 << 8;
   if ( (*(_BYTE *)(StatusReg + 70) & 0x20) != 0 || (v13 = a3, (*(_QWORD *)StatusReg & 0x4000000) != 0) )

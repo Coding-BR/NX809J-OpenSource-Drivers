@@ -1,0 +1,41 @@
+{
+  "scope": "Legacy ioctl dispatch commands 0 through 16. Modern dispatch remains partially decompiled.",
+  "baseline_revision": "9b5732d062bc63099a5f6235de0b11d9e5f43246",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/syna_cdev_ioctls.c": {
+      "sha256": "9fffa8c3d8f3e80c3886613fa977a253bec0a44533f9bfc24c72a3c09c2c362e",
+      "previous_sha256": "30f9c302092648d4e143c4245bd34956dbfe873e72d4cc34d150feae72a7a29c"
+    },
+    "tools/run_zte_tpd_suites.py": {
+      "sha256": "e662aad7dbac01a2540f004be14dac2885e1c064ac1172a1025c0571a186c118",
+      "previous_sha256": "c31f2c0688726423f6a3352940028ec1d24b7a0a149bd538dc04ff97af1154a7"
+    },
+    "tools/audit_zte_tpd_partial.py": {
+      "sha256": "5b74e86cad53e8c866b19d688424c4482c3f362e351311bbc7ca17cd18a7f8bb",
+      "previous_sha256": "cf1adc0cb2da8d210fc973bf1af58cd6cb5473241c6953d47e964372641516d3"
+    },
+    "tools/test_zte_tpd_legacy_ioctl.py": {
+      "sha256": "8832bd84081d0261fc3d633753e05ffeaf5fb6e48e58dbc52477bae8ddb070f5"
+    },
+    "tools/audit_zte_tpd_legacy_ioctl.py": {
+      "sha256": "35a982abe9205e7f56d7d00497166a65d5731eedccb3b39f99e55f5aa1e954f8"
+    },
+    "README.md": {
+      "sha256": "214cf9878b2e693aa7665b4c125151c25e7c4ed47aca2daa941e0727d2065754",
+      "previous_sha256": "0c3d7617b96cae801cf0abf164415c58c01b5a8c78dd0e677cc94a63daeb3ff6"
+    },
+    "docs/zte-tpd-reconstruction.md": {
+      "sha256": "c1a37d256dfe174ea6c6796ef2b16c4f434aadd9c15b0425e51d132d713a968c",
+      "previous_sha256": "abb14b041a35dcb7413caf96851d006b3cd8c1411013e928d57ab64625b2a037"
+    },
+    "docs/driver-validation-log.md": {
+      "sha256": "836d3924918cd96edfcbeed6f11ba681b82b4af0b72ea21a88755e67809d35ee",
+      "previous_sha256": "97d786c4c310a6363197da69e07c469259e6280550dd0e6de8849a49195ff85c"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled callbacks. No new external source used.",
+  "limitations": "Modern commands and physical operation remain unverified."
+}

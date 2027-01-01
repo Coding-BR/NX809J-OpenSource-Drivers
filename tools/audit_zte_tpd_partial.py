@@ -191,6 +191,9 @@ SUITES['shutdown-frame'] = 16
 SUITES['probe-status'] = 96
 SUITES['sensitivity-command'] = 36
 SUITES['power-wrappers'] = 9
+SUITES['ghost-debug-read'] = 280
+SUITES['ghost-debug-write'] = 40
+SUITES['legacy-ioctl'] = 107
 
 
 def functions(path):
