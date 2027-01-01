@@ -2,7 +2,7 @@
 
 ## 2027-01-01 · msm-eva · configuração do aparelho
 
-[A revisão](msm-eva-offline-review.md) reproduziu 252 CRCs de importação e 491 corpos de função em duas compilações idênticas. A exportação `msm_cvp_open` continua divergente. O runtime integral permanece diferente. Outros 52 cenários iniciais em ARM64 coincidiram com serviços simulados. Sem instalação.
+[A revisão](msm-eva-offline-review.md) reproduziu 252 CRCs de importação e 491 corpos de função em duas compilações idênticas. A exportação `msm_cvp_open` continua divergente. O runtime integral permanece diferente. Outros 52 cenários iniciais e 24 de limite e falha de alocação em ARM64 coincidiram com serviços simulados. Sem instalação.
 
 The export mismatch remains after the device-config build.
 

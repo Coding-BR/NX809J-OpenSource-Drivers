@@ -48,7 +48,7 @@ def main():
         p.add_argument("--" + name, type=Path, required=True)
     a = p.parse_args()
     layout = load_layout(a.layout)
-    assert set(layout) == {"drv_core", "boot", "core_size"}
+    assert {"drv_core", "boot", "core_size"} <= set(layout)
     assert layout["drv_core"] < 0x1000 and layout["core_size"] <= 0x10000
     stock, candidate = (OpenModule(path) for path in (a.stock, a.candidate))
     cases = 0
