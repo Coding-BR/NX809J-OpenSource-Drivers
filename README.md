@@ -10,7 +10,7 @@
 
 **GSI `gsim` · ativo no ensaio / live in trial.** [Boot, identidade, vínculo com ipam e Wi-Fi confirmados](docs/gsim-device-preflight.md). Suspensão e retomada pendentes. / Boot, identity, ipam binding and Wi-Fi confirmed. Suspend and resume remain untested.
 
-**Touchscreen `zte_tpd` · parcial offline / offline partial.** [666.938 verificações em 159 suítes](docs/zte-tpd-reconstruction.md). Diagnóstico sysfs comparado em simulação. Dez diferenças de inicialização do buffer permanecem documentadas. Dois builds idênticos e compilação estrita limpa. A comparação normalizada coincide em 112 de 359 nomes. Sem instalação. / Full equivalence remains pending. No installation.
+**Touchscreen `zte_tpd` · parcial offline / offline partial.** [666.938 verificações em 159 suítes](docs/zte-tpd-reconstruction.md). Diagnóstico sysfs comparado em simulação. Dez diferenças de inicialização do buffer permanecem documentadas. Três builds diagnósticos idênticos com a configuração do aparelho e compilação estrita limpa. A comparação normalizada coincide em 112 de 359 nomes. Sem instalação. / Full equivalence remains pending. No installation.
 
 [Guia de instalação no NX809J / Installation guide](docs/guia-instalacao-drivers-nx809j.md) · [Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
@@ -242,7 +242,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **fp_goodix candidato offline / offline candidate.** [30/30 funções presentes, 25/30 idênticas em bytes brutos](docs/fp-goodix-review.md), 74/74 CRCs de importação e 23/23 etiquetas KCFI. O sensor real permanece sem teste. / The physical sensor remains untested.
 
-**pci-msm-drv · runtime normalizado offline / normalized offline runtime.** [27 verificações passaram](docs/pci-msm-drv-review.md), com 177/177 funções brutas coincidentes. 201/201 CRCs coincidem com fontes compiladas documentadas. Um provedor permanece parcial e o PCIe real segue sem teste. / 201/201 CRCs match documented source builds. One provider remains partial and physical PCIe is untested.
+**pci-msm-drv · revisão offline / offline review.** [27 verificações normalizadas anteriores passaram](docs/pci-msm-drv-review.md). Com a configuração do aparelho, 189/189 CRCs do kernel e o CRC SSR foram regenerados. Duas ligações diagnósticas idênticas passaram em 27 verificações normalizadas e 512 casos simulados. Três atribuições IPC continuam inferidas. O `vermagic` difere e o PCIe físico permanece sem teste. / Diagnostic links reproduced. Vermagic differs and physical PCIe is untested.
 
 **icnss2 · comparação offline aprovada / offline comparison passed.** [238/238 funções e 358 CRCs](docs/icnss2-review.md) coincidem. A comparação normalizada passou em duas compilações reproduzíveis. O Wi-Fi real permanece sem teste. / Physical Wi-Fi remains untested.
 

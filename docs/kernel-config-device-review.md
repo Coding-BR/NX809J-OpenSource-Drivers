@@ -20,7 +20,9 @@ The local `kernelrelease` is `6.12.23-4k`; the running device reports a longer A
 
 Two independent builds of the reconstructed `zte_tpd.o` produced identical SHA-256 `423d81c21bc3187471c117ca86955dfd1268d5df0e76afb896768b822dc1f099`. The [normalized function comparison](../validation/zte-tpd-device-config-object-functions-20270101.json) matches 112 of 359 stock names. The comparator now recognizes the same `__this_module` reference before and after final linking, with a [regression test](../tools/test_compare_zte_tpd_functions.py). The matching name set is unchanged from the earlier diagnostic .ko comparison. This is an intermediate object comparison, not a complete module or a hardware test.
 
-Final modpost with the device-derived config stopped because `protected_module_names_list` is missing from the historic source tree. No substitute list was invented. The config also names `abi_symbollist.raw` for trimmed symbols, and `modules_prepare` does not produce a complete kernel `Module.symvers`. The earlier diagnostic symbol table is not a substitute for the complete kernel build. Obtain the matching build artifacts and provenance before approving a final module. No module was installed or loaded in this review.
+The first modpost attempt stopped because `protected_module_names_list` had not been generated. The historical tree contains the [generation rule and pinned source references](../references/nx809j-gki-protected-list-source.json). The [generator](../tools/generate_gki_protected_module_names.py) reproduced 101 names from `modules.bzl` and `BUILD.bazel`. Its output matched an independent evaluation of the pinned source function. The output SHA-256 is `cadf8cf671bb022084795b459db7e0d0a9e84bf759ef6a3e202d5470e6580482`. With this file in the build output, diagnostic module linking succeeded. The list is authentic to the historical tree. Its identity with the manufacturer build remains unverified.
+
+The config also names `abi_symbollist.raw` for trimmed symbols, and `modules_prepare` does not produce a complete kernel `Module.symvers`. The diagnostic symbol table used for the external module links does not replace a complete matching kernel build. No module was installed or loaded in this review.
 
 ## Reproduzir / Reproduce
 
@@ -53,5 +55,14 @@ python3 tools/compare_kernel_configs.py --device "$DEVICE_CONFIG" \
 make -C "$SRC" O="$WORK/kbuild" ARCH=arm64 LLVM=1 HOSTCC=gcc HOSTCXX=g++ \
   'HOSTCFLAGS=-std=gnu11 -Wno-error=discarded-qualifiers' -j8 modules_prepare
 ```
+
+Before linking external modules, generate the source-derived list in the new build output:
+
+```bash
+python3 tools/generate_gki_protected_module_names.py --kernel-source "$SRC" \
+  --output "$WORK/kbuild/protected_module_names_list"
+```
+
+This reproduces the historical tree's GKI rule. It does not establish the device build's provenance.
 
 The comparison reports values and hashes only. Three unit tests run with `python3 tools/test_compare_kernel_configs.py`. Device configuration and compiled binaries are not committed.

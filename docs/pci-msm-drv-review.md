@@ -35,3 +35,36 @@ Execute [build_pci_msm_review.sh](../tools/build_pci_msm_review.sh) com `KERNEL_
 A tabela original é usada como entrada de diagnóstico para a compilação. A auditoria compara separadamente todos os CRCs de importação com objetos compilados de fontes documentadas. A comparação de execução e a auditoria de CRCs têm escopos separados. / The stock table is used as diagnostic build input. The audit independently compares all import CRCs with documented source-built objects.
 
 A [sonda de kernel](../tools/build_pci_msm_kernel_crcs.sh) compila 39 objetos de fontes fixadas no [manifesto](../references/nx809j-pci-msm-kernel-probe/sources.json). O objeto remoteproc usa `CONFIG_QCOM_RPROC_COMMON=1` para expor as declarações corretas. A [evidência](../validation/pci-msm-kernel-source-abis.json) registra a configuração e os hashes. Os [provedores adicionais](../validation/pci-msm-provider-source-abis.json) incluem um módulo parcial. / The kernel probe builds 39 pinned source objects. Additional provider evidence includes one partial module. Matching CRCs do not establish hardware equivalence.
+
+## Configuração do aparelho · 01/01/2027 / Device configuration
+
+Com a configuração preparada a partir de `/proc/config.gz`, a [nova auditoria](../validation/pci-msm-device-config-kernel-crcs-20270101.json) gerou 189/189 CRCs de provedores do kernel coincidentes com as importações do original. São 188 símbolos classificados como provedores do kernel e um objeto remoteproc compilado com a opção explícita registrada em [seu manifesto](../references/nx809j-pci-msm-kernel-probe/sources.json). Os outros 12 dos 201 CRCs pertencem a provedores de módulos e IPC. O [CRC SSR](../validation/pci-msm-device-config-rproc-export-20270101.json) foi regenerado do objeto da variante de remoteproc em duas compilações. O provedor completo ainda depende de GLINK parcial. Oito CRCs vêm dos demais provedores de módulos verificados e três atribuições IPC continuam inferidas.
+
+Dois objetos intermediários de `pci-msm-drv` foram idênticos. Os 179/179 símbolos de função coincidiram em bytes brutos antes das relocações, incluindo nomes locais repetidos. A [simulação](../validation/pci-msm-device-config-object-20270101.json) repetiu 512 casos de escrita mascarada. O hash do objeto é `98387a9599176b71171d5c87e713cbbada570f6040d2325fb6ffa1e14e371a2b`. Esses resultados não incluem testes físicos. A lista de proteção foi [gerada pela regra da árvore histórica](kernel-config-device-review.md). Duas [ligações diagnósticas](../validation/pci-msm-device-config-linked-20270101.json) produziram o mesmo módulo. A [comparação normalizada](../validation/pci-msm-device-config-runtime-20270101.json) passou em 27/27 verificações e a [tabela de versões](../validation/pci-msm-device-config-versions-20270101.json) coincidiu em 201/201 importações e 16/16 exportações. O `vermagic` difere, BTF foi omitido sem `vmlinux` e falta o `Module.symvers` completo do kernel. Nada foi assinado ou instalado.
+
+With the device-derived configuration, 189/189 kernel-provider CRCs and the SSR provider export CRC were regenerated. Three IPC ownership assignments remain inferred. Two linked diagnostic modules were identical, 27/27 normalized runtime checks and 512 selected simulated masked-write cases passed. Vermagic differs, BTF was omitted, and the complete kernel symbol table is unavailable. Physical PCIe remains untested.
+
+The CRC build uses `KBUILD_GENDWARFKSYMS_STABLE=1` and `KBUILD_SYMTYPES=1`. Its make invocations omit BTF generation with command-line options while retaining the prepared `.config`. The candidate's existing Makefile explicitly selects the listed Qualcomm options. No CRCs were patched. The source tree and prepared configuration are described in the [kernel configuration review](kernel-config-device-review.md).
+
+## Reproduzir a revisão / Reproduce this review
+
+Prepare the device-derived kernel output as described in [kernel configuration review](kernel-config-device-review.md). Set `KERNEL_SOURCE`, `KERNEL_OUT`, `STOCK_MODULES` and `OUT` to absolute paths. Each invocation requires a new output directory. The stock directory must contain the verified inventory. Python needs pyelftools and Unicorn for the object simulation.
+
+```bash
+OUT=/path/to/new-crc-review bash tools/build_pci_device_config_crcs.sh
+STOCK="$STOCK_MODULES/pci-msm-drv.ko" OUT=/path/to/new-object-review \
+  bash tools/build_pci_device_config_object.sh
+```
+
+Os scripts executam apenas no computador. A configuração preparada e os hashes dos arquivos são conferidos pelos auditores. / These scripts run on the host only and verify the prepared configuration and source hashes.
+
+The linked review can be reproduced after generating the historical GKI protected-module list.
+
+```bash
+OUT=/path/to/new-linked-review bash tools/build_pci_device_config_link.sh
+python3 tools/build_pci_rproc_export_review.py --kernel-source "$KERNEL_SOURCE" \
+  --kernel-out "$KERNEL_OUT" --stock-pci "$STOCK" \
+  --stock-provider "$PROVIDER_DIR/rproc_qcom_common.ko" --output /path/to/new-ssr-review
+```
+
+The linked review uses the diagnostic symbol table specified by `SYMVERS`. The recorded table SHA-256 is `a2b130c9f29dace4c5420196a0f23a542ea6ebe9a0755db489ceafaf1ffa8e70`. The original diagnostic table and the remaining inferred ownership do not establish a complete matching kernel build.

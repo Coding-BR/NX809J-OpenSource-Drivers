@@ -1020,3 +1020,15 @@ As [rotinas de configuração](../validation/zte-tpd-level-wrappers.json) de aco
 Os [288 cenários de escrita](../validation/zte-tpd-setting-writes.json) passaram após corrigir os tipos de oito callbacks e a conversão de valores booleanos. A análise inclui entradas inválidas e falhas simuladas de comando. Sem instalação. / Eight setting writers matched after correcting callback types and boolean conversion. No installation.
 
 O [escritor de rotação](../validation/zte-tpd-display-setting.json) também usa o tipo declarado do callback. 36 cenários de cópia, leitura e chamada simulada coincidiram. Sem instalação. / The display writer uses the declared callback type and matched in 36 modeled cases.
+
+## Configuração do aparelho e ligação diagnóstica · 01/01/2027
+
+A [lista GKI da árvore histórica](kernel-config-device-review.md) permitiu concluir a ligação sem alterar a configuração do kernel. [Duas compilações e uma reprodução pelo script](../validation/zte-tpd-device-config-reproducibility-20270101.json) produziram o mesmo `.ko` diagnóstico. O SHA-256 é `602a4022db7c071427f330ef03fd81c8d13b67184b28e91fb2d57efc86c542a9`.
+
+As [159 suítes](../validation/zte-tpd-device-config-suites-20270101.json) passaram com 666.938 casos simulados. A [compilação estrita](../validation/zte-tpd-device-config-strict-20270101.json) teve zero diagnósticos e a [auditoria](../validation/zte-tpd-device-config-trial-20270101.json) passou em 237 verificações. A [comparação de funções](../validation/zte-tpd-device-config-linked-functions-20270101.json) mantém 112 de 359 nomes coincidentes após normalização. A equivalência integral permanece pendente.
+
+O módulo não foi assinado nem instalado. O `vermagic` difere do original, a tabela de símbolos é diagnóstica e BTF não foi gerado sem `vmlinux`. Não houve teste físico do touchscreen.
+
+The historical GKI rule enabled diagnostic linking with the device-derived configuration. Three builds produced the same module. The simulated suites and strict compilation passed. Only 112 of 359 stock function names match after normalization. Full equivalence and physical testing remain pending. The module was not signed or installed.
+
+To reproduce, prepare the kernel and protected-name list as described in [the configuration review](kernel-config-device-review.md). Set `KERNEL_SOURCE`, `KERNEL_OUT`, `STOCK`, `SYMVERS`, `TEST_PYTHON` and a new `OUT` before running `bash tools/build_zte_tpd_partial.sh`. The recorded diagnostic table SHA-256 is `a2b130c9f29dace4c5420196a0f23a542ea6ebe9a0755db489ceafaf1ffa8e70`.
