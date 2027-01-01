@@ -10,7 +10,7 @@
 
 **GSI `gsim` · ativo no ensaio / live in trial.** [Boot, identidade, vínculo com ipam e Wi-Fi confirmados](docs/gsim-device-preflight.md). Suspensão e retomada pendentes. / Boot, identity, ipam binding and Wi-Fi confirmed. Suspend and resume remain untested.
 
-**Touchscreen `zte_tpd` · parcial offline / offline partial.** [666.938 verificações em 159 suítes](docs/zte-tpd-reconstruction.md). Diagnóstico sysfs comparado em simulação. Dez diferenças de inicialização do buffer permanecem documentadas. Três builds diagnósticos idênticos com a configuração do aparelho e compilação estrita limpa. A comparação normalizada coincide em 112 de 359 nomes. Sem instalação. / Full equivalence remains pending. No installation.
+**Touchscreen `zte_tpd` · parcial offline / offline partial.** [918.784 verificações em 199 suítes](docs/zte-tpd-reconstruction.md). A candidata permanece sem instalação. A equivalência completa e o funcionamento físico seguem pendentes. / The candidate remains uninstalled. Full equivalence and physical operation remain unverified.
 
 [Guia de instalação no NX809J / Installation guide](docs/guia-instalacao-drivers-nx809j.md) · [Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
@@ -2177,3 +2177,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`zte_tpd` · comandos de caneta e headset / pen and headset commands.** A [regressão offline](validation/zte-tpd-number-writes-suites-20270101.json) reuniu 196 suítes e 918.352 verificações. A candidata permanece parcial, sem instalação ou teste físico. / The candidate remains partial and has not been installed or physically tested. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **`zte_tpd` · comando de suspensão / suspend command.** A [regressão offline](validation/zte-tpd-suspend-command-suites-20270101.json) reuniu 197 suítes e 918.376 verificações. A candidata permanece parcial, sem instalação ou teste físico. / The candidate remains partial and has not been installed or physically tested. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**`zte_tpd` · ruído, rotação e bloqueio de dedo / noise, rotation and finger lock.** [288 cenários de ruído](validation/zte-tpd-noise-rotation-noise-20270101.json), [120 leituras](validation/zte-tpd-noise-rotation-cached-reads-20270101.json) e [36 comandos de rotação](validation/zte-tpd-noise-rotation-display-setting-20270101.json) passaram em simulação. A [regressão](validation/zte-tpd-noise-rotation-suites-20270101.json) passou em 199 suítes. A candidata segue parcial e sem instalação. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).

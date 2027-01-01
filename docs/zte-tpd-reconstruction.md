@@ -2,9 +2,9 @@
 
 ## Estado atual / Current status
 
-**Reconstrução parcial.** A comparação normalizada coincide em 112 de 359 nomes de funções do original. Esse número descreve a comparação de código e não mede a porcentagem de funcionamento. A candidata ainda não foi instalada. A sondagem somente de leitura confirmou o Build ID e o SHA-256 do módulo original no aparelho. [Identidade verificada](../validation/nx809j-tpd-fastrpc-live-identity.json).
+**Reconstrução parcial.** A comparação atual coincide em 107 de 359 nomes de funções do original. A métrica compara código normalizado e não mede a porcentagem de funcionamento. A candidata atual não foi instalada. Uma coleta anterior somente de leitura confirmou o módulo original no aparelho. [Identidade verificada](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
-**Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
+**Partial reconstruction.** The current normalized comparison matches 107 of 359 stock function names. This does not measure functional completeness. The current candidate has not been installed. A prior read-only collection confirmed the stock module on the device.
 
 ## Diagnóstico de logs / Log diagnostics
 
@@ -1571,3 +1571,14 @@ A [auditoria de compilação](../validation/zte-tpd-typed-level-readers-build-20
 [A auditoria](../validation/zte-tpd-suspend-command-build-20270101.json), a [verificação limpa](../validation/zte-tpd-suspend-command-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-suspend-command-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-suspend-command-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-suspend-command-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem do original. A retomada física segue sem teste.
 
 **English.** Suspend state and lock/callback ordering matched 24 modeled cases. The callback's source-level prototype remains unconfirmed. Offline checks passed. Physical suspend and resume remain unverified.
+
+
+## Ruído, rotação e bloqueio de dedo · 01/01/2027 / Noise, rotation and finger lock
+
+**Parcial. Não instalar.** Foram reconstruídas a leitura e a limpeza do buffer de ruído, a leitura e escrita da rotação e a leitura do bloqueio de dedo. A assinatura de origem do callback de ruído é inferida do tipo CFI observado. Para valores grandes, a candidata inicializa o preenchimento da leitura de bloqueio de dedo e conserva o limite de formatação observado. [Proveniência e hashes](../references/nx809j-zte-tpd/noise-rotation-20270101.json).
+
+Em simulação ARM64, passaram [288 cenários de ruído](../validation/zte-tpd-noise-rotation-noise-20270101.json), [120 leituras](../validation/zte-tpd-noise-rotation-cached-reads-20270101.json) e [36 comandos de rotação](../validation/zte-tpd-noise-rotation-display-setting-20270101.json). A [regressão](../validation/zte-tpd-noise-rotation-suites-20270101.json) reuniu 199 suítes e 918.784 verificações, com diferenças de escopo registradas.
+
+[A auditoria](../validation/zte-tpd-noise-rotation-build-20270101.json), a [verificação limpa](../validation/zte-tpd-noise-rotation-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-noise-rotation-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-noise-rotation-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-noise-rotation-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original. O ADB não listou o aparelho nesta revisão.
+
+**English.** Noise cleanup, rotation commands and cached reads matched the modeled cases. Offline checks passed. Callback source-level type inference, full equivalence and physical operation remain unverified.

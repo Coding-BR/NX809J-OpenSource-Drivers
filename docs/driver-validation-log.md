@@ -1617,3 +1617,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Comando de suspensão · 01/01/2027
 
 [24 cenários](../validation/zte-tpd-suspend-command-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-suspend-command-suites-20270101.json) reuniu 197 suítes. A [compilação rigorosa](../validation/zte-tpd-suspend-command-strict-20270101.json) passou. O tipo do callback externo e o teste físico permanecem pendentes. / Physical validation remains pending.
+
+## Ruído, rotação e bloqueio de dedo · 01/01/2027
+
+[288 cenários de ruído](../validation/zte-tpd-noise-rotation-noise-20270101.json), [120 leituras](../validation/zte-tpd-noise-rotation-cached-reads-20270101.json) e [36 comandos de rotação](../validation/zte-tpd-noise-rotation-display-setting-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-noise-rotation-suites-20270101.json) reuniu 199 suítes. A [compilação rigorosa](../validation/zte-tpd-noise-rotation-strict-20270101.json) passou. A candidata segue parcial e sem instalação. / Physical validation remains pending.

@@ -114,7 +114,8 @@ struct ztp_device {
 	u32 report_rate_value;
 	u32 follow_hand_value;
 	u32 stability_value;
-	u8 reserved_0470_gap[8];
+	u32 reserved_0470;
+	u32 finger_lock_value;
 	u32 palm_mode_value;
 	u32 fold_state_value;
 	u32 fake_sleep_value;
@@ -203,7 +204,7 @@ struct ztp_device {
 	typeof(&tpd_set_singleaodgesture) cb_set_singleaodgesture;
 	typeof(&tpd_get_singlegamegesture) cb_get_singlegamegesture;
 	typeof(&tpd_set_singlegamegesture) cb_set_singlegamegesture;
-	u8 reserved_ee8[8];
+	typeof(&tpd_get_palm_mode) slot_noise_read;
 	typeof(&tpd_get_one_key) cb_get_one_key;
 	typeof(&tpd_set_one_key) cb_set_one_key;
 	typeof(&tpd_get_play_game) cb_get_play_game;
@@ -372,6 +373,8 @@ static_assert(offsetof(struct ztp_device, slot_bbat_read) == 0xfe8);
 static_assert(offsetof(struct ztp_device, cb_syna_ghost_check_reset) == 0xff0);
 static_assert(offsetof(struct ztp_device, cb_set_frame_data) == 0xff8);
 static_assert(offsetof(struct ztp_device, cb_get_frame_data) == 0x1000);
+static_assert(offsetof(struct ztp_device, finger_lock_value) == 0x474);
+static_assert(offsetof(struct ztp_device, slot_noise_read) == 0xee8);
 static_assert(offsetof(struct ztp_device, fw_data) == 0xc58);
 static_assert(sizeof(struct ztp_device) == 0x1008);
 

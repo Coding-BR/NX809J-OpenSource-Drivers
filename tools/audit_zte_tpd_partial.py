@@ -182,6 +182,8 @@ SUITES['state-readers'] = 2160
 SUITES['state-writes'] = 84
 SUITES['number-writes'] = 64
 SUITES['suspend-command'] = 24
+SUITES['noise'] = 288
+SUITES['cached-reads'] = 120
 
 
 def functions(path):

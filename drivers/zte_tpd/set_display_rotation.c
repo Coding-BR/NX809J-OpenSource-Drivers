@@ -1,46 +1,18 @@
-ssize_t set_display_rotation(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
+// SPDX-License-Identifier: GPL-2.0-only
+#include "zte_tpd_proc_number.h"
+
+ssize_t set_display_rotation(struct file *file, const char __user *buffer,
+                             size_t count, loff_t *pos)
 {
-  __int64 a2 = (__int64)buffer;
-  __int64 a3 = (__int64)count;
+	struct ztp_device *dev = (struct ztp_device *)tpd_cdev;
+	unsigned int value;
+	size_t length;
 
-  (void)file;
-  (void)offset;
-  __int64 v4; // x20
-  size_t v5; // x19
-  __int64 v7; // x2
-  typeof(((struct ztp_device *)0)->cb_set_display_rotation) v8;
-  __int64 v9; // x1
-  unsigned int v10; // [xsp+4h] [xbp-1Ch] BYREF
-  struct __attribute__((packed)) {
-    __int64 low;
-    __int16 high;
-  } v11 = { 0 }; // [xsp+8h] [xbp-18h] BYREF
-  __int64 v13; // [xsp+18h] [xbp-8h]
-
-  v13 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v4 = tpd_cdev;
-  v10 = 0;
-  if ( a3 >= 9 )
-    v5 = 9;
-  else
-    v5 = a3;
-  _check_object_size(&v11, v5, 0);
-  if ( zte_inline_copy_from_user(&v11, (const void __user *)a2, v5) || (unsigned int)kstrtouint((const char *)&v11, 0, &v10) )
-  {
-    v5 = -22;
-  }
-  else
-  {
-    v7 = v10;
-    *(_DWORD *)(v4 + 16) = v10;
-    printk(unk_31DC4, "set_display_rotation", v7);
-    v8 = *(typeof(v8) *)(v4 + ZTP_OFFSET(cb_set_display_rotation));
-    if ( v8 )
-    {
-      v9 = v10;
-      v8((struct ztp_device *)v4, v9);
-    }
-  }
-  _ReadStatusReg(SP_EL0);
-  return v5;
+	if (ztp_parse_proc_number(buffer, count, &value, &length))
+		return -EINVAL;
+	dev->touch_rotation = value;
+	pr_info("%s: %u\n", __func__, value);
+	if (dev->cb_set_display_rotation)
+		dev->cb_set_display_rotation(dev, (int)value);
+	return length;
 }

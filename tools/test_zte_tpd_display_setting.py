@@ -16,7 +16,8 @@ from test_zte_tpd_gestures import TEXT, DEVICE, STACK, STUB, STOP, arm
 class Display(Writes):
     functions = ("set_display_rotation",)
     services = dict.fromkeys(("_printk", "__check_object_size", "kstrtouint",
-                              "_inline_copy_from_user", "__stack_chk_fail"), 0)
+                              "_inline_copy_from_user", "__stack_chk_fail", "__arch_copy_from_user",
+                              "_copy_from_user", "copy_from_user", "memset", "__fortify_panic"), 0)
 
     def __init__(self, path):
         super().__init__(path)
@@ -44,14 +45,21 @@ class Display(Writes):
         if name == "__check_object_size":
             assert self.x(1) <= 9
             uc.reg_write(arm.UC_ARM64_REG_X0, 0)
-        elif name == "_inline_copy_from_user":
+        elif name in ("_inline_copy_from_user", "__arch_copy_from_user", "_copy_from_user", "copy_from_user"):
             dest, src, count = (self.x(i) for i in range(3))
             assert src == USER and count <= 9
-            if self.fail_copy:
+            if self.fail_copy and count:
                 uc.reg_write(arm.UC_ARM64_REG_X0, count or 1)
             else:
                 uc.mem_write(dest, bytes(uc.mem_read(src, count))) if count else None
                 uc.reg_write(arm.UC_ARM64_REG_X0, 0)
+        elif name == "memset":
+            dst, value, count = (self.x(i) for i in range(3))
+            if count:
+                uc.mem_write(dst, bytes([value & 255]) * count)
+            uc.reg_write(arm.UC_ARM64_REG_X0, dst)
+        elif name == "__fortify_panic":
+            raise AssertionError("Fortify check failed")
         elif name == "kstrtouint":
             src, base, out = (self.x(i) for i in range(3))
             assert base == 0
