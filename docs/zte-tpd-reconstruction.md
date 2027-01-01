@@ -1,5 +1,11 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Estado atual / Current status
+
+**Reconstrução parcial.** A comparação normalizada coincide em 112 de 359 nomes de funções do original. Esse número descreve a comparação de código e não mede a porcentagem de funcionamento. A candidata ainda não foi instalada. A sondagem somente de leitura confirmou o Build ID e o SHA-256 do módulo original no aparelho. [Identidade verificada](../validation/nx809j-tpd-fastrpc-live-identity.json).
+
+**Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
+
 ## Leitura de flash em blocos / Chunked flash reads
 
 A [comparação de leitura](../validation/zte-tpd-flash-chunks.json) passou em 17.496 cenários simulados. A cobertura inclui 640 leituras com vários blocos, 2.544 cópias bem-sucedidas e 14.952 retornos de erro. Foram comparados comandos, temporizações, resultados e bytes copiados. A candidata permaneceu inalterada.
@@ -18,9 +24,9 @@ The [active-contact comparison](../validation/zte-tpd-active-objects.json) passe
 
 A compilação anterior adicionava uma segunda verificação KCFI em chamadas indiretas com tipos aproximados. Em caminhos de toque, suspensão, GPIO, sysfs e flash, callbacks válidos podiam falhar. A correção preserva os prefixos de tipo e as instruções BRK do original. O parser passou de [280/560](../validation/zte-tpd-touch-callbacks-before.json) para [560/560](../validation/zte-tpd-touch-callbacks.json). Os demais callbacks passaram de [258/408](../validation/zte-tpd-cfi-callbacks-before.json) para [408/408](../validation/zte-tpd-cfi-callbacks.json). Há 87 chamadas válidas e 87 falhas CFI simuladas nesse segundo teste. [Fontes e método](../references/nx809j-zte-tpd/cfi-evidence.md).
 
-A bateria soma **643.323 verificações em 126 suítes**. Dois builds independentes produziram o mesmo SHA-256. A [compilação estrita](../validation/zte-tpd-strict.json) terminou sem diagnósticos. A [auditoria](../validation/zte-tpd-offline-audit.json) permanece em revisão. A comparação normalizada coincide em 112 de 359 nomes do original. A candidata continua parcial, sem assinatura e sem instalação. A [consulta ADB](../validation/zte-tpd-adb-cfi-check.json) não encontrou aparelho.
+A bateria soma **643.323 verificações em 126 suítes**. Dois builds independentes produziram o mesmo SHA-256. A [compilação estrita](../validation/zte-tpd-strict.json) terminou sem diagnósticos. A [auditoria](../validation/zte-tpd-offline-audit.json) permanece em revisão. A comparação normalizada coincide em 112 de 359 nomes do original. A candidata continua parcial, sem assinatura e sem instalação. A [consulta ADB anterior](../validation/zte-tpd-adb-cfi-check.json) não encontrou aparelho. A consulta posterior consta no estado atual acima.
 
-The previous build added a second KCFI check to indirect calls with approximate types. Valid callbacks could fail in touch, suspend, GPIO, sysfs and flash paths. The correction preserves the stock type prefixes and BRK instructions. The parser improved from 280/560 to 560/560 scenarios. Other callbacks improved from 258/408 to 408/408, including 87 simulated valid calls and 87 CFI failures. The suite contains **643,323 checks across 126 suites**. Two independent builds matched and strict compilation reported no diagnostics. The audit remains under review, with 112 of 359 stock names matching in normalized comparison. The candidate is partial, unsigned and uninstalled. ADB found no device.
+The previous build added a second KCFI check to indirect calls with approximate types. Valid callbacks could fail in touch, suspend, GPIO, sysfs and flash paths. The correction preserves the stock type prefixes and BRK instructions. The parser improved from 280/560 to 560/560 scenarios. Other callbacks improved from 258/408 to 408/408, including 87 simulated valid calls and 87 CFI failures. The suite contains **643,323 checks across 126 suites**. Two independent builds matched and strict compilation reported no diagnostics. The audit remains under review, with 112 of 359 stock names matching in normalized comparison. The candidate is partial, unsigned and uninstalled. The earlier ADB check found no device. The current status above records the later successful inspection.
 
 
 ## Eventos e decodificação de toque / Touch events and decoding

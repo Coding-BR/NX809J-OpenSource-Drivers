@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · FastRPC · dependências e capacidades / dependencies and capabilities
+
+Cinco proprietários de símbolos foram corrigidos. As dependências, os 184 CRCs e as três exportações coincidem. Duas compilações idênticas e 1.296 consultas simuladas passaram. Duas funções e partes do runtime seguem pendentes. Sem instalação. [Relatório](frpc-adsprpc-offline-review.md).
+
+Five symbol owners were corrected. Dependencies, 184 CRCs and three exports match. Two builds and 1,296 simulated queries passed. Two functions and runtime sections remain unresolved. No installation.
+
 ## 2027-01-01 · zte_tpd · leitura de flash / flash reads
 
 A leitura em blocos passou em 17.496 cenários simulados. A auditoria soma 643.323 verificações em 126 suítes. Sem alteração da candidata ou instalação. [Comparação](../validation/zte-tpd-flash-chunks.json).

@@ -1,10 +1,8 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-A última consulta ADB não encontrou o aparelho. O estado do `zte_tpd` abaixo conserva a [última coleta bem-sucedida](../validation/zte-tpd-device-readonly.json). / The latest ADB check found no device. The `zte_tpd` entry retains the last successful collection.
-
 [Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.
 
-Coleta UTC / Snapshot UTC `2027-01-01T02:25:31+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2027-01-01T04:17:14+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Inventário completo do slot ativo / Full active-slot inventory
 
@@ -139,7 +137,7 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 | [eud](../docs/eud-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/eud-device-trial.md) |
 | [f_fs_ipc_log](../docs/f-fs-ipc-log-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/f-fs-ipc-log-device-trial.md) |
 | `fp_goodix` | 🔵 Original · ativo / live | — |
-| `frpc-adsprpc` | 🔵 Original · ativo / live | — |
+| [frpc-adsprpc](../docs/frpc-adsprpc-offline-review.md) | 🔵 Original · ativo / live | [Parcial offline / Offline partial](../validation/fastrpc-adsprpc-capability-20270101/build-report.json) |
 | `ftmmod` | 🔵 Original · ativo / live | — |
 | [gh_ctrl](../docs/gh-ctrl-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/gh-ctrl-device-trial.md) |
 | [gh_irq_lend](../docs/gh-irq-lend-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/gh-irq-lend-device-trial.md) |

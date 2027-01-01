@@ -1,0 +1,47 @@
+{
+  "candidate_sha256": "09e81905de52f8d3dc69be5b9739c575f40c9cc82a3f15b7c25cb815c1b921b3",
+  "device_test": false,
+  "independent_build_sha256": "09e81905de52f8d3dc69be5b9739c575f40c9cc82a3f15b7c25cb815c1b921b3",
+  "layout_source_sha256": "276585116055db86f064b4d76303308138b8f6f417f398bc3159dd989a8f8da4",
+  "matching_export_crcs": 3,
+  "matching_import_crcs": 184,
+  "metadata": {
+    "alias": {
+      "candidate": [
+        "of:N*T*Cqcom,fastrpc",
+        "of:N*T*Cqcom,fastrpcC*"
+      ],
+      "stock": [
+        "of:N*T*Cqcom,fastrpc",
+        "of:N*T*Cqcom,fastrpcC*"
+      ]
+    },
+    "depends": {
+      "candidate": [
+        "qcom-scm,mem_buf_dev,pdr_interface,qcom_glink"
+      ],
+      "stock": [
+        "qcom-scm,mem_buf_dev,pdr_interface,qcom_glink"
+      ]
+    },
+    "vermagic": {
+      "candidate": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "stock": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ]
+    }
+  },
+  "notes": [
+    "Two independent ARM64 Kbuild directories used the same source and kernel configuration.",
+    "Provider owners were corrected for qcom-scm and pdr_interface; source CRCs were unchanged.",
+    "The earlier uncorrected build has a different hash and incomplete depends metadata."
+  ],
+  "owned_symvers_sha256": "1dcce7be28c963bacc3420a3d4ac60c7cd50a3420ac91208606088e5c87fa697",
+  "repeat_build_bytes_equal": true,
+  "signed": false,
+  "source_manifest_sha256": "342c77ee15b0d011154b305d7c4bb993b002ef0f5235ae0500d9e74111186079",
+  "source_providers_symvers_sha256": "b5a4664420e25070cfba3470b33d4077fe26c15765f505f04fc7c6999ca27013",
+  "stock_sha256": "b13320ede72705a0c83991ecca889e41797db847012910b83922698a9dcf1935"
+}

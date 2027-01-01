@@ -1,5 +1,15 @@
 # FastRPC · revisão offline / offline review
 
+## Revisão de 2027-01-01 / 2027-01-01 review
+
+O vínculo de dependências foi corrigido. A tabela anterior atribuía cinco símbolos a `vmlinux`, embora os provedores do aparelho sejam `qcom-scm` e `pdr_interface`. A correção preserva os CRCs de fontes e confere os CRCs exportados pelos módulos originais. A nova candidata reproduz `depends`, `vermagic` e aliases do original. Duas compilações ARM64 independentes produziram o SHA-256 `09e81905de52f8d3dc69be5b9739c575f40c9cc82a3f15b7c25cb815c1b921b3`. Os 184 CRCs de importação e as três exportações coincidem. [Relatório](../validation/fastrpc-adsprpc-capability-20270101/build-report.json) · [Propriedade dos símbolos](../validation/fastrpc-adsprpc-capability-20270101/provider-ownership.json).
+
+As consultas de capacidade sem cache coincidiram em 1.296 cenários simulados, incluindo 216 chamadas ao DSP modelado, falhas de cópia e alocação, limites de atributos e busca de domínio dinâmico. Os 8.750 cenários de espera e os testes anteriores de ioctl passaram novamente na nova candidata. [Capacidade](../validation/fastrpc-adsprpc-capability-20270101/capability-arm64.json) · [Espera](../validation/fastrpc-adsprpc-capability-20270101/signal-arm64.json) · [Ioctl](../validation/fastrpc-adsprpc-capability-20270101/ioctl-arm64.json).
+
+Ainda há duas funções divergentes após normalização e diferenças no runtime. A equivalência integral continua pendente. A sondagem somente de leitura confirmou as identidades originais de FastRPC e `zte_tpd` em execução. Nenhuma candidata foi instalada. [Identidades no aparelho](../validation/nx809j-tpd-fastrpc-live-identity.json).
+
+Provider ownership was corrected for five symbols previously assigned to `vmlinux`. The source CRCs are unchanged and checked against the stock provider exports. The rebuilt module matches stock dependency metadata, vermagic and aliases. Two independent ARM64 builds matched, as did 184 import CRCs and three exports. The 1,296 simulated capability scenarios, 8,750 signal-wait scenarios and earlier ioctl checks passed. Two normalized functions and runtime sections remain unresolved. Read-only device inspection confirmed stock FastRPC and `zte_tpd` identities. No candidate was installed.
+
 ## Português
 
 O [código candidato](../variants/nx809j-fastrpc-port/) combina revisões públicas OnePlus e OPPO para SM8850. O [manifesto](../variants/nx809j-fastrpc-port/sources.json) fixa URLs, hashes e adaptações. O [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) registra as alterações em texto com finais de linha normalizados. As demais fontes preservam os bytes originais.
@@ -92,7 +102,7 @@ python3 tools/build_fastrpc_scm_chain.py \
 python3 tools/build_fastrpc_source_review.py \
   --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT" \
   --stock "$STOCK_DIR/frpc-adsprpc.ko" --stock-symvers "$STOCK_DIAGNOSTIC_SYMVERS" \
-  --source-symvers "$NEW_DIR/providers/source-providers.symvers" \
+  --source-symvers "$NEW_DIR/providers/source-providers-owned.symvers" \
   --output "$NEW_DIR/fastrpc"
 ~~~
 
@@ -126,3 +136,14 @@ Fontes utilizadas / Sources used
 [Relatório da cadeia Gunyah / Gunyah chain report](../validation/fastrpc-adsprpc-source-20261231/gunyah-chain.json) · [CRCs gerados / Generated CRCs](../validation/fastrpc-adsprpc-source-20261231/gunyah-chain.symvers)
 
 [SCM complementar / Supplemental SCM](../validation/fastrpc-adsprpc-source-20261231/scm-chain.json) · [Funções / Functions](../validation/fastrpc-adsprpc-source-20261231/scm-functions.json) · [Runtime](../validation/fastrpc-adsprpc-source-20261231/scm-runtime.json)
+
+## Consulta de capacidade / Capability query
+
+~~~sh
+python3 tools/test_fastrpc_capability_arm64.py \
+  --stock "$STOCK_DIR/frpc-adsprpc.ko" \
+  --candidate "$NEW_DIR/fastrpc/build-a/frpc-adsprpc.ko" \
+  --layout "$NEW_DIR/layout/fastrpc_layout.o"
+~~~
+
+O gerador de provedores também grava a tabela com os proprietários corrigidos e o relatório de propriedade. / The provider builder also writes the corrected ownership table and its report.

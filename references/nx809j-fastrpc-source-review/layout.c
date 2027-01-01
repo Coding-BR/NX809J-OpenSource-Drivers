@@ -62,3 +62,28 @@ IOCTL(MEM_MAP);
 IOCTL(MEM_UNMAP);
 IOCTL(MULTIMODE_INVOKE);
 IOCTL(GET_DSP_INFO);
+OFFSET(nx_layout_cap_domain, fastrpc_ioctl_capability, domain);
+OFFSET(nx_layout_cap_attribute, fastrpc_ioctl_capability, attribute_id);
+OFFSET(nx_layout_cap_value, fastrpc_ioctl_capability, capability);
+SIZE(nx_layout_cap_size, fastrpc_ioctl_capability);
+OFFSET(nx_layout_inv_handle, fastrpc_enhanced_invoke, inv.handle);
+OFFSET(nx_layout_inv_scalars, fastrpc_enhanced_invoke, inv.sc);
+OFFSET(nx_layout_inv_args, fastrpc_enhanced_invoke, inv.args);
+OFFSET(nx_layout_arg_ptr, fastrpc_invoke_args, ptr);
+OFFSET(nx_layout_arg_length, fastrpc_invoke_args, length);
+OFFSET(nx_layout_arg_fd, fastrpc_invoke_args, fd);
+SIZE(nx_layout_arg_size, fastrpc_invoke_args);
+/* Prefix of struct fastrpc_common in dsp/fastrpc.c. */
+#include <linux/hashtable.h>
+struct nx_common_prefix {
+	spinlock_t glock;
+	struct mutex gmut;
+	struct mutex hmut;
+	DECLARE_HASHTABLE(fastrpc_domains_table, 8);
+};
+OFFSET(nx_layout_common_hmut, nx_common_prefix, hmut);
+OFFSET(nx_layout_common_domains, nx_common_prefix, fastrpc_domains_table);
+const unsigned long nx_layout_common_domains_size =
+	sizeof(((struct nx_common_prefix *)0)->fastrpc_domains_table);
+OFFSET(nx_layout_domain_node, fastrpc_domain, node);
+OFFSET(nx_layout_domain_id, fastrpc_domain, id);

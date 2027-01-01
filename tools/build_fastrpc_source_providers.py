@@ -196,8 +196,14 @@ def main():
         raise SystemExit("Missing direct symbols: " + ", ".join(sorted(set(expected) - set(combined))))
     table = out / "source-providers.symvers"
     table.write_text("".join("\t".join(combined[n]) + "\n" for n in sorted(combined)))
+    owned = out / "source-providers-owned.symvers"
+    ownership_report = out / "provider-ownership.json"
+    subprocess.run([sys.executable, str(ROOT / "tools/prepare_fastrpc_provider_owners.py"),
+                    "--source", str(table), "--stock-dir", str(stock_dir),
+                    "--output", str(owned), "--report", str(ownership_report)], check=True)
     report = {"stock_sha256": sha(target), "kernel_crcs_sha256": sha(kernel_crcs),
               "source_symvers_sha256": sha(table), "kernel_source_crcs": len(rows(kernel_crcs)),
+              "owned_source_symvers_sha256": sha(owned), "provider_ownership_report_sha256": sha(ownership_report),
               "module_source_crcs": sum(len(p.get("direct_symbols", {})) for p in providers.values()),
               "xarray_crcs_sha256": sha(args.xarray_crcs.resolve()),
               "providers": providers, "memory_import_count": len(mem_imports),
