@@ -1646,3 +1646,11 @@ Os [432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidir
 [36 cenários](../validation/zte-tpd-sensitivity-command-state-20270101.json) passaram em simulação, incluindo entradas maiores que um byte. Os testes de estado de palma também passaram. A [regressão](../validation/zte-tpd-sensitivity-command-suites-20270101.json) reuniu 205 suítes e 919.567 verificações. A [auditoria](../validation/zte-tpd-sensitivity-command-build-20270101.json), a [verificação limpa](../validation/zte-tpd-sensitivity-command-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-sensitivity-command-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-sensitivity-command-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-sensitivity-command-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original. Os logs não foram comparados.
 
 **English.** Sensitivity writes and palm mode state passed modeled checks. Physical operation remains unverified.
+
+## Informações do módulo · 01/01/2027 / Module information
+
+**Parcial. Não instalar.** A leitura monta os campos de identificação e versões, chama o callback opcional e preserva a verificação de limite observada. [Proveniência](../references/nx809j-zte-tpd/module-info-20270101.json).
+
+[2.304 cenários](../validation/zte-tpd-module-info-state-20270101.json) passaram em simulação, incluindo 384 casos de callback e 99 de limite de formatação. A [regressão](../validation/zte-tpd-module-info-suites-20270101.json) reuniu 205 suítes e 919.567 verificações. A [auditoria](../validation/zte-tpd-module-info-build-20270101.json), a [verificação limpa](../validation/zte-tpd-module-info-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-module-info-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-module-info-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-module-info-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original.
+
+**English.** Module information formatting and callbacks passed modeled checks. Physical operation remains unverified.

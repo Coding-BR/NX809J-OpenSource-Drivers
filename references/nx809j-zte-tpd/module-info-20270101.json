@@ -1,0 +1,15 @@
+{
+  "scope": "Touch module information proc read.",
+  "baseline_revision": "11a612c85932f035ebdc0f57b3779783695d37b0",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tp_module_info_read.c": {
+      "previous_sha256": "783ab05dda4e73d015fec8fa286420b7331ca5f0eef9eedbfe774ffd6f4944a1",
+      "sha256": "2d6ac5ab96b17e7000240ccb0d8bbbe1556cb2b361004d2509a1d8bb85de50cf"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, symbol disassembly and modeled execution. No new external source was used.",
+  "limitations": "Formatting, callback and user reads are modeled. The observed formatting bound trap is retained. Physical behavior is untested."
+}

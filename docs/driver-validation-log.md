@@ -1653,3 +1653,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Sensibilidade e palma · 01/01/2027
 
 [36 cenários](../validation/zte-tpd-sensitivity-command-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-sensitivity-command-suites-20270101.json) reuniu 205 suítes. A [compilação rigorosa](../validation/zte-tpd-sensitivity-command-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Informações do módulo · 01/01/2027
+
+[2.304 cenários](../validation/zte-tpd-module-info-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-module-info-suites-20270101.json) reuniu 205 suítes. A [compilação rigorosa](../validation/zte-tpd-module-info-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
