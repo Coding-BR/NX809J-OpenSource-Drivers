@@ -1661,3 +1661,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Autoteste · 01/01/2027
 
 [1.620 casos exatos e 108 diferenças de limpeza](../validation/zte-tpd-self-test-handlers-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-self-test-handlers-suites-20270101.json) reuniu 205 suítes. A [compilação rigorosa](../validation/zte-tpd-self-test-handlers-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Partição de jogo · 01/01/2027
+
+[11 casos de escrita](../validation/zte-tpd-game-partition-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-game-partition-suites-20270101.json) reuniu 205 suítes. A [compilação rigorosa](../validation/zte-tpd-game-partition-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.

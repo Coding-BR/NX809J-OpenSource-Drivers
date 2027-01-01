@@ -1,29 +1,16 @@
-ssize_t tp_game_partition_read(struct file *file, char __user *buffer, size_t count, loff_t *offset)
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+ssize_t tp_game_partition_read(struct file *file, char __user *buffer,
+			       size_t count, loff_t *pos)
 {
-  __int64 a2 = (__int64)buffer;
-  __int64 a3 = (__int64)count;
-  __int64 *a4 = (__int64 *)offset;
+	struct ztp_device *dev = (struct ztp_device *)tpd_cdev;
+	char text[1024];
+	int length;
 
-  (void)file;
-  __int64 result; // x0
-  __int64 v8; // x22
-  int v9; // w0
-  char s[1024]; // [xsp+8h] [xbp-408h] BYREF
-  __int64 v11; // [xsp+408h] [xbp-8h]
-
-  v11 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  memset(s, 0, sizeof(s));
-  if ( *a4 )
-  {
-    result = 0;
-  }
-  else
-  {
-    v8 = tpd_cdev;
-    printk(unk_3B699, "tp_game_partition_read", tpd_cdev + 65);
-    v9 = snprintf(s, 0x400u, "%s\n", (const char *)(v8 + 65));
-    result = simple_read_from_buffer(a2, a3, a4, s, v9);
-  }
-  _ReadStatusReg(SP_EL0);
-  return result;
+	if (*pos)
+		return 0;
+	pr_info("%s: %s\n", __func__, dev->game_partition);
+	length = snprintf(text, sizeof(text), "%s\n", dev->game_partition);
+	return simple_read_from_buffer(buffer, count, pos, text, length);
 }

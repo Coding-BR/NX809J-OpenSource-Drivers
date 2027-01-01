@@ -1,40 +1,15 @@
-ssize_t tp_game_partition_write(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+ssize_t tp_game_partition_write(struct file *file, const char __user *buffer,
+				size_t count, loff_t *pos)
 {
-  __int64 a2 = (__int64)buffer;
-  __int64 a3 = (__int64)count;
+	struct ztp_device *dev = (struct ztp_device *)tpd_cdev;
+	char text[1025] = { 0 };
 
-  (void)file;
-  (void)offset;
-  __int64 v5; // x20
-  void *v7; // x0
-  typeof(((struct ztp_device *)0)->cb_set_game_partition) v8; // x8
-  char s[1024]; // [xsp+8h] [xbp-408h] BYREF
-  __int64 v11; // [xsp+408h] [xbp-8h]
-
-  v11 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v5 = tpd_cdev;
-  printk(unk_39237, "tp_game_partition_write", 1024);
-  if ( a3 >= 0x401 )
-  {
-    v7 = unk_3924C;
-LABEL_8:
-    printk("%s", (const char *)v7);
-    a3 = -22;
-    goto LABEL_9;
-  }
-  memset(s, 0, sizeof(s));
-  _check_object_size(s, a3, 0);
-  if ( zte_inline_copy_from_user(s, (const void __user *)a2, a3) )
-  {
-    v7 = unk_35311;
-    goto LABEL_8;
-  }
-  v8 = *(typeof(v8) *)(v5 + ZTP_OFFSET(cb_set_game_partition));
-  /* CFI check removed */
-  v8((struct ztp_device *)v5, s);
-  snprintf((char *)(v5 + 65), 0x400u, "%s\n", s);
-  printk(unk_318B2, "tp_game_partition_write", v5 + 65);
-LABEL_9:
-  _ReadStatusReg(SP_EL0);
-  return a3;
+	if (count > 1024 || copy_from_user(text, buffer, count))
+		return -EINVAL;
+	dev->cb_set_game_partition(dev, text);
+	snprintf(dev->game_partition, sizeof(dev->game_partition), "%s\n", text);
+	return count;
 }

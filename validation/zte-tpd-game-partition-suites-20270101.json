@@ -1,0 +1,850 @@
+{
+  "accepted_scoped_differences": {
+    "probe-resources": {
+      "exact_matches": 100,
+      "scope": "Modeled proc entries, firmware sysfs setup and failure paths before touch reset.",
+      "unexpected_differences": 0
+    },
+    "probe-tail": {
+      "cleanup_differences": 2,
+      "exact_matches": 2,
+      "scope": "Modeled touch reset, UFP and workqueue initialization through completion setup or error return.",
+      "unexpected_differences": 0
+    },
+    "zlog-register": {
+      "exact_matches": 70,
+      "initialization_differences": 10,
+      "scope": "Registration with successful allocation; allocator contents modeled.",
+      "unexpected_differences": 0
+    }
+  },
+  "approved_for_installation": false,
+  "audit_checks": 290,
+  "candidate_sha256": "3cc857922b3c9d4433c47af1a37449ef5f34a3e9e5505eff68d37843d228f34e",
+  "cases": 919567,
+  "scope": "Counts include simulated scenarios and static checks, with documented differences. They are not a measure of full functional equivalence.",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "suites": {
+    "active-objects": {
+      "cases": 11760,
+      "report_sha256": "50e7428ff2fdb0b9018641efd6c656924031535919811119d2289700abbbe096"
+    },
+    "app-fw": {
+      "cases": 2304,
+      "report_sha256": "4d430258e2eadd5c5a302fe73e0f92ceeaa96ac308bcec8e79b19679dc7344d8"
+    },
+    "app-info": {
+      "cases": 6912,
+      "report_sha256": "a380918193d07d9e9d0a24c881c53fd4150d40b63db4b934d014e6030425f4af"
+    },
+    "bbat": {
+      "cases": 432,
+      "report_sha256": "77edfd05648bbb6c0a44e4eefaae806e5eff923012a6b400f197dabd8e293de2"
+    },
+    "bounds": {
+      "cases": 1728,
+      "report_sha256": "8f44e1cf93cc3881e5e0f31f3f666c0d9c00bd0e0cdfd2da799455e06f830cbb"
+    },
+    "buffer-alloc": {
+      "cases": 1776,
+      "report_sha256": "9d5a3c8331ce5eeea8f1f5cdd49cc82e6a6683a61eed5ae95161b5bafd8ee55f"
+    },
+    "buffer-alloc-fixed": {
+      "cases": 1944,
+      "report_sha256": "f65c7046c3ab10a207cc2dc9e176a2b839d86e6c72a551589a1e7acaa094143f"
+    },
+    "buffer-copy": {
+      "cases": 28416,
+      "report_sha256": "e1ad9e045d1fa38987f617a5a4a5d5b2a530c21e49fd0df305b1d3e106e8329f"
+    },
+    "buffer-copy-legacy": {
+      "cases": 28416,
+      "report_sha256": "437a1f8d7dad4f5dc3fdd6745b5756e86fa90ba1f7cc662a35421bd4a7eae22c"
+    },
+    "buffer-copy-legacy-one": {
+      "cases": 28416,
+      "report_sha256": "437a1f8d7dad4f5dc3fdd6745b5756e86fa90ba1f7cc662a35421bd4a7eae22c"
+    },
+    "buffer-copy-legacy-zero": {
+      "cases": 28416,
+      "report_sha256": "437a1f8d7dad4f5dc3fdd6745b5756e86fa90ba1f7cc662a35421bd4a7eae22c"
+    },
+    "buffer-copy-second": {
+      "cases": 28416,
+      "report_sha256": "e1ad9e045d1fa38987f617a5a4a5d5b2a530c21e49fd0df305b1d3e106e8329f"
+    },
+    "buffer-lock": {
+      "cases": 1024,
+      "report_sha256": "fad855d33d36a449c7cc00c6101ecfc80734de71e59db11cd212997c34e8dc5f"
+    },
+    "buffer-unlock": {
+      "cases": 1024,
+      "report_sha256": "85d731d29c33df40564fc55c5f997854aaffd448838c3109089f9203f91fdb6c"
+    },
+    "buffer-unlock-second": {
+      "cases": 1024,
+      "report_sha256": "efdcc1332143adb4459f5556474c25cf41e8fb3d72088df17a3be3d9214106ef"
+    },
+    "build-id": {
+      "cases": 17280,
+      "report_sha256": "e35f2fd0715c58141b41ca306353373b34c74d22f4d069b0ee0b80ee1479509d"
+    },
+    "cached-reads": {
+      "cases": 120,
+      "report_sha256": "6ab973d4f5863310a41e3e3699fa225efabedf17f5414a51f5ff9aca2817bdad"
+    },
+    "cdev-clear": {
+      "cases": 35,
+      "report_sha256": "9bf60263ed364f3f8a5538bfd2dc468097bf2561289836916aede144f938954b"
+    },
+    "cdev-create": {
+      "cases": 36,
+      "report_sha256": "db995615a8ba48a7f968fea620a47aec3ceca1e3fdb34776619d4277803dea3c"
+    },
+    "cdev-mutex-layout": {
+      "cases": 24,
+      "report_sha256": "46cf42232c6f15cb2da754a4f01aa9b8ed1966d243f85fd0a43ed1ec453876a1"
+    },
+    "cdev-open": {
+      "cases": 1440,
+      "report_sha256": "d55da7f001c2f260ee24b0b43bddbaa83e53447f3844a03c1c05b6ffa9940d3c"
+    },
+    "cdev-read-write": {
+      "cases": 96,
+      "report_sha256": "b9043641b891b1565a5c4c14ed863426b678fe92ab33a42ae8772567f9c6dd94"
+    },
+    "cdev-release": {
+      "cases": 1440,
+      "report_sha256": "a3a54d85f85ec7bd82b519430b7a0f4bea796233995c118620da0e3823ea9b21"
+    },
+    "cdev-remove": {
+      "cases": 640,
+      "report_sha256": "27b11be9624dac06107fb5ea9f360ee63fc505fd97a9c2531055df6ac8a1284c"
+    },
+    "cfi-callbacks": {
+      "cases": 408,
+      "report_sha256": "afab5a93d406fcbd9615116b91df22bdb8b9bd28c52636a4f0a3dbc5c818ca7a"
+    },
+    "charger": {
+      "cases": 182,
+      "report_sha256": "98968d2e4925b5016b3d0a0d45e5b9bc5b37a189aead6c019321d56fb2e3dd28"
+    },
+    "clear-command": {
+      "cases": 8,
+      "report_sha256": "cdc6d658e41b9827ed78b93bc90200a22398e6a412bf0a94c285109727616806"
+    },
+    "config-flow": {
+      "cases": 2304,
+      "report_sha256": "d7a0e4205d34eb7a2b02c0cd61637e86cd303390cbdbfef2923eb175c78ad9bb"
+    },
+    "config-id": {
+      "cases": 120,
+      "report_sha256": "ebfeede47809177a37fb03effa0d64161c5fbd064d09f15f2573b38b7d638b23"
+    },
+    "connect": {
+      "cases": 115,
+      "report_sha256": "c9e288547c4df70181b7fe0e387ded1a6096a4dfa580509e73c868bdf58fb891"
+    },
+    "connect-queue-failure": {
+      "cases": 12,
+      "report_sha256": "c7f7116f1b866046ffac7389ae9ffa7a0ccff35810afd6e6837719124842355b"
+    },
+    "cover-reads": {
+      "cases": 648,
+      "report_sha256": "360ef12969083e92cfcde485df3da7b97ba91d130a9eaa135ef4c9e5e37ffac4"
+    },
+    "cover-writes": {
+      "cases": 84,
+      "report_sha256": "eda005529affafd755cf6e6b2644171bed3e78e0afbe735f887f0f52089f353e"
+    },
+    "delta-show": {
+      "cases": 320,
+      "report_sha256": "d794140b1d7e110039d14b067e5a02f2cbe999cb71141bf28c45c2e3a2cf0f60"
+    },
+    "dev-probe": {
+      "cases": 11,
+      "report_sha256": "2367a3bed509342fe1e0cc9c66a0027d2b71abd042fe76be5413d3d84fbd7890"
+    },
+    "device-id": {
+      "cases": 280,
+      "report_sha256": "7dbf3e7ebcd91d5700f1b18d061e9ce8ad35d8d68eeae66b2194627a58ba8f10"
+    },
+    "disconnect": {
+      "cases": 1920,
+      "report_sha256": "f21dedb5190c1a7c3e80fc07803cce3beb1b3cf9c39d487261900638cc751092"
+    },
+    "display-rotation": {
+      "cases": 1000,
+      "report_sha256": "35d50688454918adc549b2533ee94cf745003f50719ee9a3384f739b5a98cd54"
+    },
+    "display-setting": {
+      "cases": 36,
+      "report_sha256": "e23be93ce0cf299fac768262035b1ffc1053c7be5e513654138e2c51c98fb141"
+    },
+    "dynamic-config": {
+      "cases": 3892,
+      "report_sha256": "e0d961fd260ce435c04aaeb65ce705467ba089c000a0a8b885736d3f3f6aa049"
+    },
+    "edge": {
+      "cases": 200,
+      "report_sha256": "944e184249453ba40c9087079f59b53a207e497820ce6e07fdb771e231c1157c"
+    },
+    "edge-limit-read": {
+      "cases": 280,
+      "report_sha256": "b3304c1a0f0915db33e12b4c77dd8d81875091f01bea7fa318f12035b15f361e"
+    },
+    "edge-limit-write": {
+      "cases": 288,
+      "report_sha256": "bafcfd93e449114a1bf07a3aad8721eead559364e7459e92c197f404671524a2"
+    },
+    "finger-lock": {
+      "cases": 168,
+      "report_sha256": "e2768e467c14e8b48cba01bd439049beb5f15dac203f3d1b570dcb82a2584265"
+    },
+    "flash-access": {
+      "cases": 2736,
+      "report_sha256": "5879c14b7c1cb440460ea34ebc2c94a13cf091643b4d06f36ce512de50ce832d"
+    },
+    "flash-area-caller": {
+      "cases": 386,
+      "report_sha256": "a677975864c7512538678ac28501f13f056108084c85a91d415f52066be7bb4c"
+    },
+    "flash-boot-cs-config": {
+      "cases": 286,
+      "report_sha256": "253b1526ef62ce08a0850985f7e4bd71e8c1fa5b50c1927828e83d0afcd1f27b"
+    },
+    "flash-caller": {
+      "cases": 3650,
+      "report_sha256": "01dbef7481929f1256a76d056235d40524efe5dbd22d322e34c91e0184c6f12b"
+    },
+    "flash-check-block": {
+      "cases": 12674,
+      "report_sha256": "91270d682f8b3455ee2352b1c87c98ad3b69fcecfd03ee8d4de9f9933b2056a8"
+    },
+    "flash-chunks": {
+      "cases": 17496,
+      "report_sha256": "3d54d5d962e88d61f3c9e6fe4c804a0153601f59e10aa3f404e23dffba738a3b"
+    },
+    "flash-data-readers": {
+      "cases": 1740,
+      "report_sha256": "d0b92213c438db8a787169a418244046d277da1118c26fe9ef620216b82eaa81"
+    },
+    "flash-erase": {
+      "cases": 3459,
+      "report_sha256": "ec39dc1ce7d4da740df8a6ab08dcedde2aa277540d76edf5ba782c81a33b1b26"
+    },
+    "flash-firmware": {
+      "cases": 966,
+      "report_sha256": "1dd067456021714c7f749169016d7997a8a72f8d740d61972b1d7dcc5b4119df"
+    },
+    "flash-mtp-config": {
+      "cases": 3076,
+      "report_sha256": "3ae9d87d67be431ca55476bae8f923457720a04e7add9da9c8960166ca63bd8d"
+    },
+    "flash-read-boot": {
+      "cases": 1922,
+      "report_sha256": "e62a507e7bbe72f05d9c787b7dcfb4d522d81711ba4d66f72e377b97736d031f"
+    },
+    "flash-readers": {
+      "cases": 2600,
+      "report_sha256": "15f70056e79b8bdf47f33e9ffdd407d3785230fe2e724b686cc8a0089f4e5f2f"
+    },
+    "flash-update-cs": {
+      "cases": 773,
+      "report_sha256": "76a27a0efb825fa350ba2810cb67abc292ef8363df842575d64168ae0324ec44"
+    },
+    "flash-update-lockdown": {
+      "cases": 775,
+      "report_sha256": "a9e3a269f6f5278532676da20557108104c587b5a512afeb5e10b930f89316f5"
+    },
+    "flash-update-mtp": {
+      "cases": 582,
+      "report_sha256": "a13205ba45eef516700a972c43a2509d47fa2a371cea4246b06f4a545d2d1767"
+    },
+    "flash-write": {
+      "cases": 3243,
+      "report_sha256": "4ee6e3f3c3fb7f76f6d293da579f36b228fc3843570e0e2c9b4c8b0f4aa2c4d3"
+    },
+    "frame-bounds": {
+      "cases": 5120,
+      "report_sha256": "7056c6563cbf8e0e8ed53c360d201cdbd8684085e341af39a5db0069e3cd7f17"
+    },
+    "frame-data": {
+      "cases": 240,
+      "report_sha256": "42acd5b03bd9770e835a612e2bea830ce24d8b29772e6a57bc5ea25df5709ea7"
+    },
+    "frame-ioctl": {
+      "cases": 864,
+      "report_sha256": "1cae7c68415fb0bb4220f0b04aa9b4b60bd7bf71e0e010007253400e59b2f04a"
+    },
+    "frame-selftests": {
+      "cases": 3456,
+      "report_sha256": "c7224ac40158b1586ef9add930ebefef5d833cfb2c0b1deeec2d17c923c89b52"
+    },
+    "free-input-flags": {
+      "cases": 12,
+      "report_sha256": "d5a93a3a59e24c124b2b2b72ebac544b511b63e97c8124614ce82b0770b06146"
+    },
+    "fw-buffer": {
+      "cases": 123,
+      "report_sha256": "1d3237461ff27551a255d163b3988e17ae963df45aae875d301a9a0e35e64f30"
+    },
+    "fw-image-parser": {
+      "cases": 2971,
+      "report_sha256": "e39cb43afbe5b5d9255793ddf17d74e5e791cc34894836db7ca2e39c604886d8"
+    },
+    "fw-sysfs": {
+      "cases": 432,
+      "report_sha256": "55cf7a0905a71ea56429e28a813e5f480e9b0f4283d99fc531ca91ff697c7a16"
+    },
+    "fw-update-decision": {
+      "cases": 4864,
+      "report_sha256": "ceeba1e3a97d0e98a6171b8fba73bf8e4f51c0fea6340884a514e9103fd84a49"
+    },
+    "fwupgrade-store": {
+      "cases": 320,
+      "report_sha256": "51e5a681888af3c8ed84c2d474d85e3cdea276fc5ca192be776d09f4e17cb6bf"
+    },
+    "game-init": {
+      "cases": 433,
+      "report_sha256": "a3b17c87e6b6b9d40fd77a3577bdfb7e3a490c4ec1bceafbed12316afd0b0ad1"
+    },
+    "game-partition-write": {
+      "cases": 12,
+      "report_sha256": "d870e14bd4a3e364e0e18c4c5734ef31a817f50c802a2366b563aa3d218ad680"
+    },
+    "game-recovery": {
+      "cases": 432,
+      "report_sha256": "b42687cc1d99493a125f6e985f5211df7e6587453e4c04cd924be50391bbcaec"
+    },
+    "gesture-readers": {
+      "cases": 576,
+      "report_sha256": "e38ee13ab3b92c77b609d09758df6275412615c9529fd6fcb765fd06aab3aec6"
+    },
+    "gesture-settings": {
+      "cases": 648,
+      "report_sha256": "202cf4d36ccee8ac6db20852b98dc33624607ee1a2496e12a8ac26e341e35d57"
+    },
+    "gesture-writes": {
+      "cases": 216,
+      "report_sha256": "2847bbd5f613128349cfd6ce09deda46e700d2bb3549178f2349cb732be5543a"
+    },
+    "gestures": {
+      "cases": 281,
+      "report_sha256": "f6456e651c2b462b8a9c0f042c978fc84cb88568cb1f9629522c2c465919ba69"
+    },
+    "ghost-area": {
+      "cases": 58782,
+      "report_sha256": "af2015d7d628fe3054184bace7ed0be5f912835108697d7b0e2787af16796508"
+    },
+    "ghost-check": {
+      "cases": 9000,
+      "report_sha256": "377ee8402a4814b83baab1128c4b2d8245fffd12acdc48a99c06e74a01d71cd3"
+    },
+    "ghost-work": {
+      "cases": 256,
+      "report_sha256": "a64461202e170998d6f1ec2cb28c72bacb3e50df91e66d77a896e624f39b8fa2"
+    },
+    "gpio": {
+      "cases": 80,
+      "report_sha256": "0ba95b8523f932b59c9bd5a5c0ca4c4c0b1927aed9c6365bde62787cd6369b5f"
+    },
+    "headset-write": {
+      "cases": 72,
+      "report_sha256": "7aa63d575fe1c82e8b81814559d27c78b4c5a0c56c71373711111de944a133b0"
+    },
+    "helper-work": {
+      "cases": 1152,
+      "report_sha256": "dfbdcdc87e8509e5b1b5c50330322cf017a45c98bfacdb03967e078829bbfe62"
+    },
+    "identify": {
+      "cases": 5184,
+      "report_sha256": "404feafd353ab344ac145280fbfce2fb74614dc6334aa770c925b45cab67d5fa"
+    },
+    "info-queries": {
+      "cases": 10368,
+      "report_sha256": "94cb527e6a4618a79310f0abe5d8950b11e488b12313781a0a1ff320da8348fa"
+    },
+    "input-setup": {
+      "cases": 2304,
+      "report_sha256": "314a3fb4faf8a5efee9e53d919fad3d74b0acd4460d13686cb44a0455caa1185"
+    },
+    "ioctl-app-buffer": {
+      "cases": 8192,
+      "report_sha256": "857bfd4a3e0035cddc712b1d680dd6c01f0f65a2d5b83a60268f4080e096044e"
+    },
+    "ioctl-queue": {
+      "cases": 2304,
+      "report_sha256": "579793fb0ca7eeb843a4d05a041e7a2b83a82032853b60e6e32885b942712877"
+    },
+    "ioctl-send": {
+      "cases": 216,
+      "report_sha256": "ce5f75feade23a3015ac6149cea6ceb4d35d7a3d24ad88af77ff30dc1563f505"
+    },
+    "ioctl-wait": {
+      "cases": 80,
+      "report_sha256": "dbed44cf7367b02929e118b52b35e94ddbfcdb598901df9491ef45ceb8240267"
+    },
+    "ioctls": {
+      "cases": 44,
+      "report_sha256": "f47b74e770be096a2f50f91833d157e8e69af3850a9271e760f21828232ff4ed"
+    },
+    "isr": {
+      "cases": 972,
+      "report_sha256": "b1889a8fbd10991811de6a261d673d8975659dd8133991a8f3e7e072ad5735b6"
+    },
+    "lcd-state": {
+      "cases": 108,
+      "report_sha256": "1fae5c9ce8f0353a39b7038ba8ac948e7c5cbb5ead42c6c265f2c339969626c6"
+    },
+    "level-reads": {
+      "cases": 2160,
+      "report_sha256": "f9a0fced89aa74dcc748fdeaa33cf6fd9f29aba4c01f3d85003b8d60469b8bb9"
+    },
+    "level-setters": {
+      "cases": 3528,
+      "report_sha256": "a7c1f4ac37019cd95fc80121c006cbdf7d6f4897905b3dead4a5d2917acf4d3e"
+    },
+    "level-wrappers": {
+      "cases": 4320,
+      "report_sha256": "1f950be5894bd9405771aa84920fec840c8d3dd00c9c1afba006a3b0244c9847"
+    },
+    "limit-area": {
+      "cases": 18228,
+      "report_sha256": "2f1ddcebbdf0005e69275789b286dd650ea2dee8458499260d5ad1d4241b0252"
+    },
+    "lowpwr-gesture": {
+      "cases": 2400,
+      "report_sha256": "0827236296be7cfdf2840b119ffef5804c39fb1c195760daff48e076b6117a1e"
+    },
+    "misc-sysfs": {
+      "cases": 549,
+      "report_sha256": "8f4984b728aab0ad3a5b999871936f65b1ee9b07b75f199dac5b36f7878af406"
+    },
+    "module-info": {
+      "cases": 2304,
+      "report_sha256": "4fdaeb84607e8cea8f59698dde42114d3f814af7329e70e8b07288f5d9193fe6"
+    },
+    "noise": {
+      "cases": 288,
+      "report_sha256": "f583797953df2d5ca8d8dcd012ee1b0ac7d6815ce577e1c01479def04cd05d94"
+    },
+    "number-writes": {
+      "cases": 64,
+      "report_sha256": "b35e4a6d2189b45a50fa5d002fd64a1782c55cde09bab863b03fc1f1353dcdf1"
+    },
+    "open-release": {
+      "cases": 12,
+      "report_sha256": "c4ab5cb6d783ea30a14b6d03bfc609016b160b28c7c9e85a41f62a01b339c355"
+    },
+    "open-settings": {
+      "cases": 60,
+      "report_sha256": "90f8bb48c69f16e5790914803aec1d77932a921994a63a2e7f6d362886159550"
+    },
+    "pal-memory": {
+      "cases": 44,
+      "report_sha256": "770f8ca2bd28920eca9a5fa636dfa23abd90d42c0a5ce46af856768868d74e0b"
+    },
+    "panel-callback": {
+      "cases": 288,
+      "report_sha256": "56c31bf3580502c445626d14a4d4923c688f87c5c5516f7cdb4fa54cccde00ae"
+    },
+    "panel-register": {
+      "cases": 27,
+      "report_sha256": "da4bc8d96e650ab757417afc337732d184cc52dd43f8fc5021399edd7a025119"
+    },
+    "panel-select": {
+      "cases": 159,
+      "report_sha256": "aa9451cec4c132f11e0e166c586742ef27e01ac9b790d731511e7be472c76b75"
+    },
+    "parse-idinfo": {
+      "cases": 714,
+      "report_sha256": "afc616b46b83c79c04b24dd363d5888584c73837284d151cb98e9b9a7846fea8"
+    },
+    "partition-names": {
+      "cases": 33,
+      "report_sha256": "227d9119788fbcba46d7689ef24e537db34bf149823b9b1cd7c1abf733e530f4"
+    },
+    "platform-probe": {
+      "cases": 10,
+      "report_sha256": "fe90605406b1bb9b33f5ee11aeb03781ce82222f51fd08cb37f123e0afdffbb6"
+    },
+    "play-game": {
+      "cases": 432,
+      "report_sha256": "1cd1a87dcafd83772bda33356c59f0480f4398f4fdffa7ecb344fc06412ee324"
+    },
+    "power": {
+      "cases": 138,
+      "report_sha256": "63e6cbb1cc57f88d325e9b437cc5608c4e30871834a6bdcfb78cb17789a96e5c"
+    },
+    "predict-charger": {
+      "cases": 256,
+      "report_sha256": "644f412c0edc3448274578f11e2106601a4f4a599b5264c44e8aed56f596eb05"
+    },
+    "preserve-config": {
+      "cases": 6180,
+      "report_sha256": "36625ff859833b67d4863e63110837da3b25a74c553390905f60e959f0e6809c"
+    },
+    "probe-dt": {
+      "cases": 264,
+      "report_sha256": "13abbdd0125193947907aa87f426394a6aeaac4644f70c17b3219052f443b9df"
+    },
+    "probe-resources": {
+      "cases": 120,
+      "report_sha256": "6dd16070acebcc8925f5951489bcb7e749e1c76b7c0e634dd85f7125ef69b992"
+    },
+    "probe-state": {
+      "cases": 52,
+      "report_sha256": "7ee985034ec54ff0a41413c497d8fd1a62ee2973d6f849f8ca96903c8607118b"
+    },
+    "probe-status": {
+      "cases": 96,
+      "report_sha256": "1d9e8d822cb3ade120dbd050d0dc3d8ed178c1c8fb4296be4e88d4be2be4490f"
+    },
+    "probe-tail": {
+      "cases": 4,
+      "report_sha256": "57bc2560d395347f47eacab2bdabdd66bfd798285a145df7dbb2e4db0792d319"
+    },
+    "process-reports": {
+      "cases": 6490,
+      "report_sha256": "a213a5a3acc036d0208b1e5201481582b160efc1de8bcc720f1d5c8df9025dd5"
+    },
+    "protocol-state": {
+      "cases": 1200,
+      "report_sha256": "e2179ea90761af100db58c9d73efbfc65e6ac452346b4f7feb12ac6705f69939"
+    },
+    "queues": {
+      "cases": 3,
+      "report_sha256": "03f078468843b0cbce001d8986b7af75767936242eb5f44905df936255fc2df8"
+    },
+    "raw-read": {
+      "cases": 9216,
+      "report_sha256": "0e744cc4f9b28959511d677e480a6944572b2f6ee6cb138170b9f0f2f8d93d0b"
+    },
+    "raw-write": {
+      "cases": 13824,
+      "report_sha256": "f378efa2a095461ffbb42a7a61b6e83d1f34ef416e92f3ac0041e391845f90fe"
+    },
+    "read-area": {
+      "cases": 1426,
+      "report_sha256": "e657d9e3eeb8bada18830ab66215c5868db41d492b84d75bace1dbcf74c7a1a3"
+    },
+    "read-boot-layout": {
+      "cases": 3360,
+      "report_sha256": "4edd91e2c2e100d2bd21ac32d975a11ff54a2e98a3f92c5b71130eebde76ac81"
+    },
+    "read-flash": {
+      "cases": 5472,
+      "report_sha256": "f96e7b329b937851c05f7526686d83e116e2710d491202cc2616482a727647a8"
+    },
+    "reflash": {
+      "cases": 217,
+      "report_sha256": "f70f0012cbf8efa13f840e4280ee03b97d4bfaaa78fe5fa6d5a37c2ac28ae356"
+    },
+    "remove": {
+      "cases": 192,
+      "report_sha256": "1994b28d6c61cb1a9a41c071e185a72e750df0e82768e1e01147f4f04fc3755e"
+    },
+    "report-bits": {
+      "cases": 6720,
+      "report_sha256": "fc2c31abb97a96f557996305298575712652983c22e948c568261fa132350948"
+    },
+    "report-counted-loops": {
+      "cases": 1200,
+      "report_sha256": "841f1bd50cb6256946b820e863db1e11e56c8e75e59132981086d6e252cf89ef"
+    },
+    "report-fields": {
+      "cases": 27120,
+      "report_sha256": "7ab1805cf068908ff960369444a73e7dbd8188aa6d6f72e1f622faece96400b5"
+    },
+    "report-global-fields": {
+      "cases": 43720,
+      "report_sha256": "50083ffdf59d29b743d20c28617c371fa9cf145380f1ea0d8dde571e906bf6f6"
+    },
+    "report-rate": {
+      "cases": 360,
+      "report_sha256": "c3402b048e49de70109aa134c3a54f5e1a8f0d501cff48484e51a30e463dfef5"
+    },
+    "report-special": {
+      "cases": 43776,
+      "report_sha256": "676972be892e825341d568be4973102c5e7e3aeb0649220913296536a4524c13"
+    },
+    "reports": {
+      "cases": 17712,
+      "report_sha256": "65e5401e175db911ed11231a8fb347042f514c730600c062be7ab18935784e1f"
+    },
+    "resets": {
+      "cases": 8,
+      "report_sha256": "9c6d55af6f94619572744341addfb5469c21452fe7101ad9b1a12e7e2527d514"
+    },
+    "resume-state": {
+      "cases": 409,
+      "report_sha256": "1462e7ed0cf674f2337c5143f6a1d573b5eaa75db8c1a1209d577cc720b9404e"
+    },
+    "rw-size": {
+      "cases": 27648,
+      "report_sha256": "7b34a227f3ecf44a92bf4b0fc5ee3a2b842af8befcc7d047235367b1f2d38c16"
+    },
+    "self-test-io": {
+      "cases": 1728,
+      "report_sha256": "be357495e79edfdfa5bd8b21b83d3b513ac3f8edd67f8abf5872e06112e37d48"
+    },
+    "sensitivity-command": {
+      "cases": 36,
+      "report_sha256": "caa1e84e7b086562182e9892416b7d5c1f453658d91918941cca6d5cc6254dde"
+    },
+    "set-static-config": {
+      "cases": 1442,
+      "report_sha256": "f77b4ca9e4fee18268a6dddcb37a750a593f6bb444f3ce6fc766488c48cb4413"
+    },
+    "set-touch-report": {
+      "cases": 10370,
+      "report_sha256": "1e56915461347703ebe2a6e867ae01080bbf0b38369d139b363c4ea85dae1d83"
+    },
+    "setting-writes": {
+      "cases": 288,
+      "report_sha256": "0d56789d780ea065c0e6e8f46afa857d17d1934d39e0bc9adc92bc6b271d746d"
+    },
+    "shared-gesture": {
+      "cases": 40,
+      "report_sha256": "35b7c4b2e30854872cd3a018d31d885ec61710aafca3a8e0a6a1a4ab6c016136"
+    },
+    "shutdown": {
+      "cases": 3,
+      "report_sha256": "f66a503c6749f04d6d3455b1244d024f1b59b30b61b31f5583c1f3b885db7178"
+    },
+    "shutdown-frame": {
+      "cases": 16,
+      "report_sha256": "61aab46f6afbf005c26f71ac84810f72dea48bd02c04297279991b6b09c8e10d"
+    },
+    "spi-layout": {
+      "cases": 13,
+      "report_sha256": "1294e01e22fcc23eafe0901cec6be0c4480713d4a5251998d69617b967643b0e"
+    },
+    "spi-power": {
+      "cases": 36,
+      "report_sha256": "e61fb3caf10131030cd9ce4c46016ac2cbb57569161ec09e0f8dc3ab231b9adc"
+    },
+    "spi-probe": {
+      "cases": 10,
+      "report_sha256": "5b5148d780b1dc76e4ca55a8a40475bbd9bd112af2b8eee2089493eac7fea913"
+    },
+    "spi-transfer": {
+      "cases": 48,
+      "report_sha256": "91c854213b247104dee7d14060996c8dcda9feb423e8937f2f1c04f8c05706da"
+    },
+    "startup-work": {
+      "cases": 540,
+      "report_sha256": "4a4ddb9be17673821369945f676744e13df23685f3d68adca629a47eade03a0c"
+    },
+    "state-readers": {
+      "cases": 2160,
+      "report_sha256": "baecc1405771bb2d5d25c6c4ace478d8cc48fd1de84ebad87d5827ef60b8046d"
+    },
+    "state-reads": {
+      "cases": 1215,
+      "report_sha256": "949ec6e7edf6b4b09a13d8e47a0121308ef23b3e9f76319029e80749b3ed8fc9"
+    },
+    "state-writes": {
+      "cases": 84,
+      "report_sha256": "13681f3b211cf37834514966d1a7fa8bd3fd2486d18dffa49a9c64228bceea63"
+    },
+    "static-config": {
+      "cases": 34994,
+      "report_sha256": "b701187d1639c68572a529e27011fe7e65ced458804ba09157128aa0856648c2"
+    },
+    "suspend": {
+      "cases": 3072,
+      "report_sha256": "163a8eb53a4f64e59f07008ad7209c7deffe3f8ae6cfafe4f1314417bd11604c"
+    },
+    "suspend-command": {
+      "cases": 24,
+      "report_sha256": "4119a8f4b00d0ccf132599eb478fa3f0caeef2cf28256c0bc2e925ba50e7a665"
+    },
+    "syna-ghost-reset": {
+      "cases": 12,
+      "report_sha256": "0bca1f5dbf7d5346b4a175871402b56fd0a6212574b509097b210aad7bdbbdcc"
+    },
+    "sysfs-debug": {
+      "cases": 384,
+      "report_sha256": "778de01de8a621eebc1897816eb07e0dddd87565dbab18ca36e9309b7fd33597"
+    },
+    "sysfs-dirs": {
+      "cases": 26,
+      "report_sha256": "e6e9e76bfc2194f9616380a722c74df95fcf483f8721573e277b554eef38b61f"
+    },
+    "sysfs-fw-update": {
+      "cases": 864,
+      "report_sha256": "d4c57385a5657d007568540d864dae73423becd03a642062fe1d869fab5a2fc9"
+    },
+    "sysfs-info": {
+      "cases": 96,
+      "report_sha256": "db8e426e8e49b0ff35b0e59acfafbef0247a37ada2b73e2ae28831cd60164706"
+    },
+    "sysfs-irq": {
+      "cases": 768,
+      "report_sha256": "3d8bbf4e83260985d4e3d6fb2cf0957569e4406be22e248d7779c61c67030dfb"
+    },
+    "sysfs-power": {
+      "cases": 1152,
+      "report_sha256": "eedaa42c55721c1ac90b3cc94f33392ea7165c5a577b956ce68affa339ca168e"
+    },
+    "sysfs-reset": {
+      "cases": 11520,
+      "report_sha256": "c8939ff87886efe0b30656330a06e9887eaa86fc52aa6fb95cd16062eae5f0ef"
+    },
+    "tcm-allocate": {
+      "cases": 2016,
+      "report_sha256": "14de5424254cf7b13b8a7de27242c52c791739edf174f940cb1182a6110ec114"
+    },
+    "tcm-command": {
+      "cases": 2304,
+      "report_sha256": "836b9f671aeca7cc7970342471fb1e09f2e5b3f4e8803547d97caa8f51c3fa0b"
+    },
+    "tcm-remove": {
+      "cases": 5377,
+      "report_sha256": "3b95953f8fc5b6e2fb4972192ff68751a4fc6055aa3fde12327b1041b571cd9f"
+    },
+    "tcm-reset": {
+      "cases": 768,
+      "report_sha256": "2dd9f378f1c3f47a67628a58160ac6eb02b3150e7b42668be1133bbb8b6ddf07"
+    },
+    "terminate": {
+      "cases": 160,
+      "report_sha256": "bef2dae5dafb374cb1e443fbd290a739dde97445817261d1b71dbde4c5005f7d"
+    },
+    "test-cmd": {
+      "cases": 320,
+      "report_sha256": "54d18e772ac238d6b2121b7a7b81fe8fdaac55faca28ac54f3d0d3cd2f6756cb"
+    },
+    "testing-dirs": {
+      "cases": 14,
+      "report_sha256": "47162604f30bf08ae50b779b0671c68dc415c6d3754c04377527d82279cadb28"
+    },
+    "touch-boundaries": {
+      "cases": 486,
+      "report_sha256": "6b4923d0f3187ac6c23455cadca6c84e6f327f69db83c948ea76ca78d867c38e"
+    },
+    "touch-callbacks": {
+      "cases": 560,
+      "report_sha256": "e86e3e76a2e0d4298d5d3155b7b452453145131c5a5e3ac7e97a0d1a97638963"
+    },
+    "touch-edges": {
+      "cases": 576,
+      "report_sha256": "8944fb3f592b1ba19d3cbb0b0d2f0d88ce445cdb62252bb7d71e934d32a1c5a0"
+    },
+    "touch-events": {
+      "cases": 5120,
+      "report_sha256": "a9db0b5b02377c48f15cde05f3c5b275265ae18ab313580b88d3abe714f412d3"
+    },
+    "touch-levels": {
+      "cases": 2592,
+      "report_sha256": "f93044d7f8537a495af01812e0f07b625936770aa0545641ed42706ebe3d7b4e"
+    },
+    "touch-parser": {
+      "cases": 53064,
+      "report_sha256": "0a8323a09bc98a5bcd85e989c1f5ccd5ea4f426465edfc8c307e5600c7579198"
+    },
+    "touch-press-state": {
+      "cases": 6000,
+      "report_sha256": "71b3e6f263cd36d1c8422e097ac0765e1866c16f376cf5a16e8b9ef1c04cb891"
+    },
+    "touch-release-state": {
+      "cases": 8000,
+      "report_sha256": "4b4dad18cb218ee3fbc7067f7a5be41842b206ee33b99a53694f7b422a4d87e0"
+    },
+    "touch-rotation": {
+      "cases": 1728,
+      "report_sha256": "32e0ca7b6e712f98d129b6490154d03afe5301fc54c5c71104f1231b7b2e3454"
+    },
+    "trx-array": {
+      "cases": 640,
+      "report_sha256": "fe825cec26cf8c4aa1d636c9ea94cd89a851e4f6a40892541f1a50c6a01ab059"
+    },
+    "trx-bits": {
+      "cases": 84736,
+      "report_sha256": "0fa91f03dc0bc9224d185bb4eda2ee886217585820b871534ef06cae36f7b497"
+    },
+    "trx-selftest": {
+      "cases": 576,
+      "report_sha256": "4a54ec70d148abc4d8755db8f018e2d79a4e185139ed5297fd388d5f76ab48e2"
+    },
+    "typed-getters": {
+      "cases": 3000,
+      "report_sha256": "8d787ee40739fbf6a03affd007250e848da949012705c0d415fcc4fe50c2ef4c"
+    },
+    "typed-level-readers": {
+      "cases": 1584,
+      "report_sha256": "309e49c80987cd48b1ac9cd73ae513930a0591d90439d447cdbc3398ffe5dce8"
+    },
+    "typed-setters": {
+      "cases": 768,
+      "report_sha256": "87cc34bdb24a384180b748e9bd69970a62a051b811ef905a05b434eab55c8ed8"
+    },
+    "uevent": {
+      "cases": 256,
+      "report_sha256": "fbf574a7d826c6b39005f86670e2cba35c10ad7ee361756f65c7087817811244"
+    },
+    "ufp-events": {
+      "cases": 256,
+      "report_sha256": "6d8931b5b3cd55dec188354082f9e7c1517ec96eda37941e9aff8018efaa5bca"
+    },
+    "ufp-queue": {
+      "cases": 5,
+      "report_sha256": "c0b2b9fec0687a44da5c159f519b512571a917fc8f09248ae18d412a898e930b"
+    },
+    "update-block": {
+      "cases": 774,
+      "report_sha256": "9f5c62035cb3c44a79f829e627024f865b463247b2bec4d9bec539a86f7de16b"
+    },
+    "v1-detect": {
+      "cases": 1080,
+      "report_sha256": "095fbf781f69ad97a8e64eff4c3d94ee25b112d761f7c4f57900e7310013cd7f"
+    },
+    "v1-limits": {
+      "cases": 1728,
+      "report_sha256": "0ede2109015b0b481ac3e32407cb12852660ff28aef3ecc458db76bdf4ed4d0a"
+    },
+    "v1-read": {
+      "cases": 11,
+      "report_sha256": "38b9342b3351064199585b41489112bff96108716fe64969252463aba2b6bbd0"
+    },
+    "v1-read-message": {
+      "cases": 3190,
+      "report_sha256": "7aca38e9ae5fac980a12d10fb5277b6538140f0974c2c47d084fef3a679eb032"
+    },
+    "v1-write": {
+      "cases": 395,
+      "report_sha256": "0ef8486ea7690afc468e12504c7b3c7a0c38c2ed709d90ac3fd758bda4ea1f13"
+    },
+    "wait-report": {
+      "cases": 20088,
+      "report_sha256": "5a9ff64f4db4be2ec976334900533888e1caffce0d77b65c8f7cd0b8f5a36d6e"
+    },
+    "workers": {
+      "cases": 10,
+      "report_sha256": "04fb6f686e56e0e77832adc4b0de95cc89600e3562c12920ce654148b76870e4"
+    },
+    "zlog-check": {
+      "cases": 912,
+      "report_sha256": "6472d4c496917d77d38595a95b015e8ad7726ab5ff100e7a530e5f0c22e57e78"
+    },
+    "zlog-debug": {
+      "cases": 96,
+      "report_sha256": "f5d0e9e8f021d5a74f89b14621bc88b6021c4717c03807c894332e8998b0e5a2"
+    },
+    "zlog-notify": {
+      "cases": 4608,
+      "report_sha256": "20c9cbce00922dda590f67d90f646995d25c706efcdc945bc778e28ec41603d9"
+    },
+    "zlog-register": {
+      "cases": 80,
+      "report_sha256": "d12597aaf4dd453c809dac0fb281b719994f7cc1efe9ebe6c1f92db783d82aba"
+    },
+    "zlog-work": {
+      "cases": 72,
+      "report_sha256": "31ba72dfac0ade88197eb89e39a1263c323efcf1d7d96423c0a8ca263217e712"
+    }
+  },
+  "trial_status": "REVIEW_REQUIRED"
+}

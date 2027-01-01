@@ -99,7 +99,7 @@ struct ztp_device {
 	u16 edge_replay_ms;
 	u8 reserved_003e[2];
 	u8 sensibility_value;
-	u8 reserved_0041[0x441 - 0x41];
+	char game_partition[0x441 - 0x41];
 	u8 pen_only_value;
 	u16 max_x;
 	u16 max_y;
@@ -307,6 +307,7 @@ static_assert(offsetof(struct ztp_device, cmd_mutex) == 0xc60);
 static_assert(offsetof(struct ztp_device, report_mutex) == 0xc90);
 static_assert(offsetof(struct ztp_device, tp_resume_mutex) == 0xcc0);
 static_assert(offsetof(struct ztp_device, ic_type) == 0xcf0);
+static_assert(offsetof(struct ztp_device, game_partition) == 0x41);
 static_assert(offsetof(struct ztp_device, module_id) == 0xcfc);
 static_assert(offsetof(struct ztp_device, config_version) == 0xd04);
 static_assert(offsetof(struct ztp_device, display_version) == 0xd08);

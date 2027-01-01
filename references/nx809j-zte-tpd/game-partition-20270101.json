@@ -1,0 +1,27 @@
+{
+  "scope": "Touch game partition proc handlers and controller callback.",
+  "baseline_revision": "eb5a8056741cd33daa805b9eaf40863bb47fa451",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tp_game_partition_read.c": {
+      "previous_sha256": "6add627156a6ce29466dff88f35e4fdcf8a49b35673972476475cf0d4895f8da",
+      "sha256": "d086104ff251677755324e363403b609b0f09f4699749d48dfbca325bcedd530"
+    },
+    "drivers/zte_tpd/tp_game_partition_write.c": {
+      "previous_sha256": "8a990d9d04a05961194deb2c9760d8de1299eb98bd80d31e45c02dfbecd640ef",
+      "sha256": "714d8a6cc5f4517b2b63141fba208192bd5a728ba4a7a8f938f00b8ad32b4a51"
+    },
+    "drivers/zte_tpd/tpd_set_game_partition.c": {
+      "previous_sha256": "6d5d9403c72cbb8c66a72e1a9a680503404b0f6575aabb60da1e2f68173cec8c",
+      "sha256": "4d736816ee9f5f8f2ddcb327bb5fa3436f5acb2601d4557b58968c9d8ea9c0da"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "previous_sha256": "85489f8f5f1bec213c9a162059a42316a266ee2ebe2b01506b009e03a061d529",
+      "sha256": "8c67ee5467403b5405f9a874a4eb74e50601f8e4cf18039adf68a154bcc5be55"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, symbol disassembly and modeled execution. No new external source was used.",
+  "limitations": "The candidate terminates the temporary input buffer even for a 1024-byte write. Logging differs and is not compared."
+}

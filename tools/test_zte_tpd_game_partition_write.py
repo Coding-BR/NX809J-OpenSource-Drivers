@@ -20,7 +20,8 @@ TAG = 0x64f25fb2
 class PartitionWrite(Touch):
     functions = ("tp_game_partition_write",)
     services = dict.fromkeys(("_printk", "memset", "__check_object_size", "_inline_copy_from_user",
-                              "snprintf", "__stack_chk_fail"), 0)
+                              "snprintf", "__stack_chk_fail", "__fortify_panic", "__arch_copy_from_user",
+                              "_copy_from_user", "copy_from_user"), 0)
 
     def __init__(self, path):
         with path.open("rb") as f:
@@ -62,7 +63,7 @@ class PartitionWrite(Touch):
         elif name == "memset":
             uc.mem_write(a, bytes([b & 255]) * c)
             result = a
-        elif name == "_inline_copy_from_user":
+        elif name in ("_inline_copy_from_user", "__arch_copy_from_user", "_copy_from_user", "copy_from_user"):
             uc.mem_write(a, bytes(uc.mem_read(b, c)))
             result = 0
         elif name == "snprintf":
@@ -70,6 +71,8 @@ class PartitionWrite(Touch):
             if b:
                 uc.mem_write(a, data[:b-1] + b"\0")
             result = len(data)
+        elif name in ("__stack_chk_fail", "__fortify_panic"):
+            raise AssertionError(name)
         else:
             raise AssertionError(name)
         uc.reg_write(arm.UC_ARM64_REG_X0, result)

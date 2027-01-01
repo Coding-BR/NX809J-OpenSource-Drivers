@@ -1,7 +1,8 @@
-int tpd_set_game_partition(struct ztp_device *cdev, char *buffer)
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+int tpd_set_game_partition(struct ztp_device *dev, char *buffer)
 {
-  (void)cdev;
-  (void)buffer;
-  printk(unk_3A85B, "tpd_set_game_partition", "tpd_set_game_partition");
-  return 0;
+	pr_info("%s\n", __func__);
+	return 0;
 }

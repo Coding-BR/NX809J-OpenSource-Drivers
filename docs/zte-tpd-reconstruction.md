@@ -1662,3 +1662,11 @@ Os [432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidir
 [1.620 casos exatos e 108 diferenças de limpeza](../validation/zte-tpd-self-test-handlers-state-20270101.json) passaram na comparação simulada. A [regressão](../validation/zte-tpd-self-test-handlers-suites-20270101.json) reuniu 205 suítes e 919.567 verificações. A [auditoria](../validation/zte-tpd-self-test-handlers-build-20270101.json), a [verificação limpa](../validation/zte-tpd-self-test-handlers-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-self-test-handlers-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-self-test-handlers-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-self-test-handlers-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original. O autoteste físico segue pendente.
 
 **English.** Self-test handlers matched 1,620 modeled cases. In 108 offset-race cases the candidate releases the allocation. Physical operation remains unverified.
+
+## Partição de jogo · 01/01/2027 / Game partition
+
+**Parcial. Não instalar.** A leitura e a escrita usam o campo de configuração com tamanho verificado. A candidata termina o buffer temporário mesmo quando recebe 1.024 bytes. Os logs diferem. [Proveniência](../references/nx809j-zte-tpd/game-partition-20270101.json).
+
+[11 casos de escrita](../validation/zte-tpd-game-partition-state-20270101.json) passaram em simulação, incluindo o limite de tamanho. A [regressão](../validation/zte-tpd-game-partition-suites-20270101.json) reuniu 205 suítes e 919.567 verificações. A [auditoria](../validation/zte-tpd-game-partition-build-20270101.json), a [verificação limpa](../validation/zte-tpd-game-partition-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-game-partition-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-game-partition-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-game-partition-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original.
+
+**English.** Game partition handlers passed modeled checks. The temporary input is always terminated. Physical operation remains unverified.
