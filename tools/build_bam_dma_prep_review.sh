@@ -16,3 +16,11 @@ make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 M="$OUT/layout" \
  layout.o > "$OUT/layout-build.log" 2>&1
 "$TEST_PYTHON" "$ROOT/tools/test_bam_dma_prep_arm64.py" --stock "$STOCK" \
  --candidate "$OUT/builds/a/module/bam_dma.ko" --layout "$OUT/layout/layout.o" > "$OUT/prep.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_module_kcfi.py" --stock "$STOCK" \
+ --candidate "$OUT/builds/a/module/bam_dma.ko" > "$OUT/kcfi.json"
+"$TEST_PYTHON" - "$OUT/kcfi.json" <<'PYTEST'
+import json, sys
+report = json.load(open(sys.argv[1]))
+assert report["shared_tag_count"] == report["stock_tag_count"] == report["candidate_tag_count"] == 27
+assert not report["differences"] and not report["stock_only"] and not report["candidate_only"]
+PYTEST

@@ -2,9 +2,9 @@
 
 ## 2027-01-01 · BAM DMA · alocação e preparação / allocation and preparation
 
-[48 cenários de alocação e 960 de preparação](../validation/bam-dma-descriptor-20270101/prep.json) passaram com serviços simulados. As verificações incluem divisão de blocos e callbacks. Sem instalação.
+[48 cenários de alocação e 960 de preparação](../validation/bam-dma-descriptor-20270101/prep.json) passaram com serviços simulados. As verificações incluem divisão de blocos e callbacks. Os [27 prefixos KCFI](../validation/bam-dma-descriptor-20270101/kcfi.json) coincidem. Sem instalação.
 
-48 allocation and 960 preparation scenarios passed with modeled services. Checks include chunk splitting and callbacks. No installation.
+48 allocation and 960 preparation scenarios passed with modeled services. Checks include chunk splitting and callbacks. All 27 identifiable KCFI prefixes match. No installation.
 
 
 ## 2027-01-01 · BAM DMA · descritores / descriptors

@@ -4,7 +4,7 @@
 
 ## Português
 
-**Alocação e preparação.** A comparação ARM64 passou em 48 cenários de alocação de canais e 960 de preparação de listas scatter/gather. Houve 288 preparações bem-sucedidas e 144 transferências divididas em blocos. O teste verifica os descritores gerados, os callbacks e a lista de alocação, com 9 constantes de layout conferidas. A passagem de DMA pelo hardware segue pendente. [Resultados](../validation/bam-dma-descriptor-20270101/prep.json).
+**Alocação e preparação.** A comparação ARM64 passou em 48 cenários de alocação de canais e 960 de preparação de listas scatter/gather. Houve 288 preparações bem-sucedidas e 144 transferências divididas em blocos. O teste verifica os descritores gerados, os callbacks e a lista de alocação, com 9 constantes de layout conferidas. Os 27 prefixos KCFI identificáveis coincidem. [KCFI](../validation/bam-dma-descriptor-20270101/kcfi.json). A passagem de DMA pelo hardware segue pendente. [Resultados](../validation/bam-dma-descriptor-20270101/prep.json).
 
 **Revisão ampliada de descritores.** Duas compilações independentes produziram o mesmo módulo (`ddeec625…`). A comparação ARM64 passou em 5.088 cenários de controle e interrupção e em mais 4.992 cenários de início e liberação. Os últimos incluem 32 liberações normais, 32 remotas, 64 tentativas de liberar canal ocupado, 192 retornos ao início do FIFO e 608 casos de descritor parcial. Foram conferidas 59 constantes de layout compiladas para ARM64. Os caminhos de DMA, energia, registradores e travas são simulados. Transferências reais, concorrência e temporização seguem pendentes. O candidato não foi instalado nesta revisão.
 
@@ -20,7 +20,7 @@ A [variante opcional de energia](../references/nx809j-bam-dma/runtime-pm.patch) 
 
 ## English
 
-**Allocation and preparation.** ARM64 comparison passed 48 channel allocation and 960 scatter/gather preparation scenarios. These include 288 successful preparations and 144 transfers split into chunks. The test checks generated descriptors, callbacks and the allocated list, with 9 layout constants verified. Hardware DMA remains untested. [Results](../validation/bam-dma-descriptor-20270101/prep.json).
+**Allocation and preparation.** ARM64 comparison passed 48 channel allocation and 960 scatter/gather preparation scenarios. These include 288 successful preparations and 144 transfers split into chunks. The test checks generated descriptors, callbacks and the allocated list, with 9 layout constants verified. All 27 identifiable KCFI prefixes match. [KCFI](../validation/bam-dma-descriptor-20270101/kcfi.json). Hardware DMA remains untested. [Results](../validation/bam-dma-descriptor-20270101/prep.json).
 
 **Expanded descriptor review.** Two independent builds produced the same module (`ddeec625…`). ARM64 comparison passed 5,088 control and interrupt scenarios and another 4,992 start and release scenarios. The latter include 32 normal releases, 32 remote releases, 64 busy-channel attempts, 192 FIFO wraps and 608 partial-descriptor cases. The probe verified 59 ARM64 layout constants. DMA, power management, registers and locks are modeled. Real transfers, concurrency and timing remain untested. This candidate was not installed in this review.
 
