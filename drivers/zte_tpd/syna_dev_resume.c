@@ -1,209 +1,89 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+/* Restore the controller after display resume. The offsets of the recovered
+ * state fields are checked in zte_tpd_syna_layout.h.
+ */
 int syna_dev_resume(struct device *dev)
 {
-  struct syna_tcm *tcm = dev_get_drvdata(dev);
-  _QWORD *v3; // x19
-  __int64 v4; // x21
-  unsigned int v5; // w20
-  int result; // w0
-  int v9; // w8
-  void *v13; // x0
-  unsigned int v20; // w0
-  int v22; // w9
-  unsigned int v24; // w20
-  _BYTE v25[4]; // [xsp+4h] [xbp-Ch] BYREF
-  __int64 v26; // [xsp+8h] [xbp-8h]
+	struct syna_tcm *tcm = dev_get_drvdata(dev);
+	struct syna_hw_interface *hw;
+	unsigned int delay;
+	u8 event = 0;
+	int ret = 0;
+	int attempt;
 
-  v26 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v3 = (_QWORD *)tcm;
-  if ( !v3 )
-  {
-    result = -22;
-    goto LABEL_10;
-  }
-  v4 = v3[78];
-  if ( v4 != -168 && *(_DWORD *)(v4 + 184) && (*(_BYTE *)(v4 + 188) & 1) != 0 )
-    v5 = 0;
-  else
-    v5 = *(_DWORD *)(*v3 + 524LL);
-  if ( *((_DWORD *)v3 + 351) == 1 )
-  {
-    result = 0;
-    goto LABEL_10;
-  }
-  v25[0] = 0;
-  if ( ufp_tp_ops.field_a0 == 1 )
-  {
-    if ( *((_DWORD *)v3 + 373) )
-    {
-      printk(unk_32F51, "syna_dev_resume");
-    }
-    else
-    {
-      printk(unk_37652, "syna_dev_resume");
-      if ( !wait_for_completion_timeout(&ufp_tp_ops.gesture_complete, 625) )
-        printk(unk_3A355, "syna_dev_resume");
-      ufp_tp_ops.field_a0 = 0;
-      report_ufp_uevent(0);
-    }
-  }
-  printk(unk_31973, "syna_dev_resume");
-  v9 = *((unsigned __int8 *)v3 + 1409);
-  *((_DWORD *)v3 + 351) = 1;
-  large_area_uevent_count = 0;
-  if ( v9 == 1 )
-  {
-    struct tcm_hw_platform *platform =
-        &((struct syna_hw_interface *)v4)->tcm_platform;
+	if (!tcm)
+		return -EINVAL;
 
-    if ( platform->enable_irq )
-      platform->enable_irq(platform, false);
-  }
-  if ( *((_DWORD *)v3 + 373) && ufp_tp_ops.field_a1 | ufp_tp_ops.field_a0 )
-  {
-    printk(unk_360CF, "syna_dev_resume");
-    if ( (syna_dev_enter_normal_sensing(tcm) & 0x80000000) != 0 )
-    {
-      v13 = unk_3BF10;
-      goto LABEL_37;
-    }
-  }
-  else
-  {
-    printk(unk_33C55, "syna_dev_resume");
-    struct syna_hw_interface *hw_if = (struct syna_hw_interface *)v4;
+	hw = tcm->hw_if;
+	delay = hw->irq_id && (hw->irq_enabled & 1) ?
+		0 : tcm->tcm_dev->command_delay_ms;
 
-    if ( hw_if->hw_reset )
-    {
-      hw_if->hw_reset(hw_if);
-      if ( (*(_BYTE *)(v4 + 188) & 1) == 0 )
-      {
-        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
-          goto LABEL_31;
-        if ( v25[0] == 16 )
-          goto LABEL_35;
-        msleep(50);
-        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
-          goto LABEL_31;
-        if ( v25[0] == 16 )
-          goto LABEL_35;
-        msleep(50);
-        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
-          goto LABEL_31;
-        if ( v25[0] == 16 )
-          goto LABEL_35;
-        msleep(50);
-        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
-          goto LABEL_31;
-        if ( v25[0] == 16 )
-          goto LABEL_35;
-        msleep(50);
-        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
-          goto LABEL_31;
-        if ( v25[0] == 16 )
-          goto LABEL_35;
-        msleep(50);
-        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
-          goto LABEL_31;
-        if ( v25[0] == 16 )
-          goto LABEL_35;
-        msleep(50);
-        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
-          goto LABEL_31;
-        if ( v25[0] == 16 )
-          goto LABEL_35;
-        msleep(50);
-        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
-          goto LABEL_31;
-        if ( v25[0] == 16 )
-          goto LABEL_35;
-        msleep(50);
-        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
-          goto LABEL_31;
-        if ( v25[0] == 16 )
-          goto LABEL_35;
-        msleep(50);
-        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
-        {
-LABEL_31:
-          v13 = unk_329B7;
-          goto LABEL_37;
-        }
-        if ( v25[0] != 16 )
-          msleep(50);
-      }
-    }
-    else if ( (syna_tcm_reset((struct tcm_dev *)*v3, v5) & 0x80000000) != 0 )
-    {
-      v13 = unk_3A94B;
-      goto LABEL_37;
-    }
-  }
-LABEL_35:
-  printk(unk_31EEA, "syna_dev_resume");
-  if ( (syna_dev_set_up_app_fw((struct syna_tcm *)v3) & 0x80000000) != 0 )
-  {
-    v13 = unk_37007;
-LABEL_37:
-    printk(v13, "syna_dev_resume");
-    if ( (*(_BYTE *)(v4 + 188) & 1) != 0 )
-      goto LABEL_44;
-LABEL_40:
-    {
-      struct tcm_hw_platform *platform =
-          &((struct syna_hw_interface *)v4)->tcm_platform;
+	if (tcm->power_state == 1)
+		return 0;
 
-      if ( platform->enable_irq )
-        platform->enable_irq(platform, true);
-    }
-    goto LABEL_44;
-  }
-  ufp_tp_ops.field_a2 = 0;
-  ufp_tp_ops.pending_flags = 0;
-  printk(unk_39D7B, "syna_dev_resume");
-  if ( (*(_BYTE *)(v4 + 188) & 1) == 0 )
-    goto LABEL_40;
-LABEL_44:
-  *((_BYTE *)v3 + 1408) = 0;
-  printk(unk_36A84, "syna_dev_set_screen_on_fp_mode");
-  if ( (syna_tcm_set_dynamic_config(tcm->tcm_dev, 212, 3, v5) & 0x80000000) != 0 )
-  {
-    printk(unk_3B058, "syna_dev_set_screen_on_fp_mode");
-    printk(unk_354E1, "syna_dev_resume");
-  }
-  if ( READ_ONCE(syna_usb_detect_flag) &&
-       (unsigned int)syna_dev_set_charger_mode((struct syna_tcm *)v3, 1u, v5) )
-    printk(unk_3D102, "syna_dev_resume");
-  syna_dev_set_display_rotation((struct syna_tcm *)v3,
-                                *((_DWORD *)v3 + 386), v5);
-  if ( *((_DWORD *)v3 + 375) )
-  {
-    if ( (unsigned int)syna_dev_set_play_game((struct syna_tcm *)v3, 1u, v5) )
-      printk(unk_34708, "syna_dev_resume");
-    syna_dev_set_tp_report_rate((struct syna_tcm *)v3,
-                                *((_DWORD *)v3 + 382), v5);
-    syna_dev_set_sensibility_level((struct syna_tcm *)v3,
-                                   *((_DWORD *)v3 + 383), v5);
-    syna_dev_set_follow_hand_level((struct syna_tcm *)v3,
-                                  *((_DWORD *)v3 + 384), v5);
-    v20 = syna_dev_set_stability_level((struct syna_tcm *)v3,
-                                       *((_DWORD *)v3 + 385), v5);
-  }
-  else
-  {
-    v20 = syna_dev_set_tp_report_rate((struct syna_tcm *)v3,
-                                      *((_DWORD *)v3 + 382), v5);
-  }
-  v22 = *((_DWORD *)v3 + 381);
-  v24 = v20;
-  *((_DWORD *)v3 + 378) = *((_DWORD *)v3 + 379);
-  *((_DWORD *)v3 + 380) = v22;
-  printk(unk_3B149, "syna_dev_resume");
-  printk(unk_3B7E6, "syna_dev_resume", *((unsigned int *)v3 + 369));
-  printk(unk_37D84, "syna_dev_resume", *((unsigned int *)v3 + 373));
-  printk(unk_335AE, "syna_dev_resume", *((unsigned int *)v3 + 378));
-  printk(unk_3937A, "syna_dev_resume", *((unsigned int *)v3 + 380));
-  result = v24;
-LABEL_10:
-  _ReadStatusReg(SP_EL0);
-  return result;
+	if (ufp_tp_ops.field_a0 == 1 && !tcm->resume_gesture_mode_05d4) {
+		wait_for_completion_timeout(&ufp_tp_ops.gesture_complete, 625);
+		ufp_tp_ops.field_a0 = 0;
+		report_ufp_uevent(0);
+	}
+
+	tcm->power_state = 1;
+	large_area_uevent_count = 0;
+	if (tcm->lowpwr_gesture_available == 1 && hw->tcm_platform.enable_irq)
+		hw->tcm_platform.enable_irq(&hw->tcm_platform, false);
+
+	if (tcm->resume_gesture_mode_05d4 &&
+	    (ufp_tp_ops.field_a1 | ufp_tp_ops.field_a0)) {
+		ret = syna_dev_enter_normal_sensing(tcm);
+		if (ret < 0)
+			goto restore_irq;
+	} else if (hw->hw_reset) {
+		hw->hw_reset(hw);
+		if (!(hw->irq_enabled & 1)) {
+			for (attempt = 0; attempt < 10; attempt++) {
+				ret = syna_tcm_get_event_data(tcm->tcm_dev, &event, 0);
+				if (ret < 0)
+					goto restore_irq;
+				if (event == 16)
+					break;
+				msleep(50);
+			}
+		}
+	} else {
+		ret = syna_tcm_reset(tcm->tcm_dev, delay);
+		if (ret < 0)
+			goto restore_irq;
+	}
+
+	ret = syna_dev_set_up_app_fw(tcm);
+	if (ret >= 0) {
+		ufp_tp_ops.field_a2 = 0;
+		ufp_tp_ops.pending_flags = 0;
+	}
+
+restore_irq:
+	if (!(hw->irq_enabled & 1) && hw->tcm_platform.enable_irq)
+		hw->tcm_platform.enable_irq(&hw->tcm_platform, true);
+
+	tcm->suspend_skip_sleep = 0;
+	syna_tcm_set_dynamic_config(tcm->tcm_dev, 212, 3, delay);
+	if (READ_ONCE(syna_usb_detect_flag))
+		syna_dev_set_charger_mode(tcm, 1, delay);
+	syna_dev_set_display_rotation(tcm, tcm->resume_rotation_0608, delay);
+
+	if (tcm->play_game_mode) {
+		syna_dev_set_play_game(tcm, 1, delay);
+		syna_dev_set_tp_report_rate(tcm, tcm->default_report_rate, delay);
+		syna_dev_set_sensibility_level(tcm, tcm->touch_level_low, delay);
+		syna_dev_set_follow_hand_level(tcm, tcm->touch_level_middle, delay);
+		ret = syna_dev_set_stability_level(tcm, tcm->touch_level_high, delay);
+	} else {
+		ret = syna_dev_set_tp_report_rate(tcm, tcm->default_report_rate, delay);
+	}
+
+	tcm->resume_state_05e8 = tcm->resume_state_05ec;
+	tcm->resume_state_05f0 = tcm->resume_state_05f4;
+	return ret;
 }

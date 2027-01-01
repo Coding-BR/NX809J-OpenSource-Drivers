@@ -1095,3 +1095,30 @@ python3 tools/compare_btf_struct_layouts.py --device-btf "$RUNTIME_BTF" \
 ~~~
 
 A [lista completa de 32 tipos](../validation/zte-tpd-structured-btf-layouts-20270101.json) está no relatório. O comando acima mostra uma seleção curta para reprodução.
+
+## Retomada em C tipado · 01/01/2027 / Typed resume
+
+**Parcial. Não instalar.** A rotina `syna_dev_resume` foi reescrita em C tipado a partir das instruções e relocações do original. Foram explicitados os campos nos offsets `0x5d4`, `0x5e8`, `0x5ec`, `0x5f0`, `0x5f4` e `0x608`. Os nomes indicam o uso observado, com a semântica completa do fabricante ainda desconhecida. O fluxo cobre espera de gesto, restauração de interrupção, reset, consulta de evento e reaplicação de configurações. As mensagens de log originais não foram reproduzidas.
+
+A [proveniência](../references/nx809j-zte-tpd/resume-typed-20270101.json) identifica a revisão anterior, os hashes e a referência coletada. Os [409 casos adicionais](../validation/zte-tpd-resume-state-20270101.json) comparam chamadas, estados selecionados e retorno em ARM64 com serviços simulados, incluindo erros, espera expirada e modos de jogo e gesto. Não houve suspensão física.
+
+As [duas compilações](../validation/zte-tpd-resume-typed-build-20270101.json) produziram o mesmo ELF. A [compilação rigorosa](../validation/zte-tpd-resume-typed-strict-20270101.json) teve zero diagnósticos nos avisos selecionados. A candidata mantém os 153 CRCs originais e três importações adicionais da ligação diagnóstica. A [auditoria](../validation/zte-tpd-resume-typed-trial-20270101.json) mantém o estado de revisão necessária. O [resumo](../validation/zte-tpd-resume-typed-suites-20270101.json) reúne 162 suítes e 668.427 verificações simuladas ou estáticas, incluindo diferenças já documentadas em limpeza e inicialização.
+
+[32 layouts compartilhados](../validation/zte-tpd-resume-typed-btf-layouts-20270101.json) coincidem e o [BTF dividido](../validation/zte-tpd-resume-typed-btf-build-20270101.json) reproduziu. A comparação normalizada continua em 112/359 nomes, com diferenças de código e `vermagic`. A contagem não representa porcentagem de conclusão. A candidata não foi assinada nem instalada.
+
+**English.** The resume path now uses typed C and explicit offset-checked fields. The 409 additional ARM64 cases matched for modeled calls, selected state and return values. Two builds were identical, the selected strict warnings produced no diagnostics, and 32 selected shared layouts matched. The full scoped audit still requires review. Code and vermagic differ, and physical resume remains untested.
+
+### Reprodução local / Local reproduction
+
+Prepare the device-derived kernel output and pinned toolchain as in the configuration review. Supply the source-verified symbol table and previous diagnostic module from the preceding stage. Use a new output directory on a path without spaces.
+
+~~~sh
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_resume_review.sh
+"$TEST_PYTHON" tools/run_zte_tpd_suites.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko" --reports "$NEW_REPORTS" --jobs 4
+~~~
+
+Para a auditoria completa, grave a saída de `compare_zte_tpd_functions.py --report-only` em `zte-tpd-functions.json` e a saída de `test_compare_zte_tpd_functions.py --stock "$STOCK"` em `zte-tpd-function-comparator-test.json` na pasta de relatórios. Execute `audit_zte_tpd_partial.py` com `--stock`, `--candidate` e `--reports` e salve sua saída como `trial.json` nessa pasta. Depois use `summarize_zte_tpd_suites.py` com `--reports` e `--output`. O teste de retomada é incluído quando o conjunto é executado.

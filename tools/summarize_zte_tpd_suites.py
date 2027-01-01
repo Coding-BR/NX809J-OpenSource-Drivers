@@ -22,7 +22,10 @@ def main():
     if not all(trial["checks"].values()) or trial["approved_for_installation"]:
         raise SystemExit("Expected a passing scoped audit with installation still unapproved")
     suites, exceptions = {}, {}
-    for name, count in sorted(SUITES.items()):
+    expected = dict(SUITES)
+    if (a.reports / 'zte-tpd-resume-state.json').exists():
+        expected['resume-state'] = 409
+    for name, count in sorted(expected.items()):
         path = a.reports / ("zte-tpd-" + name + ".json")
         data = json.loads(path.read_text())
         if (data["case_count"] != count or data["passed"] != count

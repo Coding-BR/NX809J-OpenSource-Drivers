@@ -136,3 +136,5 @@ The recorded research includes the Android 16 Synaptics source and Linux 6.12 do
 [Análise de tipos e fila / Type and queue analysis](ioctl-types-evidence.md)
 
 [Notificação de toque / Touch wake notification](touch-wake-evidence.md)
+
+[Retomada em C tipado / Typed resume](resume-typed-20270101.json) registra a origem no ELF original coletado e na versão anterior do código, os hashes e os limites dos campos inferidos. Nenhum arquivo externo foi incorporado.

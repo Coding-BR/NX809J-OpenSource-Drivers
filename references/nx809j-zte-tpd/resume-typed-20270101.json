@@ -1,0 +1,21 @@
+{
+  "scope": "Typed rewrite of syna_dev_resume from the authorized stock ELF and previous project source. No external source imported.",
+  "baseline_revision": "063fb9eb6818c67119f3424feb98f9a9f3c6421c",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/063fb9eb6818c67119f3424feb98f9a9f3c6421c/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only (newly authored changes, consistent with the project files)",
+  "files": {
+    "drivers/zte_tpd/syna_dev_resume.c": {
+      "previous_sha256": "19927c96b9bd712e28bcab38f31576902bce195ec4feaf12cbc908ac5185bd82",
+      "sha256": "94eb146c36c45e1ea2a8f5e83924e50a0322e3a60dd9af956e71f2952ce58e4b"
+    },
+    "drivers/zte_tpd/zte_tpd_syna_layout.h": {
+      "previous_sha256": "a5c7c14424dc8aa6280be83af749660696f7ea04e410d6d6832d35cf04c52eb8",
+      "sha256": "360644314e292905429ba1385372514198d1cd47976092b1708bfe4adade92a2"
+    }
+  },
+  "evidence": "ARM64 syna_dev_resume instructions and relocations, existing typed overlays, and 409 simulated state comparisons.",
+  "inferred_fields": "Offsets 0x5d4, 0x5e8, 0x5ec, 0x5f0, 0x5f4 and 0x608 are named by offset. Their complete vendor semantics remain unknown.",
+  "limitations": "Log messages differ. Hardware, timing, suspend and resume have not been tested on the phone."
+}

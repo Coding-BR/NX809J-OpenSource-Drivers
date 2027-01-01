@@ -392,6 +392,13 @@ def main():
                                               result.get('stock_uevents') == 360 and
                                               result.get('stock_completions') == 158)
         tests[suite] = result['passed']
+    resume_path = args.reports / 'zte-tpd-resume-state.json'
+    if resume_path.exists():
+        resume = json.loads(resume_path.read_text())
+        checks['resume-state'] = (resume['match'] is True and resume['device_access'] is False
+            and resume['passed'] == resume['case_count'] == 409
+            and all(resume[k] == v for k, v in hashes.items()))
+        tests['resume-state'] = resume['passed']
     normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
     comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())
     checks['function_comparison_evidence'] = (

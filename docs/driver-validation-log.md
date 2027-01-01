@@ -1489,3 +1489,7 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 ## 01/01/2027 · zte_tpd — estruturas e identidade atual
 
 [32 layouts selecionados](../validation/zte-tpd-structured-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-structured-btf-build-20270101.json) reproduziu. O [Build ID ativo](../validation/zte-tpd-live-identity-refresh-20270101.json) corresponde ao original. A reconstrução permanece parcial e sem instalação. / Selected layouts match; the live Build ID is stock. Full equivalence remains pending.
+
+## 01/01/2027 · zte_tpd — retomada tipada
+
+[A rotina de retomada](zte-tpd-reconstruction.md#retomada-em-c-tipado--01012027--typed-resume) foi reescrita em C tipado. [409 cenários](../validation/zte-tpd-resume-state-20270101.json) passaram com serviços simulados. [162 suítes](../validation/zte-tpd-resume-typed-suites-20270101.json) reuniram 668.427 verificações. A compilação rigorosa ficou limpa e duas compilações coincidiram. A equivalência integral e o teste físico permanecem pendentes. / Typed resume matched in modeled cases. No installation occurred.
