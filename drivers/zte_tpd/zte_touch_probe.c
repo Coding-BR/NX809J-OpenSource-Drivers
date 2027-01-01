@@ -229,19 +229,21 @@ int zte_touch_probe(struct platform_device *pdev)
     }
     tpd_clean_all_event();
     ghost_check_reset();
-    if (ufp_mac_init() || tpd_workqueue_init()) {
+    /* The stock probe attempts the workqueue even if UFP initialization fails. */
+    ufp_mac_init();
+    if (tpd_workqueue_init()) {
       zte_touch_deinit();
       platform_set_drvdata(pdev, NULL);
       return -ENOMEM;
     }
+    queue_delayed_work(ztp->control_queue, &ztp->probe_work, 375);
+    tpd_zlog_init();
+    queue_delayed_work(ztp->report_queue, &ztp->zlog_register_work, 1250);
     *(_BYTE *)(v5 + 29) = 0;
     ztp->probe_fail_chip_id = -1;
     *(_DWORD *)(v5 + 1192) = 0;
     init_completion(&ztp->ready);
     *(_BYTE *)(v5 + 3585) = 0;
-    tpd_zlog_init();
-    queue_delayed_work(ztp->control_queue, &ztp->probe_work, 375);
-    queue_delayed_work(ztp->report_queue, &ztp->zlog_register_work, 1250);
     return 0;
   }
   return -ENOMEM;

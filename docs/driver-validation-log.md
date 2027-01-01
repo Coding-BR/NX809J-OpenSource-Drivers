@@ -1,5 +1,17 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · agendamento e falhas / scheduling and failures
+
+A ordem de UFP, fila, zlog e trabalhos atrasados foi corrigida. Quatro combinações foram testadas, com duas diferenças de limpeza intencionais. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. A bateria soma 643.721 verificações em 130 suítes. Sem instalação. [Teste](../validation/zte-tpd-probe-tail.json).
+
+UFP, workqueue, zlog and delayed-work ordering was corrected. Four combinations were tested, with two intentional cleanup differences. Two builds matched and strict compilation passed. The suite totals 643,721 checks across 130 suites. No installation.
+
+## 2027-01-01 · zte_tpd · configuração e recursos / configuration and resources
+
+A configuração passou em 264 cenários. A revisão de recursos encontrou 20 diferenças de vida útil de `fw_kobj` em 120 cenários. A candidata limpa o ponteiro após liberar a referência e o original o conserva. A diferença segue documentada. Sem instalação. [Configuração](../validation/zte-tpd-probe-dt.json) · [Recursos](../validation/zte-tpd-probe-resources.json).
+
+Configuration passed 264 scenarios. Resource review found 20 `fw_kobj` lifetime differences across 120 scenarios. The candidate clears the pointer after releasing the reference while stock retains it. The difference is documented. No installation.
+
 ## 2027-01-01 · zte_tpd · entrada de plataforma / platform entry
 
 A entrada foi corrigida após comparar a sequência original de registro e consulta de propriedades. Dez cenários simulados passaram. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. A bateria soma 643.333 verificações em 127 suítes. Sem instalação. [Evidência](../references/nx809j-zte-tpd/platform-probe-evidence.md).

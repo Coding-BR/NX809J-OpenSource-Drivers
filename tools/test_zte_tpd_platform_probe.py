@@ -89,13 +89,14 @@ class PlatformProbe(Touch):
             raise AssertionError("Unexpected service " + name)
         uc.reg_write(arm.UC_ARM64_REG_X0, result & 0xffffffffffffffff)
 
-    def run(self, present, name, failure):
+    def run(self, present, name, failure, node=0):
         uc = self.uc
         self.calls, self.failure = [], failure
         uc.mem_write(PDEV, bytes(0x40000))
         uc.mem_write(NAME, name.encode() + b"\0")
         if name:
             write64(uc, PDEV, NAME)
+        write64(uc, PDEV + 0x2f8, node)
         write64(uc, self.globals["tpd_cdev"], 0)
         start, _ = self.fn["zte_touch_probe"]
         for reg, value in ((arm.UC_ARM64_REG_X0, PDEV if present else 0),

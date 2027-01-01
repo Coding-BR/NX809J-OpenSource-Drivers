@@ -1,0 +1,24 @@
+{
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "previous_candidate_sha256": "69baa25c58ceeb46d28d81b408a5f772bb885338c8ca6df79d5f748d130958af",
+  "previous_commit": "164558cb2c89fe2f038ec2acc5030393f31acb92",
+  "case": {
+    "ufp_fail": false,
+    "workqueue_fail": false
+  },
+  "first_different_events": {
+    "stock": [
+      "queue_delayed_work_on",
+      32,
+      20480,
+      2256,
+      375
+    ],
+    "previous_candidate": [
+      "__init_swait_queue_head",
+      3560
+    ]
+  },
+  "scope": "Previous candidate scheduled completion initialization before the first delayed work. Stock schedules the work first.",
+  "device_access": false
+}

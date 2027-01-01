@@ -44,6 +44,9 @@ SUITES['fw-update-decision'] = 4864
 SUITES['dev-probe'] = 11
 SUITES['probe-state'] = 52
 SUITES['platform-probe'] = 10
+SUITES['probe-dt'] = 264
+SUITES['probe-resources'] = 120
+SUITES['probe-tail'] = 4
 SUITES['tcm-remove'] = 5377
 SUITES['tcm-allocate'] = 2016
 SUITES['v1-detect'] = 1080
@@ -179,6 +182,19 @@ def main():
         checks[suite] = (result['match'] is True and result['device_access'] is False and
                          result['passed'] == result['case_count'] == count and
                          all(result[k] == v for k, v in hashes.items()))
+        if suite == 'probe-resources':
+            checks[suite] = (result['match'] is False and result['device_access'] is False and
+                             result['passed'] == result['case_count'] == count and
+                             result['exact_matches'] == 100 and
+                             result['intentional_differences'] == 20 and
+                             result['unexpected_differences'] == 0 and
+                             all(result[k] == v for k, v in hashes.items()))
+        if suite == 'probe-tail':
+            checks[suite] = (result['match'] is False and result['device_access'] is False and
+                             result['passed'] == result['case_count'] == count and
+                             result['exact_matches'] == 2 and result['cleanup_differences'] == 2 and
+                             result['unexpected_differences'] == 0 and
+                             all(result[k] == v for k, v in hashes.items()))
         if suite == 'sysfs-debug':
             checks['sysfs_debug_cleanup_reviewed'] = result.get('intentional_cleanup_cases') == 4
         if suite == 'game-recovery':

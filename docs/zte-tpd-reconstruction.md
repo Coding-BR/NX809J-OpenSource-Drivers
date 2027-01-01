@@ -6,6 +6,24 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Agendamento e falhas / Scheduling and failures
+
+A candidata passou a tentar a fila de trabalho mesmo quando `ufp_mac_init` falha. A ordem do primeiro trabalho atrasado, da inicialização de zlog, do segundo trabalho e da conclusão segue a sequência observada no original. O [teste ARM64](../validation/zte-tpd-probe-tail.json) cobriu quatro combinações de falha. Duas coincidem no estado comparado. Nas outras duas, a candidata executa a limpeza e zera os dados do dispositivo após falha da fila. O original retorna erro sem essas operações. A diferença de segurança permanece explícita. [Regressão anterior](../validation/zte-tpd-probe-tail-regression.json).
+
+The candidate now attempts workqueue initialization even when `ufp_mac_init` fails. The first delayed work, zlog initialization, second delayed work and completion setup follow the observed stock order. The ARM64 test covered four failure combinations. Two match the compared state. In the other two, the candidate runs cleanup and clears driver data after workqueue failure. Stock returns an error without those operations. This safety difference remains explicit. [Previous regression](../validation/zte-tpd-probe-tail-regression.json).
+
+## Configuração e recursos / Configuration and resources
+
+A [configuração da árvore de dispositivos](../validation/zte-tpd-probe-dt.json) coincidiu em 264 cenários, com 3.810 consultas e 792 inicializações de mutex. A [comparação dos recursos](../validation/zte-tpd-probe-resources.json) verificou 120 cenários antes da limpeza inicial de toque, incluindo 3.168 tentativas de criação de entradas proc.
+
+Em 100 cenários o estado comparado coincidiu. Nos outros 20, a candidata limpa `fw_kobj` após falha de criação do arquivo sysfs e `kobject_put`. O original conserva o ponteiro, que a rotina de encerramento consulta. A limpeza evita uma possível utilização após liberação. Essa diferença é intencional e impede declarar equivalência exata. O restante da inicialização e o hardware seguem sem validação física.
+
+Device-tree configuration matched in 264 scenarios, with 3,810 queries and 792 mutex initializations. Resource comparison covered 120 scenarios before the initial touch reset, including 3,168 proc creation attempts.
+
+The compared state matched in 100 scenarios. In the other 20, the candidate clears `fw_kobj` after failed sysfs file creation and `kobject_put`. Stock retains the pointer, which teardown later reads. Clearing it avoids a possible use after release. This intentional difference prevents an exact equivalence claim. Remaining initialization and hardware are unverified.
+
+A auditoria soma **643.721 verificações em 130 suítes**. / The audit totals **643,721 checks across 130 suites**.
+
 ## Entrada de plataforma / Platform entry
 
 A candidata agora registra a entrada e continua após o retorno de `zte_touch_pdev_register`, conforme o original. A comparação passou em 10 cenários simulados até a primeira consulta da árvore de dispositivos. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. A bateria soma **643.333 verificações em 127 suítes**. A equivalência integral permanece pendente. [Evidência](../references/nx809j-zte-tpd/platform-probe-evidence.md) · [Teste](../validation/zte-tpd-platform-probe.json).
