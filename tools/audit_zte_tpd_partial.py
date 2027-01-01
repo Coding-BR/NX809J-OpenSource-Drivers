@@ -194,6 +194,7 @@ SUITES['power-wrappers'] = 9
 SUITES['ghost-debug-read'] = 280
 SUITES['ghost-debug-write'] = 40
 SUITES['legacy-ioctl'] = 107
+SUITES['modern-irq'] = 2880
 
 
 def functions(path):

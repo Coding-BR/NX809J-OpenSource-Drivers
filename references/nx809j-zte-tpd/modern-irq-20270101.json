@@ -1,0 +1,36 @@
+{
+  "scope": "Modern IRQ ioctl handling and read-only identity collector.",
+  "baseline_revision": "bfd591ec21848aa4bd526767d7e9510bf92d7f87",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/syna_cdev_ioctls.c": {
+      "sha256": "789ec4687742ef98d434a70c5268b6692eda8cb4ad1c5da6b8c63a35ed931810",
+      "previous_sha256": "9fffa8c3d8f3e80c3886613fa977a253bec0a44533f9bfc24c72a3c09c2c362e"
+    },
+    "tools/run_zte_tpd_suites.py": {
+      "sha256": "b9e4c714d1de94fbb746c4bfe739f6032b67697513c2d3c77bfb3421b62733a6",
+      "previous_sha256": "e662aad7dbac01a2540f004be14dac2885e1c064ac1172a1025c0571a186c118"
+    },
+    "tools/audit_zte_tpd_partial.py": {
+      "sha256": "3d97b439d1554e1c02eedebe16d84b3fa845a07c3889468c7620b5706b62f499",
+      "previous_sha256": "5b74e86cad53e8c866b19d688424c4482c3f362e351311bbc7ca17cd18a7f8bb"
+    },
+    "tools/test_zte_tpd_modern_irq.py": {
+      "sha256": "2e600dd4995cc4af18c48e7c6641c8c28a283c2927162fd8f3678fbb5604b845"
+    },
+    "tools/audit_zte_tpd_modern_irq.py": {
+      "sha256": "6220377697ee148af9e8ed61d5cddf063610993d030e7949e116da5332e68d07"
+    },
+    "tools/collect_zte_tpd_readonly.py": {
+      "sha256": "cd8ae1ca679f233f32eef318dccda7c65d8a6f0e33515394c401dc4663b71f1b"
+    },
+    "tools/device_driver_status.py": {
+      "sha256": "524953403eb52cb3f27d3167c818b8009f3458b7535a66cf061cf1aa36cf6cc2",
+      "previous_sha256": "d3f612681368a0700dbf33cdf5fd8445b870d4909fabb51ee89de7dadfce8869"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF, modeled callbacks and copies, and read-only device identity.",
+  "limitations": "The running module matches stock. No candidate installation or physical touch test was performed."
+}

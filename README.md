@@ -2211,3 +2211,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **zte_tpd · diagnóstico de toque fantasma / ghost diagnostics.** [280 leituras](validation/zte-tpd-ghost-debug-read-20270101.json) e [40 escritas](validation/zte-tpd-ghost-debug-write-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **zte_tpd · comandos antigos / legacy ioctl.** [107 casos](validation/zte-tpd-legacy-ioctl-state-20270101.json) passaram em simulação. A [regressão](validation/zte-tpd-legacy-ioctl-suites-20270101.json) reuniu 209 suítes. Os comandos modernos seguem parciais. Sem instalação ou teste físico. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**zte_tpd · IRQ moderno / modern IRQ.** [2.880 cenários](validation/zte-tpd-modern-irq-state-20270101.json) passaram em simulação. [A coleta](validation/zte-tpd-device-readonly-20270101.json) identificou o original em execução. A candidata segue parcial e sem instalação. [Relatório](docs/zte-tpd-reconstruction.md).

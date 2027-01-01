@@ -1,6 +1,39 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "syna_cdev_state.h"
 
+/* Apply the requested IRQ state after the four-byte user value is read. */
+static __always_inline int syna_cdev_set_irq(struct syna_tcm *state, u32 request)
+{
+	struct syna_hw_interface *hw = state->hw_if;
+	struct tcm_hw_platform *platform = &hw->tcm_platform;
+	int ret;
+
+	if (request == 1) {
+		if (hw->irq_enabled & 1)
+			return 0;
+		ret = platform->enable_irq(platform, true);
+		if (ret < 0)
+			return ret;
+		LODWORD(qword_31700) = 0;
+	} else if (request == 0) {
+		if (hw->irq_enabled != 1)
+			return 0;
+		ret = platform->enable_irq(platform, false);
+		if (ret < 0)
+			return ret;
+		LODWORD(qword_31700) = state->tcm_dev->command_delay_ms;
+	} else {
+		ret = platform->enable_irq(platform, true);
+		if (ret < 0)
+			return ret;
+		LODWORD(qword_31700) = max(request, state->tcm_dev->command_delay_ms);
+	}
+	return 0;
+}
+
+// SPDX-License-Identifier: GPL-2.0-only
+#include "syna_cdev_state.h"
+
 __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __int64 a3)
 {
   u8 queued_types[256];
@@ -463,114 +496,10 @@ LABEL_381:
             _WriteStatusReg(TTBR1_EL1, v208);
             __isb(0xFu);
             _WriteStatusReg(DAIF, v206);
-            if ( !v6 )
-            {
+            if (!v6) {
 LABEL_292:
-              if ( (_DWORD)src == 1 )
-              {
-                if ( (*(_BYTE *)(v5[78] + 188LL) & 1) != 0 )
-                  goto LABEL_302;
-                v277 = ((struct syna_hw_interface *)v29)->tcm_platform.enable_irq;
-                v274 = v277((struct tcm_hw_platform *)(v29 + 8), true);
-                if ( (v274 & 0x80000000) == 0 )
-                {
-                  printk(unk_3B187, "syna_cdev_ioctl_enable_irq", v274);
-                  LODWORD(v6) = 0;
-                  LODWORD(qword_31700) = 0;
-                  goto LABEL_350;
-                }
-              }
-              else
-              {
-                if ( !(_DWORD)src )
-                {
-                  if ( *(_BYTE *)(v5[78] + 188LL) == 1 )
-                  {
-                    v209 = ((struct syna_hw_interface *)v29)->tcm_platform.enable_irq;
-                    v210 = v209((struct tcm_hw_platform *)(v29 + 8), false);
-                    if ( v210 < 0 )
-                    {
-                      LODWORD(v6) = v210;
-                      v212 = unk_33001;
-LABEL_442:
-                      printk(v212, "syna_cdev_ioctl_enable_irq", (int)v6);
-                      goto LABEL_350;
-                    }
-                    printk(unk_37732, "syna_cdev_ioctl_enable_irq", 0);
-                    LODWORD(v6) = 0;
-                    LODWORD(qword_31700) = *(_DWORD *)(*v5 + 524LL);
-LABEL_350:
-                    if ( (v6 & 0x80000000) != 0 )
-                      goto LABEL_357;
-LABEL_351:
-                    if ( (*(_BYTE *)(StatusReg + 70) & 0x20) == 0 )
-                    {
-LABEL_352:
-                      v251 = a3;
-                      if ( (*(_QWORD *)StatusReg & 0x4000000) == 0 )
-                      {
-LABEL_354:
-                        if ( v251 > 0x7FFFFFFFF0LL )
-                        {
-                          v185 = 16;
-                        }
-                        else
-                        {
-                          v252 = _ReadStatusReg(DAIF);
-                          /* asm msr daifset */
-                          v254 = *(_QWORD *)(StatusReg + 8);
-                          _WriteStatusReg(
-                            TTBR1_EL1,
-                            v254 & 0xFFFF000000000000LL | _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL);
-                          _WriteStatusReg(TTBR0_EL1, v254);
-                          __isb(0xFu);
-                          _WriteStatusReg(DAIF, v252);
-                          v185 = _arch_copy_to_user(a3 & 0xFF7FFFFFFFFFFFFFLL, &u_v282, 16);
-                          v255 = _ReadStatusReg(DAIF);
-                          /* asm msr daifset */
-                          v257 = _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL;
-                          _WriteStatusReg(TTBR0_EL1, v257 - 4096);
-                          _WriteStatusReg(TTBR1_EL1, v257);
-                          __isb(0xFu);
-                          _WriteStatusReg(DAIF, v255);
-                          if ( !(_DWORD)v185 )
-                            goto LABEL_356;
-                        }
-                        v183 = unk_3B874;
-                        v184 = "syna_cdev_ioctls";
-LABEL_360:
-                        printk(v183, v184, v185);
-                        LODWORD(v6) = -52;
-                        goto LABEL_357;
-                      }
-                    }
-LABEL_353:
-                    v251 = a3 & (v12 >> 8);
-                    goto LABEL_354;
-                  }
-LABEL_302:
-                  LODWORD(v6) = 0;
-                  goto LABEL_350;
-                }
-                v273 = ((struct syna_hw_interface *)v29)->tcm_platform.enable_irq;
-                v274 = v273((struct tcm_hw_platform *)(v29 + 8), true);
-                if ( (v274 & 0x80000000) == 0 )
-                {
-                  v275 = (int)src;
-                  if ( (unsigned int)src < *(_DWORD *)(*v5 + 524LL) )
-                  {
-                    v275 = *(_DWORD *)(*v5 + 524LL);
-                    LODWORD(src) = v275;
-                  }
-                  LODWORD(qword_31700) = v275;
-                  printk(unk_3B187, "syna_cdev_ioctl_enable_irq", v274);
-                  printk(unk_3C517, "syna_cdev_ioctl_enable_irq", (unsigned int)qword_31700);
-                  goto LABEL_302;
-                }
-              }
-              LODWORD(v6) = v274;
-              v212 = unk_33CD2;
-              goto LABEL_442;
+              v6 = syna_cdev_set_irq((struct syna_tcm *)v5, (u32)src);
+              goto LABEL_350;
             }
           }
           if ( v25 - v6 <= 4 )
@@ -1743,4 +1672,56 @@ LABEL_447:
       v198 = "syna_cdev_ioctl_dispatch";
       goto LABEL_280;
   }
+
+LABEL_302:
+  v6 = 0;
+  goto LABEL_350;
+LABEL_350:
+                    if ( (v6 & 0x80000000) != 0 )
+                      goto LABEL_357;
+LABEL_351:
+                    if ( (*(_BYTE *)(StatusReg + 70) & 0x20) == 0 )
+                    {
+LABEL_352:
+                      v251 = a3;
+                      if ( (*(_QWORD *)StatusReg & 0x4000000) == 0 )
+                      {
+LABEL_354:
+                        if ( v251 > 0x7FFFFFFFF0LL )
+                        {
+                          v185 = 16;
+                        }
+                        else
+                        {
+                          v252 = _ReadStatusReg(DAIF);
+                          /* asm msr daifset */
+                          v254 = *(_QWORD *)(StatusReg + 8);
+                          _WriteStatusReg(
+                            TTBR1_EL1,
+                            v254 & 0xFFFF000000000000LL | _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL);
+                          _WriteStatusReg(TTBR0_EL1, v254);
+                          __isb(0xFu);
+                          _WriteStatusReg(DAIF, v252);
+                          v185 = _arch_copy_to_user(a3 & 0xFF7FFFFFFFFFFFFFLL, &u_v282, 16);
+                          v255 = _ReadStatusReg(DAIF);
+                          /* asm msr daifset */
+                          v257 = _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL;
+                          _WriteStatusReg(TTBR0_EL1, v257 - 4096);
+                          _WriteStatusReg(TTBR1_EL1, v257);
+                          __isb(0xFu);
+                          _WriteStatusReg(DAIF, v255);
+                          if ( !(_DWORD)v185 )
+                            goto LABEL_356;
+                        }
+                        v183 = unk_3B874;
+                        v184 = "syna_cdev_ioctls";
+LABEL_360:
+                        printk(v183, v184, v185);
+                        LODWORD(v6) = -52;
+                        goto LABEL_357;
+                      }
+                    }
+LABEL_353:
+                    v251 = a3 & (v12 >> 8);
+                    goto LABEL_354;
 }

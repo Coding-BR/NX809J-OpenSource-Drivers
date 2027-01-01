@@ -1712,3 +1712,13 @@ Os [280 casos de leitura](../validation/zte-tpd-ghost-debug-read-20270101.json) 
 [107 cenários](../validation/zte-tpd-legacy-ioctl-state-20270101.json) coincidiram em simulação, incluindo resultados de reset, IRQ e callbacks. A [regressão](../validation/zte-tpd-legacy-ioctl-suites-20270101.json) reuniu 209 suítes e 920.003 verificações. A contagem inclui verificações estáticas e cenários simulados. A [auditoria](../validation/zte-tpd-legacy-ioctl-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-legacy-ioctl-strict-20270101.json), a [verificação limpa](../validation/zte-tpd-legacy-ioctl-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-legacy-ioctl-btf-layouts-20270101.json) passaram. A [revisão de instalação](../validation/zte-tpd-legacy-ioctl-trial-20270101.json) permanece pendente. Código e vermagic diferem do original. A operação física segue sem teste.
 
 **English.** Legacy commands passed 107 modeled cases. Modern commands remain partially decompiled. Full equivalence and physical operation remain unverified.
+
+## IRQ dos comandos modernos · 01/01/2027 / Modern IRQ command
+
+**Parcial. Não instalar.** O processamento do valor de IRQ usa os campos e callbacks tipados. Os demais comandos modernos ainda contêm código descompilado. [Proveniência](../references/nx809j-zte-tpd/modern-irq-20270101.json).
+
+[2.880 cenários](../validation/zte-tpd-modern-irq-state-20270101.json) passaram em simulação, incluindo falhas de cópia, estados de IRQ e resultados de callbacks. A [regressão](../validation/zte-tpd-modern-irq-suites-20270101.json) reuniu 210 suítes e 922.883 verificações. A contagem inclui verificações estáticas e cenários simulados. A [auditoria](../validation/zte-tpd-modern-irq-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-modern-irq-strict-20270101.json), a [verificação limpa](../validation/zte-tpd-modern-irq-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-modern-irq-btf-layouts-20270101.json) passaram. A [revisão de instalação](../validation/zte-tpd-modern-irq-trial-20270101.json) permanece pendente. Código e vermagic diferem do original.
+
+A [coleta somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) encontrou o original em execução, com Build ID e hash do arquivo iguais à referência. O driver SPI está vinculado a zte_tpd e a entrada de toque está registrada. Não houve instalação da candidata nem teste físico de toque.
+
+**English.** Modern IRQ handling passed modeled checks. The connected device reported the stock build identity and SPI binding. The candidate was not installed or physically tested.

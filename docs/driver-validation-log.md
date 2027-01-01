@@ -1685,3 +1685,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Comandos antigos do dispositivo de caracteres · 01/01/2027
 
 [107 cenários](../validation/zte-tpd-legacy-ioctl-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-legacy-ioctl-suites-20270101.json) reuniu 209 suítes, incluindo os diagnósticos de toque fantasma. A documentação anterior indicava 36 escritas de diagnóstico e foi corrigida para 40 conforme o relatório. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## IRQ moderno e identificação no aparelho · 01/01/2027
+
+[2.880 cenários](../validation/zte-tpd-modern-irq-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-modern-irq-suites-20270101.json) reuniu 210 suítes. A [coleta somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou a identidade original em execução e o vínculo SPI. Sem instalação ou teste físico da candidata. / Physical validation remains pending.

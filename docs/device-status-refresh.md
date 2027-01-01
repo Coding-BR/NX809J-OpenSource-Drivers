@@ -31,3 +31,13 @@ The dashboard covers the 305 original vendor_dlkm files and the separate IMEM pr
 O [inventário de sobreposição](../validation/vendor-boot-module-overlaps.json) compara o vendor_boot original com vendor_dlkm. Encontrou 224 nomes iguais, com bytes originais idênticos. O campo modules_load_lines indica entradas explícitas na lista do ramdisk. A busca de dependências cobre modules.dep e exclui softdeps e carregamentos em tempo de execução. Confira o Build ID ativo após cada ensaio.
 
 The [overlap inventory](../validation/vendor-boot-module-overlaps.json) compares the stock vendor_boot and vendor_dlkm files. It found 224 shared names with identical stock bytes. The modules_load_lines field identifies explicit ramdisk load entries. Dependency traversal covers modules.dep and excludes soft dependencies and runtime requests. Check the live Build ID after each trial.
+
+## Identidade do toque / Touch identity
+
+Para repetir a coleta somente de leitura do zte_tpd, execute
+~~~sh
+python3 tools/collect_zte_tpd_readonly.py --adb /caminho/para/adb
+~~~
+O relatório compara o Build ID em execução e o hash do arquivo com a referência original. Também verifica o vínculo SPI e o registro da entrada de toque. A [coleta de 01/01/2027](../validation/zte-tpd-device-readonly-20270101.json) não incluiu eventos físicos.
+
+The command reads the live identity and binding. It does not install or test a candidate.
