@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "4d7a1c7b1165fa38471aa95266ef6b6381836a3427d238f5b83462d084577051",
+  "candidate_sha256": "1dce5b742ac268f31ad96da6958ce0f0d89f620606b0fbc7031df1feb00f5e98",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "c5444d77d62513811dda1977322d095ef5ab5226",
+  "candidate_build_id": "5204e23b5d760f5a6bfd03bda8c8b90010779987",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -232,6 +232,9 @@
     "misc_sysfs_callbacks": true,
     "game-init": true,
     "game_init_callbacks": true,
+    "zlog-check": true,
+    "zlog-notify": true,
+    "zlog_notify_delivery": true,
     "function_comparison_evidence": true,
     "function_comparator_test": true
   },
@@ -389,7 +392,9 @@
     "edge-limit-read": 280,
     "edge-limit-write": 288,
     "misc-sysfs": 549,
-    "game-init": 433
+    "game-init": 433,
+    "zlog-check": 912,
+    "zlog-notify": 4608
   },
   "device_tested": false,
   "approved_for_installation": false,

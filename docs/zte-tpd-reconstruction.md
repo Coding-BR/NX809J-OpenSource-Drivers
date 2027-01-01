@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Contagem e entrega de eventos / Event accounting and delivery
+
+A correção de `tpd_zlog_check` aceita o índice zero observado no original, consulta o relógio apenas quando há contagem e reproduz o formato do registro. A candidata anterior divergiu em 696 de 912 casos. Os 912 passaram após a correção. A verificação de entrega comparou 4.608 casos, com 2.192 notificações e 2.416 supressões em 18 tipos de evento. [Origem e limites](../references/nx809j-zte-tpd/zlog-check-evidence.md) · [Resultados](../validation/zte-tpd-zlog-check-20270101/).
+
+A bateria soma **666.690 verificações em 156 suítes**. Dois builds independentes produziram SHA-256 `1dce5b742ac268f31ad96da6958ce0f0d89f620606b0fbc7031df1feb00f5e98`. A compilação estrita terminou sem diagnósticos. A comparação normalizada coincide em 112 de 359 nomes. A candidata permanece parcial, sem assinatura ou instalação.
+
+The rate accounting and modeled notification paths matched for the tested inputs. Invalid indices and a missing device retain defensive guards in the candidate. Physical delivery remains unverified.
+
 ## Sysfs, jogo e identificação / Sysfs, game and identification
 
 Seis callbacks sysfs coincidiram em 549 casos ARM64. Mais 433 casos compararam o modo de jogo e a identificação, incluindo 72 chamadas simuladas. Os logs foram ignorados. [Origem](../references/nx809j-zte-tpd/sysfs-game-init-evidence.md) · [Resultados](../validation/zte-tpd-sysfs-game-init-20270101/).

@@ -147,6 +147,8 @@ SUITES['edge-limit-read'] = 280
 SUITES['edge-limit-write'] = 288
 SUITES['misc-sysfs'] = 549
 SUITES['game-init'] = 433
+SUITES['zlog-check'] = 912
+SUITES['zlog-notify'] = 4608
 
 
 def functions(path):
@@ -219,6 +221,10 @@ def main():
         if suite == 'game-init':
             checks['game_init_callbacks'] = (result.get('callback_cases') == 72 and
                 result.get('cases') == {'tpd_set_play_game': 432, 'tpd_init_tpinfo': 1})
+        if suite == 'zlog-notify':
+            delivered = result.get('delivered_by_event', {})
+            checks['zlog_notify_delivery'] = (set(delivered) == {str(i) for i in range(1, 19)}
+                and sum(delivered.values()) == 2192 and result.get('suppressed') == 2416)
         if suite == 'bbat':
             checks['bbat_callbacks_and_cfi'] = (result.get('callback_cases') == 48 and
                                                  result.get('cfi_trap_cases') == 48)
