@@ -1273,3 +1273,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **31/12/2026 ·** [EVA · revisões de cabeçalho](msm-eva-offline-review.md). Três variantes de fonte não resolveram o CRC de `msm_cvp_open`. Fontes e resultados registrados, sem alterar a candidata. / Three source header revisions did not resolve the export CRC. No device test.
 
 **31/12/2026 ·** [qcom-dload-mode](qcom-dload-mode-offline-review.md). 36/36 CRCs diretos de fontes e 15/16 funções na auditoria de relocações coincidem. O manipulador de diagnóstico ainda difere. Nenhum comando de falha foi executado e não houve instalação. / Partial offline reconstruction, no device test.
+
+**01/01/2027 ·** [FastRPC · montagem de mensagens](frpc-adsprpc-offline-review.md). 1.200 cenários ARM64 coincidiram até a entrada do transporte, incluindo 360 rejeições de prioridade. Transporte e DSP não foram testados. Sem instalação. / Message construction matched up to transport entry. No installation.

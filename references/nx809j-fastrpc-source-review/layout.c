@@ -151,3 +151,29 @@ OFFSET(nx_layout_common_dsp_counter, nx_common_session_prefix, dsp_counter);
 OFFSET(nx_layout_common_idr, nx_common_session_prefix, mdctx_idr);
 OFFSET(nx_layout_common_debugfs, nx_common_session_prefix, debugfs_root);
 const unsigned long nx_layout_dsp_count = FASTRPC_MAX_DSP_TYPE;
+
+/* Message layout used at the transport boundary. */
+#include <linux/sched.h>
+OFFSET(nx_layout_task_pid, task_struct, pid);
+OFFSET(nx_layout_user_tgid, fastrpc_user, tgid_frpc);
+OFFSET(nx_layout_user_pd, fastrpc_user, pd_type);
+OFFSET(nx_layout_ctx_fl, fastrpc_invoke_ctx, fl);
+OFFSET(nx_layout_ctx_sc, fastrpc_invoke_ctx, sc);
+OFFSET(nx_layout_ctx_id, fastrpc_invoke_ctx, ctxid);
+OFFSET(nx_layout_ctx_size, fastrpc_invoke_ctx, msg_sz);
+OFFSET(nx_layout_ctx_buf, fastrpc_invoke_ctx, buf);
+OFFSET(nx_layout_ctx_msg, fastrpc_invoke_ctx, msg);
+OFFSET(nx_layout_buf_phys, fastrpc_buf, phys);
+SIZE(nx_layout_msg_size, fastrpc_msg);
+OFFSET(nx_layout_msg_pid, fastrpc_msg, pid);
+OFFSET(nx_layout_msg_tid, fastrpc_msg, tid);
+OFFSET(nx_layout_msg_ctx, fastrpc_msg, ctx);
+OFFSET(nx_layout_msg_handle, fastrpc_msg, handle);
+OFFSET(nx_layout_msg_sc, fastrpc_msg, sc);
+OFFSET(nx_layout_msg_addr, fastrpc_msg, addr);
+OFFSET(nx_layout_msg_length, fastrpc_msg, size);
+const unsigned long nx_layout_root_pd = ROOT_PD;
+const unsigned long nx_layout_sensors_pd = SENSORS_STATICPD;
+const unsigned long nx_layout_zero_pid = KERNEL_MSG_WITH_ZERO_PID;
+const unsigned long nx_layout_prio_pos = PRIORITY_POS_IN_FRPC_TID;
+const unsigned long nx_layout_prio_mask = FRPC_TID_PRIO_MASK;
