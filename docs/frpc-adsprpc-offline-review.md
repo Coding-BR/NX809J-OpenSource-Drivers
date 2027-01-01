@@ -208,3 +208,14 @@ The ARM64 send routine matched stock in 1,200 cases, including 360 priority reje
 python3 tools/test_fastrpc_send_arm64.py \
   --stock "$STOCK" --candidate "$CANDIDATE" --layout "$NEW_DIR/layout/fastrpc_layout.o"
 ~~~
+
+O envio completo e o histórico de transmissão coincidiram em 648 cenários ARM64. Foram comparados retorno, registro da mensagem, erro, timestamp e avanço ou reinício do índice. O transporte, relógio e bloqueios foram simulados. Os pontos de rastreamento permaneceram desativados. Não houve comunicação com o DSP nem instalação.
+
+Full send completion and transmit history matched in 648 ARM64 scenarios. Return values, message records, errors, timestamps and index wrap were compared. Transport, clock and locks were modeled. Tracepoints remained disabled. No DSP communication or installation occurred.
+
+[Histórico TX / TX history](../validation/fastrpc-adsprpc-create-20270101/tx-log-arm64.json)
+
+~~~sh
+python3 tools/test_fastrpc_tx_log_arm64.py \
+  --stock "$STOCK" --candidate "$CANDIDATE" --layout "$NEW_DIR/layout/fastrpc_layout.o"
+~~~
