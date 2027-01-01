@@ -1,0 +1,16 @@
+{
+  "scope": "Structured rewrite of the TouchComm report parser, cursor, field layout and loop handling.",
+  "baseline_revision": "2a21cf5a4dc1bd4cd322f0b2dab185fb7b1957b2",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/2a21cf5a4dc1bd4cd322f0b2dab185fb7b1957b2/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/syna_tcm_parse_touch_report.c": {
+      "previous_sha256": "83c16da1ef16132519b80a8a9de871c8d03ef8627d2bf26b791f402f6d27d549",
+      "sha256": "68d2e48a2fc866735142427502f2e44cad71e9d2c3273e0a52fd732626a53db0"
+    }
+  },
+  "evidence": "Authorized stock ARM64 parser, existing field and callback comparisons, and seeded counted-loop tests.",
+  "limitations": "Logging differs. Configuration bounds checks can return early for malformed formats. Physical touch and full equivalence remain unverified."
+}

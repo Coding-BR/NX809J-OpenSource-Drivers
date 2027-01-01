@@ -1279,3 +1279,24 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 ~~~
 
 O procedimento completo de auditoria está nas seções anteriores. Use a candidata dos campos globais como referência anterior.
+
+## Parser de toque estruturado · 01/01/2027 / Structured touch parser
+
+**Parcial. Não instalar.** O controle do parser foi reescrito em C com cursor, campos e laços tipados. Os offsets relevantes têm verificações estáticas. A [proveniência](../references/nx809j-zte-tpd/structured-parser-20270101.json) registra os hashes. Os logs diferem e formatos malformados podem receber retorno antecipado pelas verificações de limites.
+
+[1.200 casos adicionais](../validation/zte-tpd-report-counted-loops-20270101.json) de laços com campos mistos e alinhamento coincidiram em emulação. O [resumo](../validation/zte-tpd-structured-parser-suites-20270101.json) reúne 170 suítes e 800.281 verificações simuladas ou estáticas, incluindo diferenças de escopo já documentadas. A [auditoria](../validation/zte-tpd-structured-parser-trial-20270101.json) mantém a revisão pendente.
+
+[As duas compilações](../validation/zte-tpd-structured-parser-build-20270101.json) coincidiram, a [compilação rigorosa](../validation/zte-tpd-structured-parser-strict-20270101.json) ficou sem diagnósticos selecionados e [32 layouts](../validation/zte-tpd-structured-parser-btf-layouts-20270101.json) coincidiram. O [BTF dividido](../validation/zte-tpd-structured-parser-btf-build-20270101.json) reproduziu. Código e `vermagic` ainda diferem. O toque físico permanece sem validação da candidata.
+
+**English.** The touch parser control flow now uses typed cursor and report fields. The additional 1,200 counted-loop cases matched in emulation. Two builds reproduced and 32 selected layouts matched. Logging and malformed-format handling can differ. The candidate remains uninstalled and physical touch remains unverified.
+
+~~~sh
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_structured_parser.sh
+"$TEST_PYTHON" tools/test_zte_tpd_report_counted_loops.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko"
+~~~
+
+O procedimento de auditoria completa está nas seções anteriores. Use a candidata dos campos especiais como referência anterior.

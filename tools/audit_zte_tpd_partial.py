@@ -154,6 +154,7 @@ SUITES['zlog-notify'] = 4608
 SUITES['zlog-register'] = 80
 SUITES['zlog-work'] = 72
 SUITES['zlog-debug'] = 96
+SUITES['report-counted-loops'] = 1200
 
 
 def functions(path):

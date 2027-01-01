@@ -1521,3 +1521,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ### 01/01/2027 · zte_tpd · campos especiais / Special fields
 
 [43.776 casos](../validation/zte-tpd-report-special-20270101.json) coincidiram em simulação. Os callbacks tipados e a CFI passaram nas suítes existentes. [169 suítes](../validation/zte-tpd-report-special-typed-suites-20270101.json) reuniram 799.081 verificações. Sem instalação ou teste físico. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · parser estruturado / structured parser
+
+[1.200 laços](../validation/zte-tpd-report-counted-loops-20270101.json) coincidiram em simulação. [170 suítes](../validation/zte-tpd-structured-parser-suites-20270101.json) reuniram 800.281 verificações com diferenças de escopo documentadas. O driver continua parcial e sem instalação. / Full equivalence and physical validation remain unverified.
