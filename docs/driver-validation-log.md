@@ -2019,3 +2019,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 [Boot, identidade e vínculos](qcom-scm-device-trial.md) conferidos. Os 41 vínculos anteriores permaneceram presentes. O TWRP verificou a recuperação e os hashes gravados. Tela, áudio curto e prévia da câmera confirmados pelo usuário. Operações seguras completas e suspensão/retomada seguem pendentes. / Protected operations and suspend/resume remain untested.
 
 **mem-prot · par preparado.** [O par AVB](../validation/mem-prot-boot-trial-20270102.json) preservou nove módulos validados. A [base](../validation/mem-prot-device-baseline-20270102.json) confirmou o original e seus vínculos. Sem gravação. / Specific authorization remains pending.
+
+## 2027-01-02 · mem-prot · ensaio autorizado
+
+[Boot, identidade e vínculos](mem-prot-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Transições diretas de proteção de memória e suspensão/retomada seguem pendentes. / Direct protection transitions and suspend/resume remain untested.

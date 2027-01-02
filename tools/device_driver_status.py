@@ -110,6 +110,9 @@ def collect(adb):
     note = subprocess.run([adb, "exec-out", "cat",
                            "/sys/module/qcom_scm/notes/.note.gnu.build-id"], capture_output=True).stdout
     trial_ids["qcom_scm"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+    note = subprocess.run([adb, "exec-out", "cat",
+                           "/sys/module/mem_prot/notes/.note.gnu.build-id"], capture_output=True).stdout
+    trial_ids["mem_prot"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -2970,6 +2973,13 @@ def render(data):
                 and data["loaded_modules"].get("qcom_scm") == "Live")
     scm_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
                  if scm_live else "⚪ Identidade não confirmada / identity unconfirmed")
+    mp_record = json.loads((ROOT / "validation/mem-prot-signed-trial-20270102.json").read_text())
+    mp_result = json.loads((ROOT / "validation/mem-prot-device-result-20270102.json").read_text())
+    mp_live = (mp_result["status"] == "PASS_BOOT_IDENTITY_AND_BINDING"
+               and data["trial_build_ids"].get("mem_prot") == mp_record["build_id"]
+               and data["loaded_modules"].get("mem_prot") == "Live")
+    mp_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
+                if mp_live else "⚪ Identidade não confirmada / identity unconfirmed")
     lines += [
         f"| Total | {len(rows)} |", "",
         "## Variantes fora do inventário / Variants outside the inventory", "",
@@ -2991,6 +3001,7 @@ def render(data):
         f"| gh_rm_drv | {rm_label} | [Ensaio / Trial](../docs/gh-rm-drv-device-trial.md) |",
         f"| qcom_tzmem | {tz_label} | [Ensaio / Trial](../docs/qcom-tzmem-device-trial.md) |",
         f"| qcom_scm | {scm_label} | [Ensaio / Trial](../docs/qcom-scm-device-trial.md) |",
+        f"| mem-prot | {mp_label} | [Ensaio / Trial](../docs/mem-prot-device-trial.md) |",
         "", "## Fontes candidatas / Candidate sources", "",
         "| Driver | Aparelho / Device | Fonte / Source |", "|---|---|---|",
         *candidates, "", "## Todos os módulos vendor_dlkm / All vendor_dlkm modules", "",
