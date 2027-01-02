@@ -1,5 +1,9 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-02 · QTI GLINK ADC e PMIC · ligação de fontes
+
+[A cadeia](qti-glink-adc-source-chain-review.md) reproduziu 8/8 funções do ADC, runtime normalizado e 14 casos simulados. Dois builds idênticos. O CRC de registro do PMIC ainda difere do original e os provedores transitivos permanecem parciais. Sem instalação. / Two builds matched. The PMIC registration CRC still differs and transitive providers remain partial. No installation.
+
 ## 2027-01-02 · qti_pmic_glink · comportamento ARM64
 
 [Registro, envio e remoção](qti-pmic-glink-reconstruction.md#registro-envio-e-remoção--registration-write-and-unregister) coincidiram em 11.144 cenários simulados. O CRC de registro permanece divergente. Sem instalação. / The modeled paths matched in 11,144 cases. The registration CRC remains different. No installation.

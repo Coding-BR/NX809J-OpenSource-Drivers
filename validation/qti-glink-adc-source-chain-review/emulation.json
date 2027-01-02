@@ -1,0 +1,470 @@
+{
+  "stock_sha256": "c31a537071f2a996db2aff34030ff6e2c3472a5aa367c3bdfa453691c063f97d",
+  "candidate_sha256": "fff68969898f91ef45a3faa6cc2a487dae69d68a234ab23af2facb0d75989d55",
+  "match": true,
+  "case_count": 14,
+  "cases": [
+    {
+      "case": "callback_ok",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "response": "108000000100000049000000341200000100000002000000370000004d00000000000000",
+        "output": 0,
+        "events": [
+          [
+            "complete",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "response": "108000000100000049000000341200000100000002000000370000004d00000000000000",
+        "output": 0,
+        "events": [
+          [
+            "complete",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "callback_short",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": [
+          [
+            "_dev_err"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": [
+          [
+            "_dev_err"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "callback_opcode",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": [
+          [
+            "_dev_err"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": [
+          [
+            "_dev_err"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "raw",
+      "match": true,
+      "stock": {
+        "return": 1,
+        "response": "108000000100000049000000341200000100000002000000370000004d00000000000000",
+        "output": 55,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "pmic_glink_write",
+            true,
+            24,
+            "108000000100000049000000341200000100000002000000"
+          ],
+          [
+            "wait_for_completion_timeout",
+            true,
+            250
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 1,
+        "response": "108000000100000049000000341200000100000002000000370000004d00000000000000",
+        "output": 55,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "pmic_glink_write",
+            true,
+            24,
+            "108000000100000049000000341200000100000002000000"
+          ],
+          [
+            "wait_for_completion_timeout",
+            true,
+            250
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "processed",
+      "match": true,
+      "stock": {
+        "return": 1,
+        "response": "108000000100000049000000341200000100000002000000370000004d00000000000000",
+        "output": 77,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "pmic_glink_write",
+            true,
+            24,
+            "108000000100000049000000341200000100000002000000"
+          ],
+          [
+            "wait_for_completion_timeout",
+            true,
+            250
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 1,
+        "response": "108000000100000049000000341200000100000002000000370000004d00000000000000",
+        "output": 77,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "pmic_glink_write",
+            true,
+            24,
+            "108000000100000049000000341200000100000002000000"
+          ],
+          [
+            "wait_for_completion_timeout",
+            true,
+            250
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "mask_invalid",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": -22,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "write_error",
+      "match": true,
+      "stock": {
+        "return": -5,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "pmic_glink_write",
+            true,
+            24,
+            "108000000100000049000000341200000100000002000000"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "pmic_glink_write",
+            true,
+            24,
+            "108000000100000049000000341200000100000002000000"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "timeout",
+      "match": true,
+      "stock": {
+        "return": -110,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "pmic_glink_write",
+            true,
+            24,
+            "108000000100000049000000341200000100000002000000"
+          ],
+          [
+            "wait_for_completion_timeout",
+            true,
+            250
+          ],
+          [
+            "_dev_err"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -110,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "pmic_glink_write",
+            true,
+            24,
+            "108000000100000049000000341200000100000002000000"
+          ],
+          [
+            "wait_for_completion_timeout",
+            true,
+            250
+          ],
+          [
+            "_dev_err"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "status_error",
+      "match": true,
+      "stock": {
+        "return": -5,
+        "response": "108000000100000049000000341200000100000002000000370000004d00000000020000",
+        "output": 0,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "pmic_glink_write",
+            true,
+            24,
+            "108000000100000049000000341200000100000002000000"
+          ],
+          [
+            "wait_for_completion_timeout",
+            true,
+            250
+          ],
+          [
+            "_dev_err"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "response": "108000000100000049000000341200000100000002000000370000004d00000000020000",
+        "output": 0,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "pmic_glink_write",
+            true,
+            24,
+            "108000000100000049000000341200000100000002000000"
+          ],
+          [
+            "wait_for_completion_timeout",
+            true,
+            250
+          ],
+          [
+            "_dev_err"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "xlate_first",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "xlate_second",
+      "match": true,
+      "stock": {
+        "return": 1,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": 1,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "xlate_missing",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": -22,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "xlate_empty",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": -22,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "remove",
+      "match": true,
+      "stock": {
+        "return": null,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": [
+          [
+            "pmic_glink_unregister_client",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": null,
+        "response": "000000000000000000000000000000000000000000000000000000000000000000000000",
+        "output": 0,
+        "events": [
+          [
+            "pmic_glink_unregister_client",
+            true
+          ]
+        ]
+      }
+    }
+  ]
+}

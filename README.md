@@ -8,6 +8,8 @@
 
 **PMIC GLINK · parcial / partial.** [14/14 prefixos KCFI e 11.144 cenários ARM64 simulados coincidem](docs/qti-pmic-glink-reconstruction.md). O CRC de registro permanece divergente. Sem instalação nesta revisão. / The registration CRC still differs. No installation in this review.
 
+**QTI GLINK ADC · cadeia parcial / partial chain.** [8/8 funções e 14 casos simulados coincidem](docs/qti-glink-adc-source-chain-review.md). A ligação usa o CRC divergente do PMIC. Sem instalação. / The link uses the differing PMIC CRC. No installation.
+
 **IPA late init · diagnóstico parcial.** [Duas fontes OnePlus reproduzem os tamanhos e chamadas de ipanetm, com diferenças nos offsets](docs/ipanetm-source-review.md). Nenhum módulo foi instalado. / Two OnePlus sources match function sizes and calls, with differing offsets. No module was installed.
 
 **IPA `ipam` · parcial offline.** [Objeto ARM64 reproduzido em duas compilações](docs/ipam-source-review.md). Faltam duas exportações e a ABI segue em revisão. / Two WDI exports remain missing.
