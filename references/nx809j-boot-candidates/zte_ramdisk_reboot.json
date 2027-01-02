@@ -6,11 +6,11 @@
     {
       "kernel_path": "zte_ramdisk_reboot.c",
       "local_path": "drivers/zte_ramdisk_reboot/zte_ramdisk_reboot.c",
-      "sha256": "bdece456ab7193f6f4159bbfa7e77c2175d6c7de8db982ff1c952a88bef5a782",
+      "sha256": "a0e4cc59fd4af4e1b8e8da552be9c61f6973124f8f820e0229d26e9f585486c9",
       "license": "GPL-2.0-only",
-      "source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/blob/offline-abi-reconstruction/drivers/zte_ramdisk_reboot/zte_ramdisk_reboot.c",
-      "revision": "offline-abi-reconstruction",
-      "derivation": "Local reconstruction from NX809J stock ELF and prior project source at 49d5f8f027cea7fa6172e555b23ab52733ff198d. The separately reviewed SM8850 source is not used. Export signature u8 *ptr, int len inferred from a bounded compiler-verified CRC search."
+      "source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/blob/main/drivers/zte_ramdisk_reboot/zte_ramdisk_reboot.c",
+      "revision": "local reconstruction based on 6b38d750587e0118946f4b79d54e49c905baf8a7",
+      "derivation": "Local reconstruction from NX809J stock ELF and prior project source at 49d5f8f027cea7fa6172e555b23ab52733ff198d. The separately reviewed SM8850 source is not used. Export signature u8 *ptr, int len inferred from a bounded compiler-verified CRC search. The phandle argument is now zero-initialized at declaration. The previous source is preserved in references/nx809j-ramdisk-lifecycle-review/baseline. The struct name and const input of the two extraction helpers were inferred from compiler-generated KCFI type probes and stock disassembly."
     }
   ],
   "makefile": "drivers/zte_ramdisk_reboot/Makefile",

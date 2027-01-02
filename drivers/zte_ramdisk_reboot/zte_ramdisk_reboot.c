@@ -31,7 +31,7 @@
 #define DRIVER_NAME "zte-ramdisk-reboot"
 
 /* Custom data structure matching binary offsets (136 bytes) */
-struct zte_ramdisk_reboot_data {
+struct zte_ramdisk_reboot {
 	struct device *dev;               // 0
 	struct kobject kobj;             // 8
 	struct nvmem_cell *cell;         // 104
@@ -40,7 +40,7 @@ struct zte_ramdisk_reboot_data {
 	void __iomem *vaddr;             // 128
 };
 
-static struct zte_ramdisk_reboot_data *ramdisk_rb = NULL;
+static struct zte_ramdisk_reboot *ramdisk_rb = NULL;
 char saved_ramdisk_buf __section(".data") = 0;
 char read_ramdisk_buf __section(".data") = 0;
 char extract_buffer[128] = {0};
@@ -51,7 +51,7 @@ char extract_buffer[128] = {0};
 
 int zte_ramdisk_reboot_write(u8 *ptr, int len)
 {
-	struct zte_ramdisk_reboot_data *data = ramdisk_rb;
+	struct zte_ramdisk_reboot *data = ramdisk_rb;
 
 	if (len != 1 || !ptr || !data)
 		return -1;
@@ -71,7 +71,7 @@ int zte_ramdisk_reboot_write(u8 *ptr, int len)
 EXPORT_SYMBOL(zte_ramdisk_reboot_write);
 
 /* The original exposes these helper symbols with global ELF binding. */
-__used noinline int zte_check_xbl_log_lines(struct zte_ramdisk_reboot_data *data,
+__used noinline int zte_check_xbl_log_lines(struct zte_ramdisk_reboot *data,
 				   const char **search_patterns,
 				   size_t num_patterns,
 				   int *search_limits,
@@ -156,8 +156,8 @@ LABEL_19:
 	return -1;
 }
 
-__used noinline int extract_ocp_info(struct zte_ramdisk_reboot_data *data,
-				    char *haystack, char *dest, size_t dest_len)
+__used noinline int extract_ocp_info(struct zte_ramdisk_reboot *data,
+				    const char *haystack, char *dest, size_t dest_len)
 {
 	char *v8;
 	char *v9;
@@ -193,8 +193,8 @@ __used noinline int extract_ocp_info(struct zte_ramdisk_reboot_data *data,
 	return -1;
 }
 
-__used noinline int extract_sn_info(struct zte_ramdisk_reboot_data *data,
-				   char *haystack, char *dest, size_t dest_len)
+__used noinline int extract_sn_info(struct zte_ramdisk_reboot *data,
+				   const char *haystack, char *dest, size_t dest_len)
 {
 	char *v8;
 	size_t line_len;
@@ -227,15 +227,14 @@ __used noinline int extract_sn_info(struct zte_ramdisk_reboot_data *data,
 	return -1;
 }
 
-static int zte_get_xbl_log_memory_region(struct zte_ramdisk_reboot_data *data)
+static int zte_get_xbl_log_memory_region(struct zte_ramdisk_reboot *data)
 {
 	struct device_node *np;
-	struct of_phandle_args args;
+	struct of_phandle_args args = { 0 };
 	struct reserved_mem *rmem;
 	int ret;
 
 	np = data->dev->of_node;
-	memset(&args, 0, sizeof(args));
 
 	ret = of_parse_phandle_with_args(np, "memory-region", NULL, 0, &args);
 	if (ret || !args.np) {
@@ -331,7 +330,7 @@ static const struct attribute_group ramdisk_reboot_attr_group = {
 
 static int zte_ramdisk_reboot_probe(struct platform_device *pdev)
 {
-	struct zte_ramdisk_reboot_data *data;
+	struct zte_ramdisk_reboot *data;
 	unsigned char *ramdisk_buf;
 	size_t ramdisk_len = 0;
 	int ret;

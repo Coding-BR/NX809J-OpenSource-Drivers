@@ -1,0 +1,17 @@
+{
+  "candidate_sha256": "26eff9f4ac432bb47256621cdcc0c60d64649b55afe0026799ab1e9ccabc8dfc",
+  "cases": {
+    "extract": 96,
+    "probe": 216,
+    "remove_global_pointer": 5,
+    "scan": 120,
+    "scan_fuzz": 600,
+    "write": 432,
+    "write_error_pointer_boundary": 15
+  },
+  "first_mismatches": [],
+  "limits": "Removal checks the global pointer only. Device-managed memory is not freed or dereferenced afterward.",
+  "mismatches": 0,
+  "scope": "ARM64 emulation of selected write, extract, scan and probe paths with modeled kernel services. No device or hardware test.",
+  "stock_sha256": "598d5862b03a7f1fdc60318ca53fb6837716662c591991390e6f946aafb2d740"
+}

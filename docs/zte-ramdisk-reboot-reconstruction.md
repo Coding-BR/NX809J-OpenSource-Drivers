@@ -7,7 +7,7 @@ A reconstrução permanece **parcial**. A candidata está em [drivers/zte_ramdis
 - O Kbuild gerou 30/30 CRCs de importação a partir do kernel local, incluindo `module_layout`.
 - O CRC exportado de `zte_ramdisk_reboot_write` coincide com o original, `0x202c6005`. A assinatura candidata `int (u8 *ptr, int len)` foi confirmada pelo compilador após uma busca limitada que considerou também os nomes dos parâmetros. O CRC sozinho não prova que essa seja a única assinatura possível.
 - A emulação ARM64 comparou 1.464 casos com serviços do kernel simulados. Foram 432 de escrita, 96 de extração, 120 de varredura, 600 de varredura com entradas variadas e 216 de inicialização. Não houve divergências nos resultados observados.
-- Oito de 13 funções coincidem em bytes brutos e chamadas externas diretas. O layout e as seções normalizadas ainda divergem. A verificação estrita rejeita a candidata.
+- Na revisão anterior, oito de 13 funções coincidiam em bytes brutos e chamadas externas diretas. O layout e as seções normalizadas divergiam. A verificação estrita rejeitou a candidata.
 
 O código deriva da reconstrução anterior do projeto e da análise do ELF original. A [fonte SM8850 revisada](zte-source-leads.md) não foi incorporada. O [manifesto](../references/nx809j-boot-candidates/zte_ramdisk_reboot.json) registra arquivos, hashes, licenças e origens. A emulação não verifica concorrência, serviços reais do kernel ou hardware. Nenhum módulo foi instalado ou carregado.
 
@@ -47,3 +47,44 @@ Six comparison orders in `extract_sn_info` were compiled. None matched raw bytes
 [Fontes / Sources](../references/nx809j-ramdisk-lifecycle-review/SOURCE.md) · [Ordens testadas / Tested orders](../validation/zte-ramdisk-sn-order-review.json)
 
 Para reproduzir as variantes, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `TEST_PYTHON` e `OUT`, com um diretório de saída novo, e execute `bash tools/build_zte_ramdisk_sn_order_review.sh`. Use o arquivo `providers.symvers` da compilação diagnóstica descrita acima. / Use the diagnostic build's `providers.symvers` and a new output directory.
+
+## Revisão de inicialização e tipos KCFI / Initialization and KCFI type review
+
+A candidata atual permanece **parcial**. A inicialização de `of_phandle_args` na declaração elevou a comparação de 8/13 para 9/13 corpos brutos com chamadas externas diretas. As quatro funções divergentes são `extract_sn_info`, `zte_check_xbl_log_lines`, `zte_ramdisk_reboot_probe` e `zte_ramdisk_reboot_write`.
+
+A primeira palavra do objeto recebido pelos extratores é usada como ponteiro de dispositivo no ELF original. O nome de estrutura `zte_ramdisk_reboot` e a entrada `const char *` foram inferidos com hipóteses compiladas. As 12 marcas KCFI com nomes comparáveis coincidem após a correção. Essa coincidência restringe os tipos possíveis e não identifica de forma única o código-fonte original.
+
+Os 30 CRCs importados foram gerados de fontes e a exportação `zte_ramdisk_reboot_write` coincide em `0x202c6005`. Duas compilações diferem em SHA-256 e coincidem na comparação de runtime normalizado entre si. O runtime comparado com o original continua divergente. O `vermagic` original contém `maybe-dirty` e a compilação local não contém esse sufixo. A verificação estrita rejeita a candidata.
+
+A emulação ARM64 passou em 1.484 casos básicos e 5.472 ampliados com serviços simulados. Não cobre concorrência, serviços reais do kernel ou hardware. Nenhum módulo foi carregado ou instalado nesta revisão.
+
+[Inicialização](../validation/zte-ramdisk-phandle-init-review.json) · [Tipos](../validation/zte-ramdisk-phandle-kcfi-types.json) · [KCFI](../validation/zte-ramdisk-phandle-kcfi.json) · [Funções](../validation/zte-ramdisk-phandle-functions.json) · [Layout](../validation/zte-ramdisk-phandle-layout.json) · [Runtime entre compilações](../validation/zte-ramdisk-phandle-repeat-runtime.json) · [Emulação básica](../validation/zte-ramdisk-phandle-emulation.json) · [Ampliada](../validation/zte-ramdisk-phandle-extended.json) · [Resumo](../validation/zte-ramdisk-phandle-source-candidate.json)
+
+The candidate remains **partial**. Initializing the phandle argument at declaration improved raw function matches to 9/13. The inferred structure name and const input bring all 12 comparable KCFI prefixes into agreement. The original module uses the first word of the extractor context as a device pointer. Type hashes do not uniquely identify the original source. All 30 source-built import CRCs and the export CRC match. Two builds have different file hashes and matching normalized runtime between them. Runtime, layout and vermagic still differ from stock. The strict gate rejects the candidate. The 1,484 basic and 5,472 extended simulated cases passed. No device installation or loading occurred.
+
+### Reprodução / Reproduction
+
+Use a new output directory and the toolchain described in [the build guide](boot-qseecom-dma-reconstruction.md). Set `KERNEL_SOURCE`, `KERNEL_OUT`, `VENDOR_BOOT`, `TEST_PYTHON` and `EMULATION_PYTHON` as in the diagnostic guide above. The Python environments need the ELF and Unicorn dependencies.
+
+```sh
+export BOOT_MANIFEST=/caminho/novo/boot-manifest.json
+python3 tools/make_verified_boot_manifest.py \
+  --inventory inventory/vendor_boot_only.csv \
+  --union "$VENDOR_BOOT/stock-union-manifest.json" \
+  --stock-dir "$VENDOR_BOOT" --output "$BOOT_MANIFEST"
+export OUT=/caminho/novo/ramdisk-build
+bash tools/build_zte_ramdisk_diagnostic.sh
+candidate="$OUT/build/module/zte_ramdisk_reboot.ko"
+"$TEST_PYTHON" tools/compare_module_kcfi.py \
+  --stock "$VENDOR_BOOT/zte_ramdisk_reboot.ko" --candidate "$candidate"
+"$TEST_PYTHON" tools/probe_zte_ramdisk_kcfi_types.py --clang "$(command -v clang)" \
+  --stock "$VENDOR_BOOT/zte_ramdisk_reboot.ko" --candidate "$candidate" \
+  --output /caminho/novo/kcfi-types.json
+"$EMULATION_PYTHON" tools/test_zte_ramdisk_extended.py \
+  --stock "$VENDOR_BOOT/zte_ramdisk_reboot.ko" --candidate "$candidate" \
+  --output /caminho/novo/extended.json
+```
+
+O ensaio de inicialização usa a fonte anterior preservada em [baseline](../references/nx809j-ramdisk-lifecycle-review/baseline/). Execute `tools/probe_zte_ramdisk_phandle_init.py --help` para os parâmetros. A comparação estrita do original continua ativa. O diagnóstico preserva os resultados da compilação rejeitada.
+
+A documentação de [CFI do Clang](https://clang.llvm.org/docs/ControlFlowIntegrity.html) foi consultada para interpretar a codificação de tipos. A pesquisa pública pelos nomes dos três auxiliares não encontrou uma implementação adicional. A [fonte SM8850 revisada](zte-source-leads.md) permanece apenas como referência.

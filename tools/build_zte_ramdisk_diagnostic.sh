@@ -9,7 +9,7 @@ set +e
 OUT="$OUT/build" bash "$ROOT/tools/build_boot_candidate.sh" zte_ramdisk_reboot > "$OUT/gate.log" 2>&1
 gate=$?
 set -e
-if ((gate)) && ! grep -qE '^Version mismatch: --show-exports$|^Normalized runtime sections differ$|^Function bytes differ:' "$OUT/gate.log"; then
+if ((gate)) && ! grep -qE '^Version mismatch: --show-exports$|^Normalized runtime sections differ$|^Function bytes differ:|^Metadata mismatch: vermagic$' "$OUT/gate.log"; then
   cat "$OUT/gate.log" >&2
   exit "$gate"
 fi

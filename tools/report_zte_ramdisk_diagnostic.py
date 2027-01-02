@@ -25,6 +25,11 @@ def main():
     providers = json.loads((a.build / "providers.json").read_text())
     stock_exports = versions(a.stock, "--show-exports")
     candidate_exports = versions(candidate, "--show-exports")
+    metadata = {}
+    for field in ("name", "depends", "vermagic", "license", "alias"):
+        values = [subprocess.check_output(["modinfo", "-F", field, str(path)], text=True).strip()
+                  for path in (a.stock, candidate)]
+        metadata[field] = {"stock": values[0], "candidate": values[1], "match": values[0] == values[1]}
     raw = sum(bool(x["stock"] and x["candidate"] and
                    x["stock"]["raw_sha256"] == x["candidate"]["raw_sha256"] and
                    x["direct_external_branches_match"]) for x in functions.values())
@@ -40,6 +45,7 @@ def main():
         "source_built_imports": providers["counts"].get("source_built_kernel", 0),
         "matching_raw_functions": raw, "function_count": len(functions),
         "layout_match": layout["layout_match"], "normalized_runtime_match": runtime["object_normalized_match"],
+        "metadata": metadata,
     }
     if report["stock_sha256"] != layout["stock_sha256"] or report["candidate_sha256"] != layout["candidate_sha256"]:
         raise SystemExit("Layout artifact mismatch")

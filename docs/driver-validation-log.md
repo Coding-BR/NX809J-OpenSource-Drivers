@@ -1901,3 +1901,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## zte_fingerprint · comparação com Goodix
 
 [A fonte Goodix adaptada](zte-fingerprint-goodix-source-probe.md) produziu duas candidatas vinculadas idênticas. Foram observadas 25/30 funções em bytes, 26/30 após normalização de chamadas internas, 23 etiquetas KCFI e 1.394 cenários simulados coincidentes. Os 74 CRCs de importação foram gerados a partir de fontes. O runtime completo e o provedor ZLOG ainda divergem. A identidade do módulo carregado foi consultada somente para leitura. / The source probe remains partial and was not installed.
+
+## zte_ramdisk_reboot · revisão offline de tipos e inicialização
+
+[9/13 corpos brutos e 12/12 marcas KCFI comparáveis](zte-ramdisk-reboot-reconstruction.md) coincidem. Os 30 CRCs de importação e o CRC de exportação coincidem. Passaram 1.484 casos básicos e 5.472 ampliados em simulação. Duas compilações coincidem no runtime normalizado entre si. O runtime, o layout e o vermagic ainda divergem do original. Sem instalação ou carregamento. / Partial offline review, no device test.

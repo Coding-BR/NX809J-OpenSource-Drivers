@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${KERNEL_SOURCE:?}" "${KERNEL_OUT:?}" "${SYMVERS:?}" "${STOCK:?}" "${OUT:?}"
 : "${TEST_PYTHON:=python3}"
-echo "bdece456ab7193f6f4159bbfa7e77c2175d6c7de8db982ff1c952a88bef5a782  $ROOT/drivers/zte_ramdisk_reboot/zte_ramdisk_reboot.c" | sha256sum --check --status
+echo "bdece456ab7193f6f4159bbfa7e77c2175d6c7de8db982ff1c952a88bef5a782  $ROOT/references/nx809j-ramdisk-lifecycle-review/baseline/zte_ramdisk_reboot.c" | sha256sum --check --status
 echo "598d5862b03a7f1fdc60318ca53fb6837716662c591991390e6f946aafb2d740  $STOCK" | sha256sum --check --status
 mkdir "$OUT"
 export ROOT
@@ -15,7 +15,7 @@ export OUT
 import itertools
 import os
 from pathlib import Path
-src = Path(os.environ["ROOT"]) / "drivers/zte_ramdisk_reboot"
+src = Path(os.environ["ROOT"]) / "references/nx809j-ramdisk-lifecycle-review/baseline"
 out = Path(os.environ["OUT"])
 text = (src / "zte_ramdisk_reboot.c").read_text()
 old = "if (value_len < dest_len && line_len != value_offset &&\n\t\t\t    value_len < line_len)"

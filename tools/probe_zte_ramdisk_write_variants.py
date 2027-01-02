@@ -11,7 +11,7 @@ import subprocess
 from compare_ledtrig_functions import inspect
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "drivers/zte_ramdisk_reboot/zte_ramdisk_reboot.c"
+SOURCE = ROOT / "references/nx809j-ramdisk-lifecycle-review/baseline/zte_ramdisk_reboot.c"
 STOCK = "598d5862b03a7f1fdc60318ca53fb6837716662c591991390e6f946aafb2d740"
 SOURCE_SHA = "bdece456ab7193f6f4159bbfa7e77c2175d6c7de8db982ff1c952a88bef5a782"
 CONFIG = "693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b"
