@@ -1788,3 +1788,7 @@ All three source revisions built. None matched the stock export CRC. No device w
 ## 2027-01-02 · qcom-pmu-lib · compilação reproduzível / reproducible build
 
 [34 funções, 56 CRCs de importação, 9 exportações e 26 marcas KCFI](qcom-pmu-lib-reproducible.md) coincidiram. Foram comparadas 240 consultas simuladas. Sem acesso ao aparelho nesta etapa. / No device access in this step.
+
+## 2027-01-02 · cpucp_fast · provedor WALT parcial / partial WALT provider
+
+[As cinco funções e os 15 CRCs coincidem em duas compilações](cpucp-fast-source-provider.md). O objeto WALT ainda tem divergências e não foi validado como módulo carregável. / WALT remains partial.

@@ -102,7 +102,7 @@ def main():
         sha = report.get("stock_sha256")
         if isinstance(sha, str) and sha in reports:
             relative = str(path.relative_to(ROOT))
-            if report.get("state") == "offline_source_match":
+            if report.get("state") in ("offline_source_match", "offline_source_linked_diagnostic"):
                 strict_reports.add(relative)
             count = report.get("matching_export_count", 0)
             export_matches[relative] = count if isinstance(count, int) else 0

@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "name": {
+      "stock": [
+        "cpucp_fast"
+      ],
+      "candidate": [
+        "cpucp_fast"
+      ],
+      "match": true
+    },
+    "license": {
+      "stock": [
+        "GPL"
+      ],
+      "candidate": [
+        "GPL"
+      ],
+      "match": true
+    },
+    "depends": {
+      "stock": [
+        "sched-walt"
+      ],
+      "candidate": [
+        "sched-walt"
+      ],
+      "match": true
+    },
+    "alias": {
+      "stock": [
+        "of:N*T*Cqcom,cpucp_fast",
+        "of:N*T*Cqcom,cpucp_fastC*"
+      ],
+      "candidate": [
+        "of:N*T*Cqcom,cpucp_fast",
+        "of:N*T*Cqcom,cpucp_fastC*"
+      ],
+      "match": true
+    },
+    "vermagic": {
+      "stock": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "candidate": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "match": true
+    }
+  },
+  "stock_function_names": [
+    "cleanup_module",
+    "init_module",
+    "qcom_cpucp_fast_probe",
+    "qcom_cpucp_fast_remove",
+    "qcom_cpucp_fast_rx"
+  ],
+  "candidate_function_names": [
+    "cleanup_module",
+    "init_module",
+    "qcom_cpucp_fast_probe",
+    "qcom_cpucp_fast_remove",
+    "qcom_cpucp_fast_rx"
+  ],
+  "missing_stock_names": [],
+  "shared_names": 5
+}
