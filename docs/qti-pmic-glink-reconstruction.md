@@ -45,3 +45,19 @@ KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/prepared-build \
 STOCK_MODULES=/path/verified-original-modules OUT=/path/new-type-review \
 bash tools/probe_qti_pmic_glink_types.sh
 ~~~
+
+## Prefixos KCFI · comparação de objetos / Object comparison
+
+Dois builds limpos do objeto ARM64 produziram bytes idênticos. Os 14 prefixos KCFI identificáveis coincidem com o original. Os CRCs gerados pelo compilador coincidem em duas das três exportações. `pmic_glink_register_client` continua divergente. O prefixo KCFI dessa função coincide em `0x0453bee1`, o que oferece evidência adicional sobre a assinatura de chamada. A verificação não estabelece a disposição integral das estruturas nem resolve o CRC. O compilador emitiu um aviso de redefinição de `pr_fmt` causado pela inclusão antecipada de `linux/of.h`. Nenhum módulo foi ligado ou instalado nesta revisão.
+
+Two clean ARM64 object builds produced identical bytes. All 14 identifiable KCFI prefixes match stock. Two of three compiler-generated export CRCs match. `pmic_glink_register_client` still differs. Its KCFI prefix matches at `0x0453bee1`, providing additional evidence about the calling signature. Structure layout and the export CRC remain unresolved. The compiler reported a `pr_fmt` redefinition warning caused by the early inclusion of `linux/of.h`. No module was linked or installed in this review.
+
+[Resumo / Report](../validation/qti-pmic-glink-kcfi-review/report.json) · [Prefixos / Prefixes](../validation/qti-pmic-glink-kcfi-review/kcfi.json) · [Exportações / Exports](../validation/qti-pmic-glink-kcfi-review/export-kcfi.json) · [Fontes / Sources](../references/nx809j-qti-pmic-glink/sources.json)
+
+Use o kernel preparado com o `.config` registrado, Clang Android 12833971 e uma pasta de saída nova. / Use the prepared kernel configuration, Android Clang 12833971 and a new output directory.
+
+~~~sh
+KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/prepared-build \
+STOCK=/path/qti_pmic_glink.ko TEST_PYTHON=/path/python3 OUT=/path/new-review \
+bash tools/build_qti_pmic_glink_kcfi_review.sh
+~~~

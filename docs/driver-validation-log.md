@@ -1,5 +1,9 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-02 · qti_pmic_glink · KCFI
+
+[Dois objetos idênticos](qti-pmic-glink-reconstruction.md#prefixos-kcfi--comparação-de-objetos--object-comparison) reproduziram 14/14 prefixos KCFI. Dois de três CRCs de exportação coincidem. O CRC de registro permanece divergente. Sem ligação ou instalação nesta revisão. / Two identical objects match 14/14 KCFI prefixes. The registration CRC remains different. No module was linked or installed in this review.
+
 ## 2027-01-02 · ipam · diagnóstico de fonte
 
 [A compilação](ipam-source-review.md) reproduziu 891 nomes de funções em bytes brutos e 291/293 nomes de exportação. Duas compilações idênticas. Os dois exports WDI recuperados em diagnóstico coincidem em CRC e KCFI. O CRC do módulo completo e o comportamento seguem pendentes. Nenhum módulo foi instalado. / Two builds matched each other. CRCs and behavior remain unverified.

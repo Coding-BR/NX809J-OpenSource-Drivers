@@ -6,6 +6,8 @@
 
 **Reconstrução offline / Offline reconstruction.** [271 de 416 módulos únicos estão na categoria de CRCs de fontes](inventory/offline-remaining.md). Outros 145 ainda estão fora dessa categoria. A classificação não comprova equivalência integral ou funcionamento físico. / 271 of 416 unique modules are in the source-CRC category. Full equivalence and hardware operation require separate evidence. [PDR de áudio](docs/q6-pdr-source-chain-offline.md) · [Cadeia parcial](validation/q6-pdr-source-review/audit.json).
 
+**PMIC GLINK · parcial / partial.** [14/14 prefixos KCFI coincidem](docs/qti-pmic-glink-reconstruction.md). O CRC de registro permanece divergente. Sem instalação nesta revisão. / The registration CRC still differs. No installation in this review.
+
 **IPA late init · diagnóstico parcial.** [Duas fontes OnePlus reproduzem os tamanhos e chamadas de ipanetm, com diferenças nos offsets](docs/ipanetm-source-review.md). Nenhum módulo foi instalado. / Two OnePlus sources match function sizes and calls, with differing offsets. No module was installed.
 
 **IPA `ipam` · parcial offline.** [Objeto ARM64 reproduzido em duas compilações](docs/ipam-source-review.md). Faltam duas exportações e a ABI segue em revisão. / Two WDI exports remain missing.
