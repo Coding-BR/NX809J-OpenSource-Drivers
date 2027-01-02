@@ -2001,3 +2001,5 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · gh_rm_drv · ensaio autorizado
 
 [Boot, identidade e vínculos](gh-rm-drv-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Operações diretas e suspensão/retomada seguem pendentes. / Direct operations and suspend/resume remain untested.
+
+**qcom_tzmem · par preparado.** [O par AVB](../validation/qcom-tzmem-boot-trial-20270102.json) preservou os sete módulos validados. A [base](../validation/qcom-tzmem-device-baseline-20270102.json) confirmou a identidade original e o vínculo com `qcom_scm`. Sem gravação. / Specific authorization remains pending.
