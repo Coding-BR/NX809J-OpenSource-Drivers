@@ -1,0 +1,81 @@
+{
+  "status": "PASS_IDENTITY_AND_BINDING",
+  "mode": "baseline",
+  "read_only": true,
+  "values": {
+    "model": "NX809J",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "vendor_boot": "b06e6e37a5a92aebbd349752b39ab70da87c146da0b32868cf832e8d232a0d5d",
+    "vbmeta": "cc657266fb8cab4744d1561b27b46b306a592631db5236304e776a53700e786b",
+    "mem_buf_state": "live",
+    "mem_buf_build_id": "7cffbb689793bcbe77c60c509a7dd1594c3f27c6",
+    "mem_buf_msgq_state": "live",
+    "mem_buf_msgq_build_id": "a348e167d70a4d5fe882acfe7e9a33eb36b69657",
+    "mem_buf_dev_state": "live",
+    "mem_buf_dev_build_id": "730a1f3ca488c2dd27090f883ee56513fa32c728",
+    "gh_mem_notifier_state": "live",
+    "gh_mem_notifier_build_id": "bfdc40ba94b46e9c44406526b75709993dcf01da",
+    "gh_rm_drv_state": "live",
+    "gh_rm_drv_build_id": "e075ff0e35a09056c48f00aa4a32ad7685919335",
+    "gh_rm_heap_manager_state": "live",
+    "gh_rm_heap_manager_build_id": "7e95935fbdb4238262f778f698c7bf8c78858f35",
+    "secure_buffer_state": "live",
+    "secure_buffer_build_id": "3dfa9a88d5d0298d25aca5b8f0b3b74ce8a481c8",
+    "gh_mem_notifier_holders": [
+      "gh_tlmm_vm_mem_access",
+      "mem_buf_dev",
+      "msm_drm"
+    ],
+    "gh_rm_drv_holders": [
+      "dmesg_dumper",
+      "gh_irq_lend",
+      "gh_mem_notifier",
+      "gh_panic_notifier",
+      "gh_rm_booster",
+      "gh_rm_heap_manager",
+      "gh_tlmm_vm_mem_access",
+      "gh_vcpu_mgr",
+      "hvc_gunyah",
+      "mem_buf_dev",
+      "msm_drm",
+      "msm_eva",
+      "msm_hw_fence",
+      "qcom_scm",
+      "qrtr_gunyah",
+      "secure_buffer"
+    ],
+    "gh_rm_heap_manager_holders": [
+      "mem_buf_dev"
+    ],
+    "secure_buffer_holders": [
+      "mem_buf_dev",
+      "msm_kgsl",
+      "qcom_dma_heaps"
+    ],
+    "mem_buf_dev_holders": [
+      "camera",
+      "frpc_adsprpc",
+      "mem_buf",
+      "mem_buf_msgq",
+      "mem_object",
+      "msm_drm",
+      "msm_eva",
+      "msm_kgsl",
+      "msm_video",
+      "qcedev_mod_dlkm",
+      "qcom_dma_heaps",
+      "smmu_proxy_dlkm"
+    ],
+    "mem_buf_msgq_holders": [
+      "mem_buf"
+    ]
+  },
+  "failures": [],
+  "kernel_error_marker_count": 0,
+  "limits": [
+    "Direct memory transfers and suspend/resume remain untested."
+  ]
+}

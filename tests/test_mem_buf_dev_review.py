@@ -24,5 +24,22 @@ class MemBufDevReviewTests(unittest.TestCase):
         self.assertEqual(report["checks"]["kcfi_prefixes"], 104)
 
 
+
+class MemBufDevTrialTests(unittest.TestCase):
+    def test_script_matches_verified_pair(self):
+        import re
+        import subprocess
+        report = json.loads((ROOT / "validation/mem-buf-dev-boot-trial-20270102.json").read_text())
+        script = ROOT / "tools/mem_buf_dev_boot_trial.sh"
+        values = dict(re.findall(r"^(OLDV|OLDB|NEWV|NEWB)=([0-9a-f]{64})$", script.read_text(), re.M))
+        self.assertEqual(values, {
+            "OLDV": report["recovery_images"]["vendor_boot"]["sha256"],
+            "OLDB": report["recovery_images"]["vbmeta"]["sha256"],
+            "NEWV": report["vendor_boot_sha256"], "NEWB": report["vbmeta_sha256"],
+        })
+        self.assertTrue(report["previous_mem_buf_preserved"])
+        self.assertTrue(report["previous_mem_buf_msgq_preserved"])
+        subprocess.run(["sh", "-n", str(script)], check=True)
+
 if __name__ == "__main__":
     unittest.main()

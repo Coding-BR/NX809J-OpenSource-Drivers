@@ -2326,4 +2326,4 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 
 **mem_buf_msgq · ativo / active.** O [ensaio autorizado](docs/mem-buf-msgq-device-trial.md) confirmou boot, identidade e vínculos. A troca direta de mensagens e a suspensão/retomada seguem pendentes. / Direct message exchange and suspend/resume remain untested.
 
-**mem_buf_dev · validado offline / validated offline.** [Três builds](docs/mem-buf-dev-offline-review.md) coincidiram nas comparações registradas e uma cópia foi assinada localmente. O original permanece no aparelho. / No installation pair has been prepared.
+**mem_buf_dev · validado offline / validated offline.** [Três builds](docs/mem-buf-dev-offline-review.md) coincidiram nas comparações registradas e uma cópia foi assinada localmente. O par AVB foi preparado localmente. O original permanece no aparelho e o teste exige autorização específica. / The AVB pair is prepared locally. The stock module remains active pending specific authorization.

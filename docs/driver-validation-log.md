@@ -1936,8 +1936,10 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 
 ## 2027-01-02 · mem_buf_dev · revisão offline
 
-[Três builds idênticos](../validation/mem-buf-dev-reproducibility-20270102.json) coincidiram em 116 funções, 104 CRCs de importação, 67 de exportação e 104 prefixos KCFI. Uma cópia foi assinada localmente. O original permanece ativo. [Revisão](mem-buf-dev-offline-review.md). / No installation pair has been prepared.
+[Três builds idênticos](../validation/mem-buf-dev-reproducibility-20270102.json) coincidiram em 116 funções, 104 CRCs de importação, 67 de exportação e 104 prefixos KCFI. Uma cópia foi assinada localmente. O original permanece ativo. [Revisão](mem-buf-dev-offline-review.md). / The AVB pair was subsequently prepared locally.
 
 ## 2027-01-02 · mem_buf_msgq · ensaio autorizado
 
 [Boot, identidade e vínculos](mem-buf-msgq-device-trial.md) conferidos. O par anterior foi preservado e os hashes gravados foram lidos no TWRP. Tela e áudio curto confirmados pelo usuário. A troca direta de mensagens e a suspensão/retomada seguem pendentes. / Boot, identity and binding passed. The user confirmed display and short audio playback. Direct message exchange and suspend/resume remain untested.
+
+**mem_buf_dev · par preparado.** [O par AVB](../validation/mem-buf-dev-boot-trial-20270102.json) preservou os dois módulos já validados. A [base somente de leitura](../validation/mem-buf-dev-device-baseline-20270102.json) confirmou o original. Sem gravação. / Specific authorization remains required.
