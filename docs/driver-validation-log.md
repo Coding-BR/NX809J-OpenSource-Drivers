@@ -1943,3 +1943,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 [Boot, identidade e vínculos](mem-buf-msgq-device-trial.md) conferidos. O par anterior foi preservado e os hashes gravados foram lidos no TWRP. Tela e áudio curto confirmados pelo usuário. A troca direta de mensagens e a suspensão/retomada seguem pendentes. / Boot, identity and binding passed. The user confirmed display and short audio playback. Direct message exchange and suspend/resume remain untested.
 
 **mem_buf_dev · par preparado.** [O par AVB](../validation/mem-buf-dev-boot-trial-20270102.json) preservou os dois módulos já validados. A [base somente de leitura](../validation/mem-buf-dev-device-baseline-20270102.json) confirmou o original. Sem gravação. / Specific authorization remains required.
+
+## 2027-01-02 · mem_buf_dev · ensaio autorizado
+
+[Boot, identidade e vínculos](mem-buf-dev-device-trial.md) conferidos. Tela e áudio curto confirmados pelo usuário. Transferências diretas e suspensão/retomada permanecem pendentes. / Boot, identity and binding passed. Direct transfers and suspend/resume remain untested.

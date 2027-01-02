@@ -89,6 +89,9 @@ def collect(adb):
     note = subprocess.run([adb, "exec-out", "cat",
                            "/sys/module/mem_buf_msgq/notes/.note.gnu.build-id"], capture_output=True).stdout
     trial_ids["mem_buf_msgq"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+    note = subprocess.run([adb, "exec-out", "cat",
+                           "/sys/module/mem_buf_dev/notes/.note.gnu.build-id"], capture_output=True).stdout
+    trial_ids["mem_buf_dev"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -2900,6 +2903,13 @@ def render(data):
                  and data["loaded_modules"].get("mem_buf_msgq") == "Live")
     msgq_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
                   if msgq_live else "⚪ Identidade não confirmada / identity unconfirmed")
+    dev_record = json.loads((ROOT / "validation/mem-buf-dev-signed-trial-20270102.json").read_text())
+    dev_result = json.loads((ROOT / "validation/mem-buf-dev-device-result-20270102.json").read_text())
+    dev_live = (dev_result["status"] == "PASS_BOOT_IDENTITY_AND_BINDING"
+                and data["trial_build_ids"].get("mem_buf_dev") == dev_record["build_id"]
+                and data["loaded_modules"].get("mem_buf_dev") == "Live")
+    dev_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
+                 if dev_live else "⚪ Identidade não confirmada / identity unconfirmed")
     lines += [
         f"| Total | {len(rows)} |", "",
         "## Variantes fora do inventário / Variants outside the inventory", "",
@@ -2914,6 +2924,7 @@ def render(data):
         f"| qcom_scmi_client | {scmi_label} | [Ensaio / Trial](../docs/qcom-scmi-client-device-trial.md) |",
         f"| mem_buf | {mem_label} | [Ensaio / Trial](../docs/mem-buf-device-trial.md) |",
         f"| mem_buf_msgq | {msgq_label} | [Ensaio / Trial](../docs/mem-buf-msgq-device-trial.md) |",
+        f"| mem_buf_dev | {dev_label} | [Ensaio / Trial](../docs/mem-buf-dev-device-trial.md) |",
         "", "## Fontes candidatas / Candidate sources", "",
         "| Driver | Aparelho / Device | Fonte / Source |", "|---|---|---|",
         *candidates, "", "## Todos os módulos vendor_dlkm / All vendor_dlkm modules", "",
