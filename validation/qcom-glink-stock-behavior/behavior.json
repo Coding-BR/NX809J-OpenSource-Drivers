@@ -1,0 +1,27 @@
+{
+  "stock_sha256": "4a2386caba54cced95195075eb1eef645a0d108d51d6ad8a0ea47af85ddee2ab",
+  "candidate_sha256": "7273a9f2900656e4c185bce63f168d37ac04e351d6432878a91a845f61110471",
+  "cases": 792,
+  "match": true,
+  "layout": {
+    "off_qcom_glink_mem_entry_dev": 0,
+    "off_qcom_glink_mem_entry_va": 8,
+    "off_qcom_glink_mem_entry_dma": 16,
+    "off_qcom_glink_mem_entry_len": 24,
+    "off_qcom_glink_mem_entry_da": 32,
+    "off_qcom_glink_mem_entry_node": 40,
+    "size_qcom_glink_mem_entry": 56
+  },
+  "instruction_pair": {
+    "instruction_offsets": [
+      132,
+      136
+    ],
+    "branch_target": 108,
+    "difference": "SUB/TBNZ versus SUBS/B.MI"
+  },
+  "limitations": [
+    "DMA and locks are mocked",
+    "No concurrent access or hardware test"
+  ]
+}

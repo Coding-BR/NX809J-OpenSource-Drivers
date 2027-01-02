@@ -1,0 +1,11 @@
+--- a/qcom_glink_memshare.c
++++ b/qcom_glink_memshare.c
+@@ -75 +75 @@
+-		u64 offset;
++		u32 offset;
+@@ -77 +77 @@
+-		if (!mem->va || da < mem->da)
++		if (!mem->va)
+@@ -81 +81 @@
+-		if (offset > mem->len || len > mem->len - (size_t)offset)
++		if ((offset & 0x80000000U) || offset + len > mem->len)

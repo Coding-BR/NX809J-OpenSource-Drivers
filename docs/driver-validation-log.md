@@ -1829,3 +1829,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## pinctrl_lpi_dlkm · revisão offline de 2027-01-02
 
 [30 funções, 49 CRCs e 29 verificações simuladas](pinctrl-lpi-source-offline.md) coincidiram. Provedores transitivos parciais. Sem acesso ao aparelho. / No device access.
+
+## qcom_glink · cálculo DMA de 2027-01-02
+
+[792 cenários simulados coincidiram](qcom-glink-stock-behavior.md). Uma função mantém duas instruções diferentes. A variante pode reproduzir retorno aritmético do original e permanece apenas para análise offline. / Comparison only, no installation.
