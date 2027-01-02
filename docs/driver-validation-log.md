@@ -1963,3 +1963,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · gh_dbl · revisão offline
 
 [Dois builds idênticos](../validation/gh-dbl-reproducibility-20270102.json) coincidiram em 15 funções, 19 CRCs de importação, dez de exportação e 13 prefixos KCFI. A assinatura foi verificada localmente. Sem gravação no aparelho. [Revisão](gh-dbl-offline-review.md). / No device write.
+
+## 2027-01-02 · gh_rm_drv · revisão offline
+
+[Dois builds idênticos](../validation/gh-rm-drv-reproducibility-20270102.json) coincidiram em 129 funções, 85 CRCs de importação, 67 de exportação e 124 prefixos KCFI. Os provedores foram compilados de fonte. A assinatura foi verificada localmente. Sem gravação. [Revisão](gh-rm-drv-offline-review.md). / Physical testing remains pending.

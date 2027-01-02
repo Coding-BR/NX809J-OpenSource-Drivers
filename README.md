@@ -2333,3 +2333,5 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 **gh_arm_drv · preparado / prepared.** [Dois builds idênticos](docs/gh-arm-drv-offline-review.md), assinatura e par AVB verificados localmente. O original permanece ativo. / The original remains active. A specific device trial is pending.
 
 **gh_dbl · validado offline / validated offline.** [Duas compilações](docs/gh-dbl-offline-review.md) coincidiram nas comparações registradas e uma cópia foi assinada localmente. Sem ensaio no aparelho. / No device trial.
+
+**gh_rm_drv · validado offline / validated offline.** [Dois builds](docs/gh-rm-drv-offline-review.md) coincidiram com 129 funções e os CRCs registrados. A assinatura foi verificada localmente. / Physical testing remains pending.
