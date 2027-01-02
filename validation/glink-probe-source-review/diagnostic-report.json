@@ -1,0 +1,107 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "fa6b781c29016e5d5bacc3d5736138da838b8262ab068b3ef0afb69300b68176",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 9,
+  "generated_exports": {},
+  "kernel_source_imports": 14,
+  "matching_export_count": 0,
+  "matching_raw_functions": 9,
+  "module_provider_states": {
+    "qcom_glink": "partial_diagnostic",
+    "qcom_glink_smem": "partial_diagnostic",
+    "qcom_glink_spss": "partial_diagnostic",
+    "qcom_ipc_logging": "offline_source_match",
+    "rproc_qcom_common": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 14,
+    "source_built_module_export": 13
+  },
+  "scope": "Offline source comparison with explicitly partial GLINK and remoteproc providers.",
+  "source_provider_imports": {
+    "__traceiter_rproc_qcom_event": {
+      "crc": "0x205ca9be",
+      "owner": "rproc_qcom_common"
+    },
+    "__tracepoint_rproc_qcom_event": {
+      "crc": "0x7c5aa8a7",
+      "owner": "rproc_qcom_common"
+    },
+    "glink_native_pm_ops": {
+      "crc": "0xdfd70f62",
+      "owner": "qcom_glink"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    },
+    "qcom_glink_smem_register": {
+      "crc": "0xbd6f521f",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_smem_start": {
+      "crc": "0x5d223fc9",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_smem_unregister": {
+      "crc": "0x8847cfcc",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_spss_register": {
+      "crc": "0x6dd52806",
+      "owner": "qcom_glink_spss"
+    },
+    "qcom_glink_spss_unregister": {
+      "crc": "0xe536e0da",
+      "owner": "qcom_glink_spss"
+    },
+    "qcom_register_ssr_notifier": {
+      "crc": "0xeb954a17",
+      "owner": "rproc_qcom_common"
+    },
+    "qcom_unregister_ssr_notifier": {
+      "crc": "0x52d99790",
+      "owner": "rproc_qcom_common"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_glink",
+      "reference": "nx809j-qcom-glink-source-partial"
+    },
+    {
+      "module": "qcom_glink_smem",
+      "reference": "nx809j-qcom-glink-smem-source-partial"
+    },
+    {
+      "module": "qcom_glink_spss",
+      "reference": "nx809j-qcom-glink-spss-source-partial"
+    },
+    {
+      "module": "rproc_qcom_common",
+      "reference": "nx809j-rproc-qcom-common-source-partial"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {},
+  "stock_sha256": "244e75bc0d3eea451473c3ba602b58348e7d57779acc52451f01150617848513",
+  "unused_validated_provider_exports": []
+}

@@ -8,6 +8,8 @@
 
 **GLINK SPSS · parcial offline.** [13/13 funções, 40/40 CRCs e 10 verificações simuladas](docs/qcom-glink-spss-source-offline.md) coincidem. O provedor GLINK permanece parcial. / The GLINK provider remains partial.
 
+**GLINK probe · parcial offline.** [9/9 funções, 27/27 CRCs e 11 verificações simuladas](docs/glink-probe-source-offline.md). A cadeia de provedores permanece parcial. / The provider chain remains partial.
+
 **GLINK · diagnóstico parcial.** [792 cenários simulados coincidiram](docs/qcom-glink-stock-behavior.md). Duas instruções e o runtime ainda diferem. A variante de comparação não deve ser instalada. / Comparison variant is not for installation.
 
 **Pinctrl LPI · parcial offline.** [30/30 funções, 49/49 CRCs e 29 verificações simuladas](docs/pinctrl-lpi-source-offline.md) coincidem. Provedores transitivos parciais. / Transitive providers remain partial.

@@ -1,0 +1,147 @@
+{
+  "build_metadata_replacements": [],
+  "build_sha256": [
+    "3056a1dd9d968f7abc215ab995ee2a9040e9a5cb81fb381d5184eb47df11be0f",
+    "3056a1dd9d968f7abc215ab995ee2a9040e9a5cb81fb381d5184eb47df11be0f"
+  ],
+  "candidate_sha256": "3056a1dd9d968f7abc215ab995ee2a9040e9a5cb81fb381d5184eb47df11be0f",
+  "device_test": false,
+  "evidence_directory": "validation/glink-probe-source-review",
+  "exports_match": true,
+  "function_count": 9,
+  "identical_elf": true,
+  "limitations": [
+    "GLINK and remoteproc provider chains remain partial.",
+    "No physical test or kernel acceptance test was performed."
+  ],
+  "localversion": "-maybe-dirty-4k",
+  "matching_raw_functions": 9,
+  "module_provider_states": {
+    "qcom_glink": "partial_diagnostic",
+    "qcom_glink_smem": "partial_diagnostic",
+    "qcom_glink_spss": "partial_diagnostic",
+    "qcom_ipc_logging": "offline_source_match",
+    "rproc_qcom_common": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 14,
+    "source_built_module_export": 13
+  },
+  "provider_data_checks": {
+    "qcom_glink": {
+      "glink_native_pm_ops": {
+        "relocations": 2,
+        "sha256": "5d89f056865052bcb89c910d2d62872e029fb273c3db03f8968a52a41593c1b5",
+        "size": 192,
+        "targets": [
+          "qcom_glink_resume_no_irq+0",
+          "qcom_glink_suspend_no_irq+0"
+        ]
+      }
+    },
+    "rproc_qcom_common": {
+      "__SCK__tp_func_rproc_qcom_event": {
+        "relocations": 1,
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "size": 8,
+        "targets": [
+          "__traceiter_rproc_qcom_event+0"
+        ]
+      },
+      "__tracepoint_rproc_qcom_event": {
+        "relocations": 4,
+        "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+        "size": 80,
+        "targets": [
+          "__SCK__tp_func_rproc_qcom_event+0",
+          "__probestub_rproc_qcom_event+0",
+          "__traceiter_rproc_qcom_event+0",
+          "string:7270726f635f71636f6d5f6576656e74"
+        ]
+      }
+    }
+  },
+  "provider_function_checks": {
+    "qcom_glink": [],
+    "qcom_glink_smem": [
+      "qcom_glink_smem_register",
+      "qcom_glink_smem_start",
+      "qcom_glink_smem_unregister"
+    ],
+    "qcom_glink_spss": [
+      "qcom_glink_spss_register",
+      "qcom_glink_spss_unregister"
+    ],
+    "rproc_qcom_common": [
+      "__traceiter_rproc_qcom_event",
+      "qcom_register_ssr_notifier",
+      "qcom_unregister_ssr_notifier"
+    ]
+  },
+  "provider_runtime_exceptions": {
+    "qcom_glink": [
+      "qcom_glink_prepare_da_for_cpu"
+    ],
+    "qcom_glink_smem": [],
+    "qcom_glink_spss": [],
+    "rproc_qcom_common": []
+  },
+  "source_provider_imports": {
+    "__traceiter_rproc_qcom_event": {
+      "crc": "0x205ca9be",
+      "owner": "rproc_qcom_common"
+    },
+    "__tracepoint_rproc_qcom_event": {
+      "crc": "0x7c5aa8a7",
+      "owner": "rproc_qcom_common"
+    },
+    "glink_native_pm_ops": {
+      "crc": "0xdfd70f62",
+      "owner": "qcom_glink"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    },
+    "qcom_glink_smem_register": {
+      "crc": "0xbd6f521f",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_smem_start": {
+      "crc": "0x5d223fc9",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_smem_unregister": {
+      "crc": "0x8847cfcc",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_spss_register": {
+      "crc": "0x6dd52806",
+      "owner": "qcom_glink_spss"
+    },
+    "qcom_glink_spss_unregister": {
+      "crc": "0xe536e0da",
+      "owner": "qcom_glink_spss"
+    },
+    "qcom_register_ssr_notifier": {
+      "crc": "0xeb954a17",
+      "owner": "rproc_qcom_common"
+    },
+    "qcom_unregister_ssr_notifier": {
+      "crc": "0x52d99790",
+      "owner": "rproc_qcom_common"
+    }
+  },
+  "state": "offline_match_with_partial_provider",
+  "stock_sha256": "244e75bc0d3eea451473c3ba602b58348e7d57779acc52451f01150617848513",
+  "versions_match": true
+}

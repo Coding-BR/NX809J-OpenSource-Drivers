@@ -1837,3 +1837,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## qcom_glink_spss · revisão offline de 2027-01-02
 
 [13 funções, 40 CRCs, duas exportações e duas marcas KCFI](qcom-glink-spss-source-offline.md) coincidiram. O provedor GLINK permanece parcial. Sem acesso ao aparelho. / The GLINK provider remains partial. No device access.
+
+## glink_probe · revisão offline
+
+[9 funções, 27 CRCs e 11 verificações simuladas](glink-probe-source-offline.md) coincidiram. Provedores transitivos parciais. Sem acesso ao aparelho. / Transitive providers remain partial. No device access.

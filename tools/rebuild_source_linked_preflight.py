@@ -78,6 +78,7 @@ def main():
     states = {}
     provider_exceptions = {}
     provider_function_checks = {}
+    provider_data_checks = {}
     for name, directory in providers.items():
         child = json.loads((directory / "report.json").read_text())
         child_config = json.loads((ROOT / "references" / specs[name] / "diagnostic.json").read_text())
@@ -85,11 +86,13 @@ def main():
         if (child["stock_sha256"] != child_config["stock_sha256"] or child["candidate_sha256"] != sha(module)
                 or child["state"] not in ("offline_source_match", "partial_diagnostic")):
             p.error("Unexpected provider: " + name)
-        if not child["normalized_runtime_match"]:
+        if (not child["normalized_runtime_match"] or
+                (config.get("audit_partial_provider_imports") and child["state"] == "partial_diagnostic")):
             # A target may explicitly permit a known partial provider for
             # diagnostic builds. Record its exact function differences.
-            allowed = config.get("partial_provider_runtime_exceptions", {}).get(name)
-            if child["state"] != "partial_diagnostic" or not isinstance(allowed, list) or not allowed:
+            allowed = config.get("partial_provider_runtime_exceptions", {}).get(
+                name, [] if child["normalized_runtime_match"] else None)
+            if child["state"] != "partial_diagnostic" or not isinstance(allowed, list):
                 p.error("Unapproved provider runtime mismatch: " + name)
             original_provider = a.stock.parent / (name + ".ko")
             if sha(original_provider) != child["stock_sha256"]:
@@ -108,13 +111,26 @@ def main():
                 p.error("Unexpected provider function differences: " + name)
             provider_exceptions[name] = differences
             imported = sorted(symbol for symbol, owner in symbols.items() if owner == name)
+            data = config.get("partial_provider_data_symbols", {}).get(name, [])
+            if not isinstance(data, list) or len(set(data)) != len(data) or not set(data) <= set(imported):
+                p.error("Invalid partial provider data list: " + name)
+            function_imports = sorted(set(imported) - set(data))
             if not imported or any(symbol not in functions or symbol in differences
                     or not functions[symbol]["stock"] or not functions[symbol]["candidate"]
                     or not functions[symbol]["direct_external_branches_match"]
                     or functions[symbol]["stock"]["raw_sha256"] != functions[symbol]["candidate"]["raw_sha256"]
-                    for symbol in imported):
+                    for symbol in function_imports):
                 p.error("Partial provider has unmatched imported functions: " + name)
-            provider_function_checks[name] = imported
+            provider_function_checks[name] = function_imports
+            if data:
+                verified = sorted(set(functions) - set(differences))
+                imports = sorted(versions(original_provider, "--show-modversions"))
+                checked = subprocess.check_output([
+                    sys.executable, str(ROOT / "tools/check_module_data_exports.py"),
+                    "--stock", str(original_provider), "--candidate", str(module),
+                    "--object", *data, "--verified-function", *verified,
+                    "--verified-import", *imports], text=True)
+                provider_data_checks[name] = json.loads(checked)
         states[name] = child["state"]
         exports = versions(module, "--show-exports")
         rows = [line.split("\t") for line in (directory / "module/Module.symvers").read_text().splitlines()]
@@ -173,6 +189,11 @@ def main():
             flags += " -D" + define
         for inc in config.get("module_include_dirs", []):
             flags += " -I" + str(module / inc)
+        for inc in config.get("module_forced_includes", []):
+            path = (module / inc).resolve()
+            if not path.is_relative_to(module) or not path.is_file():
+                p.error("Invalid forced include")
+            flags += " -include " + str(path)
         base = ["make", "-C", str(a.kernel_source), "O=" + str(kernel), "ARCH=arm64", "LLVM=1", "KBUILD_NOCMDDEP=1"]
         for stage, options in (("sync", ["syncconfig"]), ("prepare", ["prepare"]),
                                ("module", ["KBUILD_GENDWARFKSYMS_STABLE=1", "KBUILD_SYMTYPES=1",
@@ -214,7 +235,7 @@ def main():
                   build_sha256=hashes, identical_elf=True, function_count=report["function_count"],
                   matching_raw_functions=report["function_count"], normalized_runtime_match=True,
                   versions_match=True, exports_match=True, provider_counts=report["provider_counts"],
-                  module_provider_states=states, provider_runtime_exceptions=provider_exceptions, provider_function_checks=provider_function_checks, build_metadata_replacements=config.get("build_metadata_replacements", []), localversion="-maybe-dirty-4k", device_test=False)
+                  module_provider_states=states, provider_runtime_exceptions=provider_exceptions, provider_function_checks=provider_function_checks, provider_data_checks=provider_data_checks, build_metadata_replacements=config.get("build_metadata_replacements", []), localversion="-maybe-dirty-4k", device_test=False)
     (a.output / "audit.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps(result, indent=2, sort_keys=True))
 

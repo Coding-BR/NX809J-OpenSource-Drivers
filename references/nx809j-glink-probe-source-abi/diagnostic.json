@@ -1,0 +1,79 @@
+{
+  "allow_partial_cache": true,
+  "audit_partial_provider_imports": true,
+  "config_defines": [
+    "CONFIG_IPC_LOGGING=1",
+    "CONFIG_QCOM_RPROC_COMMON=1",
+    "CONFIG_RPMSG_QCOM_GLINK=1",
+    "CONFIG_RPMSG_QCOM_GLINK_SMEM=1",
+    "CONFIG_RPMSG_QCOM_GLINK_SPSS=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_forced_includes": [
+    "include/linux/rpmsg/qcom_glink.h"
+  ],
+  "module_include_dirs": [
+    "include",
+    "."
+  ],
+  "partial_provider_data_symbols": {
+    "qcom_glink": [
+      "glink_native_pm_ops"
+    ],
+    "rproc_qcom_common": [
+      "__tracepoint_rproc_qcom_event"
+    ]
+  },
+  "partial_provider_runtime_exceptions": {
+    "qcom_glink": [
+      "qcom_glink_prepare_da_for_cpu"
+    ]
+  },
+  "provider_symbols": {
+    "__traceiter_rproc_qcom_event": "rproc_qcom_common",
+    "__tracepoint_rproc_qcom_event": "rproc_qcom_common",
+    "glink_native_pm_ops": "qcom_glink",
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "qcom_glink_smem_register": "qcom_glink_smem",
+    "qcom_glink_smem_start": "qcom_glink_smem",
+    "qcom_glink_smem_unregister": "qcom_glink_smem",
+    "qcom_glink_spss_register": "qcom_glink_spss",
+    "qcom_glink_spss_unregister": "qcom_glink_spss",
+    "qcom_register_ssr_notifier": "rproc_qcom_common",
+    "qcom_unregister_ssr_notifier": "rproc_qcom_common"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Offline source comparison with explicitly partial GLINK and remoteproc providers.",
+  "source_providers": [
+    {
+      "module": "qcom_glink",
+      "reference": "nx809j-qcom-glink-source-partial"
+    },
+    {
+      "module": "qcom_glink_smem",
+      "reference": "nx809j-qcom-glink-smem-source-partial"
+    },
+    {
+      "module": "qcom_glink_spss",
+      "reference": "nx809j-qcom-glink-spss-source-partial"
+    },
+    {
+      "module": "rproc_qcom_common",
+      "reference": "nx809j-rproc-qcom-common-source-partial"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "stock_sha256": "244e75bc0d3eea451473c3ba602b58348e7d57779acc52451f01150617848513",
+  "verify_dependencies": true
+}
