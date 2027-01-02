@@ -2367,3 +2367,5 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 **mem-prot · ensaio preparado / trial prepared.** O [par AVB](validation/mem-prot-boot-trial-20270102.json) preserva os nove módulos ativos validados. O original permanece ativo. / A specific trial authorization is pending.
 
 **mem-prot · ativo no ensaio / active in trial.** O [ensaio autorizado](docs/mem-prot-device-trial.md) confirmou boot, identidade e vínculos. Tela e áudio curto confirmados pelo usuário. / Direct protection transitions and suspend/resume remain untested.
+
+**gh_rm_heap_manager · ensaio preparado / trial prepared.** O [par AVB](validation/gh-rm-heap-manager-boot-trial-20270102.json) preserva os dez módulos ativos validados. O original permanece ativo. / A specific trial authorization is pending.
