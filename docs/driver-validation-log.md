@@ -2007,3 +2007,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · mem-prot e gh_rm_heap_manager · revisão offline
 
 [mem-prot](mem-prot-offline-review.md) e [gh_rm_heap_manager](gh-rm-heap-manager-offline-review.md) produziram dois builds idênticos cada. As comparações de funções, CRCs e KCFI e as assinaturas passaram localmente. Sem gravação dessas candidatas. / Physical testing remains pending.
+
+## 2027-01-02 · qcom_tzmem · ensaio autorizado
+
+[Boot, identidade e vínculo](qcom-tzmem-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Operações diretas no mundo seguro e suspensão/retomada seguem pendentes. / Direct secure-world operations and suspend/resume remain untested.

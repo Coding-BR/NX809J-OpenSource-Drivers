@@ -104,6 +104,9 @@ def collect(adb):
     note = subprocess.run([adb, "exec-out", "cat",
                            "/sys/module/gh_rm_drv/notes/.note.gnu.build-id"], capture_output=True).stdout
     trial_ids["gh_rm_drv"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+    note = subprocess.run([adb, "exec-out", "cat",
+                           "/sys/module/qcom_tzmem/notes/.note.gnu.build-id"], capture_output=True).stdout
+    trial_ids["qcom_tzmem"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -2950,6 +2953,13 @@ def render(data):
                and data["loaded_modules"].get("gh_rm_drv") == "Live")
     rm_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
                 if rm_live else "⚪ Identidade não confirmada / identity unconfirmed")
+    tz_record = json.loads((ROOT / "validation/qcom-tzmem-signed-trial-20270102.json").read_text())
+    tz_result = json.loads((ROOT / "validation/qcom-tzmem-device-result-20270102.json").read_text())
+    tz_live = (tz_result["status"] == "PASS_BOOT_IDENTITY_AND_BINDING"
+               and data["trial_build_ids"].get("qcom_tzmem") == tz_record["build_id"]
+               and data["loaded_modules"].get("qcom_tzmem") == "Live")
+    tz_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
+                if tz_live else "⚪ Identidade não confirmada / identity unconfirmed")
     lines += [
         f"| Total | {len(rows)} |", "",
         "## Variantes fora do inventário / Variants outside the inventory", "",
@@ -2969,6 +2979,7 @@ def render(data):
         f"| gh_arm_drv | {arm_label} | [Ensaio / Trial](../docs/gh-arm-drv-device-trial.md) |",
         f"| gh_dbl | {dbl_label} | [Ensaio / Trial](../docs/gh-dbl-device-trial.md) |",
         f"| gh_rm_drv | {rm_label} | [Ensaio / Trial](../docs/gh-rm-drv-device-trial.md) |",
+        f"| qcom_tzmem | {tz_label} | [Ensaio / Trial](../docs/qcom-tzmem-device-trial.md) |",
         "", "## Fontes candidatas / Candidate sources", "",
         "| Driver | Aparelho / Device | Fonte / Source |", "|---|---|---|",
         *candidates, "", "## Todos os módulos vendor_dlkm / All vendor_dlkm modules", "",
