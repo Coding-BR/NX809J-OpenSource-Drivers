@@ -12,7 +12,7 @@ Uma cópia assinada passou nas verificações locais. Nenhuma gravação foi fei
 
 Two clean path-normalized builds produced the same ELF. All 132 function bodies, 93 import CRCs, 98 export CRCs and 124 identifiable KCFI prefixes matched. Normalized runtime and metadata matched. Stock KCFI type IDs were unavailable. Imports include 86 kernel symbols and seven source-built module exports.
 
-A signed copy passed local checks. No write was performed for this candidate. Testing requires the provider sequence, specific authorization and verified recovery.
+A signed copy passed local checks. The [AVB pair](../validation/qcom-scm-boot-trial-20270102.json) preserved eight validated modules. The [read-only baseline](../validation/qcom-scm-device-baseline-20270102.json) confirmed stock identity and bindings. No candidate write occurred. Testing requires specific authorization and verified recovery.
 
 ## Evidências / Evidence
 
@@ -32,3 +32,5 @@ OUT="$BUILD_B" bash tools/build_boot_candidate.sh qcom-scm
 python3 tools/check_qcom_scm_reproducibility.py \
   --first "$BUILD_A" --second "$BUILD_B" --stock "$VENDOR_BOOT/qcom-scm.ko"
 ~~~
+
+[Preparação](../tools/prepare_qcom_scm_boot_trial.py) · [TWRP](../tools/qcom_scm_boot_trial.sh) · [Sonda / Probe](../tools/probe_qcom_scm_boot_trial.py)
