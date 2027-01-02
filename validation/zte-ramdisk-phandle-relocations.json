@@ -1,0 +1,217 @@
+{
+  "scope": "Static unique-name comparison. Only supported relocations with identifiable targets are normalized. Duplicate names and anonymous targets require review. A normalized match does not prove referenced data or runtime equivalence.",
+  "stock_sha256": "598d5862b03a7f1fdc60318ca53fb6837716662c591991390e6f946aafb2d740",
+  "candidate_sha256": "9210f11adb0541407213dd4ee8373f6534a50a2713c0204174dc74ab474692b8",
+  "counts": {
+    "instruction_and_reference_changed": 1,
+    "instruction_changed": 1,
+    "normalized_match": 9,
+    "size_changed": 2
+  },
+  "functions": [
+    {
+      "name": "attr_show",
+      "stock_sizes": [
+        68
+      ],
+      "candidate_sizes": [
+        68
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "attr_store",
+      "stock_sizes": [
+        68
+      ],
+      "candidate_sizes": [
+        68
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "cleanup_module",
+      "stock_sizes": [
+        36
+      ],
+      "candidate_sizes": [
+        36
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "extract_ocp_info",
+      "stock_sizes": [
+        240
+      ],
+      "candidate_sizes": [
+        240
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "extract_sn_info",
+      "stock_sizes": [
+        228
+      ],
+      "candidate_sizes": [
+        228
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "status": "instruction_and_reference_changed"
+    },
+    {
+      "name": "init_module",
+      "stock_sizes": [
+        44
+      ],
+      "candidate_sizes": [
+        44
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "ramdisk_nvmem_show",
+      "stock_sizes": [
+        56
+      ],
+      "candidate_sizes": [
+        56
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "ramdisk_nvmem_store",
+      "stock_sizes": [
+        40
+      ],
+      "candidate_sizes": [
+        40
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "zte_check_xbl_log_lines",
+      "stock_sizes": [
+        440
+      ],
+      "candidate_sizes": [
+        444
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "status": "size_changed"
+    },
+    {
+      "name": "zte_get_xbl_log_memory_region",
+      "stock_sizes": [
+        268
+      ],
+      "candidate_sizes": [
+        268
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "zte_ramdisk_reboot_probe",
+      "stock_sizes": [
+        832
+      ],
+      "candidate_sizes": [
+        828
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        2,
+        2
+      ],
+      "status": "size_changed"
+    },
+    {
+      "name": "zte_ramdisk_reboot_remove",
+      "stock_sizes": [
+        4
+      ],
+      "candidate_sizes": [
+        4
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "zte_ramdisk_reboot_write",
+      "stock_sizes": [
+        148
+      ],
+      "candidate_sizes": [
+        148
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "status": "instruction_changed"
+    }
+  ]
+}

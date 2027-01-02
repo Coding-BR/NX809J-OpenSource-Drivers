@@ -129,3 +129,25 @@ Three pinned public revisions built with the device configuration. None produced
 ## Histórico público de revisões / Public revision history
 
 A busca no histórico do cabeçalho em OnePlus, OPPO e LineageOS encontrou quatro revisões no ramo padrão. Três conjuntos de arquivos coincidiram com revisões já testadas. A revisão adicional OnePlus foi compilada isoladamente e gerou `0x0d24073e`, enquanto o original exporta `0x8e552234`. A diferença de ABI permanece. [Resultados e links de origem](../validation/msm-eva-history-probe-20270102.json) · [Manifesto da revisão](../references/nx809j-msm-eva-source-abi/eva-core-history-20270102.json). Nenhum aparelho foi acessado. / The additional isolated build did not match the stock CRC. No device access.
+
+## Revisão da cadeia BTF de msm_cvp_open / BTF closure review
+
+A compilação com a configuração extraída do aparelho gerou `0x0d24073e` para `msm_cvp_open`. O original exporta `0x8e552234`. A comparação com o BTF do kernel coletado anteriormente encontrou 276 tipos coincidentes, 49 diferenças e 114 tipos não observados no BTF do aparelho. Em 48 diferenças, o comparador encontrou apenas variação de visibilidade com layout coincidente. O layout observado de `task_struct` tem 5.184 bytes nas duas fontes.
+
+O nome `clock_info` aparece na cadeia de tipos da candidata por `msm_cvp_inst`, `msm_cvp_core`, `msm_cvp_platform_resources` e `clock_set`. O tipo de mesmo nome no BTF do kernel tem 48 bytes e campos compatíveis com a estrutura privada do SCMI no Linux. A candidata usa uma estrutura de 32 bytes para relógios de vídeo. A comparação pelo nome pode associar tipos privados de subsistemas diferentes. O BTF próprio do módulo original não foi obtido e a diferença de CRC permanece sem causa confirmada.
+
+The source-generated CRC remains `0x0d24073e` against stock `0x8e552234`. The saved kernel BTF comparison found 276 matching types, 49 differences and 114 unobserved types. Forty-eight differences had equal layouts under the visibility comparison. The kernel's `clock_info` members match names in the Linux SCMI private structure, while the EVA source uses a distinct 32-byte structure. Name-based BTF matching can conflate private types. The stock module's own type graph remains unavailable. No source change or installation resulted from this audit.
+
+[Resumo e hashes / Summary and hashes](../validation/msm-eva-open-btf-closure.json) · [Linux 6.12.23 SCMI](https://github.com/gregkh/linux/blob/v6.12.23/drivers/firmware/arm_scmi/clock.c) · [Fonte da candidata / Candidate source](../variants/nx809j-msm-eva-port/msm/eva/msm_cvp_resources.h)
+
+Para reproduzir com o objeto Kbuild não removido de símbolos, o BTF salvo e a fonte Linux fixada / To reproduce with the unstripped Kbuild object, saved BTF and pinned Linux source
+
+```sh
+python3 tools/audit_msm_eva_open_btf.py \
+  --object "$EVA_CORE_OBJECT" --device-btf "$DEVICE_BTF" \
+  --generator "$KERNEL_OUT/scripts/gendwarfksyms/gendwarfksyms" \
+  --stock "$STOCK_DIR/msm-eva.ko" --scmi-source "$LINUX_SCMI_CLOCK" \
+  --output "$NEW_OUTPUT"
+```
+
+A referência SCMI foi consultada em `v6.12.23`, licença `GPL-2.0`, SHA-256 `26d22d3978332619d55b7a093f0978229529f700d1bcb2a0c3e899922c0eef92`. O arquivo não foi incorporado à candidata. / The SCMI reference was reviewed and was not incorporated.

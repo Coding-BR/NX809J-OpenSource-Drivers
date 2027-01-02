@@ -122,3 +122,5 @@ python3 tools/probe_zte_ramdisk_sn_control_flow.py \
 ```
 
 A busca usa a fonte correspondente ao hash registrado no relatório. / The search uses the source hash recorded in the report.
+
+A [auditoria de relocações](../validation/zte-ramdisk-phandle-relocations.json) encontrou nove corpos coincidentes no escopo suportado. As quatro diferenças permanecem após normalizar relocações identificáveis. / The relocation audit still finds four differing functions.

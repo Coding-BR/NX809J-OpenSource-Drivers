@@ -1,0 +1,697 @@
+{
+  "ambiguous": [],
+  "candidate_unobserved": [],
+  "clock_info_source_path": [
+    "msm_cvp_open",
+    "s#msm_cvp_inst",
+    "s#msm_cvp_core",
+    "s#msm_cvp_platform_resources",
+    "s#clock_set",
+    "s#clock_info"
+  ],
+  "device_btf_sha256": "614c8e117a59442d807571e632d5075cd59175417afba408d988e3cce9e681d4",
+  "device_clock_info_members": [
+    "version",
+    "num_clocks",
+    "max_async_req",
+    "notify_rate_changed_cmd",
+    "notify_rate_change_requested_cmd",
+    "cur_async_req",
+    "clk",
+    "clock_config_set",
+    "clock_config_get"
+  ],
+  "device_clock_info_members_present_in_scmi_source": true,
+  "device_unobserved": [
+    "e#action_stage",
+    "e#cvp_core_state",
+    "e#cvp_event_t",
+    "e#cvp_synx_type",
+    "e#fastrpc_driver_status",
+    "e#hal_command_response",
+    "e#hal_ssr_trigger_type",
+    "e#instance_state",
+    "e#msm_cvp_hfi_type",
+    "e#msm_cvp_modes",
+    "e#op_mode",
+    "e#queue_state",
+    "e#reset_clk_state",
+    "e#session_type",
+    "e#synx_create_flags",
+    "e#synx_get_type",
+    "e#synx_import_flags",
+    "e#synx_import_type",
+    "e#synx_merge_flags",
+    "e#synx_merge_type",
+    "e#synx_read_type",
+    "e#synx_release_type",
+    "e#synx_signal_flags",
+    "e#synx_signal_status",
+    "e#synx_signal_type",
+    "s#addr_range",
+    "s#addr_set",
+    "s#allowed_clock_rates_table",
+    "s#bus_info",
+    "s#bus_set",
+    "s#clock_freq_table",
+    "s#clock_profile_entry",
+    "s#clock_set",
+    "s#cvp_buf_data",
+    "s#cvp_clock_data",
+    "s#cvp_debug_log",
+    "s#cvp_dma_mapping_info",
+    "s#cvp_dmamap_cache",
+    "s#cvp_dsp_fastrpc_driver_entry",
+    "s#cvp_fence_command",
+    "s#cvp_fence_queue",
+    "s#cvp_frame_bufs",
+    "s#cvp_fw_reg_mappings",
+    "s#cvp_hal_fw_info",
+    "s#cvp_hfi_client",
+    "s#cvp_hfi_cmd_session_hdr",
+    "s#cvp_hfi_header_type",
+    "s#cvp_hfi_msg_session_hdr",
+    "s#cvp_hfi_ops",
+    "s#cvp_noc_log",
+    "s#cvp_pm_qos",
+    "s#cvp_profile_data",
+    "s#cvp_session_event",
+    "s#cvp_session_prop",
+    "s#cvp_session_queue",
+    "s#eva_kmd_buf",
+    "s#eva_kmd_debug",
+    "s#eva_kmd_debug_log",
+    "s#eva_kmd_hfi_packet",
+    "s#eva_kmd_session",
+    "s#eva_kmd_trace",
+    "s#eva_smmu_debug",
+    "s#fastrpc_device",
+    "s#fastrpc_driver",
+    "s#inst_snapshot",
+    "s#llcc_slice_desc",
+    "s#msm_cvp_capability",
+    "s#msm_cvp_common_data",
+    "s#msm_cvp_core",
+    "s#msm_cvp_debug",
+    "s#msm_cvp_hfi_defs",
+    "s#msm_cvp_inst",
+    "s#msm_cvp_list",
+    "s#msm_cvp_mem_cdsp",
+    "s#msm_cvp_platform_data",
+    "s#msm_cvp_platform_resources",
+    "s#msm_cvp_qos_setting",
+    "s#msm_cvp_smem",
+    "s#msm_cvp_synx_ops",
+    "s#msm_cvp_ubwc_config_data",
+    "s#msm_cvp_wncc_buffer",
+    "s#power_domain_info",
+    "s#power_domain_set",
+    "s#reg_set",
+    "s#reg_value_pair",
+    "s#regulator_info",
+    "s#regulator_set",
+    "s#reset_info",
+    "s#reset_set",
+    "s#smem_data",
+    "s#subcache_info",
+    "s#subcache_set",
+    "s#synx_callback_params",
+    "s#synx_create_params",
+    "s#synx_get_params",
+    "s#synx_import_arr_params",
+    "s#synx_import_arr_params_v2",
+    "s#synx_import_indv_params",
+    "s#synx_import_indv_params_v2",
+    "s#synx_import_params",
+    "s#synx_merge_indv_params",
+    "s#synx_merge_n_params",
+    "s#synx_merge_params",
+    "s#synx_ops",
+    "s#synx_read_arr_params",
+    "s#synx_read_indv_params",
+    "s#synx_read_n_params",
+    "s#synx_release_arr_params",
+    "s#synx_release_indv_params",
+    "s#synx_release_n_params",
+    "s#synx_session",
+    "s#synx_signal_arr_params",
+    "s#synx_signal_indv_params",
+    "s#synx_signal_n_params"
+  ],
+  "different_types": [
+    {
+      "candidate_sizes": [
+        160
+      ],
+      "device_sizes": [
+        160
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#address_space_operations"
+    },
+    {
+      "candidate_sizes": [
+        32
+      ],
+      "device_sizes": [
+        48
+      ],
+      "layout_equal": false,
+      "reference_visibility_only": false,
+      "type": "s#clock_info"
+    },
+    {
+      "candidate_sizes": [
+        184
+      ],
+      "device_sizes": [
+        184
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#cred"
+    },
+    {
+      "candidate_sizes": [
+        272
+      ],
+      "device_sizes": [
+        272
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#debug_info"
+    },
+    {
+      "candidate_sizes": [
+        104
+      ],
+      "device_sizes": [
+        104
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#delayed_work"
+    },
+    {
+      "candidate_sizes": [
+        16
+      ],
+      "device_sizes": [
+        16
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#dev_msi_info"
+    },
+    {
+      "candidate_sizes": [
+        328
+      ],
+      "device_sizes": [
+        328
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#dev_pm_info"
+    },
+    {
+      "candidate_sizes": [
+        2016
+      ],
+      "device_sizes": [
+        2016
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#devfreq"
+    },
+    {
+      "candidate_sizes": [
+        912
+      ],
+      "device_sizes": [
+        912
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#device"
+    },
+    {
+      "candidate_sizes": [
+        176
+      ],
+      "device_sizes": [
+        176
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#device_driver"
+    },
+    {
+      "candidate_sizes": [
+        264
+      ],
+      "device_sizes": [
+        264
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#dma_buf"
+    },
+    {
+      "candidate_sizes": [
+        264
+      ],
+      "device_sizes": [
+        264
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#file_operations"
+    },
+    {
+      "candidate_sizes": [
+        72
+      ],
+      "device_sizes": [
+        72
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#file_system_type"
+    },
+    {
+      "candidate_sizes": [
+        704
+      ],
+      "device_sizes": [
+        704
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#inode"
+    },
+    {
+      "candidate_sizes": [
+        256
+      ],
+      "device_sizes": [
+        256
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#inode_operations"
+    },
+    {
+      "candidate_sizes": [
+        56
+      ],
+      "device_sizes": [
+        56
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#io_cq"
+    },
+    {
+      "candidate_sizes": [
+        32
+      ],
+      "device_sizes": [
+        32
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#kernfs_elem_attr"
+    },
+    {
+      "candidate_sizes": [
+        32
+      ],
+      "device_sizes": [
+        32
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#kernfs_elem_dir"
+    },
+    {
+      "candidate_sizes": [
+        144
+      ],
+      "device_sizes": [
+        144
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#kernfs_node"
+    },
+    {
+      "candidate_sizes": [
+        240
+      ],
+      "device_sizes": [
+        240
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#key"
+    },
+    {
+      "candidate_sizes": [
+        24
+      ],
+      "device_sizes": [
+        24
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#key_restriction"
+    },
+    {
+      "candidate_sizes": [
+        40
+      ],
+      "device_sizes": [
+        40
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#keyring_index_key"
+    },
+    {
+      "candidate_sizes": [
+        48
+      ],
+      "device_sizes": [
+        48
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#kiocb"
+    },
+    {
+      "candidate_sizes": [
+        48
+      ],
+      "device_sizes": [
+        48
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#kobj_ns_type_operations"
+    },
+    {
+      "candidate_sizes": [
+        1216
+      ],
+      "device_sizes": [
+        1216
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#mm_struct"
+    },
+    {
+      "candidate_sizes": [
+        1600
+      ],
+      "device_sizes": [
+        1600
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#module"
+    },
+    {
+      "candidate_sizes": [
+        128
+      ],
+      "device_sizes": [
+        128
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#module_kobject"
+    },
+    {
+      "candidate_sizes": [
+        64
+      ],
+      "device_sizes": [
+        64
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#page"
+    },
+    {
+      "candidate_sizes": [
+        200
+      ],
+      "device_sizes": [
+        200
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#pkvm_el2_module"
+    },
+    {
+      "candidate_sizes": [
+        1008
+      ],
+      "device_sizes": [
+        1008
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#platform_device"
+    },
+    {
+      "candidate_sizes": [
+        88
+      ],
+      "device_sizes": [
+        88
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#pm_subsys_data"
+    },
+    {
+      "candidate_sizes": [
+        48
+      ],
+      "device_sizes": [
+        48
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#return_instance"
+    },
+    {
+      "candidate_sizes": [
+        248
+      ],
+      "device_sizes": [
+        248
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#sched_dl_entity"
+    },
+    {
+      "candidate_sizes": [
+        320
+      ],
+      "device_sizes": [
+        320
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#sched_entity"
+    },
+    {
+      "candidate_sizes": [
+        200
+      ],
+      "device_sizes": [
+        200
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#sched_ext_entity"
+    },
+    {
+      "candidate_sizes": [
+        16
+      ],
+      "device_sizes": [
+        16
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#seccomp"
+    },
+    {
+      "candidate_sizes": [
+        32
+      ],
+      "device_sizes": [
+        32
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#shrink_control"
+    },
+    {
+      "candidate_sizes": [
+        1120
+      ],
+      "device_sizes": [
+        1120
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#signal_struct"
+    },
+    {
+      "candidate_sizes": [
+        16
+      ],
+      "device_sizes": [
+        16
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#static_key"
+    },
+    {
+      "candidate_sizes": [
+        1536
+      ],
+      "device_sizes": [
+        1536
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#super_block"
+    },
+    {
+      "candidate_sizes": [
+        208
+      ],
+      "device_sizes": [
+        208
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#super_operations"
+    },
+    {
+      "candidate_sizes": [
+        5184
+      ],
+      "device_sizes": [
+        5184
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#task_struct"
+    },
+    {
+      "candidate_sizes": [
+        16
+      ],
+      "device_sizes": [
+        16
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#upid"
+    },
+    {
+      "candidate_sizes": [
+        72
+      ],
+      "device_sizes": [
+        72
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#uprobe_task"
+    },
+    {
+      "candidate_sizes": [
+        8
+      ],
+      "device_sizes": [
+        8
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#uprobes_state"
+    },
+    {
+      "candidate_sizes": [
+        64
+      ],
+      "device_sizes": [
+        64
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#vfsmount"
+    },
+    {
+      "candidate_sizes": [
+        256
+      ],
+      "device_sizes": [
+        256
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#vm_area_struct"
+    },
+    {
+      "candidate_sizes": [
+        8
+      ],
+      "device_sizes": [
+        8
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#vm_userfaultfd_ctx"
+    },
+    {
+      "candidate_sizes": [
+        192
+      ],
+      "device_sizes": [
+        192
+      ],
+      "layout_equal": true,
+      "reference_visibility_only": true,
+      "type": "s#wakeup_source"
+    }
+  ],
+  "generator_sha256": "8a8a21359c24967f8cc3f1bd211a1015e48a6ba597f1eb55f8c675f06b9afc49",
+  "matching_types": 276,
+  "object_sha256": "a0bacb5729e90a9a8d43b9a9e31043a606324abe371984ad7e7ab20e3cb55b7c",
+  "reachable_references": 694,
+  "scmi_reference": {
+    "license": "GPL-2.0",
+    "revision": "v6.12.23",
+    "sha256": "26d22d3978332619d55b7a093f0978229529f700d1bcb2a0c3e899922c0eef92",
+    "url": "https://github.com/gregkh/linux/blob/v6.12.23/drivers/firmware/arm_scmi/clock.c"
+  },
+  "scope": "Name-based kernel BTF comparison. Same-name private types may be unrelated. The device module's own type graph is unavailable and the export CRC remains unresolved.",
+  "source_crc": "0x0d24073e",
+  "stock_crc": "0x8e552234",
+  "stock_sha256": "fecb8e1419900adad5e6a1320113e595d19a4c89eda5e52926d1e608fa463f6e",
+  "symbol": "msm_cvp_open"
+}

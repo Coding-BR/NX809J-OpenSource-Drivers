@@ -1905,3 +1905,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## zte_ramdisk_reboot · revisão offline de tipos e inicialização
 
 [9/13 corpos brutos e 12/12 marcas KCFI comparáveis](zte-ramdisk-reboot-reconstruction.md) coincidem. Os 30 CRCs de importação e o CRC de exportação coincidem. Passaram 1.484 casos básicos e 5.472 ampliados em simulação. Duas compilações coincidem no runtime normalizado entre si. O Kbuild reproduziu o vermagic do original sem alterar as seções executáveis. O runtime e o layout ainda divergem do original. Sem instalação ou carregamento. / Partial offline review, no device test.
+
+## msm-eva · comparação de tipos BTF
+
+[A comparação](msm-eva-offline-review.md) encontrou uma possível colisão de nomes privados em `clock_info`. O CRC de `msm_cvp_open` continua divergente. Sem instalação. / A possible private type-name collision was identified. The export CRC remains unresolved.
