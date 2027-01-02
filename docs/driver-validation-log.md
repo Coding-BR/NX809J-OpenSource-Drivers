@@ -2039,3 +2039,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · gh_vcpu_mgr · par preparado
 
 [O par AVB](../validation/gh-vcpu-mgr-boot-trial-20270102.json) preserva 12 módulos validados. A [base](../validation/gh-vcpu-mgr-device-baseline-20270102.json) confirmou o original e os vínculos com `gh_rm_drv` e `gh_panic_notifier`. Sem gravação. / Specific authorization remains pending.
+
+## 2027-01-02 · gh_vcpu_mgr · ensaio autorizado
+
+[Boot, identidade e vínculos](gh-vcpu-mgr-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Operações diretas de vCPU e suspensão/retomada seguem pendentes. / Direct vCPU operations and suspend/resume remain untested.

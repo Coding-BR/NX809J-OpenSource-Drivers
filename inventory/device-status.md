@@ -2,7 +2,7 @@
 
 [Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.
 
-Coleta UTC / Snapshot UTC `2027-01-02T13:32:56+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2027-01-02T13:38:44+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Inventário completo do slot ativo / Full active-slot inventory
 
@@ -51,6 +51,7 @@ Estes módulos ficam fora da contagem vendor_dlkm / These modules are outside th
 | mem-prot | 🟢 Coding-BR ativo, identidade conferida / active identity verified | [Ensaio / Trial](../docs/mem-prot-device-trial.md) |
 | gh_rm_heap_manager | 🟢 Coding-BR ativo, identidade conferida / active identity verified | [Ensaio / Trial](../docs/gh-rm-heap-manager-device-trial.md) |
 | gh_mem_notifier | 🟢 Coding-BR ativo, identidade conferida / active identity verified | [Ensaio / Trial](../docs/gh-mem-notifier-device-trial.md) |
+| gh_vcpu_mgr | 🟢 Coding-BR ativo, identidade conferida / active identity verified | [Ensaio / Trial](../docs/gh-vcpu-mgr-device-trial.md) |
 
 ## Fontes candidatas / Candidate sources
 
