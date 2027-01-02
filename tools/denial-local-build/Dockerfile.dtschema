@@ -1,0 +1,7 @@
+FROM denial-nx809j-builder:local
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    python3-venv python3-dev swig \
+    && python3 -m venv /opt/dtschema \
+    && /opt/dtschema/bin/pip install dtschema==2026.12 \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH="/opt/dtschema/bin:${PATH}"
