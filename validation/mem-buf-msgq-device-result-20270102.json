@@ -1,0 +1,70 @@
+{
+  "authorized_partitions": [
+    "vendor_boot_a",
+    "vbmeta_a"
+  ],
+  "collected_at_utc": "2027-01-02T12:20:33+00:00",
+  "functional_observations": {
+    "audio": "pending_user_confirmation",
+    "display": "pending_user_confirmation"
+  },
+  "not_tested": [
+    "direct message exchange",
+    "suspend/resume"
+  ],
+  "probe": {
+    "failures": [],
+    "kernel_error_marker_count": 0,
+    "limits": [
+      "Direct message exchange and suspend/resume remain untested."
+    ],
+    "mode": "trial",
+    "read_only": true,
+    "status": "PASS_IDENTITY_AND_BINDING",
+    "values": {
+      "boot": "1",
+      "gh_msgq_build_id": "ba35fd0688d050d1baa3a7ebec44213b6e268215",
+      "gh_msgq_holders": [
+        "gh_rm_drv",
+        "mem_buf_msgq",
+        "msm_drm",
+        "msm_eva",
+        "smmu_proxy_dlkm"
+      ],
+      "gh_msgq_state": "live",
+      "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+      "mem_buf_build_id": "7cffbb689793bcbe77c60c509a7dd1594c3f27c6",
+      "mem_buf_dev_build_id": "730a1f3ca488c2dd27090f883ee56513fa32c728",
+      "mem_buf_dev_holders": [
+        "camera",
+        "frpc_adsprpc",
+        "mem_buf",
+        "mem_buf_msgq",
+        "mem_object",
+        "msm_drm",
+        "msm_eva",
+        "msm_kgsl",
+        "msm_video",
+        "qcedev_mod_dlkm",
+        "qcom_dma_heaps",
+        "smmu_proxy_dlkm"
+      ],
+      "mem_buf_dev_state": "live",
+      "mem_buf_msgq_build_id": "a348e167d70a4d5fe882acfe7e9a33eb36b69657",
+      "mem_buf_msgq_holders": [
+        "mem_buf"
+      ],
+      "mem_buf_msgq_state": "live",
+      "mem_buf_state": "live",
+      "model": "NX809J",
+      "selinux": "Enforcing",
+      "slot": "_a",
+      "vbmeta": "cc657266fb8cab4744d1561b27b46b306a592631db5236304e776a53700e786b",
+      "vendor_boot": "b06e6e37a5a92aebbd349752b39ab70da87c146da0b32868cf832e8d232a0d5d"
+    }
+  },
+  "rollback_performed": false,
+  "status": "PASS_BOOT_IDENTITY_AND_BINDING",
+  "twrp_preflight_passed": true,
+  "write_readback_hashes_verified": true
+}

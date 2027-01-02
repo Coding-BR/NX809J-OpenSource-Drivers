@@ -1937,3 +1937,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · mem_buf_dev · revisão offline
 
 [Três builds idênticos](../validation/mem-buf-dev-reproducibility-20270102.json) coincidiram em 116 funções, 104 CRCs de importação, 67 de exportação e 104 prefixos KCFI. Uma cópia foi assinada localmente. O original permanece ativo. [Revisão](mem-buf-dev-offline-review.md). / No installation pair has been prepared.
+
+## 2027-01-02 · mem_buf_msgq · ensaio autorizado
+
+[Boot, identidade e vínculos](mem-buf-msgq-device-trial.md) conferidos. O par anterior foi preservado e os hashes gravados foram lidos no TWRP. A troca direta de mensagens e a suspensão/retomada seguem pendentes. / Boot, identity and binding passed. Direct message exchange and suspend/resume remain untested.

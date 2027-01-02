@@ -42,4 +42,4 @@ O relatório compara o Build ID em execução e o hash do arquivo com a referên
 
 The command reads the live identity and binding. It does not install or test a candidate.
 
-O painel também compara os Build IDs dos módulos de boot LLCC, PMU, SCMI e `mem_buf` com as candidatas verificadas. Esses módulos ficam fora da contagem vendor_dlkm. / Boot-module identity checks include LLCC, PMU, SCMI and `mem_buf`, outside the vendor_dlkm count.
+O painel também compara os Build IDs dos módulos de boot LLCC, PMU, SCMI, `mem_buf` e `mem_buf_msgq` com as candidatas verificadas. Esses módulos ficam fora da contagem vendor_dlkm. / Boot-module identity checks include LLCC, PMU, SCMI and `mem_buf`, outside the vendor_dlkm count.
