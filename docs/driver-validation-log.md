@@ -1987,3 +1987,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · qcom_tzmem · revisão offline
 
 [Dois builds idênticos](../validation/qcom-tzmem-reproducibility-20270102.json) coincidiram em nove funções, 26 CRCs de importação, sete de exportação e oito prefixos KCFI. A assinatura foi verificada localmente. Sem gravação. [Revisão](qcom-tzmem-offline-review.md). / No device trial.
+
+## 2027-01-02 · gh_dbl · ensaio autorizado
+
+[Boot, identidade e vínculos](gh-dbl-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Tráfego direto de doorbell e suspensão/retomada seguem pendentes. / Direct doorbell traffic and suspend/resume remain untested.

@@ -98,6 +98,9 @@ def collect(adb):
     note = subprocess.run([adb, "exec-out", "cat",
                            "/sys/module/gh_arm_drv/notes/.note.gnu.build-id"], capture_output=True).stdout
     trial_ids["gh_arm_drv"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+    note = subprocess.run([adb, "exec-out", "cat",
+                           "/sys/module/gh_dbl/notes/.note.gnu.build-id"], capture_output=True).stdout
+    trial_ids["gh_dbl"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -2930,6 +2933,13 @@ def render(data):
                 and data["loaded_modules"].get("gh_arm_drv") == "Live")
     arm_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
                  if arm_live else "⚪ Identidade não confirmada / identity unconfirmed")
+    dbl_record = json.loads((ROOT / "validation/gh-dbl-signed-trial-20270102.json").read_text())
+    dbl_result = json.loads((ROOT / "validation/gh-dbl-device-result-20270102.json").read_text())
+    dbl_live = (dbl_result["status"] == "PASS_BOOT_IDENTITY_AND_BINDING"
+                and data["trial_build_ids"].get("gh_dbl") == dbl_record["build_id"]
+                and data["loaded_modules"].get("gh_dbl") == "Live")
+    dbl_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
+                  if dbl_live else "⚪ Identidade não confirmada / identity unconfirmed")
     lines += [
         f"| Total | {len(rows)} |", "",
         "## Variantes fora do inventário / Variants outside the inventory", "",
@@ -2947,6 +2957,7 @@ def render(data):
         f"| mem_buf_dev | {dev_label} | [Ensaio / Trial](../docs/mem-buf-dev-device-trial.md) |",
         f"| gh_msgq | {gh_label} | [Ensaio / Trial](../docs/gh-msgq-device-trial.md) |",
         f"| gh_arm_drv | {arm_label} | [Ensaio / Trial](../docs/gh-arm-drv-device-trial.md) |",
+        f"| gh_dbl | {dbl_label} | [Ensaio / Trial](../docs/gh-dbl-device-trial.md) |",
         "", "## Fontes candidatas / Candidate sources", "",
         "| Driver | Aparelho / Device | Fonte / Source |", "|---|---|---|",
         *candidates, "", "## Todos os módulos vendor_dlkm / All vendor_dlkm modules", "",

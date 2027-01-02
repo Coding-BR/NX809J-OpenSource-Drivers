@@ -2345,3 +2345,5 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 **gh_dbl · ensaio preparado / trial prepared.** O [par AVB](validation/gh-dbl-boot-trial-20270102.json) preserva os cinco módulos ativos validados. O original permanece ativo. / A specific trial authorization is pending.
 
 **qcom_tzmem · validado offline / validated offline.** [Duas compilações](docs/qcom-tzmem-offline-review.md) e a assinatura passaram nas comparações locais. / No device trial.
+
+**gh_dbl · ativo no ensaio / active in trial.** O [ensaio autorizado](docs/gh-dbl-device-trial.md) confirmou boot, identidade e vínculos. Tela e áudio curto confirmados pelo usuário. / Direct doorbell traffic and suspend/resume remain untested.

@@ -6,13 +6,13 @@ As [fontes fixadas](../references/nx809j-boot-candidates/gh_dbl.json) registram 
 
 Duas compilações com caminhos normalizados produziram o mesmo ELF. Coincidiram 15/15 funções em bytes, 19/19 CRCs de importação, 10/10 de exportação e 13/13 prefixos KCFI identificáveis. O runtime normalizado e os metadados conferiram. O original não expôs identificadores de tipo KCFI comparáveis. Os 19 CRCs de importação vieram de provedores compilados do kernel.
 
-Uma cópia foi assinada localmente com o [certificado público](../certificates/coding-br-gh-dbl-trial.pem). O [par AVB](../validation/gh-dbl-boot-trial-20270102.json) preservou os três módulos de memória, `gh_msgq` e `gh_arm_drv`. A [base somente de leitura](../validation/gh-dbl-device-baseline-20270102.json) confirmou o original ativo. O ensaio exige autorização específica e verificação da recuperação no TWRP.
+Uma cópia foi assinada localmente com o [certificado público](../certificates/coding-br-gh-dbl-trial.pem). O [par AVB](../validation/gh-dbl-boot-trial-20270102.json) preservou os três módulos de memória, `gh_msgq` e `gh_arm_drv`. A [base somente de leitura](../validation/gh-dbl-device-baseline-20270102.json) confirmou o original ativo. O [ensaio autorizado](gh-dbl-device-trial.md) confirmou boot, identidade e vínculos após verificar a recuperação.
 
 ## English
 
 Two path-normalized builds produced the same ELF. All 15 function bodies, 19 import CRCs, 10 export CRCs and 13 identifiable KCFI prefixes matched. Normalized runtime and metadata matched. Stock KCFI type IDs were unavailable. The 19 import CRCs came from source-built kernel providers.
 
-A copy was signed locally. The [AVB pair](../validation/gh-dbl-boot-trial-20270102.json) preserved the three memory modules, `gh_msgq` and `gh_arm_drv`. The [read-only baseline](../validation/gh-dbl-device-baseline-20270102.json) confirmed the original active. Specific authorization and TWRP recovery verification are required.
+A copy was signed locally. The [AVB pair](../validation/gh-dbl-boot-trial-20270102.json) preserved the three memory modules, `gh_msgq` and `gh_arm_drv`. The [read-only baseline](../validation/gh-dbl-device-baseline-20270102.json) confirmed the original active. The [authorized trial](gh-dbl-device-trial.md) confirmed boot, identity and binding after TWRP recovery verification.
 
 ## Evidências / Evidence
 
