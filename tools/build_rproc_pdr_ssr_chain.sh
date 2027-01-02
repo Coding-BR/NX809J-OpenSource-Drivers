@@ -12,7 +12,7 @@ CACHE="$OUT/cache"
 mkdir "$CACHE"
 for entry in "$OLD_CACHE"/*; do
   name=$(basename "$entry")
-  case "$name" in rproc_qcom_common|pdr_interface) continue ;; esac
+  case "$name" in rproc_qcom_common|pdr_interface|qti_pmic_glink) continue ;; esac
   ln -s "$entry" "$CACHE/$name"
 done
 build_module() {
@@ -30,5 +30,8 @@ cmp "$CACHE/rproc_qcom_common/module/rproc_qcom_common.ko" "$OUT/rproc-second/mo
 build_module pdr_interface nx809j-pdr-interface-ssr-source-review "$CACHE/pdr_interface"
 build_module pdr_interface nx809j-pdr-interface-ssr-source-review "$OUT/pdr-second"
 cmp "$CACHE/pdr_interface/module/pdr_interface.ko" "$OUT/pdr-second/module/pdr_interface.ko"
+build_module qti_pmic_glink nx809j-qti-pmic-glink-ssr-source-review "$CACHE/qti_pmic_glink"
+build_module qti_pmic_glink nx809j-qti-pmic-glink-ssr-source-review "$OUT/pmic-second"
+cmp "$CACHE/qti_pmic_glink/module/qti_pmic_glink.ko" "$OUT/pmic-second/module/qti_pmic_glink.ko"
 "$TEST_PYTHON" "$ROOT/tools/test_rproc_ssr_emulation.py" --stock "$STOCK_DIR/rproc_qcom_common.ko" \
   --candidate "$CACHE/rproc_qcom_common/module/rproc_qcom_common.ko" > "$OUT/ssr-emulation.json"

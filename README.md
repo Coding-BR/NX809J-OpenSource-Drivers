@@ -2307,3 +2307,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **UCSI e Altmode GLINK / UCSI and Altmode GLINK.** [Cadeias de fontes offline](docs/usb-glink-source-chain-review.md) mostram 17/17 e 16/16 funções coincidentes. O CRC de registro do PMIC diverge. Candidatos parciais, sem instalação. / Both remain partial due to the PMIC registration CRC.
 
 **Remoteproc e PDR / Remoteproc and PDR.** [Cadeia SSR offline](docs/rproc-pdr-ssr-source-chain-review.md) reproduziu 48/48 e 14/14 funções. O GLINK a montante permanece parcial. / Upstream GLINK remains partial. Sem instalação / No installation.
+
+**Cadeia SSR até PMIC e ADC / SSR chain through PMIC and ADC.** [Recompilação offline](docs/rproc-pdr-ssr-source-chain-review.md) confirmou os corpos das funções. O CRC de registro do PMIC continua divergente. Sem instalação. / The PMIC registration CRC remains different. No installation.

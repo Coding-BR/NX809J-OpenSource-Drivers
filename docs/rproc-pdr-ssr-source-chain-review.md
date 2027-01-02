@@ -32,3 +32,13 @@ export KERNEL_SOURCE KERNEL_OUT STOCK_DIR PROVIDER_CACHE NEW_OUTPUT TEST_PYTHON
 export NX809J_PROVIDER_CACHE_SESSION
 bash tools/build_rproc_pdr_ssr_chain.sh
 ~~~
+
+## Continuação até o PMIC e ADC / Extension to PMIC and ADC
+
+O `qti_pmic_glink` foi recompilado duas vezes com os novos provedores SSR e PDR. O [relatório](../validation/qti-pmic-glink-ssr-source-review/report.json) registra 15/15 funções, runtime coincidente e 2/3 CRCs de exportação. O [ADC](../validation/qti-glink-adc-ssr-source-review/report.json) foi recompilado contra essa cadeia e manteve 8/8 funções. O CRC de registro do PMIC ainda diverge, `0xe4412139` na fonte e `0xb0110b62` no original. GLINK continua parcial.
+
+The PMIC was built twice with the new SSR and PDR providers. ADC was rebuilt against the chain. The PMIC registration CRC still differs and upstream GLINK remains partial. No device was accessed.
+
+[PMIC functions](../validation/qti-pmic-glink-ssr-source-review/functions.json) · [ADC emulation](../validation/qti-glink-adc-ssr-source-review/emulation.json) · [PMIC source configuration](../references/nx809j-qti-pmic-glink-ssr-source-review/diagnostic.json)
+
+O script de reprodução também compila o PMIC. Para repetir o ADC com esse cache, use `--pmic-reference nx809j-qti-pmic-glink-ssr-source-review` no comando de [GLINK debug](qti-glink-debug-source-chain-review.md), com `--consumer adc`. / The reproduction script also builds PMIC. Use the indicated option for the ADC build.

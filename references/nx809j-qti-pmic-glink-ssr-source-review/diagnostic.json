@@ -1,0 +1,57 @@
+{
+  "allow_export_mismatch": true,
+  "allow_partial_cache": true,
+  "config_defines": [
+    "CONFIG_IPC_LOGGING=1",
+    "CONFIG_QTI_PMIC_GLINK_MODULE=1",
+    "CONFIG_QCOM_RPROC_COMMON_MODULE=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "pmic_glink_register_client",
+    "pmic_glink_unregister_client",
+    "pmic_glink_write"
+  ],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_forced_includes": [
+    "build-config.h"
+  ],
+  "module_include_dirs": [
+    "include",
+    "."
+  ],
+  "nonfatal_warnings": [
+    "macro-redefined"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "pdr_add_lookup": "pdr_interface",
+    "pdr_handle_alloc": "pdr_interface",
+    "pdr_handle_release": "pdr_interface",
+    "qcom_register_ssr_notifier": "rproc_qcom_common",
+    "qcom_unregister_ssr_notifier": "rproc_qcom_common"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "PMIC source chain using the SSR remoteproc and PDR variants. Registration export CRC differs from stock; upstream GLINK remains partial.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "rproc_qcom_common",
+      "reference": "nx809j-rproc-qcom-common-ssr-source-review"
+    },
+    {
+      "module": "pdr_interface",
+      "reference": "nx809j-pdr-interface-ssr-source-review"
+    }
+  ],
+  "stock_sha256": "9c8d38a07997941c4b21a91f0b8edb86a11f91302734e709a856ad66a83cda0f",
+  "verify_dependencies": true
+}

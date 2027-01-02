@@ -35,6 +35,7 @@ def versions(path, option):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--consumer", choices=CONSUMERS, default="adc")
+    parser.add_argument("--pmic-reference", default="nx809j-qti-pmic-glink-source-review")
     for name in ("kernel-source", "kernel-out", "stock-directory", "provider-cache", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     args = parser.parse_args()
@@ -64,7 +65,7 @@ def main():
     run([os.sys.executable, ROOT / "tools/build_source_diagnostic.py",
          "--kernel-source", kernel, "--kernel-out", base, "--stock", pmic_stock,
          "--test-python", os.sys.executable, "--output", out / "pmic", "--module", "qti_pmic_glink",
-         "--reference", "nx809j-qti-pmic-glink-source-review", "--provider-directory", stock,
+         "--reference", args.pmic_reference, "--provider-directory", stock,
          "--provider-cache", cache, "--prepared-kernel"], "pmic-build.log")
     pmic = out / "pmic/module/qti_pmic_glink.ko"
     kernel_out = out / "pmic/kernel-out"
