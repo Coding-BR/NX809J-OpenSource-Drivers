@@ -31,3 +31,15 @@ python3 tools/build_mem_buf_review.py \\
   --provider-build "$PROVIDER_BUILD" --provider-report "$PROVIDER_REPORT" \\
   --output "$NEW_DIR"
 ~~~
+
+## Tipos de `prepare_altmap` · 02/01/2027
+
+A compilação isolada reproduziu o CRC candidato `0xa68c6fd7`, diferente do original `0x84156a8a`. As 39 funções continuam idênticas nos bytes comparados. O percurso de tipos alcançou 552 referências. Entre os tipos nomeados com tamanho, 249 têm a mesma representação BTF comparada e 49 diferem apenas na visibilidade de referências na comparação reduzida. Sete tipos não aparecem no BTF do kernel do aparelho. Essa análise não comprova igualdade dos tipos DWARF usados na geração do CRC.
+
+O código OnePlus consultado contém cinco cabeçalhos idênticos aos locais. O cabeçalho Nubia consultado tem outra representação de `gh_sgl_desc`. Nenhuma dessas fontes resolveu o CRC. A candidata permanece parcial, sem instalação. [Relatório](../validation/mem-buf-prepare-altmap-review-20270102.json) · [Tipos](../validation/mem-buf-prepare-altmap-type-closure-20270102.json) · [Fontes consultadas](../references/nx809j-mem-buf/abi-type-review-20270102.json).
+
+## `prepare_altmap` types · 02/01/2027
+
+The isolated build reproduced candidate CRC `0xa68c6fd7`, different from stock `0x84156a8a`. All 39 compared functions still match byte for byte. The type traversal reached 552 references. Of named types with sizes, 249 have matching compared BTF shapes and 49 differ only in reference visibility under the reduced comparison. Seven types were unobserved in the device kernel BTF. This does not establish equality of the DWARF types used for CRC generation.
+
+Five inspected OnePlus headers match the local files. The inspected Nubia header has a different `gh_sgl_desc` representation. Neither source resolved the CRC. The candidate remains partial and uninstalled. [Review](../validation/mem-buf-prepare-altmap-review-20270102.json) · [Types](../validation/mem-buf-prepare-altmap-type-closure-20270102.json) · [Sources reviewed](../references/nx809j-mem-buf/abi-type-review-20270102.json).

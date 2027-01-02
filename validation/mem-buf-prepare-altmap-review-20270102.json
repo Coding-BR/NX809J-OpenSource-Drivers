@@ -1,0 +1,48 @@
+{
+  "stock_sha256": "a4356553152ddd9a0fd507ecd4b955843503138be45560f087b8af5c5f5f0067",
+  "object_sha256": "4d5d0c931d8e31a1e5cf37c0ae5aac7a996d217c83a71de840afe978e6005c0c",
+  "stock_crc": "0x84156a8a",
+  "candidate_crc": "0xa68c6fd7",
+  "crc_match": false,
+  "scope": "Offline type review only. No module loaded or CRC overridden.",
+  "input_sha256": {
+    "device_btf": "614c8e117a59442d807571e632d5075cd59175417afba408d988e3cce9e681d4",
+    "stable_symtypes": "377604700d00f023c17e981f59eb3f7f20ce31e0c27a3d2f03fdae659569dc87",
+    "candidate_btf": "3ff1f67b182fd26e6001b529990cda0cb263df560c93ef4415e22aa658321c48",
+    "gendwarfksyms": "f527b1c7d1367bca185302cd49dfb9c4a47e6f6c5c05e230a13705421ec49dab"
+  },
+  "date": "2027-01-02",
+  "status": "partial_offline",
+  "function_comparison": {
+    "raw_matches": 39,
+    "stock_functions": 39,
+    "candidate_functions": 39,
+    "unresolved": 0,
+    "method": "ELF function bytes and ARM64 branch comparison"
+  },
+  "type_closure": {
+    "reachable_references": 552,
+    "matching_named_shapes": 249,
+    "reference_visibility_differences": 49,
+    "all_differences_visibility_only_at_coarse_shape": true,
+    "device_unobserved": [
+      "e#df_reason",
+      "s#deferred_freelist_item",
+      "s#gh_sgl_desc",
+      "s#gh_sgl_entry",
+      "s#mem_buf_dmabuf_obj",
+      "s#mem_buf_vmperm",
+      "s#qcom_sg_buffer"
+    ],
+    "candidate_unobserved": [],
+    "ambiguous": [],
+    "report": "validation/mem-buf-prepare-altmap-type-closure-20270102.json",
+    "sha256": "4a78078eb6cbad0d0ab274b489a147a64a194e23dd7baf8718bb9a3827ac8ff5"
+  },
+  "limitations": [
+    "BTF does not reproduce the exact DWARF versioning representation.",
+    "Private types absent from device vmlinux BTF cannot be resolved by this comparison.",
+    "No module was loaded or installed; export CRC remains different.",
+    "The stock identity was checked through the live Build ID; mem_buf is not in vendor_dlkm."
+  ]
+}
