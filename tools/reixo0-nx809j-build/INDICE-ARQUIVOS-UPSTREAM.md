@@ -1,6 +1,6 @@
 # Indice de arquivos do NX809J
 
-Links do projeto principal apontam para a revisao fixa no GitHub. Os arquivos locais de build ficam neste diretorio.
+Links do projeto principal apontam para a revisao fixa no GitHub. Os arquivos locais de build ficam neste diretorio. Os artefatos binarios ficam apenas na pasta local.
 
 
 
@@ -18,6 +18,10 @@ Links do projeto principal apontam para a revisao fixa no GitHub. Os arquivos lo
 - [LICENSE](https://github.com/Reixo0/nx809j-mainline/blob/0be2ddfc1aea12bba585905bdf27cabe07d1cf54/LICENSE)
 - [README.md](https://github.com/Reixo0/nx809j-mainline/blob/0be2ddfc1aea12bba585905bdf27cabe07d1cf54/README.md)
 - [RELEASE.md](https://github.com/Reixo0/nx809j-mainline/blob/0be2ddfc1aea12bba585905bdf27cabe07d1cf54/RELEASE.md)
+
+## artifacts
+
+
 
 ## audio/topology
 
@@ -450,8 +454,22 @@ Links do projeto principal apontam para a revisao fixa no GitHub. Os arquivos lo
 - [.gitattributes](.gitattributes)
 - [build-kernel.sh](build-kernel.sh)
 - [Dockerfile](Dockerfile)
+- [Dockerfile.dtschema](Dockerfile.dtschema)
+- [export-kernel.sh](export-kernel.sh)
 - [prepare-sources.sh](prepare-sources.sh)
 - [README.md](README.md)
+- [validate-dt.sh](validate-dt.sh)
+- [verify-kernel.sh](verify-kernel.sh)
+
+## local-build/results/kernel-v1
+
+
+- [artifacts.sha256](results/kernel-v1/artifacts.sha256)
+- [compatible.txt](results/kernel-v1/compatible.txt)
+- [config-selected.txt](results/kernel-v1/config-selected.txt)
+- [dt-validate.log](results/kernel-v1/dt-validate.log)
+- [modules.sha256](results/kernel-v1/modules.sha256)
+- [summary.txt](results/kernel-v1/summary.txt)
 
 ## partition-tool
 
