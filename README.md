@@ -39,7 +39,7 @@
 
 **Coletor microdump / Microdump collector · parcial offline.** [4/4 funções, 14/14 CRCs e 15 cenários simulados](docs/microdump-collector-source-offline.md) coincidiram. Dois ELF idênticos. Remoteproc permanece parcial. / Two identical builds; Remoteproc remains partial.
 
-**`zte_ramdisk_reboot` · parcial offline / offline partial.** [9/13 funções e 12/12 marcas KCFI coincidem](docs/zte-ramdisk-reboot-reconstruction.md). Passaram 1.484 casos básicos e 5.472 ampliados em simulação. Quatro corpos, o layout e o `vermagic` seguem divergentes. Sem instalação. / Four raw bodies, layout and vermagic still differ. No installation.
+**`zte_ramdisk_reboot` · parcial offline / offline partial.** [9/13 funções e 12/12 marcas KCFI coincidem](docs/zte-ramdisk-reboot-reconstruction.md). Passaram 1.484 casos básicos e 5.472 ampliados em simulação. O Kbuild reproduziu o `vermagic`. Quatro corpos e o layout seguem divergentes. Sem instalação. / Kbuild reproduced vermagic. Four raw bodies and layout still differ. No installation.
 
 **Notificador Q6 / Q6 notifier · parcial offline.** [14/14 funções e 32/32 CRCs coincidem](docs/q6-notifier-source-offline.md). Dois ELF idênticos, com provedores PDR e Remoteproc ainda parciais. / Two identical builds, with partial PDR and Remoteproc providers.
 

@@ -3,9 +3,10 @@
   "candidate_exports": {
     "zte_ramdisk_reboot_write": "0x202c6005"
   },
-  "candidate_sha256": "26eff9f4ac432bb47256621cdcc0c60d64649b55afe0026799ab1e9ccabc8dfc",
+  "candidate_sha256": "9210f11adb0541407213dd4ee8373f6534a50a2713c0204174dc74ab474692b8",
   "device_test": false,
   "emulation_cases": 1484,
+  "executable_sections_unchanged_by_release": true,
   "export_versions_match": true,
   "extended_emulation_cases": 5472,
   "function_count": 13,
@@ -38,8 +39,8 @@
       "stock": "zte_ramdisk_reboot"
     },
     "vermagic": {
-      "candidate": "6.12.23-4k SMP preempt mod_unload modversions aarch64",
-      "match": false,
+      "candidate": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+      "match": true,
       "stock": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
     }
   },
@@ -48,7 +49,7 @@
     "source_built_kernel": 30
   },
   "repeat_byte_identical": false,
-  "repeat_candidate_sha256": "8068e52fcd675b40b33e7340fb982e9716ac7cb56671c85043bd80961238985b",
+  "repeat_candidate_sha256": "24674d5ddf29baf39cdacd201a8861346fb15b28e7e1a7504e7be10c4e392d70",
   "repeat_normalized_runtime_match": true,
   "scope": "Offline comparisons only. No kernel acceptance or device testing.",
   "source_built_imports": 30,
@@ -57,5 +58,6 @@
   "stock_exports": {
     "zte_ramdisk_reboot_write": "0x202c6005"
   },
-  "stock_sha256": "598d5862b03a7f1fdc60318ca53fb6837716662c591991390e6f946aafb2d740"
+  "stock_sha256": "598d5862b03a7f1fdc60318ca53fb6837716662c591991390e6f946aafb2d740",
+  "vermagic_reproduced_by_kbuild": true
 }

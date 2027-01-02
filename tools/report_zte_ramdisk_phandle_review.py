@@ -13,12 +13,15 @@ def read(path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ("diagnostic", "kcfi", "emulation", "extended", "repeat", "source", "output"):
+    for name in ("diagnostic", "kcfi", "emulation", "extended", "repeat", "vermagic", "source", "output"):
         p.add_argument("--" + name, required=True, type=Path)
     a = p.parse_args()
     diagnostic, kcfi, emulation, extended, repeat = (
         read(getattr(a, name)) for name in ("diagnostic", "kcfi", "emulation", "extended", "repeat"))
     stock, candidate = diagnostic["stock_sha256"], diagnostic["candidate_sha256"]
+    vermagic = read(a.vermagic)
+    if (vermagic["stock_sha256"], vermagic["candidate_sha256"]) != (stock, candidate):
+        raise ValueError("Vermagic evidence artifact mismatch")
     for report in (kcfi, emulation, extended):
         if (report["stock_sha256"], report["candidate_sha256"]) != (stock, candidate):
             raise ValueError("Evidence artifact mismatch")
@@ -31,6 +34,8 @@ def main():
         "source_sha256": hashlib.sha256(a.source.read_bytes()).hexdigest(),
         "matching_export_count": len(diagnostic["candidate_exports"]) if diagnostic["export_versions_match"] else 0,
         "provider_counts": {"source_built_kernel": diagnostic["source_built_imports"]},
+        "vermagic_reproduced_by_kbuild": vermagic["vermagic_match"],
+        "executable_sections_unchanged_by_release": vermagic["executable_sections_match_previous"],
         "kcfi_shared_count": kcfi["shared_tag_count"],
         "kcfi_matching_count": kcfi["shared_tag_count"] - len(kcfi["differences"]),
         "kcfi_differences": kcfi["differences"],
