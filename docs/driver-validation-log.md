@@ -1983,3 +1983,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 [Boot, identidade e vínculo](gh-arm-drv-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Interrupções físicas e suspensão/retomada seguem pendentes. / Physical interrupts and suspend/resume remain untested.
 
 **gh_dbl · par preparado.** [O par AVB](../validation/gh-dbl-boot-trial-20270102.json) preservou os cinco módulos validados. A [base](../validation/gh-dbl-device-baseline-20270102.json) confirmou o original ativo. Sem gravação. / Specific authorization remains pending.
+
+## 2027-01-02 · qcom_tzmem · revisão offline
+
+[Dois builds idênticos](../validation/qcom-tzmem-reproducibility-20270102.json) coincidiram em nove funções, 26 CRCs de importação, sete de exportação e oito prefixos KCFI. A assinatura foi verificada localmente. Sem gravação. [Revisão](qcom-tzmem-offline-review.md). / No device trial.
