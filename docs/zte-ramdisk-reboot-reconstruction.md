@@ -107,3 +107,18 @@ bash tools/build_zte_ramdisk_release_review.sh
 ```
 
 O auditor é compartilhado com a revisão do fingerprint. Duas compilações independentes com a versão reproduzida coincidiram no runtime normalizado e tiveram hashes de arquivo diferentes. / Two release builds matched in normalized runtime and differed in file hashes.
+
+### Revisão do extrator de número de série / Serial extractor review
+
+Foram compiladas 61 variantes da ordem das condições de erro, incluindo retornos antecipados, saltos e indicações de probabilidade. Todas preservaram as chamadas externas diretas observadas em `extract_sn_info`. Nenhuma coincidiu em bytes brutos com o original. A fonte principal permaneceu inalterada nesta busca. [Resultados](../validation/zte-ramdisk-sn-control-flow-review.json).
+
+The 61 variants covered guard ordering, early returns, jumps and branch hints. All matched the observed direct external calls. None matched the stock raw bytes. The main source was unchanged.
+
+```sh
+python3 tools/probe_zte_ramdisk_sn_control_flow.py \
+  --source drivers/zte_ramdisk_reboot/zte_ramdisk_reboot.c \
+  --kernel-source "$KERNEL_SOURCE" --kernel-out "$KERNEL_OUT" \
+  --stock "$VENDOR_BOOT/zte_ramdisk_reboot.ko" --output "$NEW_OUTPUT"
+```
+
+A busca usa a fonte correspondente ao hash registrado no relatório. / The search uses the source hash recorded in the report.
