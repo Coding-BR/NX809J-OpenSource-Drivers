@@ -25,6 +25,10 @@ def versions(path, option):
     return {n: c for c, n in (line.split() for line in p.stdout.splitlines())}
 
 
+def vermagic(path):
+    return subprocess.check_output(["modinfo", "-F", "vermagic", str(path)], text=True).strip()
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("kernel-source", "kernel-out", "stock-dir", "output"):
@@ -104,6 +108,16 @@ def main():
     symvers = out / "source-providers.symvers"
     symvers.write_text("".join(f"{crc}\t{name}\t{owners[name]}\tEXPORT_SYMBOL\t\n"
                               for name, crc in sorted(generated.items())))
+    # Reproduce the archived module's release through Kbuild's generated headers.
+    # The original kernel configuration and symbol CRCs remain unchanged.
+    stock_vermagic = vermagic(original)
+    release = stock_vermagic.split()[0]
+    if not re.fullmatch(r"[A-Za-z0-9._+~-]+", release):
+        p.error("Unexpected release in stock vermagic")
+    run(make + ["KERNELRELEASE=" + release, "prepare"], "prepare-release.log")
+    if ((build / "include/config/kernel.release").read_text().strip() != release or
+            sha(build / ".config") != plan["kernel_config_sha256"]):
+        p.error("Kbuild release or kernel configuration differs")
     builds = []
     for run_name in ("first", "second"):
         dest = out / run_name
@@ -117,11 +131,13 @@ def main():
             "zte_fingerprint-y := fp_goodix_core.o fp_goodix_netlink.o fp_goodix_platform.o\n"
             "ccflags-y += -DCONFIG_QCOM_PANEL_EVENT_NOTIFIER=1\n")
         flags = f"-fmacro-prefix-map={dest}=/nx809j/fingerprint -fdebug-prefix-map={dest}=/nx809j/fingerprint"
-        run(make + ["M=" + str(dest), "KCFLAGS=" + flags,
+        run(make + ["KERNELRELEASE=" + release, "M=" + str(dest), "KCFLAGS=" + flags,
                     "KBUILD_EXTRA_SYMBOLS=" + str(symvers), "modules"], run_name + "-build.log")
         ko = dest / "zte_fingerprint.ko"
         if versions(ko, "--show-modversions") != expected_imports:
             p.error("Linked import versions differ")
+        if vermagic(ko) != stock_vermagic:
+            p.error("Linked vermagic differs from stock")
         builds.append(ko)
     first = builds[0]
     results = {}
@@ -142,6 +158,8 @@ def main():
         "state": "partial_diagnostic", "stock_sha256": sha(original),
         "candidate_sha256": sha(first), "second_candidate_sha256": sha(builds[1]),
         "identical_clean_modules": sha(first) == sha(builds[1]),
+        "stock_vermagic": stock_vermagic, "candidate_vermagic": vermagic(first),
+        "vermagic_match": vermagic(first) == stock_vermagic,
         "source_kernel_imports": kernel_count, "source_module_imports": len(generated) - kernel_count,
         "import_versions_match": True, "providers": provider_info,
         "function_count": len(common), "matching_raw_functions": len(raw),

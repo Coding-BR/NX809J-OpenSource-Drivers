@@ -20,6 +20,10 @@ No teste de abertura, 16 dos 32 cenários registraram uma escrita em `device_lis
 
 Uma segunda etapa vinculou duas candidatas completas para diagnóstico, com SHA-256 idêntico. Os 74 CRCs de importação coincidiram com os originais após geração a partir de fontes, sendo 68 do kernel e 6 dos provedores de módulo. O provedor `zlog_common` permanece parcial e o runtime normalizado da candidata ainda diverge. Metadados, comportamento integral e hardware ainda exigem validação. Nenhum módulo foi instalado.
 
+Na revisão seguinte, o Kbuild gerou a identificação `vermagic` do original arquivado usando a versão de compilação extraída dele. As seções executáveis coincidem com as da candidata anterior. O aparelho informou uma versão de kernel diferente na consulta de leitura. O código histórico local de `same_magic` ignora o prefixo de versão quando há CRCs. A identidade desse código com o kernel em execução ainda não foi demonstrada. [Auditoria dos metadados](../validation/zte-fingerprint-vermagic-review.json).
+
+A [implementação Linux 6.12.23 de `same_magic`](https://github.com/gregkh/linux/blob/v6.12.23/kernel/module/version.c#L73-L82) também contém essa condição. A [documentação do Kbuild](https://docs.kernel.org/kbuild/modules.html) descreve a preparação de módulos externos e a necessidade de informações de versão. O [auditor](../tools/audit_zte_fingerprint_vermagic.py) registra a origem e os limites da comparação.
+
 ## English
 
 The loaded `zte_fingerprint` build ID matched the archived stock module. The device query was read-only. [Observed identity](../validation/zte-fingerprint-live-identity.json).
@@ -40,11 +44,17 @@ In the open-path test, 16 of 32 scenarios recorded a write to `device_list + 0x7
 
 A second stage linked two diagnostic candidates with identical SHA-256 hashes. All 74 import CRCs matched stock after generation from source, including 68 kernel and 6 module-provider CRCs. The `zlog_common` provider remains partial and the candidate's normalized runtime still differs. Metadata, complete behavior and hardware still need validation. No module was installed.
 
+The subsequent Kbuild review generated the archived stock module's `vermagic` using its observed build release. Executable sections match the previous candidate. The device reported a different running kernel release in a read-only query. The historical local `same_magic` source skips the release prefix when CRCs are present. Its identity with the running kernel remains unproven. [Metadata audit](../validation/zte-fingerprint-vermagic-review.json).
+
+The [Linux 6.12.23 `same_magic` implementation](https://github.com/gregkh/linux/blob/v6.12.23/kernel/module/version.c#L73-L82) contains the same condition. The [Kbuild documentation](https://docs.kernel.org/kbuild/modules.html) describes external-module preparation and version information. The [audit tool](../tools/audit_zte_fingerprint_vermagic.py) records the source and comparison limits.
+
 ## Evidências e reprodução / Evidence and reproduction
 
 [Relatório da candidata / Candidate report](../validation/zte-fingerprint-goodix-source-probe/report.json) · [Manifesto de fontes / Source manifest](../references/coding-br-fp-goodix/manifest.json) · [Teste de abertura / Open test](../tools/test_zte_fingerprint_open_emulation.py)
 
 [Relatório vinculado / Linked report](../validation/zte-fingerprint-goodix-linked-candidate.json) · [Plano dos provedores / Provider plan](../references/nx809j-zte-fingerprint-source-providers/plan.json) · [Reprodutor / Reproducer](../tools/build_zte_fingerprint_linked_review.py)
+
+As análises REA anteriores à revisão de `vermagic` identificam a candidata anterior pelo SHA-256. A auditoria compara as seções executáveis das duas versões. / REA analyses before the `vermagic` revision identify the previous candidate by SHA-256. The audit compares executable sections of both versions.
 
 Para reproduzir a candidata vinculada, use uma pasta de saída nova e a cadeia de compilação configurada para o kernel. / To reproduce the linked candidate, use a new output directory and the configured kernel toolchain.
 
