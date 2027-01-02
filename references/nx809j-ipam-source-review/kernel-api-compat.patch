@@ -1,0 +1,16 @@
+--- a/ipa_v3/ipa_trace.h
++++ b/ipa_v3/ipa_trace.h
+@@ -141 +141 @@
+-		__assign_str(name, skb->dev->name);
++		__assign_str(name);
+@@ -274 +274 @@
+-		__assign_str(name, skb->dev->name);
++		__assign_str(name);
+--- a/ipa_v3/rmnet_ipa.c
++++ b/ipa_v3/rmnet_ipa.c
+@@ -3727 +3727 @@
+-static int ipa3_wwan_remove(struct platform_device *pdev)
++static void ipa3_wwan_remove(struct platform_device *pdev)
+@@ -3800 +3800 @@
+-	return 0;
++	return;

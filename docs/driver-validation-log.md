@@ -1,5 +1,9 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-02 · ipam · diagnóstico de fonte
+
+[A compilação](ipam-source-review.md) reproduziu 891 nomes de funções em bytes brutos e 291/293 nomes de exportação. Duas compilações idênticas. Os dois exports WDI recuperados em diagnóstico coincidem em CRC e KCFI. O CRC do módulo completo e o comportamento seguem pendentes. Nenhum módulo foi instalado. / Two builds matched each other. CRCs and behavior remain unverified.
+
 ## 2027-01-02 · ipanetm · revisão de fontes
 
 [Três revisões públicas](ipanetm-source-review.md) foram compiladas duas vezes. SM8650 e SM8750 mantêm diferenças nos offsets de log de `ipa3_context`. A revisão Redwood inclui chamadas adicionais. Nenhum módulo foi ligado ou instalado. / Three public revisions were built twice. Log offsets still differ. No module was linked or installed.

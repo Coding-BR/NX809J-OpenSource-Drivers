@@ -1,0 +1,86 @@
+{
+  "repository": "OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8750",
+  "revision": "94abfbeabb2b95ab17a560349970565ecfe0c1a1",
+  "source_path": "vendor/qcom/opensource/dataipa/drivers/platform/msm",
+  "license": "GPL-2.0-only",
+  "stock_sha256": "503e31e9e6061043aea8d85dbceb280af959b697fcb34f7b563c98bd4a5283f5",
+  "compat_patch": {
+    "path": "references/nx809j-ipam-source-review/kernel-api-compat.patch",
+    "sha256": "8a8633194e9546be282a58c8f597a9fa182813ca02ec2fdda5d474f606c59d37"
+  },
+  "headers": [
+    {
+      "local": "references/nx809j-ipam-source-review/include/linux/firmware/qcom/qcom_scm.h",
+      "sha256": "61638a263d0d3491a044c6f2390b5e78b004d60b2769e32e0311f5e0f7878cda",
+      "repository": "OnePlusOSS/android_kernel_oneplus_sm8750",
+      "revision": "59336d4db04efdc70e1c63d6a92f7e4d14efafa8",
+      "path": "include/linux/firmware/qcom/qcom_scm.h",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "local": "references/nx809j-ipam-source-review/include/rmnet_mem.h",
+      "sha256": "02b24292a2c285a3b587ffb80f20231c7338ab1d80691c2f7d8ea5590cb47702",
+      "repository": "OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8750",
+      "revision": "94abfbeabb2b95ab17a560349970565ecfe0c1a1",
+      "path": "vendor/qcom/opensource/datarmnet-ext/mem/rmnet_mem.h",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "local": "references/nx809j-ipam-source-review/include/soc/qcom/qcom_ramdump.h",
+      "sha256": "d8843e70e49cfa6c400940ddce68558eed5d818a3690415846dd403da5dd5686",
+      "repository": "OnePlusOSS/android_kernel_oneplus_sm8750",
+      "revision": "59336d4db04efdc70e1c63d6a92f7e4d14efafa8",
+      "path": "include/soc/qcom/qcom_ramdump.h",
+      "license": "GPL-2.0-only"
+    }
+  ],
+  "scope": "Diagnostic object only; mixed vendor headers and kernel API adaptations. No module installation.",
+  "base_headers": [
+    {
+      "path": "references/nx809j-ipanetm-source-review/include/linux/ipa_usb.h",
+      "sha256": "625256f6cd81da7b1dad1a9498052418d52eb6d8039c6afeea7d6f33c9915b49"
+    },
+    {
+      "path": "references/nx809j-ipanetm-source-review/include/linux/ipc_logging.h",
+      "sha256": "b8ffef85309682f6cc0c79d967ccf3945c093ba9f992d0cd31169b93a29cdb87"
+    },
+    {
+      "path": "references/nx809j-ipanetm-source-review/include/linux/mailbox/qmp.h",
+      "sha256": "e5930d839e715770a48aea7966f4cf4b2682b17b4d13852a72c57ff8503410cc"
+    },
+    {
+      "path": "references/nx809j-ipanetm-source-review/include/linux/qcom-iommu-util.h",
+      "sha256": "aaaa47ca2ca904254b1e886077cfa582be91b7ea14edb04124693fae654de8e4"
+    },
+    {
+      "path": "references/nx809j-ipanetm-source-review/include/soc/qcom/minidump.h",
+      "sha256": "d4710638394069a0b172b13306cf3cdd028a1ff634c28c0565092f7465b151cd"
+    },
+    {
+      "path": "references/nx809j-ipanetm-source-review/include/soc/qcom/secure_buffer.h",
+      "sha256": "104f30913972c02cc1374a1fdc5c1baf37dea3f3c4fc7142b9642614ebddb0ef"
+    },
+    {
+      "path": "references/nx809j-ipanetm-source-review/include/uapi/linux/msm_rmnet.h",
+      "sha256": "85654109954da589ad8781365e1e2962891cca827ae1c7cf1b06bfd76d57806f"
+    }
+  ],
+  "reviewed_only": [
+    {
+      "repository": "xiaomi-sm7325-devs/redwood-7.3-modules",
+      "revision": "58e4e3809fe3faa2ee6095ac7ed1b1f9c4d630c3",
+      "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_wdi3_i.c",
+      "sha256": "2533987d9e353e867530cdca36f57c6d2f633c1897822c59c14e42931431222a",
+      "license": "GPL-2.0-only",
+      "purpose": "Source lead for missing WDI exports; not integrated"
+    },
+    {
+      "repository": "xiaomi-sm7325-devs/redwood-7.3-modules",
+      "revision": "58e4e3809fe3faa2ee6095ac7ed1b1f9c4d630c3",
+      "path": "dataipa/drivers/platform/msm/ipa/ipa_clients/ipa_wdi3.c",
+      "sha256": "a7dc42ad204524038d759b9e1173e354a44daa5b2930dcc3bc18416e3e31d729",
+      "license": "GPL-2.0-only",
+      "purpose": "Source lead for missing WDI exports; not integrated"
+    }
+  ]
+}

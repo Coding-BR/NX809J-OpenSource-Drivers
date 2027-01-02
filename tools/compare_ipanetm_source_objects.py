@@ -10,13 +10,18 @@ from elftools.elf.elffile import ELFFile
 from elftools.elf.relocation import RelocationSection
 
 
-def inspect(path):
+def inspect(path, names=None):
     result = {}
     with Path(path).open("rb") as stream:
         elf = ELFFile(stream)
         if elf["e_machine"] != "EM_AARCH64" or not elf.little_endian:
             raise ValueError("Expected little-endian AArch64")
         symbols = elf.get_section_by_name(".symtab")
+        objects = {}
+        for sym in symbols.iter_symbols():
+            index, size = sym["st_shndx"], sym["st_size"]
+            if isinstance(index, int) and size and sym["st_info"]["type"] == "STT_OBJECT":
+                objects.setdefault(index, []).append((sym["st_value"], size, sym.name))
         relocations = {}
         for section in elf.iter_sections():
             if not isinstance(section, RelocationSection):
@@ -37,12 +42,19 @@ def inspect(path):
                         identity = "string:" + data[offset:end].hex()
                     else:
                         identity = (sym.name or target.name) + f"{addend:+x}"
+                        if not sym.name:
+                            for start, size, name in sorted(objects.get(index, []), key=lambda x: x[1]):
+                                if start <= offset < start + size:
+                                    identity = name + f"{offset - start:+x}"
+                                    break
                 else:
                     identity = sym.name + f"{addend:+x}"
                 relocations[(section["sh_info"], rel["r_offset"])] = [rel["r_info_type"], identity]
         for sym in symbols.iter_symbols():
             index, start, size = sym["st_shndx"], sym["st_value"], sym["st_size"]
             if sym["st_info"]["type"] != "STT_FUNC" or not isinstance(index, int) or not size:
+                continue
+            if names is not None and sym.name not in names:
                 continue
             if size % 4:
                 raise ValueError("Unaligned function")
@@ -58,8 +70,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stock", required=True)
     parser.add_argument("--candidate", required=True)
+    parser.add_argument("--function", action="append", help="Restrict comparison to a named function")
     args = parser.parse_args()
-    stock, candidate = inspect(args.stock), inspect(args.candidate)
+    names = set(args.function) if args.function else None
+    stock, candidate = inspect(args.stock, names), inspect(args.candidate, names)
+    if names and not names <= stock.keys() & candidate.keys():
+        raise SystemExit("Requested function missing from one of the objects")
     functions = {}
     for name in sorted(stock.keys() | candidate.keys()):
         a, b = stock.get(name), candidate.get(name)

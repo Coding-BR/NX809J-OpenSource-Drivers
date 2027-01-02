@@ -8,6 +8,9 @@
 
 **IPA late init · diagnóstico parcial.** [Duas fontes OnePlus reproduzem os tamanhos e chamadas de ipanetm, com diferenças nos offsets](docs/ipanetm-source-review.md). Nenhum módulo foi instalado. / Two OnePlus sources match function sizes and calls, with differing offsets. No module was installed.
 
+**IPA `ipam` · parcial offline.** [Objeto ARM64 reproduzido em duas compilações](docs/ipam-source-review.md). Faltam duas exportações e a ABI segue em revisão. / Two WDI exports remain missing.
+
+
 **GLINK SPSS · parcial offline.** [13/13 funções, 40/40 CRCs e 10 verificações simuladas](docs/qcom-glink-spss-source-offline.md) coincidem. O provedor GLINK permanece parcial. / The GLINK provider remains partial.
 
 **GLINK probe · parcial offline.** [9/9 funções, 27/27 CRCs e 11 verificações simuladas](docs/glink-probe-source-offline.md). A cadeia de provedores permanece parcial. / The provider chain remains partial.
