@@ -1,0 +1,57 @@
+{
+  "build_metadata_replacements": [
+    {
+      "after": "MODULE_LICENSE(\"GPL\");",
+      "before": "MODULE_LICENSE(\"GPL v2\");",
+      "target": "microdump_collector.c"
+    }
+  ],
+  "build_sha256": [
+    "1266e5702931b6b96cade063c9465d5dfdb702b652312e7e71c1d5c8a80ec065",
+    "1266e5702931b6b96cade063c9465d5dfdb702b652312e7e71c1d5c8a80ec065"
+  ],
+  "candidate_sha256": "1266e5702931b6b96cade063c9465d5dfdb702b652312e7e71c1d5c8a80ec065",
+  "device_test": false,
+  "evidence_directory": "validation/microdump-source-review",
+  "exports_match": true,
+  "function_count": 4,
+  "identical_elf": true,
+  "limitations": [
+    "Remoteproc provider remains partial.",
+    "Physical modem crash handling and dump collection are unverified.",
+    "License tag spelling normalized for build; SPDX license and source behavior unchanged."
+  ],
+  "localversion": "-maybe-dirty-4k",
+  "matching_raw_functions": 4,
+  "module_provider_states": {
+    "qcom_ramdump": "offline_source_match",
+    "rproc_qcom_common": "partial_diagnostic",
+    "smem": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 10,
+    "source_built_module_export": 4
+  },
+  "source_provider_imports": {
+    "qcom_dump": {
+      "crc": "0x2f3f3985",
+      "owner": "qcom_ramdump"
+    },
+    "qcom_register_ssr_notifier": {
+      "crc": "0xeb954a17",
+      "owner": "rproc_qcom_common"
+    },
+    "qcom_smem_get": {
+      "crc": "0x869bde71",
+      "owner": "smem"
+    },
+    "qcom_unregister_ssr_notifier": {
+      "crc": "0x52d99790",
+      "owner": "rproc_qcom_common"
+    }
+  },
+  "state": "offline_match_with_partial_provider",
+  "stock_sha256": "c2fe0b71a6e3985071f6472f3f6f5102d78ebdd42ee228c02295e7922797728d",
+  "versions_match": true
+}

@@ -1,0 +1,61 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "deb8b133cac3af7f96534bc7a02e77d7b7786e3ffa1d55736931dd1506fa0a9d",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 4,
+  "generated_exports": {},
+  "kernel_source_imports": 10,
+  "matching_export_count": 0,
+  "matching_raw_functions": 4,
+  "module_provider_states": {
+    "qcom_ramdump": "offline_source_match",
+    "rproc_qcom_common": "partial_diagnostic",
+    "smem": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 10,
+    "source_built_module_export": 4
+  },
+  "scope": "Microdump collector with source-built Ramdump, SMEM and partial Remoteproc providers. Offline only.",
+  "source_provider_imports": {
+    "qcom_dump": {
+      "crc": "0x2f3f3985",
+      "owner": "qcom_ramdump"
+    },
+    "qcom_register_ssr_notifier": {
+      "crc": "0xeb954a17",
+      "owner": "rproc_qcom_common"
+    },
+    "qcom_smem_get": {
+      "crc": "0x869bde71",
+      "owner": "smem"
+    },
+    "qcom_unregister_ssr_notifier": {
+      "crc": "0x52d99790",
+      "owner": "rproc_qcom_common"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_ramdump",
+      "reference": "nx809j-qcom-ramdump-source-abi"
+    },
+    {
+      "module": "rproc_qcom_common",
+      "reference": "nx809j-rproc-qcom-common-source-partial"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {},
+  "stock_sha256": "c2fe0b71a6e3985071f6472f3f6f5102d78ebdd42ee228c02295e7922797728d",
+  "unused_validated_provider_exports": []
+}

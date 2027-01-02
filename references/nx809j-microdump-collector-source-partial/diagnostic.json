@@ -1,0 +1,51 @@
+{
+  "allow_partial_cache": true,
+  "build_metadata_replacements": [
+    {
+      "after": "MODULE_LICENSE(\"GPL\");",
+      "before": "MODULE_LICENSE(\"GPL v2\");",
+      "target": "microdump_collector.c"
+    }
+  ],
+  "config_defines": [],
+  "evidence": [
+    {
+      "path": "references/nx809j-microdump-collector/symbol-map.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "qcom_dump": "qcom_ramdump",
+    "qcom_register_ssr_notifier": "rproc_qcom_common",
+    "qcom_smem_get": "smem",
+    "qcom_unregister_ssr_notifier": "rproc_qcom_common"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Microdump collector with source-built Ramdump, SMEM and partial Remoteproc providers. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ramdump",
+      "reference": "nx809j-qcom-ramdump-source-abi"
+    },
+    {
+      "module": "rproc_qcom_common",
+      "reference": "nx809j-rproc-qcom-common-source-partial"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "stock_sha256": "c2fe0b71a6e3985071f6472f3f6f5102d78ebdd42ee228c02295e7922797728d",
+  "symbol_map": "references/nx809j-microdump-collector/symbol-map.json",
+  "verify_dependencies": true
+}

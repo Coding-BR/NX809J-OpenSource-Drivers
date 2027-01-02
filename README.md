@@ -6,6 +6,8 @@
 
 **Reconstrução offline / Offline reconstruction.** [268 de 416 módulos únicos estão na categoria de CRCs de fontes](inventory/offline-remaining.md). Outros 148 ainda estão fora dessa categoria. A classificação não comprova equivalência integral ou funcionamento físico. / 268 of 416 unique modules are in the source-CRC category. Full equivalence and hardware operation require separate evidence. [PDR de áudio](docs/q6-pdr-source-chain-offline.md) · [Cadeia parcial](validation/q6-pdr-source-review/audit.json).
 
+**Coletor microdump / Microdump collector · parcial offline.** [4/4 funções, 14/14 CRCs e 15 cenários simulados](docs/microdump-collector-source-offline.md) coincidiram. Dois ELF idênticos. Remoteproc permanece parcial. / Two identical builds; Remoteproc remains partial.
+
 **`zte_ramdisk_reboot` · parcial offline / offline partial.** [5.472 casos simulados passaram](docs/zte-ramdisk-offline-review.md). O runtime e cinco corpos brutos seguem divergentes. / Normalized runtime and five raw bodies still differ.
 
 **Notificador Q6 / Q6 notifier · parcial offline.** [14/14 funções e 32/32 CRCs coincidem](docs/q6-notifier-source-offline.md). Dois ELF idênticos, com provedores PDR e Remoteproc ainda parciais. / Two identical builds, with partial PDR and Remoteproc providers.

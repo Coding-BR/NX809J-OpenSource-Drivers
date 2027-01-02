@@ -1813,3 +1813,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## q6_notifier_dlkm · revisão offline de 2027-01-02
 
 [14/14 corpos, 32/32 CRCs, 5/5 exportações e 5/5 KCFI](q6-notifier-source-offline.md). Dois ELF idênticos. PDR e Remoteproc continuam parciais. Sem acesso ao aparelho. / Providers remain partial; no device access.
+
+## microdump_collector · revisão offline de 2027-01-02
+
+[4/4 corpos, 14/14 CRCs e 15 cenários simulados](microdump-collector-source-offline.md) coincidiram em duas compilações idênticas. Remoteproc permanece parcial. Sem acesso ao aparelho. / Remoteproc remains partial. No device access.

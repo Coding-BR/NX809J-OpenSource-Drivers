@@ -1,0 +1,570 @@
+{
+  "stock_sha256": "c2fe0b71a6e3985071f6472f3f6f5102d78ebdd42ee228c02295e7922797728d",
+  "candidate_sha256": "1266e5702931b6b96cade063c9465d5dfdb702b652312e7e71c1d5c8a80ec065",
+  "match": true,
+  "case_count": 15,
+  "cases": [
+    {
+      "case": "init_ok",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "start_qcomdump": 0,
+        "driver_present": false,
+        "events": [
+          [
+            "__platform_driver_register",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "start_qcomdump": 0,
+        "driver_present": false,
+        "events": [
+          [
+            "__platform_driver_register",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "init_error",
+      "match": true,
+      "stock": {
+        "return": -5,
+        "start_qcomdump": 0,
+        "driver_present": false,
+        "events": [
+          [
+            "__platform_driver_register",
+            true
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "start_qcomdump": 0,
+        "driver_present": false,
+        "events": [
+          [
+            "__platform_driver_register",
+            true
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "probe_ok",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "__kmalloc_cache_noprof"
+          ],
+          [
+            "qcom_register_ssr_notifier",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "__kmalloc_cache_noprof"
+          ],
+          [
+            "qcom_register_ssr_notifier",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "probe_alloc_error",
+      "match": true,
+      "stock": {
+        "return": -12,
+        "start_qcomdump": 0,
+        "driver_present": false,
+        "events": [
+          [
+            "__kmalloc_cache_noprof"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -12,
+        "start_qcomdump": 0,
+        "driver_present": false,
+        "events": [
+          [
+            "__kmalloc_cache_noprof"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "probe_notifier_error",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "start_qcomdump": 0,
+        "driver_present": false,
+        "events": [
+          [
+            "__kmalloc_cache_noprof"
+          ],
+          [
+            "qcom_register_ssr_notifier",
+            true
+          ],
+          [
+            "_printk"
+          ],
+          [
+            "_printk"
+          ],
+          [
+            "_printk"
+          ],
+          [
+            "kfree",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "start_qcomdump": 0,
+        "driver_present": false,
+        "events": [
+          [
+            "__kmalloc_cache_noprof"
+          ],
+          [
+            "qcom_register_ssr_notifier",
+            true
+          ],
+          [
+            "_printk"
+          ],
+          [
+            "_printk"
+          ],
+          [
+            "_printk"
+          ],
+          [
+            "kfree",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "remove",
+      "match": true,
+      "stock": {
+        "return": null,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_unregister_ssr_notifier",
+            true,
+            true
+          ],
+          [
+            "kfree",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": null,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_unregister_ssr_notifier",
+            true,
+            true
+          ],
+          [
+            "kfree",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "other_event",
+      "match": true,
+      "stock": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": []
+      },
+      "candidate": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": []
+      }
+    },
+    {
+      "case": "not_crashed",
+      "match": true,
+      "stock": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": []
+      },
+      "candidate": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": []
+      }
+    },
+    {
+      "case": "data_null",
+      "match": true,
+      "stock": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "data_error",
+      "match": true,
+      "stock": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "reason_null",
+      "match": true,
+      "stock": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "qcom_smem_get",
+            4294967295,
+            421
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "qcom_smem_get",
+            4294967295,
+            421
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "reason_error",
+      "match": true,
+      "stock": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "qcom_smem_get",
+            4294967295,
+            421
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "qcom_smem_get",
+            4294967295,
+            421
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "disabled",
+      "match": true,
+      "stock": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "qcom_smem_get",
+            4294967295,
+            421
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "qcom_smem_get",
+            4294967295,
+            421
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "dump_ok",
+      "match": true,
+      "stock": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "qcom_smem_get",
+            4294967295,
+            421
+          ],
+          [
+            "qcom_dump",
+            true,
+            true,
+            16,
+            true,
+            64,
+            true,
+            1
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "qcom_smem_get",
+            4294967295,
+            421
+          ],
+          [
+            "qcom_dump",
+            true,
+            true,
+            16,
+            true,
+            64,
+            true,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "case": "dump_error",
+      "match": true,
+      "stock": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "qcom_smem_get",
+            4294967295,
+            421
+          ],
+          [
+            "qcom_dump",
+            true,
+            true,
+            16,
+            true,
+            64,
+            true,
+            1
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 1,
+        "start_qcomdump": 0,
+        "driver_present": true,
+        "events": [
+          [
+            "qcom_smem_get",
+            1,
+            611
+          ],
+          [
+            "qcom_smem_get",
+            4294967295,
+            421
+          ],
+          [
+            "qcom_dump",
+            true,
+            true,
+            16,
+            true,
+            64,
+            true,
+            1
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      }
+    }
+  ]
+}
