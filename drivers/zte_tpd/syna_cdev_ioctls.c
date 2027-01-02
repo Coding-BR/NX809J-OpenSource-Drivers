@@ -279,12 +279,80 @@ static __always_inline int syna_cdev_encode_response(
 	return 3 + length + (prefix > 0 ? prefix : 0);
 }
 
+/* Send a framed command while holding the shared buffer mutex. */
+static __always_inline int syna_cdev_send_message(struct tcm_dev *tcm,
+		u32 length, u32 capacity, void __user *user, u32 *reply_length)
+{
+	struct tcm_buffer response = {};
+	struct device *dev;
+	u8 code = 0, *buffer;
+	u16 payload_length;
+	u32 required;
+	unsigned long remaining;
+	int ret;
+
+	if ((u8)qword_31698)
+		printk(unk_38244, "syna_tcm_buf_lock", (u8)qword_31698);
+	mutex_lock(&qword_31668);
+	LOBYTE(qword_31698) = qword_31698 + 1;
+	required = (u32)max_t(s32, (s32)HIDWORD(qword_31700), 0) + capacity;
+	buffer = syna_cdev_prepare_buffer(required);
+	if (!buffer) {
+		printk(unk_3703C, "syna_tcm_buf_alloc", required);
+		qword_31660 = 0;
+		printk(unk_376CF, "syna_cdev_ioctl_send_message", capacity);
+		ret = -243;
+		goto unlock;
+	}
+	/* Keep the original kernel's user-copy providers and zero short reads. */
+	remaining = access_ok(user, length) ? __copy_from_user(buffer, user, length) : length;
+	if (remaining) {
+		memset(buffer + length - remaining, 0, remaining);
+		printk(unk_3489E, "syna_cdev_ioctl_send_message", length);
+		ret = -52;
+		goto unlock;
+	}
+	payload_length = get_unaligned_le16(buffer + 1);
+	if (payload_length > length) {
+		printk(unk_3776A, "syna_cdev_ioctl_send_message", payload_length);
+		ret = -52;
+		goto unlock;
+	}
+	mutex_init((struct mutex *)response.mutex);
+	ret = syna_tcm_send_command(tcm, buffer[0], buffer + 3, payload_length,
+				    &code, &response, (u32)qword_31700);
+	if (ret < 0)
+		printk(unk_36B40, "syna_cdev_ioctl_send_message", buffer[0]);
+	ret = syna_cdev_encode_response(buffer, (u32)qword_31660, capacity,
+				       code, &response, tcm, (s32)HIDWORD(qword_31700));
+	if (ret >= 0) {
+		*reply_length = ret;
+		if (!access_ok(user, ret) || __copy_to_user(user, buffer, ret)) {
+			printk(unk_36141, "syna_cdev_ioctl_send_message", (u32)qword_31660);
+			ret = -52;
+		}
+	}
+
+unlock:
+	if ((u8)qword_31698 != 1)
+		printk(unk_38244, "syna_tcm_buf_unlock", (u8)qword_31698);
+	LOBYTE(qword_31698) = (u8)qword_31698 - 1;
+	mutex_unlock(&qword_31668);
+	if (response.lock_depth)
+		printk(unk_34845, "syna_tcm_buf_release", response.lock_depth);
+	dev = syna_request_managed_device();
+	if (dev) {
+		if (response.data)
+			devm_kfree(dev, response.data);
+	} else {
+		printk(unk_3BE43, "syna_pal_mem_free", 0);
+	}
+	return ret;
+}
+
 __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __int64 a3)
 {
   u8 queued_types[256];
-  struct tcm_buffer response;
-  struct device *response_device;
-  u8 response_code;
   _QWORD *v5; // x20
   size_t v6; // x22
   __int64 v7; // x9
@@ -324,9 +392,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v61; // x8
   unsigned __int64 v63; // x9
   void *v64; // x0
-  __int64 v65; // x22
-  char v66; // w8
-  size_t v68; // x20
   _QWORD *v74; // x21
   _QWORD **v75; // x22
   _QWORD *v76; // x8
@@ -401,10 +466,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v190; // x8
   unsigned __int64 v192; // x9
   const char *v198; // x1
-  size_t v199; // x24
-  _BYTE *v200; // x20
-  unsigned __int64 v201; // x8
-  size_t v202; // x25
   unsigned __int64 v203; // x8
   unsigned __int64 v205; // x9
   unsigned __int64 v206; // x8
@@ -416,21 +477,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v215; // x9
   unsigned __int64 v216; // x8
   unsigned __int64 v218; // x9
-  unsigned __int64 v219; // x8
-  unsigned __int64 v221; // x9
-  unsigned __int64 v222; // x8
-  unsigned __int64 v224; // x9
-  unsigned int v225; // w25
-  __int64 v226; // x2
-  int v231; // w8
-  __int64 v232; // x22
-  unsigned __int64 v233; // x8
-  unsigned __int64 v234; // x8
-  unsigned __int64 v236; // x9
-  unsigned __int64 v237; // x8
-  unsigned __int64 v239; // x9
-  char v240; // w8
-  __int64 v241; // x0
   void *v242; // x20
   __int64 v243; // x0
   __int64 v244; // x2
@@ -890,178 +936,39 @@ LABEL_145:
       memset((char *)&v284 - v20 + 4, 0, v20);
       v32 = "syna_cdev_ioctl_get_frame";
       goto LABEL_409;
-    case 5:
-      memset(&response, 0, sizeof(response));
-      response_code = 0;
-      v65 = *v5;
-      v66 = *((_BYTE *)v5 + 1410);
-      if ( (v66 & 1) == 0 )
-      {
+    case 5: {
+      struct syna_tcm *state = (struct syna_tcm *)v5;
+
+      if (!(state->connected & 1)) {
         v259 = "syna_cdev_ioctl_send_message";
         goto LABEL_422;
       }
-      if ( *((_DWORD *)v5 + 351) == 3 )
-      {
+      if (state->power_state == 3) {
         v262 = unk_33683;
         v263 = "syna_cdev_ioctl_send_message";
         goto LABEL_381;
       }
-      if ( (unsigned int)(HIDWORD(qword_31700) + 3) > HIDWORD(v282) )
-      {
+      if ((u32)(HIDWORD(qword_31700) + 3) > HIDWORD(v282)) {
         v264 = unk_35535;
         v265 = "syna_cdev_ioctl_send_message";
         v21 = HIDWORD(v282);
         goto LABEL_390;
       }
-      v21 = (unsigned int)v282;
-      if ( (unsigned int)v282 > HIDWORD(v282) || (unsigned int)(v282 - 4097) <= 0xFFFFF001 )
-      {
+      v21 = (u32)v282;
+      if ((u32)v282 > HIDWORD(v282) || (u32)(v282 - 4097) <= 0xFFFFF001) {
         v264 = unk_35568;
         v265 = "syna_cdev_ioctl_send_message";
         goto LABEL_390;
       }
-      if ( (_BYTE)qword_31698 )
-        printk(unk_38244, "syna_tcm_buf_lock", (unsigned __int8)qword_31698);
-      mutex_lock(&qword_31668);
-      v68 = (u32)max_t(s32, (s32)HIDWORD(qword_31700), 0) + (u32)v25;
-      LOBYTE(qword_31698) = qword_31698 + 1;
-      v200 = syna_cdev_prepare_buffer(v68);
-      if (!v200) {
-        printk(unk_3703C, "syna_tcm_buf_alloc", (u32)v68);
-        qword_31660 = 0;
-        printk(unk_376CF, "syna_cdev_ioctl_send_message", (u32)v25);
-        LODWORD(v6) = -243;
-        goto LABEL_325;
-      }
       {
-        v199 = (u32)v282;
-        if ( (v282 & 0x80000000) != 0 )
-        {
-          __break(0x800u);
-          if ( (_DWORD)v199 )
-          {
-LABEL_290:
-            printk(unk_3489E, "syna_cdev_ioctl_send_message", (unsigned int)v282);
-            LODWORD(v6) = -52;
-            goto LABEL_325;
-          }
-        }
-        else
-        {
-          _check_object_size(qword_31658, (unsigned int)v282, 0);
-          if ( (*(_BYTE *)(StatusReg + 70) & 0x20) != 0 || (v201 = v27, (*(_QWORD *)StatusReg & 0x4000000) != 0) )
-            v201 = v27 & ((__int64)(v27 << 8) >> 8);
-          v202 = v199;
-          if ( 0x8000000000LL - v199 < v201 )
-            goto LABEL_469;
-          v219 = _ReadStatusReg(DAIF);
-          /* asm msr daifset */
-          v221 = *(_QWORD *)(StatusReg + 8);
-          _WriteStatusReg(TTBR1_EL1, v221 & 0xFFFF000000000000LL | _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL);
-          _WriteStatusReg(TTBR0_EL1, v221);
-          __isb(0xFu);
-          _WriteStatusReg(DAIF, v219);
-          v202 = _arch_copy_from_user(v200, v27 & 0xFF7FFFFFFFFFFFFFLL, v199);
-          v222 = _ReadStatusReg(DAIF);
-          /* asm msr daifset */
-          v224 = _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL;
-          _WriteStatusReg(TTBR0_EL1, v224 - 4096);
-          _WriteStatusReg(TTBR1_EL1, v224);
-          __isb(0xFu);
-          _WriteStatusReg(DAIF, v222);
-          if ( v202 )
-          {
-LABEL_469:
-            memset(&v200[v199 - v202], 0, v202);
-            if ( (_DWORD)v202 )
-              goto LABEL_290;
-          }
-        }
-        v225 = *(unsigned __int16 *)(v200 + 1);
-        if ( v225 > (unsigned int)v282 )
-        {
-          printk(unk_3776A, "syna_cdev_ioctl_send_message", *(unsigned __int16 *)(v200 + 1));
-          LODWORD(v6) = -52;
-        }
-        else
-        {
-          mutex_init((struct mutex *)response.mutex);
-          if ( (syna_tcm_send_command(
-                  (struct tcm_dev *)(unsigned long)v65,
-                  (unsigned __int8)*v200,
-                  v200 + 3,
-                  v225,
-                  &response_code,
-                  &response,
-                  (unsigned int)qword_31700)
-              & 0x80000000) != 0 )
-            printk(unk_36B40, "syna_cdev_ioctl_send_message", (unsigned __int8)*v200);
-          v226 = (u32)qword_31660;
-          v231 = syna_cdev_encode_response(v200, v226, v25, response_code,
-                                           &response, (struct tcm_dev *)(unsigned long)v65,
-                                           (s32)HIDWORD(qword_31700));
-          if (v231 < 0) {
-            LODWORD(v6) = v231;
-            goto LABEL_325;
-          }
-          v232 = (u32)v231;
-          LODWORD(v282) = v231;
-          _check_object_size(v200, v232, 1);
-          if ((*(_BYTE *)(StatusReg + 70) & 0x20) != 0 ||
-              (v233 = v27, (*(_QWORD *)StatusReg & 0x4000000) != 0))
-            v233 = v27 & ((__int64)(v27 << 8) >> 8);
-          if (0x8000000000LL - v232 >= v233) {
-            v234 = _ReadStatusReg(DAIF);
-            /* asm msr daifset */
-            v236 = *(_QWORD *)(StatusReg + 8);
-            _WriteStatusReg(TTBR1_EL1, v236 & 0xFFFF000000000000LL |
-                            _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL);
-            _WriteStatusReg(TTBR0_EL1, v236);
-            __isb(0xFu);
-            _WriteStatusReg(DAIF, v234);
-            LODWORD(v232) = _arch_copy_to_user(v27 & 0xFF7FFFFFFFFFFFFFLL, v200, v232);
-            v237 = _ReadStatusReg(DAIF);
-            /* asm msr daifset */
-            v239 = _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL;
-            _WriteStatusReg(TTBR0_EL1, v239 - 4096);
-            _WriteStatusReg(TTBR1_EL1, v239);
-            __isb(0xFu);
-            _WriteStatusReg(DAIF, v237);
-          }
-          if ((u32)v232) {
-            printk(unk_36141, "syna_cdev_ioctl_send_message", v226);
-            LODWORD(v6) = -52;
-          } else {
-            LODWORD(v6) = v282;
-          }
-          goto LABEL_325;
-        }
-LABEL_325:
-        if ( (unsigned __int8)qword_31698 == 1 )
-        {
-          v240 = 0;
-        }
-        else
-        {
-          printk(unk_38244, "syna_tcm_buf_unlock", (unsigned __int8)qword_31698);
-          v240 = qword_31698 - 1;
-        }
-        LOBYTE(qword_31698) = v240;
-        v241 = mutex_unlock(&qword_31668);
-        if ( response.lock_depth )
-          v241 = printk(unk_34845, "syna_tcm_buf_release", response.lock_depth);
-        response_device = syna_request_managed_device();
-        if ( response_device )
-        {
-          if ( response.data )
-            devm_kfree(response_device, response.data);
-        }
-        else
-        {
-          printk(unk_3BE43, "syna_pal_mem_free", 0);
-        }
-        goto LABEL_350;
+        u32 reply_length = (u32)v282;
+
+        v6 = syna_cdev_send_message(state->tcm_dev, (u32)v282, HIDWORD(v282),
+                                    (void __user *)v27, &reply_length);
+        LODWORD(v282) = reply_length;
       }
+      goto LABEL_350;
+    }
     case 6:
       v163 = *((_DWORD *)v5 + 351);
       v6 = (unsigned int)v282;

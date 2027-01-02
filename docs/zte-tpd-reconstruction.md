@@ -1804,3 +1804,13 @@ O código e o vermagic diferem do original. O Module.symvers completo permanece 
 O código e o vermagic diferem do original. O Module.symvers completo permanece indisponível. A ligação usa a tabela restrita de 156 versões verificadas descrita acima. A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original vinculado ao SPI. Sem instalação ou teste físico da candidata.
 
 **English.** Shared send-buffer handling passed modeled checks. The candidate remains partial and uninstalled. Full equivalence and physical operation remain unverified.
+
+## Fluxo de envio · 01/01/2027 / Send message
+
+**Parcial. Não instalar.** O envio agora reúne a preparação do buffer, a cópia do pedido, o comando, a resposta e a limpeza em uma rotina tipada. A comparação detectou e corrigiu a atualização do tamanho devolvido ao aplicativo. [Proveniência](../references/nx809j-zte-tpd/send-message-20270101.json).
+
+[162 cenários](../validation/zte-tpd-send-message-state-20270101.json) passaram em simulação, incluindo cópias parciais. A [regressão](../validation/zte-tpd-send-message-suites-20270101.json) reuniu 220 suítes e 948.333 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-send-message-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-send-message-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-send-message-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-send-message-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-send-message-trial-20270101.json) mantém a instalação pendente.
+
+O simulador passou a modelar a verificação de endereço do kernel. Código e vermagic diferem do original. O Module.symvers completo permanece indisponível e a ligação usa a tabela restrita de 156 versões verificadas descrita acima. A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original vinculado ao SPI. Sem instalação ou teste físico da candidata.
+
+**English.** The complete send path passed modeled partial-copy checks. The candidate remains partial and uninstalled. Full equivalence and physical operation remain unverified.

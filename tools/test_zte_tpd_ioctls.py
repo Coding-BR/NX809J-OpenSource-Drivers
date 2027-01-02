@@ -29,6 +29,10 @@ class Ioctl(Touch):
         with path.open('rb') as stream:
             elf = ELFFile(stream)
             symbols = elf.get_section_by_name('.symtab')
+            # The kernel may emit access_ok as a local function. Map it when
+            # present so calls in the reconstructed ioctl have a target.
+            if symbols.get_symbol_by_name('access_ok') and 'access_ok' not in self.functions:
+                self.functions = (*self.functions, 'access_ok')
             function, = symbols.get_symbol_by_name(self.functions[0])
             self.bss_size = elf.get_section_by_name('.bss')['sh_size']
             names = set()
@@ -44,6 +48,9 @@ class Ioctl(Touch):
             raise ValueError('Service stubs overlap callback stubs')
         self.services = dict.fromkeys(names, 0)
         super().__init__(path)
+        if 'access_ok' in self.fn:
+            address, _ = self.fn['access_ok']
+            self.uc.hook_add(UC_HOOK_CODE, self.user_access_ok, begin=address, end=address)
         self.uc.mem_map(TASK, 0x10000)
         self.uc.reg_write(arm.UC_ARM64_REG_SP_EL0, TASK)
         self.uc.mem_write(TASK + 0x710, struct.pack('<Q', 0x12345678))
@@ -62,6 +69,13 @@ class Ioctl(Touch):
             word, = struct.unpack('<I', self.uc.mem_read(pc, 4))
             if (word & 0xfff00000) in (0xd5300000, 0xd5100000) and (word & 0xffffffe0) != 0xd5384100:
                 self.uc.hook_add(UC_HOOK_CODE, self.system, begin=pc, end=pc, user_data=word)
+
+    def user_access_ok(self, uc, pc, size, context):
+        address = uc.reg_read(arm.UC_ARM64_REG_X0)
+        length = uc.reg_read(arm.UC_ARM64_REG_X1)
+        limit = 0x8000000000
+        uc.reg_write(arm.UC_ARM64_REG_X0, int(length <= limit and address <= limit - length))
+        uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_X30))
 
     def helper(self, uc, pc, size, name):
         if name == 'syna_request_managed_device':
