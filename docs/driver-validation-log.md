@@ -1760,3 +1760,9 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 [A candidata](coresight-core-preflight.md) passou nas comparações locais de funções, CRCs, KCFI, dados e metadados. Dois builds idênticos e 3.000 casos de conexão simulados. As imagens locais passaram na verificação AVB e de conteúdo. O original continua ativo com 16 dependentes. Sem gravação ou teste físico.
 
 The original remains live. The signed candidate and image pair are prepared for an authorized TWRP trial. Physical trace capture remains unverified.
+
+## 2027-01-02 · CoreSight core · ensaio no aparelho / device trial
+
+[Resultado](../validation/coresight-core-device-result.json) confirmou boot, hash, Build ID, 16 dependentes ativos e 144 dispositivos registrados. O TWRP verificou os backups antes da gravação e a leitura das partições coincidiu. Sem restauração. A captura física de rastreamento continua pendente.
+
+The authorized trial confirmed boot, identity and live consumers. Physical trace capture remains untested.

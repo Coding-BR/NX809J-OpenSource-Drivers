@@ -1,5 +1,7 @@
 # CoreSight core · Pré-verificação / Preflight
 
+> **Ensaio autorizado concluído / Authorized trial completed.** [Resultado no aparelho](../validation/coresight-core-device-result.json). Boot, identidade e 16 dependentes confirmados. Captura de rastreamento pendente. / Boot, identity and 16 consumers confirmed. Trace capture remains untested.
+
 ## Português
 
 A candidata foi recompilada duas vezes com o mesmo SHA-256. As comparações com o módulo original passaram para 172 funções, 113 CRCs de importação, 56 exportações e 154 marcas KCFI compartilhadas. Os dados nomeados e as seções comparadas também coincidiram após normalização. Foram executados 3.000 cenários ARM64 simulados de busca de conexões de entrada e saída.
@@ -8,7 +10,7 @@ A configuração isolada usou `CONFIG_LOCALVERSION=-maybe-dirty-4k` para reprodu
 
 A [pré-verificação das imagens](../validation/coresight-core-image-preflight.json) confirmou a assinatura CMS, o hashtree e o VBMeta com a mesma chave e 23 descritores preservados. Somente `coresight.ko` mudou entre os arquivos extraídos. Os metadados de 319 caminhos coincidiram. O par anterior foi preservado em armazenamento externo e seus hashes coincidiram com as partições lidas do aparelho.
 
-Na coleta somente de leitura, o original estava ativo no slot A e tinha 16 dependentes. O ensaio exige reinicialização pelo TWRP. Antes de qualquer gravação, é preciso autorizar especificamente este módulo e as duas partições, confirmar o TWRP, verificar a leitura da recuperação e conferir os hashes atuais. Em caso de falha de boot ou identidade, restaurar o par anterior pelo TWRP. Sem recuperação acessível, interromper antes da gravação. A captura física de rastreamento permanece pendente.
+Antes do ensaio, o original estava ativo no slot A e tinha 16 dependentes. O ensaio autorizado reiniciou pelo TWRP, verificou a recuperação e gravou somente as duas partições previstas. A leitura posterior confirmou os hashes. Após o boot, o Build ID e o hash da candidata coincidiram, os 16 dependentes estavam ativos e 144 dispositivos CoreSight estavam registrados. Não houve necessidade de restauração. Antes de qualquer gravação, é preciso autorizar especificamente este módulo e as duas partições, confirmar o TWRP, verificar a leitura da recuperação e conferir os hashes atuais. Em caso de falha de boot ou identidade, restaurar o par anterior pelo TWRP. Sem recuperação acessível, interromper antes da gravação. A captura física de rastreamento permanece pendente.
 
 ## English
 
@@ -18,7 +20,7 @@ The isolated build used `CONFIG_LOCALVERSION=-maybe-dirty-4k` to match the stock
 
 The image preflight verified the CMS signature, hashtree and VBMeta with the same key and 23 unchanged descriptors. Only `coresight.ko` changed in extracted file contents. Metadata matched for 319 paths. The previous pair was retained on external storage and matched the hashes read from the phone.
 
-The read-only snapshot found the original live on slot A with 16 holders. The trial requires a TWRP reboot and specific authorization for this module and both partitions. Verify recovery access and current hashes before writing. Restore the previous pair through TWRP if boot or identity fails. Stop before writing if recovery is inaccessible. Physical trace capture remains pending.
+The pretrial snapshot found the original live on slot A with 16 holders. The authorized trial rebooted into TWRP, verified recovery and wrote only the two planned partitions. Readback matched both hashes. After boot, the candidate Build ID and hash matched, all 16 consumers were live and 144 CoreSight devices were registered. Rollback was unnecessary. Verify recovery access and current hashes before writing. Restore the previous pair through TWRP if boot or identity fails. Stop before writing if recovery is inaccessible. Physical trace capture remains pending.
 
 ## Evidências / Evidence
 
