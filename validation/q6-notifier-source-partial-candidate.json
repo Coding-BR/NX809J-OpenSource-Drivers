@@ -1,0 +1,49 @@
+{
+  "build_sha256": [
+    "3ac59b4369ce012798e08362ab763067f6f433ce2eb322b75ed20cf5f10a4a91",
+    "3ac59b4369ce012798e08362ab763067f6f433ce2eb322b75ed20cf5f10a4a91"
+  ],
+  "candidate_sha256": "3ac59b4369ce012798e08362ab763067f6f433ce2eb322b75ed20cf5f10a4a91",
+  "device_test": false,
+  "evidence_directory": "validation/q6-notifier-source-review",
+  "exports_match": true,
+  "function_count": 14,
+  "identical_elf": true,
+  "kcfi_exports_match": 5,
+  "limitations": [
+    "PDR and Remoteproc providers remain partial.",
+    "Physical audio notifications and recovery are unverified."
+  ],
+  "localversion": "-maybe-dirty-4k",
+  "matching_raw_functions": 14,
+  "module_provider_states": {
+    "q6_pdr_dlkm": "partial_diagnostic",
+    "rproc_qcom_common": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 28,
+    "source_built_module_export": 4
+  },
+  "source_provider_imports": {
+    "audio_pdr_service_deregister": {
+      "crc": "0xeebf8620",
+      "owner": "q6_pdr_dlkm"
+    },
+    "audio_pdr_service_register": {
+      "crc": "0x390c83b8",
+      "owner": "q6_pdr_dlkm"
+    },
+    "qcom_register_ssr_notifier": {
+      "crc": "0xeb954a17",
+      "owner": "rproc_qcom_common"
+    },
+    "qcom_unregister_ssr_notifier": {
+      "crc": "0x52d99790",
+      "owner": "rproc_qcom_common"
+    }
+  },
+  "state": "offline_match_with_partial_provider",
+  "stock_sha256": "2b85c1c3bc79cf06fb0a891dedc614607c5a6b9e4c452a6c452f2bf3503f68fc",
+  "versions_match": true
+}

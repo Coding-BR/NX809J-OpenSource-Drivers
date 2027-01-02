@@ -1809,3 +1809,7 @@ Sem acesso ao aparelho nesta etapa. A função física e a equivalência integra
 ## zte_ramdisk_reboot · revisão offline de 2027-01-02
 
 Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [5.472 casos simulados](../validation/zte-ramdisk-reboot-extended-write-probe.json) passaram. [16 variantes](../validation/zte-ramdisk-write-variants.json) não ampliaram a correspondência. O runtime permanece divergente. [Revisão](zte-ramdisk-offline-review.md). / Runtime remains divergent. No device access.
+
+## q6_notifier_dlkm · revisão offline de 2027-01-02
+
+[14/14 corpos, 32/32 CRCs, 5/5 exportações e 5/5 KCFI](q6-notifier-source-offline.md). Dois ELF idênticos. PDR e Remoteproc continuam parciais. Sem acesso ao aparelho. / Providers remain partial; no device access.

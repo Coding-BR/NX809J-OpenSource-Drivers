@@ -1,0 +1,95 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "242eba10980bf8fde0cb02f278e306c412457a73692a6bb8825510d7dd7162a1",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 14,
+  "generated_exports": {
+    "audio_notifier_deregister": "0x7c319c4e",
+    "audio_notifier_probe_status": "0x5e505530",
+    "audio_notifier_register": "0xa629969d",
+    "audio_ssr_deregister": "0xa45b657b",
+    "audio_ssr_register": "0x8e55dc8d"
+  },
+  "kcfi": {
+    "audio_notifier_deregister": {
+      "candidate": "0x7bff871d",
+      "match": true,
+      "stock": "0x7bff871d"
+    },
+    "audio_notifier_probe_status": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "audio_notifier_register": {
+      "candidate": "0xa5a1ea48",
+      "match": true,
+      "stock": "0xa5a1ea48"
+    },
+    "audio_ssr_deregister": {
+      "candidate": "0x64c69fc8",
+      "match": true,
+      "stock": "0x64c69fc8"
+    },
+    "audio_ssr_register": {
+      "candidate": "0xc8ec5fb0",
+      "match": true,
+      "stock": "0xc8ec5fb0"
+    }
+  },
+  "kernel_source_imports": 28,
+  "matching_export_count": 5,
+  "matching_raw_functions": 14,
+  "module_provider_states": {
+    "q6_pdr_dlkm": "partial_diagnostic",
+    "rproc_qcom_common": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 28,
+    "source_built_module_export": 4
+  },
+  "scope": "Audio notifier with source-built partial PDR and Remoteproc providers. Offline only.",
+  "source_provider_imports": {
+    "audio_pdr_service_deregister": {
+      "crc": "0xeebf8620",
+      "owner": "q6_pdr_dlkm"
+    },
+    "audio_pdr_service_register": {
+      "crc": "0x390c83b8",
+      "owner": "q6_pdr_dlkm"
+    },
+    "qcom_register_ssr_notifier": {
+      "crc": "0xeb954a17",
+      "owner": "rproc_qcom_common"
+    },
+    "qcom_unregister_ssr_notifier": {
+      "crc": "0x52d99790",
+      "owner": "rproc_qcom_common"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "q6_pdr_dlkm",
+      "reference": "nx809j-q6-pdr-dlkm-source-partial"
+    },
+    {
+      "module": "rproc_qcom_common",
+      "reference": "nx809j-rproc-qcom-common-source-partial"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "audio_notifier_deregister": "0x7c319c4e",
+    "audio_notifier_probe_status": "0x5e505530",
+    "audio_notifier_register": "0xa629969d",
+    "audio_ssr_deregister": "0xa45b657b",
+    "audio_ssr_register": "0x8e55dc8d"
+  },
+  "stock_sha256": "2b85c1c3bc79cf06fb0a891dedc614607c5a6b9e4c452a6c452f2bf3503f68fc",
+  "unused_validated_provider_exports": []
+}

@@ -8,6 +8,8 @@
 
 **`zte_ramdisk_reboot` · parcial offline / offline partial.** [5.472 casos simulados passaram](docs/zte-ramdisk-offline-review.md). O runtime e cinco corpos brutos seguem divergentes. / Normalized runtime and five raw bodies still differ.
 
+**Notificador Q6 / Q6 notifier · parcial offline.** [14/14 funções e 32/32 CRCs coincidem](docs/q6-notifier-source-offline.md). Dois ELF idênticos, com provedores PDR e Remoteproc ainda parciais. / Two identical builds, with partial PDR and Remoteproc providers.
+
 **Inventário no aparelho / Device inventory** · 518 nomes únicos no slot ativo, 510 carregados. O painel Coding-BR cobre 305 arquivos de `vendor_dlkm`. / 518 unique active-slot names, 510 loaded. [Contagem e método / Count and method](inventory/device-module-counts.md).
 
 **Configuração do kernel / Kernel configuration.** [A preparação com ferramentas Android coincide nos valores Kconfig comparáveis](docs/kernel-config-device-review.md). `modules_prepare` passou. A ligação final ainda precisa da lista original de módulos protegidos. / Preparation passed. The original protected-module list is still required for final linking.
