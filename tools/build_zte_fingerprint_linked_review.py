@@ -128,7 +128,8 @@ def main():
     for tool_name in ("compare_ledtrig_functions", "compare_fp_goodix_kcfi",
                       "compare_module_runtime", "test_fp_goodix_offline",
                       "test_zte_fingerprint_open_emulation",
-                      "test_zte_fingerprint_ioctl_emulation"):
+                      "test_zte_fingerprint_ioctl_emulation",
+                      "test_zte_fingerprint_parse_emulation"):
         tool(tool_name, ["--stock", original, "--candidate", first], tool_name + ".json")
         results[tool_name] = json.loads((out / (tool_name + ".json")).read_text())
     funcs = results["compare_ledtrig_functions"]
@@ -148,6 +149,7 @@ def main():
         "selected_emulation": results["test_fp_goodix_offline"],
         "open_emulation": results["test_zte_fingerprint_open_emulation"],
         "ioctl_emulation": results["test_zte_fingerprint_ioctl_emulation"],
+        "parse_emulation": results["test_zte_fingerprint_parse_emulation"],
         "scope": "Source-generated CRCs and linked diagnostics. ZLOG provider and candidate runtime remain partial. No device installation."
     }
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

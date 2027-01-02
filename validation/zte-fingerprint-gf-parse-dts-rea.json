@@ -1,0 +1,70 @@
+{
+  "tool": "REA 7.2.0 / Ghidra 12.2",
+  "function": "gf_parse_dts",
+  "stock_sha256": "4ad15396f5c4fa1f6153dbb6e469476a9ec437daee186498dce94bc28f7d8675",
+  "candidate_sha256": "fdc5afd3e0533d5866a3c93f5774703660a64662a34191c9adade96855f18632",
+  "comparison_evidence_id": "ev_a572f56e3d09ea1d8441037340f6c1bd546d3ed602e7df482e9f3c828ab81edb",
+  "stock_evidence_id": "ev_7ddd6ecdecb6b6c31e2a27f3f618018f4ba71a5e83f26146a9a70a0040a73590",
+  "candidate_evidence_id": "ev_22ed104647c4820232bb6d7eeb405a992dec3632548c6db2d25b638d97fb5084",
+  "status": "changed",
+  "dimensions": [
+    {
+      "dimension": "identity",
+      "status": "unchanged",
+      "limitations": []
+    },
+    {
+      "dimension": "pseudocode",
+      "status": "changed",
+      "limitations": [
+        "Exact provider text is compared without address or generated-name normalization; layout-only differences do not establish a behavior change."
+      ]
+    },
+    {
+      "dimension": "assembly",
+      "status": "changed",
+      "limitations": [
+        "Exact provider text is compared without address or generated-name normalization; layout-only differences do not establish a behavior change.",
+        "Assembly is opaque provider text; relocation normalization is unavailable."
+      ]
+    },
+    {
+      "dimension": "comments",
+      "status": "unchanged",
+      "limitations": []
+    },
+    {
+      "dimension": "calls",
+      "status": "unknown",
+      "limitations": [
+        "Unnamed relationship endpoints, generated symbols and unknown symbol origins have no stable identity outside a common executable coordinate context.",
+        "Left: Callers include procedures that reach the function through a Ghidra thunk such as an ELF PLT entry, without listing the thunk itself; a thunk's callees include the function it transfers to.",
+        "Left: Only resolved Ghidra call references are returned; unresolved computed or indirect calls remain unknown, while function classifications distinguish thunks and externals.",
+        "Right: Callers include procedures that reach the function through a Ghidra thunk such as an ELF PLT entry, without listing the thunk itself; a thunk's callees include the function it transfers to.",
+        "Right: Only resolved Ghidra call references are returned; unresolved computed or indirect calls remain unknown, while function classifications distinguish thunks and externals.",
+        "Left: Static direct-call discovery for callers is unknown: Recorded incoming references do not establish additional computed callers elsewhere in the program.",
+        "Left: Static direct-call discovery is not established for callees.",
+        "Right: Static direct-call discovery for callers is unknown: Recorded incoming references do not establish additional computed callers elsewhere in the program.",
+        "Right: Static direct-call discovery is not established for callees."
+      ]
+    },
+    {
+      "dimension": "references",
+      "status": "unknown",
+      "limitations": [
+        "Unnamed relationship endpoints, generated symbols and unknown symbol origins have no stable identity outside a common executable coordinate context."
+      ]
+    },
+    {
+      "dimension": "strings_names",
+      "status": "changed",
+      "limitations": []
+    },
+    {
+      "dimension": "cfg",
+      "status": "changed",
+      "limitations": []
+    }
+  ],
+  "scope": "Static decompiler comparison. Text and assembly differences alone do not establish behavioral differences."
+}

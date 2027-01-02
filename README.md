@@ -2314,4 +2314,4 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 [PMIC GLINK · tipos e CRC](docs/pmic-glink-btf-visibility-review.md) · [Carregador · sondagem de fonte](docs/qti-battery-charger-source-probe.md) · [Pendências atualizadas](inventory/offline-remaining.md). O carregador permanece parcial e o CRC do PMIC diverge. A consulta ao aparelho foi somente para leitura. / The charger remains partial and the PMIC CRC still differs. Device access was read-only.
 
-[zte_fingerprint · comparação Goodix](docs/zte-fingerprint-goodix-source-probe.md) · 25/30 funções em bytes, 74 CRCs de importação e 1.322 cenários simulados coincidentes. O runtime ainda diverge. A candidata continua parcial, sem instalação. / Runtime still differs. The candidate remains partial and uninstalled.
+[zte_fingerprint · comparação Goodix](docs/zte-fingerprint-goodix-source-probe.md) · 25/30 funções em bytes, 74 CRCs de importação e 1.374 cenários simulados coincidentes. O runtime ainda diverge. A candidata continua parcial, sem instalação. / Runtime still differs. The candidate remains partial and uninstalled.
