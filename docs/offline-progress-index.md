@@ -1,5 +1,7 @@
 # Índice de progresso offline / Offline progress index
 
+[Contagem de pendências / Remaining counts](../inventory/offline-remaining.md) · `python3 tools/summarize_offline_remaining.py`
+
 [offline-progress.csv](../inventory/offline-progress.csv) reúne os 305 módulos de vendor_dlkm e os 111 exclusivos de vendor_boot. Os 224 módulos idênticos presentes nas duas imagens aparecem uma vez. O vínculo com relatórios usa o SHA-256 do módulo original.
 
 O campo `historical_device_state` preserva o registro anterior de vendor_dlkm. Ele não indica o estado atual do aparelho. O índice não executa testes no smartphone.

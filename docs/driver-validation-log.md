@@ -1784,3 +1784,7 @@ All three source revisions built. None matched the stock export CRC. No device w
 ## 2027-01-02 · qcom_scmi_client · ensaio no aparelho / device trial
 
 [Boot e vínculo](qcom-scmi-client-device-trial.md) confirmados nos nós CPUCP e PDP. Transferências e retomada seguem sem teste direto. / Boot and binding passed. Transfers and resume remain untested.
+
+## 2027-01-02 · qcom-pmu-lib · compilação reproduzível / reproducible build
+
+[34 funções, 56 CRCs de importação, 9 exportações e 26 marcas KCFI](qcom-pmu-lib-reproducible.md) coincidiram. Foram comparadas 240 consultas simuladas. Sem acesso ao aparelho nesta etapa. / No device access in this step.

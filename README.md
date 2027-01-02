@@ -2260,3 +2260,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **PMU LLCC · ensaio no aparelho / device trial (2027-01-02).** [O módulo Coding-BR iniciou e registrou o contador](docs/qcom-llcc-pmu-device-trial.md). Foram obtidas amostras de leitura nas CPUs 0 e 4. Está em `vendor_boot`, fora da contagem de `vendor_dlkm`. / Suspend and measurement accuracy remain untested.
 
 **SCMI · ensaio no aparelho / device trial (2027-01-02).** [O cliente Coding-BR iniciou e vinculou dois nós](docs/qcom-scmi-client-device-trial.md), com nove dependentes ativos. Transferências e retomada ainda exigem teste. / Transfers and resume remain untested.
+
+**Biblioteca PMU · verificação offline / offline verification.** [Duas compilações idênticas e 240 consultas simuladas](docs/qcom-pmu-lib-reproducible.md). [Contagem de pendências](inventory/offline-remaining.md). Sem instalação nesta etapa. / No installation in this step.
