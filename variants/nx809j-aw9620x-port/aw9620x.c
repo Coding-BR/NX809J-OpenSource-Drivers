@@ -3105,42 +3105,19 @@ static int32_t aw9620x_reg_update_fw_to_flash(struct aw9620x *aw9620x,
 					aw_bin->header_info[0].valid_data_len);
 }
 
+/* Return the update result to the caller, as in the NX809J module. */
 static int32_t aw9620x_update_firmware(struct aw9620x *aw9620x, struct aw_bin *aw_bin)
 {
-
 	uint32_t start_index = aw_bin->header_info[0].valid_data_addr;
-	int32_t ret = 0;
 
 	AWLOGD(aw9620x->dev, "enter");
-
 	aw9620x->bt_fw_info.fw_bin_version = aw_bin->header_info[0].app_version;
 
-	ret = aw9620x_fw_update(aw9620x,
+	return aw9620x_fw_update(aw9620x,
 				 aw9620x->direct_updata_flag,
 				 &(aw_bin->info.data[start_index]),
 				 aw_bin->header_info[0].valid_data_len,
 				 aw_bin->header_info[0].app_version);
-	if (ret == -AW_PROT_UPDATE_ERR) {
-		ret = aw9620x_reg_update_boot_work(aw9620x);
-		if (ret != AW_OK) {
-			AWLOGE(aw9620x->dev, "reg_update_boot err");
-			return -AW_ERR;
-		} else {
-			AWLOGD(aw9620x->dev, "reg_update_boot ok");
-		}
-
-		ret = aw9620x_reg_update_fw_to_flash(aw9620x, aw_bin);
-		if (ret != AW_OK) {
-			AWLOGE(aw9620x->dev, "reg_update_fw err");
-			return -AW_ERR;
-		} else {
-			AWLOGD(aw9620x->dev, "reg_update_fw ok");
-		}
-
-		aw9620x_soft_reset(aw9620x);
-	}
-
-	return AW_OK;
 }
 
 static int32_t aw9620x_parse_frimware(const struct firmware *cont, struct aw9620x *aw9620x)

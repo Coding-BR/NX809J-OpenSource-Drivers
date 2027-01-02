@@ -1750,3 +1750,5 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 [2.304 cenários](../validation/zte-tpd-queued-types-state-20270102.json) passaram em simulação. A [regressão](../validation/zte-tpd-queued-types-suites-20270102.json) reuniu 223 suítes e 949.333 verificações estáticas e simuladas. Sem instalação ou teste físico da candidata. / Physical validation remains pending.
 
 **mem_buf · prepare_altmap (02/01/2027).** 39/39 funções coincidem. O CRC de exportação continua diferente e não houve instalação. [Revisão de tipos / Type review](../validation/mem-buf-prepare-altmap-review-20270102.json) · [Relatório / Report](mem-buf-offline-review.md).
+
+**aw9620x · Firmware (02/01/2027).** O retorno da atualização foi alinhado ao original em 960 cenários simulados. A candidata continua parcial e não instalada. [Evidências / Evidence](../validation/aw9620x-firmware-wrapper-20270102/mapped-summary.json) · [Relatório / Report](aw9620x-nx809j-offline-review.md).

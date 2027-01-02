@@ -98,3 +98,20 @@ As [duas compilações](../validation/aw9620x-soft-reset-build-20270101.json) pr
 "$TEST_PYTHON" tools/test_aw9620x_chipid.py \
   --stock "$STOCK" --candidate "$CANDIDATE" --output "$NEW_CHIPID_REPORT"
 ~~~
+
+## Retorno da atualização · 02/01/2027 / Firmware result
+
+A rotina `aw9620x_update_firmware` do original devolve diretamente o resultado de `aw9620x_fw_update`. A candidata agora faz o mesmo e mantém a gravação da versão do binário. O caminho adicional de recuperação que existia nessa rotina foi removido. Outras rotinas de atualização continuam exigindo comparação própria.
+
+Os [960 cenários ARM64](../validation/aw9620x-firmware-wrapper-20270102/mapped-wrapper.json) compararam argumentos, versão armazenada e retorno, com a atualização e os logs simulados. Duas [compilações com caminhos normalizados](../validation/aw9620x-firmware-wrapper-20270102/mapped-build-comparison.json) produziram o mesmo ELF. Os 63 CRCs de importação coincidem. Os 53 prefixos KCFI compartilhados coincidem na comparação realizada.
+
+A [revisão completa](../validation/aw9620x-firmware-wrapper-20270102/mapped-summary.json) ainda encontra apenas 9 de 81 nomes com bytes e chamadas externas iguais, runtime divergente e `vermagic` diferente. A remoção segue regras de propriedade de entrada do Linux e difere deliberadamente do original. Nenhuma assinatura, instalação ou validação física ocorreu. Os relatórios anteriores identificam as versões anteriores pelos respectivos hashes.
+
+The stock wrapper returns the result of `aw9620x_fw_update` directly. The candidate now does the same and stores the binary version. [960 simulated ARM64 cases](../validation/aw9620x-firmware-wrapper-20270102/mapped-wrapper.json) compared arguments, stored version and return. Two builds with normalized paths produced identical ELF files. All 63 import CRCs and the 53 shared KCFI prefixes match. The full runtime and vermagic still differ, and only 9 of 81 function names matched in the strict comparison. Input cleanup intentionally follows Linux ownership rules. No device installation or physical validation occurred.
+
+Reproduce the wrapper test with the newly built candidate and the original module.
+
+~~~sh
+"$TEST_PYTHON" tools/test_aw9620x_update_firmware.py \
+  --stock "$STOCK" --candidate "$CANDIDATE" --output "$NEW_REPORT"
+~~~

@@ -2246,3 +2246,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **zte_tpd · Tipos de relatório / queued types.** [2.304 cenários](validation/zte-tpd-queued-types-state-20270102.json) passaram em simulação. A candidata segue parcial e sem instalação. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **mem_buf · prepare_altmap (02/01/2027).** 39/39 funções coincidem. O CRC de exportação continua diferente e não houve instalação. [Revisão de tipos / Type review](validation/mem-buf-prepare-altmap-review-20270102.json) · [Relatório / Report](docs/mem-buf-offline-review.md).
+
+**aw9620x · Firmware (02/01/2027).** O retorno da atualização foi alinhado ao original em 960 cenários simulados. A candidata continua parcial e não instalada. [Evidências / Evidence](validation/aw9620x-firmware-wrapper-20270102/mapped-summary.json) · [Relatório / Report](docs/aw9620x-nx809j-offline-review.md).
