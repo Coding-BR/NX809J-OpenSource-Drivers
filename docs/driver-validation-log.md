@@ -1993,3 +1993,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 [Boot, identidade e vínculos](gh-dbl-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Tráfego direto de doorbell e suspensão/retomada seguem pendentes. / Direct doorbell traffic and suspend/resume remain untested.
 
 **gh_rm_drv · par preparado.** [O par AVB](../validation/gh-rm-drv-boot-trial-20270102.json) preservou seis módulos validados. A [base](../validation/gh-rm-drv-device-baseline-20270102.json) confirmou a identidade original e os vínculos dos provedores. Sem gravação. / Specific authorization remains pending.
+
+## 2027-01-02 · qcom-scm · revisão offline
+
+[Dois builds idênticos](../validation/qcom-scm-reproducibility-20270102.json) coincidiram em 132 funções, 93 CRCs de importação, 98 de exportação e 124 prefixos KCFI. A assinatura foi verificada localmente. Sem gravação desta candidata. [Revisão](qcom-scm-offline-review.md). / Device testing remains pending.
