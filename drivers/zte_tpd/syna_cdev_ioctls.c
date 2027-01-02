@@ -782,66 +782,14 @@ LABEL_192:
         _WriteStatusReg(DAIF, v86);
         if ( !v20 )
         {
-          v89 = v284;
-          v90 = v5 + 159;
-          if ( (_QWORD *)v5[159] == v5 + 159 )
-          {
-            v91 = msecs_to_jiffies(v284);
-            v92 = *((_DWORD *)v5 + 316);
-            if ( v91 )
-              v93 = 1;
-            else
-              v93 = v92 == 0;
-            if ( !v93 )
-              v91 = 1;
-            if ( !v92 && v91 )
-            {
-              v288 = 0;
-              v289 = 0;
-              n = 0;
-              v287 = 0;
-              src = 0;
-              v94 = msecs_to_jiffies(v89);
-              init_wait_entry(&u_src.wait, 0);
-              v91 = prepare_to_wait_event(&((struct syna_cdev_state_view *)v5)->wait, &u_src.wait, 1);
-              v95 = *((_DWORD *)v5 + 316);
-              if ( v94 )
-                v96 = 1;
-              else
-                v96 = v95 == 0;
-              if ( !v96 )
-                v94 = 1;
-              if ( v95 || !v94 )
-              {
-LABEL_145:
-                finish_wait(&((struct syna_cdev_state_view *)v5)->wait, &u_src.wait);
-                LODWORD(v91) = v94;
-              }
-              else
-              {
-                while ( !v91 )
-                {
-                  v94 = schedule_timeout(v94);
-                  v91 = prepare_to_wait_event(&((struct syna_cdev_state_view *)v5)->wait, &u_src.wait, 1);
-                  v97 = *((_DWORD *)v5 + 316);
-                  if ( v94 )
-                    v98 = 1;
-                  else
-                    v98 = v97 == 0;
-                  if ( !v98 )
-                    v94 = 1;
-                  if ( v97 || !v94 )
-                    goto LABEL_145;
-                }
-              }
-            }
-            if ( !(_DWORD)v91 )
-            {
-              LODWORD(v282) = 0;
-              LODWORD(v6) = -110;
-              goto LABEL_350;
-            }
+          struct syna_cdev_state_view *state = (struct syna_cdev_state_view *)v5;
+
+          if (syna_cdev_wait_frame(state, v284)) {
+            LODWORD(v282) = 0;
+            LODWORD(v6) = -110;
+            goto LABEL_350;
           }
+          v90 = v5 + 159;
           if ( (_QWORD *)*v90 == v90 )
           {
             LODWORD(v6) = -61;

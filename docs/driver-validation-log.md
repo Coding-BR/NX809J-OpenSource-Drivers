@@ -1733,3 +1733,8 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Argumento de ioctl · 01/01/2027
 
 [64 cenários](../validation/zte-tpd-ioctl-packet-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-ioctl-packet-suites-20270101.json) reuniu 221 suítes e 948.397 verificações estáticas e simuladas. A [sondagem](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original em execução. Sem instalação ou teste físico da candidata. / Physical validation remains pending.
+
+
+## zte_tpd · Leitura de quadros / Frame retrieval
+
+[576 cenários](../validation/zte-tpd-get-frame-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-get-frame-suites-20270101.json) reuniu 222 suítes e 948.973 verificações estáticas e simuladas. Sem instalação ou teste físico da candidata. / Physical validation remains pending.

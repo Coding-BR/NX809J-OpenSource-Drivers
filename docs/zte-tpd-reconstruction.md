@@ -1824,3 +1824,10 @@ O simulador passou a modelar a verificação de endereço do kernel. Código e v
 Código e vermagic diferem do original. O Module.symvers completo permanece indisponível. A ligação usa a tabela restrita de 156 versões verificadas descrita acima. A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original vinculado ao SPI. Sem instalação ou teste físico da candidata.
 
 **English.** The native ioctl packet passed modeled checks. The candidate remains partial and uninstalled. Full equivalence and physical operation remain unverified.
+
+
+## Leitura de quadros / Frame retrieval
+
+A espera por quadros usa a rotina compartilhada. [576 cenários](../validation/zte-tpd-get-frame-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-get-frame-suites-20270101.json) reuniu 222 suítes e 948.973 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-get-frame-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-get-frame-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-get-frame-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-get-frame-btf-layouts-20270101.json) passaram. [Proveniência](../references/nx809j-zte-tpd/get-frame-20270101.json). A candidata permanece parcial, sem instalação ou teste físico.
+
+**English.** Frame waiting uses the shared routine. The modeled checks passed. Full equivalence and physical operation remain unverified.

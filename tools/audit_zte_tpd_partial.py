@@ -206,6 +206,7 @@ SUITES['send-response'] = 4320
 SUITES['send-buffer'] = 864
 SUITES['send-message'] = 162
 SUITES['ioctl-packet'] = 64
+SUITES['get-frame'] = 576
 
 
 def functions(path):

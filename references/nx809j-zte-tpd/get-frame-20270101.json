@@ -1,0 +1,29 @@
+{
+  "scope": "Frame retrieval wait handling.",
+  "baseline_revision": "a5c797b3e6c8ce3337350a25baee2c34cf150ca9",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/syna_cdev_ioctls.c": {
+      "sha256": "ff6e74da086deaab964b7eca44cfbb495b258610cb6179e0286c965113f2ff27",
+      "previous_sha256": "fbc504196e71e6964875419239f0efd6c99c26d5cb7866922b1f482b83141c4b"
+    },
+    "tools/audit_zte_tpd_partial.py": {
+      "sha256": "571944cb600b9ac670265a3533cbb61466d838f2aafb55c012e8e4305839149b",
+      "previous_sha256": "f8f3810c75be3c626580d2b420142d8e676a274214b40e6838869f45768419f5"
+    },
+    "tools/run_zte_tpd_suites.py": {
+      "sha256": "a9fe1ee18ff68203b8458b5811874f24d7d77e4303a7e13363f1f49129c1c4cc",
+      "previous_sha256": "ac1894131c1ce9059345ca698cbba68e424340e5040523ae3eba3f805177da47"
+    },
+    "tools/audit_zte_tpd_get_frame.py": {
+      "sha256": "41d035aee89b43fed8acfd93ca644c204bf33693cd72b87e8686e4fc0fbcd0f1"
+    },
+    "tools/test_zte_tpd_get_frame.py": {
+      "sha256": "d44938225db4744a8679a4ce0df9a1f2d9b44db21d0379a0abefcca6ccda5780"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled scheduler, user copies and queue services.",
+  "limitations": "Physical operation and full binary equivalence remain unverified. No candidate installed."
+}
