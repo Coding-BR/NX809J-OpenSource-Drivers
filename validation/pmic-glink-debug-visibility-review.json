@@ -1,0 +1,80 @@
+{
+  "scope": "Compiler debug information experiments only. No module was loaded.",
+  "stock_exports": {
+    "pmic_glink_register_client": "0xb0110b62",
+    "pmic_glink_unregister_client": "0xd1634642",
+    "pmic_glink_write": "0x0dec7cc3"
+  },
+  "stock_sha256": "9c8d38a07997941c4b21a91f0b8edb86a11f91302734e709a856ad66a83cda0f",
+  "variants": {
+    "alltypes": {
+      "export_differences": {
+        "pmic_glink_register_client": {
+          "candidate": "0xe4412139",
+          "stock": "0xb0110b62"
+        }
+      },
+      "exports": {
+        "pmic_glink_register_client": "0xe4412139",
+        "pmic_glink_unregister_client": "0xd1634642",
+        "pmic_glink_write": "0x0dec7cc3"
+      },
+      "function_count": 15,
+      "imports_match": true,
+      "kcfi_matches": {
+        "pmic_glink_register_client": true,
+        "pmic_glink_unregister_client": true,
+        "pmic_glink_write": true
+      },
+      "ko_sha256": "4b6fe320df4672b9acff1894aa18de1e9cca4fea1205624741d719b696d4d26f",
+      "matching_raw_functions": 15,
+      "normalized_runtime_match": true
+    },
+    "baseline": {
+      "export_differences": {
+        "pmic_glink_register_client": {
+          "candidate": "0xe4412139",
+          "stock": "0xb0110b62"
+        }
+      },
+      "exports": {
+        "pmic_glink_register_client": "0xe4412139",
+        "pmic_glink_unregister_client": "0xd1634642",
+        "pmic_glink_write": "0x0dec7cc3"
+      },
+      "function_count": 15,
+      "imports_match": true,
+      "kcfi_matches": {
+        "pmic_glink_register_client": true,
+        "pmic_glink_unregister_client": true,
+        "pmic_glink_write": true
+      },
+      "ko_sha256": "4efaf31f022707e2d1e4a0fa1b1a9221e5d27960eda362a842275fcfeed3a238",
+      "matching_raw_functions": 15,
+      "normalized_runtime_match": true
+    },
+    "standalone": {
+      "export_differences": {
+        "pmic_glink_register_client": {
+          "candidate": "0xe4412139",
+          "stock": "0xb0110b62"
+        }
+      },
+      "exports": {
+        "pmic_glink_register_client": "0xe4412139",
+        "pmic_glink_unregister_client": "0xd1634642",
+        "pmic_glink_write": "0x0dec7cc3"
+      },
+      "function_count": 15,
+      "imports_match": true,
+      "kcfi_matches": {
+        "pmic_glink_register_client": true,
+        "pmic_glink_unregister_client": true,
+        "pmic_glink_write": true
+      },
+      "ko_sha256": "4efaf31f022707e2d1e4a0fa1b1a9221e5d27960eda362a842275fcfeed3a238",
+      "matching_raw_functions": 15,
+      "normalized_runtime_match": true
+    }
+  }
+}

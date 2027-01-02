@@ -1893,3 +1893,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## Remoteproc e PDR · cadeia SSR offline
 
 [Remoteproc e PDR](rproc-pdr-ssr-source-chain-review.md) coincidiram em duas compilações independentes por módulo. 48/48 e 14/14 funções, respectivamente. Dez cenários SSR simulados coincidiram. GLINK permanece parcial. Sem acesso ao aparelho. / Upstream GLINK remains partial.
+
+## PMIC GLINK e carregador · revisão de tipos e fontes
+
+[A revisão BTF do PMIC](pmic-glink-btf-visibility-review.md) confirmou 15/15 funções nas três variantes de depuração. O CRC de registro continua divergente. [A sondagem do carregador](qti-battery-charger-source-probe.md) produziu objetos reproduzíveis e três funções ZTE isoladas coincidentes. A candidata completa segue pendente. A leitura do aparelho foi somente informativa. / PMIC registration CRC remains different. The charger source probe is partial. Device access was read-only.

@@ -1,0 +1,62 @@
+{
+  "adb_uid": "0",
+  "build_type": "userdebug",
+  "captured_utc": "2027-01-02T09:50:10.431438+00:00",
+  "config_gz_sha256": "b69f1bdde82c25eaf2b93136181f6ee9a3b52b63f9f34b0a3d0d75619c60f1e2",
+  "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+  "model": "NX809J",
+  "module_btf": {
+    "qti_battery_charger": "unavailable",
+    "qti_pmic_glink": "unavailable",
+    "zte_misc": "unavailable"
+  },
+  "modules": {
+    "qti_battery_charger": {
+      "live_build_id": "841e9cde1b320f72404e59745417e1250476ef6f",
+      "matches_stock_build_id": true,
+      "refcount": 2,
+      "size": 73728,
+      "state": "Live",
+      "stock_build_id": "841e9cde1b320f72404e59745417e1250476ef6f"
+    },
+    "qti_pmic_glink": {
+      "live_build_id": "2503f1dd0beac808b5e6a5a070c717b0a1c73e80",
+      "matches_stock_build_id": true,
+      "refcount": 7,
+      "size": 28672,
+      "state": "Live",
+      "stock_build_id": "2503f1dd0beac808b5e6a5a070c717b0a1c73e80"
+    },
+    "zte_misc": {
+      "live_build_id": "fb27f79ae5cf90b3b22f1a592020af3ae93a22da",
+      "matches_stock_build_id": false,
+      "refcount": 3,
+      "size": 32768,
+      "state": "Live",
+      "stock_build_id": "524de54a5e779dab6cbe69e1732fe142eca6b1dd"
+    }
+  },
+  "power_supplies": {
+    "battery": {
+      "capacity": "54",
+      "driver_module": "qti_battery_charger",
+      "health": "Good",
+      "present": "1",
+      "status": "Charging",
+      "type": "Battery"
+    },
+    "usb": {
+      "driver_module": "qti_battery_charger",
+      "online": "1",
+      "type": "USB"
+    },
+    "wireless": {
+      "driver_module": "qti_battery_charger",
+      "online": "0",
+      "type": "Wireless"
+    }
+  },
+  "read_only": true,
+  "scope": "Build IDs identify the loaded build; they do not prove runtime equivalence.",
+  "vmlinux_btf_sha256": "614c8e117a59442d807571e632d5075cd59175417afba408d988e3cce9e681d4"
+}

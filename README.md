@@ -2309,3 +2309,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Remoteproc e PDR / Remoteproc and PDR.** [Cadeia SSR offline](docs/rproc-pdr-ssr-source-chain-review.md) reproduziu 48/48 e 14/14 funções. O GLINK a montante permanece parcial. / Upstream GLINK remains partial. Sem instalação / No installation.
 
 **Cadeia SSR até PMIC e ADC / SSR chain through PMIC and ADC.** [Recompilação offline](docs/rproc-pdr-ssr-source-chain-review.md) confirmou os corpos das funções. O CRC de registro do PMIC continua divergente. Sem instalação. / The PMIC registration CRC remains different. No installation.
+
+### Revisão de 02/01/2027 / January 2 review
+
+[PMIC GLINK · tipos e CRC](docs/pmic-glink-btf-visibility-review.md) · [Carregador · sondagem de fonte](docs/qti-battery-charger-source-probe.md) · [Pendências atualizadas](inventory/offline-remaining.md). O carregador permanece parcial e o CRC do PMIC diverge. A consulta ao aparelho foi somente para leitura. / The charger remains partial and the PMIC CRC still differs. Device access was read-only.
