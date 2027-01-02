@@ -2252,3 +2252,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **aw9620x · Parada / Stop (02/01/2027).** 198 de 216 cenários coincidem. Os demais mostram a proteção deliberada após falha de leitura. A candidata segue parcial. [Comparação / Comparison](validation/aw9620x-stop-poll-20270102/stop.json).
 
 **CoreSight core · pré-verificação offline / offline preflight (2027-01-02).** [172 funções, 113 CRCs de importação e imagens verificadas](docs/coresight-core-preflight.md). O módulo Coding-BR iniciou com 16 dependentes ativos. Captura de rastreamento pendente. / Coding-BR booted with 16 live consumers. Trace capture remains untested.
+
+**`msm-eva` · revisão de fontes / source review (02/01/2027).** [Três revisões compiladas](docs/msm-eva-offline-review.md#revisões-do-núcleo--02012027--core-revisions) ainda divergem no CRC de exportação. Candidata parcial, sem instalação. / The export CRC remains different. Candidate partial and uninstalled.

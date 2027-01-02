@@ -117,3 +117,11 @@ python3 tools/probe_msm_eva_header_revisions.py \
   --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT" \
   --stock "$STOCK_DIR/msm-eva.ko" --output "$NEW_DIR"
 ~~~
+
+## Revisões do núcleo · 02/01/2027 / Core revisions
+
+Três revisões públicas foram compiladas com a configuração do aparelho e seus respectivos arquivos de núcleo e cabeçalho interno. Os CRCs de `msm_cvp_open` foram `0xa51f0b53`, `0x27b6dc6a` e `0x20f2cfcd`. Nenhum coincide com `0x8e552234` do original. A primeira revisão também troca a alocação e a liberação por `kvzalloc` e `kvfree`. A candidata principal permanece inalterada, parcial e sem instalação.
+
+Three pinned public revisions built with the device configuration. None produced the stock export CRC. The first also changes allocation and release to `kvzalloc` and `kvfree`. The main candidate remains unchanged, partial and uninstalled.
+
+[Origem e hashes / Sources and hashes](../references/nx809j-msm-eva-source-abi/eva-core-revisions-20270102.json) · [Resultados](../validation/msm-eva-pinned-core-revisions-20270102.json) · [Reprodução](../tools/probe_msm_eva_pinned_core_revisions.py)

@@ -1766,3 +1766,9 @@ The original remains live. The signed candidate and image pair are prepared for 
 [Resultado](../validation/coresight-core-device-result.json) confirmou boot, hash, Build ID, 16 dependentes ativos e 144 dispositivos registrados. O TWRP verificou os backups antes da gravação e a leitura das partições coincidiu. Sem restauração. A captura física de rastreamento continua pendente.
 
 The authorized trial confirmed boot, identity and live consumers. Physical trace capture remains untested.
+
+## 2027-01-02 · msm-eva · revisões do núcleo / core revisions
+
+[Três revisões](../validation/msm-eva-pinned-core-revisions-20270102.json) compilaram com a configuração do aparelho. Nenhuma reproduziu o CRC original de `msm_cvp_open`. [Fontes fixadas](../references/nx809j-msm-eva-source-abi/eva-core-revisions-20270102.json). A candidata permanece parcial, sem instalação.
+
+All three source revisions built. None matched the stock export CRC. No device write was made for EVA.
