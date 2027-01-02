@@ -2371,3 +2371,5 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 **gh_rm_heap_manager · ensaio preparado / trial prepared.** O [par AVB](validation/gh-rm-heap-manager-boot-trial-20270102.json) preserva os dez módulos ativos validados. O original permanece ativo. / A specific trial authorization is pending.
 
 **gh_rm_heap_manager · ativo no ensaio / active in trial.** O [ensaio autorizado](docs/gh-rm-heap-manager-device-trial.md) confirmou boot, identidade e vínculos. Tela e áudio curto confirmados pelo usuário. / Direct heap operations and suspend/resume remain untested.
+
+**gh_mem_notifier · ensaio preparado / trial prepared.** O [par AVB](validation/gh-mem-notifier-boot-trial-20270102.json) preserva os onze módulos ativos validados. O original permanece ativo. / A specific trial authorization is pending.

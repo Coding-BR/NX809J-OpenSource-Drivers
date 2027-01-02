@@ -6,13 +6,13 @@ O [manifesto de fontes](../references/nx809j-boot-candidates/gh_mem_notifier.jso
 
 Duas compilações independentes com caminhos normalizados produziram o mesmo ELF. Coincidiram 5/5 funções em bytes, 6/6 CRCs de importação, 2/2 de exportação e 5/5 prefixos KCFI identificáveis. O runtime normalizado e os metadados conferiram. O original não expôs identificadores de tipo KCFI comparáveis. Quatro imports vieram do kernel e dois do provedor recompilado.
 
-A cópia assinada passou nas verificações locais. Nenhuma gravação foi feita. O teste no aparelho depende da sequência de provedores e de autorização específica.
+A cópia assinada passou nas verificações locais. O [par AVB](../validation/gh-mem-notifier-boot-trial-20270102.json) preservou onze módulos validados. A [base](../validation/gh-mem-notifier-device-baseline-20270102.json) confirmou o original e os vínculos. Nenhuma gravação foi feita. O teste exige autorização específica e recuperação verificada.
 
 ## English
 
 Two clean path-normalized builds produced the same ELF. All five function bodies, six import CRCs, two export CRCs and five identifiable KCFI prefixes matched. Normalized runtime and metadata matched. Stock KCFI type IDs were unavailable. Four imports came from the kernel and two from the source-built provider.
 
-The signed copy passed local checks. No device write occurred. A device trial requires the provider sequence and specific authorization.
+The signed copy passed local checks. The AVB pair preserved eleven validated modules. The read-only baseline confirmed stock identity and bindings. No device write occurred. Specific authorization and verified recovery are required.
 
 ## Evidências / Evidence
 
@@ -32,3 +32,5 @@ OUT="$BUILD_B" bash tools/build_boot_candidate.sh gh_mem_notifier
 python3 tools/check_gh_mem_notifier_reproducibility.py \
   --first "$BUILD_A" --second "$BUILD_B" --stock "$VENDOR_BOOT/gh_mem_notifier.ko"
 ~~~
+
+[Preparação](../tools/prepare_gh_mem_notifier_boot_trial.py) · [TWRP](../tools/gh_mem_notifier_boot_trial.sh) · [Sonda / Probe](../tools/probe_gh_mem_notifier_boot_trial.py)
