@@ -1754,3 +1754,9 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 **aw9620x · Firmware (02/01/2027).** O retorno da atualização foi alinhado ao original em 960 cenários simulados. A candidata continua parcial e não instalada. [Evidências / Evidence](../validation/aw9620x-firmware-wrapper-20270102/mapped-summary.json) · [Relatório / Report](aw9620x-nx809j-offline-review.md).
 
 **aw9620x · Parada / Stop (02/01/2027).** 198 de 216 cenários coincidem. Nos 18 restantes, a candidata evita uma escrita após falha de leitura. Sem instalação. [Comparação / Comparison](../validation/aw9620x-stop-poll-20270102/stop.json).
+
+## 2027-01-02 · CoreSight core · pré-verificação / preflight
+
+[A candidata](coresight-core-preflight.md) passou nas comparações locais de funções, CRCs, KCFI, dados e metadados. Dois builds idênticos e 3.000 casos de conexão simulados. As imagens locais passaram na verificação AVB e de conteúdo. O original continua ativo com 16 dependentes. Sem gravação ou teste físico.
+
+The original remains live. The signed candidate and image pair are prepared for an authorized TWRP trial. Physical trace capture remains unverified.

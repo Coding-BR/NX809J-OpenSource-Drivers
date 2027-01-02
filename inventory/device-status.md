@@ -2,7 +2,7 @@
 
 [Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.
 
-Coleta UTC / Snapshot UTC `2027-01-02T01:33:34+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2027-01-02T01:55:23+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Inventário completo do slot ativo / Full active-slot inventory
 
@@ -123,7 +123,7 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 | [coresight-tpdm](../docs/coresight-tpdm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tpdm-device-trial.md) |
 | [coresight-trace-noc](../docs/coresight-trace-noc-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-trace-noc-device-trial.md) |
 | [coresight-uetm](../docs/coresight-uetm-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-uetm-device-trial.md) |
-| `coresight` | 🔵 Original · ativo / live | — |
+| [coresight](../drivers/coresight/) | 🔵 Original · ativo / live | [Pré-verificação offline, ensaio pendente / Offline preflight, trial pending](../docs/coresight-core-preflight.md) |
 | [cpu_hotplug](../docs/cpu-hotplug-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cpu_hotplug-device-trial.md) |
 | [cpu_mpam](../docs/cpu-mpam-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cpu-mpam-device-trial.md) |
 | [cpucp_log](../docs/cpucp-log-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cpucp-log-device-trial.md) |

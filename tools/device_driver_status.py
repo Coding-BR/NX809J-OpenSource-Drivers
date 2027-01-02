@@ -1526,6 +1526,9 @@ def render(data):
         if zlog_record is not None:
             link = f"[{name}](../variants/protected/{name}/)"
             candidate = "[Boot e teste funcional limitado / Boot and scoped functional test](../docs/zlog-protected-device-trial.md)"
+        if name == "coresight":
+            link = "[coresight](../drivers/coresight/)"
+            candidate = "[Pré-verificação offline, ensaio pendente / Offline preflight, trial pending](../docs/coresight-core-preflight.md)"
         if name == "gsim":
             link = "[gsim](../drivers/gsim/)"
             candidate = ("[Boot, identidade, vínculo e rede Wi-Fi / Boot, identity, binding and Wi-Fi](../docs/gsim-device-preflight.md)"

@@ -1,0 +1,61 @@
+{
+  "status": "PASS_LOCAL_IMAGE_PREFLIGHT",
+  "device": {
+    "model": "NX809J",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "holders": [
+      "coresight_csr",
+      "coresight_cti",
+      "coresight_dummy",
+      "coresight_funnel",
+      "coresight_qmi",
+      "coresight_remote_etm",
+      "coresight_replicator",
+      "coresight_stm",
+      "coresight_tgu",
+      "coresight_tmc",
+      "coresight_tmc_sec",
+      "coresight_tpda",
+      "coresight_tpdm",
+      "coresight_trace_noc",
+      "coresight_uetm",
+      "msm_kgsl"
+    ],
+    "file_sha256": "cf84d331c792244f0a90775c65700726ac685650ee30120a2196b00634957f0d",
+    "trace_device_count": 144,
+    "build_id": "3b0e1cd87bccdfc10c5a0fd89327d5a00a474ad2"
+  },
+  "candidate_signed_sha256": "f99bf60ce59bbd0db68939d745db4f5f7345330dd4c496ef60033b6d966595bd",
+  "test_sha256": {
+    "vendor_dlkm.img": "419b0edbdba8e73bf75738f4d4943732ef058197a3aa8c69398d07c71c6ed813",
+    "vbmeta.img": "d330993516ee865f8fbd1f0df5719c5610a68be6c9ea36ad33e2311bf7347c08"
+  },
+  "recovery_sha256": {
+    "vendor_dlkm.img": "8a7a1f155092e6136a35f2bb7fe90c0995c93d34ea03c2baec9e0ef9dbc0292b",
+    "vbmeta.img": "145e94d6097e79f45ba9fa5749608a1a8bbdb26d8c026399e9c92cb2860f4afd"
+  },
+  "checks": {
+    "recovery_matches_active": true,
+    "module_cms_verified": true,
+    "only_target_changed": true,
+    "metadata_paths_equal": 319,
+    "avb_verified": true,
+    "same_vbmeta_key": true,
+    "other_avb_descriptors_unchanged": 23,
+    "compression": "lz4hc",
+    "extended_options": "fragments,ztailpacking",
+    "max_physical_cluster_bytes": 262144
+  },
+  "device_writes": false,
+  "kernel_acceptance_tested": false,
+  "tools": {
+    "avbtool_source": "https://android.googlesource.com/platform/external/avb/+/refs/tags/android-16.0.0_r1/avbtool.py",
+    "avbtool_sha256": "e5a664a38db623da00f080219bc0ee60a640a9dc4a872803616fae4938ac749b",
+    "erofs_utils_version": "1.7.1",
+    "erofs_package_sha256": "ce1a7283a3ffc47bc832dfd77c4fba6a327f3928f1c90c64fe14e251251cfc3a"
+  }
+}
