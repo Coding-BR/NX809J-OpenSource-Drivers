@@ -151,3 +151,19 @@ python3 tools/audit_msm_eva_open_btf.py \
 ```
 
 A referência SCMI foi consultada em `v6.12.23`, licença `GPL-2.0`, SHA-256 `26d22d3978332619d55b7a093f0978229529f700d1bcb2a0c3e899922c0eef92`. O arquivo não foi incorporado à candidata. / The SCMI reference was reviewed and was not incorporated.
+
+## Visibilidade das tabelas privadas · 02/01/2027
+
+A separação de definições de tabelas privadas foi testada em cópias isoladas de `msm_cvp_core.c`. O CRC de referência foi `0x0d24073e`. As declarações opacas de `clock_info`, `bus_info` e `regulator_info` produziram, respectivamente, `0xa12e77db`, `0xbfbe43bf` e `0x44729b47`. O grupo de sete tabelas produziu `0x093e52b8`. Os bytes das funções da unidade coincidiram com o controle em todos os ensaios. O original exige `0x8e552234`.
+
+A hipótese não resolveu o CRC. A candidata principal permanece inalterada e nenhum módulo foi instalado. [Resultados](../validation/msm-eva-private-tables-20270102.json) · [Sonda reproduzível](../tools/probe_msm_eva_private_tables.py).
+
+## Private table visibility · January 2, 2027
+
+Isolated copies of `msm_cvp_core.c` were compiled with selected private table definitions replaced by forward declarations. All core function bytes matched the control. The baseline CRC was `0x0d24073e`, the individual results were `0xa12e77db`, `0xbfbe43bf` and `0x44729b47`, and the seven-table group produced `0x093e52b8`. Stock requires `0x8e552234`. The hypothesis remains unresolved and the main candidate is unchanged. No device test occurred.
+
+~~~sh
+python3 tools/probe_msm_eva_private_tables.py \
+  --kernel "$KERNEL_SOURCE" --kernel-out "$KERNEL_OUT" \
+  --stock "$STOCK_DIR/msm-eva.ko" --output "$NEW_DIR"
+~~~

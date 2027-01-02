@@ -1,5 +1,10 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-02 · msm-eva · tabelas privadas
+
+[Cinco compilações isoladas](../validation/msm-eva-private-tables-20270102.json) mantiveram os bytes das funções da unidade de núcleo. O CRC de `msm_cvp_open` permanece divergente em todos os ensaios. A candidata principal continua inalterada. / Five isolated builds preserved core function bytes. The export CRC still differs in every trial. No installation.
+
+
 ## 2027-01-02 · mem_buf · CRC recuperado
 
 [A revisão](mem-buf-offline-review.md) separou a definição privada de `mem_buf_vmperm`. Os seis CRCs de exportação, 123 de importação, 39 funções e os identificadores KCFI coincidiram. Dois builds produziram o mesmo arquivo. Uma cópia foi assinada e verificada localmente. A [imagem de boot](../validation/mem-buf-boot-stage-20270102.json) ainda precisa da assinatura AVB correspondente. Nenhuma gravação no aparelho. / Two byte-identical builds passed the recorded offline comparisons. A signed copy was verified locally. The boot image remains staged pending the matching AVB key. No device write.
