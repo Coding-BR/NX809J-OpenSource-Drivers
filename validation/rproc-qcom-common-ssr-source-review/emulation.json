@@ -1,0 +1,506 @@
+{
+  "match": true,
+  "case_count": 10,
+  "cases": [
+    {
+      "callback": "ssr_notify_prepare",
+      "crashed": false,
+      "jiffies": 0,
+      "match": true,
+      "stock": {
+        "result": 0,
+        "notification": 0,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            0,
+            "modem",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      },
+      "candidate": {
+        "result": 0,
+        "notification": 0,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            0,
+            "modem",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      }
+    },
+    {
+      "callback": "ssr_notify_prepare",
+      "crashed": false,
+      "jiffies": 123456,
+      "match": true,
+      "stock": {
+        "result": 0,
+        "notification": 0,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            0,
+            "adsp",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      },
+      "candidate": {
+        "result": 0,
+        "notification": 0,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            0,
+            "adsp",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      }
+    },
+    {
+      "callback": "ssr_notify_start",
+      "crashed": false,
+      "jiffies": 0,
+      "match": true,
+      "stock": {
+        "result": 0,
+        "notification": 1,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            1,
+            "modem",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      },
+      "candidate": {
+        "result": 0,
+        "notification": 1,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            1,
+            "modem",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      }
+    },
+    {
+      "callback": "ssr_notify_start",
+      "crashed": false,
+      "jiffies": 123456,
+      "match": true,
+      "stock": {
+        "result": 0,
+        "notification": 1,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            1,
+            "adsp",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      },
+      "candidate": {
+        "result": 0,
+        "notification": 1,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            1,
+            "adsp",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      }
+    },
+    {
+      "callback": "ssr_notify_stop",
+      "crashed": false,
+      "jiffies": 0,
+      "match": true,
+      "stock": {
+        "result": 0,
+        "notification": 2,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            2,
+            "modem",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      },
+      "candidate": {
+        "result": 0,
+        "notification": 2,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            2,
+            "modem",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      }
+    },
+    {
+      "callback": "ssr_notify_stop",
+      "crashed": false,
+      "jiffies": 123456,
+      "match": true,
+      "stock": {
+        "result": 0,
+        "notification": 2,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            2,
+            "adsp",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      },
+      "candidate": {
+        "result": 0,
+        "notification": 2,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            2,
+            "adsp",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      }
+    },
+    {
+      "callback": "ssr_notify_stop",
+      "crashed": true,
+      "jiffies": 0,
+      "match": true,
+      "stock": {
+        "result": 0,
+        "notification": 2,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            2,
+            "modem",
+            1
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      },
+      "candidate": {
+        "result": 0,
+        "notification": 2,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            2,
+            "modem",
+            1
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      }
+    },
+    {
+      "callback": "ssr_notify_stop",
+      "crashed": true,
+      "jiffies": 123456,
+      "match": true,
+      "stock": {
+        "result": 0,
+        "notification": 2,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            2,
+            "adsp",
+            1
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      },
+      "candidate": {
+        "result": 0,
+        "notification": 2,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            2,
+            "adsp",
+            1
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      }
+    },
+    {
+      "callback": "ssr_notify_unprepare",
+      "crashed": false,
+      "jiffies": 0,
+      "match": true,
+      "stock": {
+        "result": 0,
+        "notification": 3,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            3,
+            "modem",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      },
+      "candidate": {
+        "result": 0,
+        "notification": 3,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            3,
+            "modem",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      }
+    },
+    {
+      "callback": "ssr_notify_unprepare",
+      "crashed": false,
+      "jiffies": 123456,
+      "match": true,
+      "stock": {
+        "result": 0,
+        "notification": 3,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            3,
+            "adsp",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      },
+      "candidate": {
+        "result": 0,
+        "notification": 3,
+        "events": [
+          [
+            "mod_timer",
+            56,
+            2500
+          ],
+          [
+            "srcu_notifier_call_chain",
+            8,
+            3,
+            "adsp",
+            0
+          ],
+          [
+            "timer_delete_sync",
+            56
+          ]
+        ]
+      }
+    }
+  ]
+}

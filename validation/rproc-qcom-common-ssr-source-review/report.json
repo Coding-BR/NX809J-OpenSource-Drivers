@@ -1,0 +1,253 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "d05fbf1493568cf1938607177c52e38e6c7471d94478181a3a6d2b4d45ca4674",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 48,
+  "generated_exports": {
+    "__SCK__tp_func_rproc_qcom_event": "0xcd11e499",
+    "__traceiter_rproc_qcom_event": "0x205ca9be",
+    "__tracepoint_rproc_qcom_event": "0x7c5aa8a7",
+    "qcom_add_glink_subdev": "0x6b4b63b8",
+    "qcom_add_pdm_subdev": "0x532cd0e4",
+    "qcom_add_smd_subdev": "0x645a473c",
+    "qcom_add_ssr_subdev": "0xd2a99374",
+    "qcom_device_shutdown_in_progress": "0x3239fbdb",
+    "qcom_minidump": "0x68c4b36e",
+    "qcom_notify_early_ssr_clients": "0xd4ddcdda",
+    "qcom_notify_ssr_clients": "0x0b212c34",
+    "qcom_register_dump_segments": "0x192f6392",
+    "qcom_register_early_ssr_notifier": "0xeb954a17",
+    "qcom_register_ssr_notifier": "0xeb954a17",
+    "qcom_remove_glink_subdev": "0x9668970f",
+    "qcom_remove_pdm_subdev": "0x532cd0e4",
+    "qcom_remove_smd_subdev": "0x645a473c",
+    "qcom_remove_ssr_subdev": "0x4412a2bd",
+    "qcom_ssr_get_subsys": "0xe876d4a4",
+    "qcom_unregister_early_ssr_notifier": "0x52d99790",
+    "qcom_unregister_ssr_notifier": "0x52d99790",
+    "rproc_recovery_set_fn": "0x06f5959f"
+  },
+  "kcfi": {
+    "__traceiter_rproc_qcom_event": {
+      "candidate": "0xc2bccd00",
+      "match": true,
+      "stock": "0xc2bccd00"
+    },
+    "qcom_add_glink_subdev": {
+      "candidate": "0x6fea21f7",
+      "match": true,
+      "stock": "0x6fea21f7"
+    },
+    "qcom_add_pdm_subdev": {
+      "candidate": "0x1edea1f1",
+      "match": true,
+      "stock": "0x1edea1f1"
+    },
+    "qcom_add_smd_subdev": {
+      "candidate": "0xf1e6ffb2",
+      "match": true,
+      "stock": "0xf1e6ffb2"
+    },
+    "qcom_add_ssr_subdev": {
+      "candidate": "0x7b487e58",
+      "match": true,
+      "stock": "0x7b487e58"
+    },
+    "qcom_minidump": {
+      "candidate": "0x555b54c7",
+      "match": true,
+      "stock": "0x555b54c7"
+    },
+    "qcom_notify_early_ssr_clients": {
+      "candidate": "0x12d14ad7",
+      "match": true,
+      "stock": "0x12d14ad7"
+    },
+    "qcom_notify_ssr_clients": {
+      "candidate": "0xd96b1bfe",
+      "match": true,
+      "stock": "0xd96b1bfe"
+    },
+    "qcom_register_dump_segments": {
+      "candidate": "0xcb437ee3",
+      "match": true,
+      "stock": "0xcb437ee3"
+    },
+    "qcom_register_early_ssr_notifier": {
+      "candidate": "0xc8ec5fb0",
+      "match": true,
+      "stock": "0xc8ec5fb0"
+    },
+    "qcom_register_ssr_notifier": {
+      "candidate": "0xc8ec5fb0",
+      "match": true,
+      "stock": "0xc8ec5fb0"
+    },
+    "qcom_remove_glink_subdev": {
+      "candidate": "0x5a1bcd9f",
+      "match": true,
+      "stock": "0x5a1bcd9f"
+    },
+    "qcom_remove_pdm_subdev": {
+      "candidate": "0x1edea1f1",
+      "match": true,
+      "stock": "0x1edea1f1"
+    },
+    "qcom_remove_smd_subdev": {
+      "candidate": "0xf1e6ffb2",
+      "match": true,
+      "stock": "0xf1e6ffb2"
+    },
+    "qcom_remove_ssr_subdev": {
+      "candidate": "0x962770d7",
+      "match": true,
+      "stock": "0x962770d7"
+    },
+    "qcom_ssr_get_subsys": {
+      "candidate": "0xb3ba6074",
+      "match": true,
+      "stock": "0xb3ba6074"
+    },
+    "qcom_unregister_early_ssr_notifier": {
+      "candidate": "0x64c69fc8",
+      "match": true,
+      "stock": "0x64c69fc8"
+    },
+    "qcom_unregister_ssr_notifier": {
+      "candidate": "0x64c69fc8",
+      "match": true,
+      "stock": "0x64c69fc8"
+    }
+  },
+  "kernel_source_imports": 74,
+  "matching_export_count": 22,
+  "matching_raw_functions": 48,
+  "module_provider_states": {
+    "qcom_glink": "partial_diagnostic",
+    "qcom_glink_smem": "partial_diagnostic",
+    "qcom_smd": "offline_source_match",
+    "smem": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 74,
+    "source_built_module_export": 8
+  },
+  "scope": "SSR initializer-order source variant, linked to source-built GLINK, SMEM and SMD. Main GLINK remains partial.",
+  "source_provider_imports": {
+    "qcom_glink_smem_early_ssr_notify": {
+      "crc": "0x5021396c",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_smem_register": {
+      "crc": "0xbd6f521f",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_smem_start": {
+      "crc": "0x5d223fc9",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_smem_unregister": {
+      "crc": "0x8847cfcc",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_ssr_notify": {
+      "crc": "0xe24c2ffa",
+      "owner": "qcom_glink"
+    },
+    "qcom_smd_register_edge": {
+      "crc": "0xd0ad77ec",
+      "owner": "qcom_smd"
+    },
+    "qcom_smd_unregister_edge": {
+      "crc": "0x395069d1",
+      "owner": "qcom_smd"
+    },
+    "qcom_smem_get": {
+      "crc": "0x869bde71",
+      "owner": "smem"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_glink",
+      "reference": "nx809j-qcom-glink-source-partial"
+    },
+    {
+      "module": "qcom_glink_smem",
+      "reference": "nx809j-qcom-glink-smem-source-partial"
+    },
+    {
+      "module": "qcom_smd",
+      "reference": "nx809j-qcom-smd-source-abi"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "__SCK__tp_func_rproc_qcom_event": "0xcd11e499",
+    "__traceiter_rproc_qcom_event": "0x205ca9be",
+    "__tracepoint_rproc_qcom_event": "0x7c5aa8a7",
+    "qcom_add_glink_subdev": "0x6b4b63b8",
+    "qcom_add_pdm_subdev": "0x532cd0e4",
+    "qcom_add_smd_subdev": "0x645a473c",
+    "qcom_add_ssr_subdev": "0xd2a99374",
+    "qcom_device_shutdown_in_progress": "0x3239fbdb",
+    "qcom_minidump": "0x68c4b36e",
+    "qcom_notify_early_ssr_clients": "0xd4ddcdda",
+    "qcom_notify_ssr_clients": "0x0b212c34",
+    "qcom_register_dump_segments": "0x192f6392",
+    "qcom_register_early_ssr_notifier": "0xeb954a17",
+    "qcom_register_ssr_notifier": "0xeb954a17",
+    "qcom_remove_glink_subdev": "0x9668970f",
+    "qcom_remove_pdm_subdev": "0x532cd0e4",
+    "qcom_remove_smd_subdev": "0x645a473c",
+    "qcom_remove_ssr_subdev": "0x4412a2bd",
+    "qcom_ssr_get_subsys": "0xe876d4a4",
+    "qcom_unregister_early_ssr_notifier": "0x52d99790",
+    "qcom_unregister_ssr_notifier": "0x52d99790",
+    "rproc_recovery_set_fn": "0x06f5959f"
+  },
+  "stock_sha256": "81284f669a26acc0ea1c9e931a5f6761760bf70e11774b21f00e6bc90a139686",
+  "unused_validated_provider_exports": [],
+  "verified_data_exports": {
+    "__SCK__tp_func_rproc_qcom_event": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_rproc_qcom_event+0"
+      ]
+    },
+    "__tracepoint_rproc_qcom_event": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_rproc_qcom_event+0",
+        "__probestub_rproc_qcom_event+0",
+        "__traceiter_rproc_qcom_event+0",
+        "string:7270726f635f71636f6d5f6576656e74"
+      ]
+    },
+    "qcom_device_shutdown_in_progress": {
+      "relocations": 0,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "size": 1,
+      "targets": []
+    },
+    "rproc_recovery_set_fn": {
+      "relocations": 0,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": []
+    }
+  }
+}

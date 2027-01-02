@@ -1889,3 +1889,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## UCSI e Altmode GLINK · cadeias offline
 
 [UCSI e Altmode](usb-glink-source-chain-review.md) tiveram duas compilações idênticas cada. 17/17 e 16/16 funções coincidiram. Altmode passou 3.087 casos ARM64 simulados. O CRC de registro do PMIC diverge. Sem acesso ao aparelho. / Partial, no device access.
+
+## Remoteproc e PDR · cadeia SSR offline
+
+[Remoteproc e PDR](rproc-pdr-ssr-source-chain-review.md) coincidiram em duas compilações independentes por módulo. 48/48 e 14/14 funções, respectivamente. Dez cenários SSR simulados coincidiram. GLINK permanece parcial. Sem acesso ao aparelho. / Upstream GLINK remains partial.

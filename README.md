@@ -2305,3 +2305,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Revisão da cadeia charger ULOG / Charger ULOG source-chain review.** [18/18 funções e runtime coincidem](docs/charger-ulog-glink-source-chain-review.md). Os provedores foram recompilados, mas o CRC de registro do PMIC diverge. Candidato parcial, sem instalação. / Source-built providers still have a differing PMIC registration CRC. Partial candidate, no installation.
 
 **UCSI e Altmode GLINK / UCSI and Altmode GLINK.** [Cadeias de fontes offline](docs/usb-glink-source-chain-review.md) mostram 17/17 e 16/16 funções coincidentes. O CRC de registro do PMIC diverge. Candidatos parciais, sem instalação. / Both remain partial due to the PMIC registration CRC.
+
+**Remoteproc e PDR / Remoteproc and PDR.** [Cadeia SSR offline](docs/rproc-pdr-ssr-source-chain-review.md) reproduziu 48/48 e 14/14 funções. O GLINK a montante permanece parcial. / Upstream GLINK remains partial. Sem instalação / No installation.
