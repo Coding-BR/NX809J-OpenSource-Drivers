@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from test_soc_fan_emulation import Module, MEM, MASK
-from unicorn import UC_HOOK_CODE
+from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn import arm64_const as arm
 
 
@@ -17,6 +17,12 @@ class OpenProbe(Module):
         for name in ("gf_parse_dts", "gf_irq_num", "gf_hw_reset", "gf_cleanup"):
             addr = self.symbols[name]
             self.uc.hook_add(UC_HOOK_CODE, self.internal, begin=addr, end=addr)
+        sentinel_field = self.symbols["device_list"] + 0x70
+        self.uc.hook_add(UC_HOOK_MEM_WRITE, self.sentinel_write,
+                         begin=sentinel_field, end=sentinel_field + 7)
+
+    def sentinel_write(self, uc, access, address, size, value, ctx):
+        self.events.append(("list_sentinel_write", size, value))
 
     def internal(self, uc, pc, size, ctx):
         name = next(n for n in ("gf_parse_dts", "gf_irq_num", "gf_hw_reset", "gf_cleanup")
@@ -77,13 +83,16 @@ def main():
     p.add_argument("--candidate", type=Path, required=True)
     a = p.parse_args()
     stock, candidate = OpenProbe(a.stock), OpenProbe(a.candidate)
-    count = 0
+    count = sentinel_cases = 0
     for case in product((False, True), (0, 1), (0, -5), (0, -5), (False, True)):
         left, right = stock.scenario(*case), candidate.scenario(*case)
         if left != right:
             raise AssertionError((case, left, right))
+        if any(isinstance(event, tuple) and event[0] == "list_sentinel_write" for event in left[1]):
+            sentinel_cases += 1
         count += 1
     print(json.dumps({"status": "SELECTED_SIMULATION_MATCH", "cases": count,
+                      "list_sentinel_write_cases": sentinel_cases,
                       "hardware_tested": False}, indent=2))
 
 

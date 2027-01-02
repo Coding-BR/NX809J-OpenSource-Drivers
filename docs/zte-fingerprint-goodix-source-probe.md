@@ -12,6 +12,8 @@ Foram comparados 270 cenários de GPIO, reset e alimentação e 32 cenários de 
 
 A comparação de `gf_ioctl` com REA e Ghidra mostrou diferenças no texto descompilado e nas instruções. Uma emulação adicional comparou 1.020 combinações de comandos, estado de abertura, cópia e eventos de tecla. Os resultados observados coincidiram, com serviços simulados e sem comparar mensagens de log. A cópia com falha foi simulada integralmente. [Revisão REA](../validation/zte-fingerprint-gf-ioctl-rea.json) · [Teste de ioctl](../tools/test_zte_fingerprint_ioctl_emulation.py).
 
+No teste de abertura, 16 dos 32 cenários registraram uma escrita em `device_list + 0x70` quando não havia dispositivo correspondente. O original e a candidata fizeram a mesma escrita no modelo emulado. Esse caminho merece revisão de segurança de memória antes de qualquer ensaio físico. [Teste de abertura](../tools/test_zte_fingerprint_open_emulation.py).
+
 Uma segunda etapa vinculou duas candidatas completas para diagnóstico, com SHA-256 idêntico. Os 74 CRCs de importação coincidiram com os originais após geração a partir de fontes, sendo 68 do kernel e 6 dos provedores de módulo. O provedor `zlog_common` permanece parcial e o runtime normalizado da candidata ainda diverge. Metadados, comportamento integral e hardware ainda exigem validação. Nenhum módulo foi instalado.
 
 ## English
@@ -25,6 +27,8 @@ The [pinned Goodix reconstruction](../references/coding-br-fp-goodix/SOURCE.md) 
 The selected ARM64 simulations matched in 270 GPIO, reset and power cases and 32 open-path cases with mocked services. Full runtime comparison still differs. `gf_ioctl`, `gf_open`, `gf_parse_dts` and `gf_probe` remain different after internal-call normalization. `gf_compat_ioctl` matches after normalization.
 
 REA and Ghidra showed decompiled text and instruction differences in `gf_ioctl`. An additional simulation compared 1,020 command, open-state, copy and key-event combinations. Observed results matched with mocked services and logging excluded. Copy failures were simulated as complete failures. [REA review](../validation/zte-fingerprint-gf-ioctl-rea.json) · [Ioctl test](../tools/test_zte_fingerprint_ioctl_emulation.py).
+
+In the open-path test, 16 of 32 scenarios recorded a write to `device_list + 0x70` when no matching device existed. Stock and candidate made the same write in the emulated model. This path warrants memory-safety review before any physical test. [Open test](../tools/test_zte_fingerprint_open_emulation.py).
 
 A second stage linked two diagnostic candidates with identical SHA-256 hashes. All 74 import CRCs matched stock after generation from source, including 68 kernel and 6 module-provider CRCs. The `zlog_common` provider remains partial and the candidate's normalized runtime still differs. Metadata, complete behavior and hardware still need validation. No module was installed.
 
