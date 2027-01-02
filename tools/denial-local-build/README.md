@@ -31,4 +31,10 @@ O segundo início executa `build-userspace.sh` depois de encontrar o marcador de
 
 `prepare-boot-tools.sh` baixa ferramentas AOSP em `/tools`. `extract-boot-reference.py` extrai o EROFS de uma imagem publicada local. `assemble-boot-candidate.sh` combina o kernel local com o firmware e o cabeçalho dessa referência. `assemble-initboot-candidate.sh` compila o init_boot com os binários de ferramentas disponíveis no vault indicado. A origem desses binários deve ser registrada. `prepare-init-tools.sh` e `build-init-tools.sh` permitem tentar compilá-los das fontes.
 
+Para compilar as ferramentas ARM64, construa a imagem base e a imagem `Dockerfile.initboot`, prepare o volume de fontes com `prepare-init-tools.sh` e monte-o em `/sources` no build. Monte um volume de saída em `/built`. O build desativa autenticação por senha no Dropbear e aceleração SHA e o applet TC no BusyBox. A ligação estática do Dropbear emitiu avisos sobre NSS da glibc.
+
+Para usar as ferramentas locais na montagem experimental de init_boot, monte o volume de saída em `/built`, defina `PHONEWAVE_INIT_VAULT=/built` e indique `CANDIDATE_DIR`. Esse diretório deve conter `NOT-FLASHABLE.txt`. A montagem usa os volumes de fontes, ferramentas AOSP e saída descritos no script.
+
+A validação dos bindings usa a imagem `Dockerfile.dtschema` e o script `check-dt-schema.sh`, com os volumes em `/src` e `/out`.
+
 Os scripts de montagem esperam os volumes e caminhos indicados nos comentários e no código. O resultado da checagem AVB confirma a estrutura e o hash, sem comprovar aceitação pelo bootloader, firmware ou funcionamento físico. Nenhum arquivo de firmware ou imagem de partição é publicado com estes scripts.

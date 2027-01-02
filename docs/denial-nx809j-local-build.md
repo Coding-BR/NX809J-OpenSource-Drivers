@@ -20,6 +20,8 @@ Há quatro registros de `fan-backstop` nos mapas térmicos de CPU, um registro p
 
 Esses resultados mostram diferenças entre o DTB e os bindings disponíveis. Ainda é necessário confrontar cada caso com os drivers e a árvore do fabricante. Não se deve remover propriedades apenas para fazer a validação passar.
 
+Nos dois registros Qualcomm, a mensagem é `False schema does not allow`. Ela não estabelece que os números de identificação estejam errados. O código local do driver `pwm-fan.c` lê explicitamente `disable-regulator-at-stop`, apesar da rejeição pelo binding. Há também um binding `arm/fdt-handoff.yaml` na árvore, e a validação do nó sob `chosen` ainda falha. Os mapas térmicos foram definidos no DTS e merecem verificação dos nomes e referências antes de qualquer alteração.
+
 ## Artefatos e limites
 
 O arquivo local `nx809j-kernel-7.4.0-local.tar.gz` tem SHA256 `bfdcb53e004338ca826a2eec15aed437ec3ef082d465d2ec613ec0bc17bdabfb`. O manifesto em `tools/denial-local-build/results/kernel-v74/manifest.json` identifica os artefatos internos.
