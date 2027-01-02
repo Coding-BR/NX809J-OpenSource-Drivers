@@ -2303,3 +2303,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Biblioteca PMU · verificação offline / offline verification.** [Duas compilações idênticas e 240 consultas simuladas](docs/qcom-pmu-lib-reproducible.md). [Contagem de pendências](inventory/offline-remaining.md). Sem instalação nesta etapa. / No installation in this step.
 
 **Revisão da cadeia charger ULOG / Charger ULOG source-chain review.** [18/18 funções e runtime coincidem](docs/charger-ulog-glink-source-chain-review.md). Os provedores foram recompilados, mas o CRC de registro do PMIC diverge. Candidato parcial, sem instalação. / Source-built providers still have a differing PMIC registration CRC. Partial candidate, no installation.
+
+**UCSI e Altmode GLINK / UCSI and Altmode GLINK.** [Cadeias de fontes offline](docs/usb-glink-source-chain-review.md) mostram 17/17 e 16/16 funções coincidentes. O CRC de registro do PMIC diverge. Candidatos parciais, sem instalação. / Both remain partial due to the PMIC registration CRC.

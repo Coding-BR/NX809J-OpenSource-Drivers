@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CONSUMERS = {"adc": ("qti-glink-adc", "qti-glink-adc"),
              "pmic-debug": ("pmic-glink-debug", "pmic-glink-debug"),
              "battery-debug": ("qti-battery-debug", "qti_battery_debug"),
-             "charger": ("charger-ulog-glink", "charger-ulog-glink")}
+             "charger": ("charger-ulog-glink", "charger-ulog-glink"),
+             "ucsi": ("ucsi-qti-glink", "ucsi_qti_glink"),
+             "altmode": ("altmode-glink", "altmode-glink")}
 
 
 def sha(path):
@@ -72,7 +74,7 @@ def main():
     if not all(n in pmic_exports for n in owned):
         raise SystemExit("Missing PMIC source export")
     extra_symvers = []
-    if args.consumer == "charger":
+    if args.consumer in ("charger", "ucsi", "altmode"):
         # Validate the cached source build using the same checks as the build
         # driver. Its exports include the logging functions used here.
         from build_source_diagnostic import cache_fingerprint
@@ -138,12 +140,15 @@ def main():
             dest = module / item["target"]
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / item["path"], dest)
-        prefix = ("../vendor/drivers/soc/qcom" if args.consumer == "charger" else
+        prefix = ("../soc-repo/drivers/usb/typec/ucsi" if args.consumer == "ucsi" else
+                  "../vendor/drivers/soc/qcom" if args.consumer == "charger" else
                   "../soc-repo/drivers/iio/adc" if args.consumer == "adc" else "../soc-repo/drivers/soc/qcom")
         flags = (f"-fmacro-prefix-map={module}={prefix} -fdebug-prefix-map={module}={prefix} "
                  f"-fdebug-prefix-map={kernel_out}=../nx809j-kernel-out "
                  f"-I{module}/include -DCONFIG_QTI_PMIC_GLINK=1"
-                 + (" -DCONFIG_IPC_LOGGING=1" if args.consumer == "charger" else ""))
+                 + (" -DCONFIG_IPC_LOGGING=1" if args.consumer in ("charger", "ucsi", "altmode") else "")
+                 + (" -DCONFIG_UCSI_QTI_GLINK=1" if args.consumer == "ucsi" else "")
+                 + (" -DCONFIG_QTI_ALTMODE_GLINK=1" if args.consumer == "altmode" else ""))
         run(make + ["M=" + str(module), "KCFLAGS=" + flags,
                     "KBUILD_EXTRA_SYMBOLS=" + " ".join(map(str, [symvers, pmic_symvers, *extra_symvers])), "modules"],
             f"adc-build-{attempt}.log")
@@ -152,7 +157,7 @@ def main():
         raise SystemExit("Independent ADC builds differ")
     actual = versions(candidate, "--show-modversions")
     expected = {**generated, **{n: pmic_exports[n] for n in owned}}
-    if args.consumer == "charger":
+    if args.consumer in ("charger", "ucsi", "altmode"):
         expected.update({n: ipc_exports[n] for n in inputs["ipc_symbols"]})
     if actual != expected:
         raise SystemExit("Linked imports do not match source-generated versions")
@@ -164,6 +169,9 @@ def main():
              "--candidate", candidate, *extra], label + ".json")
     if args.consumer == "adc":
         run([os.sys.executable, ROOT / "tools/test_qti_glink_adc_emulation.py", "--stock", adc_stock,
+             "--candidate", candidate], "emulation.json")
+    if args.consumer == "altmode":
+        run([os.sys.executable, ROOT / "tools/test_altmode_glink_arm64.py", "--stock", adc_stock,
              "--candidate", candidate], "emulation.json")
     funcs, runtime = read(out / "functions.json"), read(out / "runtime.json")
     mismatches = {n: {"stock": original[n], "source": c} for n, c in actual.items() if original[n] != c}
@@ -183,7 +191,7 @@ def main():
               "normalized_runtime_match": runtime["object_normalized_match"],
               "state": "partial_diagnostic", "device_test": False,
               "scope": "Linked to source-generated PMIC exports. Registration CRC and transitive providers remain unresolved."}
-    if args.consumer == "charger":
+    if args.consumer in ("charger", "ucsi", "altmode"):
         report.update(ipc_provider_sha256=sha(ipc_module), source_ipc_imports=len(ipc_owned))
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps(report, sort_keys=True))

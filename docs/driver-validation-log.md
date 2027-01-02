@@ -1885,3 +1885,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## charger-ulog-glink · cadeia de fontes offline
 
 [18/18 funções e runtime normalizado coincidiram](charger-ulog-glink-source-chain-review.md) em duas compilações idênticas. Foram usados 28 CRCs de kernel, três de logging e três do PMIC. O CRC de registro do PMIC diverge. Sem instalação ou teste físico. / Partial source-chain diagnostic, no device test.
+
+## UCSI e Altmode GLINK · cadeias offline
+
+[UCSI e Altmode](usb-glink-source-chain-review.md) tiveram duas compilações idênticas cada. 17/17 e 16/16 funções coincidiram. Altmode passou 3.087 casos ARM64 simulados. O CRC de registro do PMIC diverge. Sem acesso ao aparelho. / Partial, no device access.
