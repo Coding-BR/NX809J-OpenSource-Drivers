@@ -1,0 +1,233 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "a6d062126b1fe57ee128b43b80947f1f3b2e006f8d5b3fb886bc738c75ab415a",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 59,
+  "generated_exports": {
+    "qce_ablk_cipher_req": "0x0f5fc52c",
+    "qce_aead_req": "0x52214136",
+    "qce_clear_driver_stats": "0x8039abeb",
+    "qce_close": "0x90f9cc4c",
+    "qce_disable_clk": "0x90f9cc4c",
+    "qce_dump_req": "0x8039abeb",
+    "qce_enable_clk": "0x90f9cc4c",
+    "qce_f8_multi_pkt_req": "0x642092d1",
+    "qce_f8_req": "0xed500b12",
+    "qce_f9_req": "0xe51db378",
+    "qce_get_crypto_status": "0xcd97050f",
+    "qce_get_driver_stats": "0x8039abeb",
+    "qce_hw_support": "0x25e92a17",
+    "qce_manage_timeout": "0x27db32f2",
+    "qce_open": "0xb8692c08",
+    "qce_pm_table": "0xd29c18b3",
+    "qce_process_sha_req": "0xaa469902",
+    "qce_set_irqs": "0x125b304b",
+    "qce_supports_core_irqs": "0xdc5b5e83"
+  },
+  "kcfi": {
+    "qce_ablk_cipher_req": {
+      "candidate": "0x462910eb",
+      "match": true,
+      "stock": "0x462910eb"
+    },
+    "qce_aead_req": {
+      "candidate": "0x462910eb",
+      "match": true,
+      "stock": "0x462910eb"
+    },
+    "qce_clear_driver_stats": {
+      "candidate": "0x0ef81b7d",
+      "match": true,
+      "stock": "0x0ef81b7d"
+    },
+    "qce_close": {
+      "candidate": "0xc069e464",
+      "match": true,
+      "stock": "0xc069e464"
+    },
+    "qce_disable_clk": {
+      "candidate": "0xc069e464",
+      "match": true,
+      "stock": "0xc069e464"
+    },
+    "qce_dump_req": {
+      "candidate": "0x0ef81b7d",
+      "match": true,
+      "stock": "0x0ef81b7d"
+    },
+    "qce_enable_clk": {
+      "candidate": "0xc069e464",
+      "match": true,
+      "stock": "0xc069e464"
+    },
+    "qce_f8_multi_pkt_req": {
+      "candidate": "0x0835142c",
+      "match": true,
+      "stock": "0x0835142c"
+    },
+    "qce_f8_req": {
+      "candidate": "0x61b5304b",
+      "match": true,
+      "stock": "0x61b5304b"
+    },
+    "qce_f9_req": {
+      "candidate": "0x6aaf1ecb",
+      "match": true,
+      "stock": "0x6aaf1ecb"
+    },
+    "qce_get_crypto_status": {
+      "candidate": "0x6b914239",
+      "match": true,
+      "stock": "0x6b914239"
+    },
+    "qce_get_driver_stats": {
+      "candidate": "0x0ef81b7d",
+      "match": true,
+      "stock": "0x0ef81b7d"
+    },
+    "qce_hw_support": {
+      "candidate": "0x842a16fe",
+      "match": true,
+      "stock": "0x842a16fe"
+    },
+    "qce_manage_timeout": {
+      "candidate": "0xc2a6c845",
+      "match": true,
+      "stock": "0xc2a6c845"
+    },
+    "qce_open": {
+      "candidate": "0xbc55f2a8",
+      "match": true,
+      "stock": "0xbc55f2a8"
+    },
+    "qce_process_sha_req": {
+      "candidate": "0x447c395b",
+      "match": true,
+      "stock": "0x447c395b"
+    },
+    "qce_set_irqs": {
+      "candidate": "0xb2a4ba31",
+      "match": true,
+      "stock": "0xb2a4ba31"
+    },
+    "qce_supports_core_irqs": {
+      "candidate": "0x835425ed",
+      "match": true,
+      "stock": "0x835425ed"
+    }
+  },
+  "kernel_source_imports": 65,
+  "matching_export_count": 19,
+  "matching_raw_functions": 59,
+  "module_provider_states": {
+    "sps_drv": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 65,
+    "source_built_module_export": 13
+  },
+  "scope": "Pinned QCE source, rebuilt SPS provider and kernel CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "sps_alloc_endpoint": {
+      "crc": "0x8a194661",
+      "owner": "sps_drv"
+    },
+    "sps_bam_disable_irqs": {
+      "crc": "0xd8cedbfd",
+      "owner": "sps_drv"
+    },
+    "sps_bam_enable_irqs": {
+      "crc": "0xd8cedbfd",
+      "owner": "sps_drv"
+    },
+    "sps_connect": {
+      "crc": "0xebe7a64f",
+      "owner": "sps_drv"
+    },
+    "sps_deregister_bam_device": {
+      "crc": "0xc9e5f60f",
+      "owner": "sps_drv"
+    },
+    "sps_disconnect": {
+      "crc": "0x4307aada",
+      "owner": "sps_drv"
+    },
+    "sps_free_endpoint": {
+      "crc": "0x14753fe2",
+      "owner": "sps_drv"
+    },
+    "sps_get_config": {
+      "crc": "0xd0e7e873",
+      "owner": "sps_drv"
+    },
+    "sps_pipe_reset": {
+      "crc": "0xcd8e75a6",
+      "owner": "sps_drv"
+    },
+    "sps_register_bam_device": {
+      "crc": "0x7a56421e",
+      "owner": "sps_drv"
+    },
+    "sps_register_event": {
+      "crc": "0xef6802f1",
+      "owner": "sps_drv"
+    },
+    "sps_transfer": {
+      "crc": "0x9d703ace",
+      "owner": "sps_drv"
+    },
+    "sps_transfer_one": {
+      "crc": "0xc3a96060",
+      "owner": "sps_drv"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "sps_drv",
+      "reference": "nx809j-sps-drv-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "qce_ablk_cipher_req": "0x0f5fc52c",
+    "qce_aead_req": "0x52214136",
+    "qce_clear_driver_stats": "0x8039abeb",
+    "qce_close": "0x90f9cc4c",
+    "qce_disable_clk": "0x90f9cc4c",
+    "qce_dump_req": "0x8039abeb",
+    "qce_enable_clk": "0x90f9cc4c",
+    "qce_f8_multi_pkt_req": "0x642092d1",
+    "qce_f8_req": "0xed500b12",
+    "qce_f9_req": "0xe51db378",
+    "qce_get_crypto_status": "0xcd97050f",
+    "qce_get_driver_stats": "0x8039abeb",
+    "qce_hw_support": "0x25e92a17",
+    "qce_manage_timeout": "0x27db32f2",
+    "qce_open": "0xb8692c08",
+    "qce_pm_table": "0xd29c18b3",
+    "qce_process_sha_req": "0xaa469902",
+    "qce_set_irqs": "0x125b304b",
+    "qce_supports_core_irqs": "0xdc5b5e83"
+  },
+  "stock_sha256": "cb2ffdf2e553edf8c15b9fa1b5faa6ce279ecdc6a945805584b100590052cc75",
+  "unused_validated_provider_exports": [],
+  "verified_data_exports": {
+    "qce_pm_table": {
+      "relocations": 2,
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "size": 16,
+      "targets": [
+        "_qce_resume+0",
+        "_qce_suspend+0"
+      ]
+    }
+  },
+  "versions_match": true
+}

@@ -1,0 +1,99 @@
+{
+  "build_metadata_replacements": [],
+  "build_sha256": [
+    "b6a3d77499ae3f4a8309492ea0f2ed367404dcea511e3f806f954d03c8d0b120",
+    "b6a3d77499ae3f4a8309492ea0f2ed367404dcea511e3f806f954d03c8d0b120"
+  ],
+  "candidate_sha256": "b6a3d77499ae3f4a8309492ea0f2ed367404dcea511e3f806f954d03c8d0b120",
+  "data_exports": {
+    "qce_pm_table": {
+      "relocations": 2,
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "size": 16,
+      "targets": [
+        "_qce_resume+0",
+        "_qce_suspend+0"
+      ]
+    }
+  },
+  "device_test": false,
+  "evidence_directory": "validation/qce50-source-review",
+  "exports_match": true,
+  "function_count": 59,
+  "identical_elf": true,
+  "kcfi_exports_match": 18,
+  "limitations": [
+    "The local source adds Coding-BR author and version metadata.",
+    "No device or kernel acceptance test was performed."
+  ],
+  "localversion": "-maybe-dirty-4k",
+  "matching_raw_functions": 59,
+  "module_provider_states": {
+    "sps_drv": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 65,
+    "source_built_module_export": 13
+  },
+  "provider_data_checks": {},
+  "provider_function_checks": {},
+  "provider_runtime_exceptions": {},
+  "source_provider_imports": {
+    "sps_alloc_endpoint": {
+      "crc": "0x8a194661",
+      "owner": "sps_drv"
+    },
+    "sps_bam_disable_irqs": {
+      "crc": "0xd8cedbfd",
+      "owner": "sps_drv"
+    },
+    "sps_bam_enable_irqs": {
+      "crc": "0xd8cedbfd",
+      "owner": "sps_drv"
+    },
+    "sps_connect": {
+      "crc": "0xebe7a64f",
+      "owner": "sps_drv"
+    },
+    "sps_deregister_bam_device": {
+      "crc": "0xc9e5f60f",
+      "owner": "sps_drv"
+    },
+    "sps_disconnect": {
+      "crc": "0x4307aada",
+      "owner": "sps_drv"
+    },
+    "sps_free_endpoint": {
+      "crc": "0x14753fe2",
+      "owner": "sps_drv"
+    },
+    "sps_get_config": {
+      "crc": "0xd0e7e873",
+      "owner": "sps_drv"
+    },
+    "sps_pipe_reset": {
+      "crc": "0xcd8e75a6",
+      "owner": "sps_drv"
+    },
+    "sps_register_bam_device": {
+      "crc": "0x7a56421e",
+      "owner": "sps_drv"
+    },
+    "sps_register_event": {
+      "crc": "0xef6802f1",
+      "owner": "sps_drv"
+    },
+    "sps_transfer": {
+      "crc": "0x9d703ace",
+      "owner": "sps_drv"
+    },
+    "sps_transfer_one": {
+      "crc": "0xc3a96060",
+      "owner": "sps_drv"
+    }
+  },
+  "state": "offline_source_match",
+  "stock_sha256": "cb2ffdf2e553edf8c15b9fa1b5faa6ce279ecdc6a945805584b100590052cc75",
+  "versions_match": true
+}

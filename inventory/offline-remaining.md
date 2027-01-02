@@ -4,18 +4,18 @@ Gerado de [offline-progress.csv](offline-progress.csv). Cada hash original é co
 
 | Inventário / Inventory | Total | CRC de fontes / Source CRC | Sem essa classificação / Outside that classification |
 |---|---:|---:|---:|
-| vendor_dlkm | 305 | 169 | 136 |
+| vendor_dlkm | 305 | 170 | 135 |
 | vendor_boot_only | 111 | 99 | 12 |
-| total | 416 | 268 | 148 |
+| total | 416 | 269 | 147 |
 
 ## Distribuição / Breakdown
 
 | Estado / State | Quantidade / Count |
 |---|---:|
 | `legacy_normalized_report` | 17 |
-| `legacy_strict_report` | 37 |
+| `legacy_strict_report` | 36 |
 | `no_indexed_candidate` | 7 |
-| `offline_match_source_crc` | 268 |
+| `offline_match_source_crc` | 269 |
 | `offline_match_with_partial_provider` | 29 |
 | `partial_report` | 58 |
 

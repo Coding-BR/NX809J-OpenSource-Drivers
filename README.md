@@ -12,6 +12,8 @@
 
 **GLINK packet · parcial offline.** [30/30 funções, 98/98 CRCs e 6 verificações simuladas](docs/glink-pkt-source-offline.md). O provedor GLINK permanece parcial. / The GLINK provider remains partial.
 
+**QCE50 · comparação offline.** [59/59 funções, 78/78 CRCs e 19/19 exportações](docs/qce50-source-offline.md). A operação física segue sem validação nesta revisão. / Physical operation was not verified in this review.
+
 **GLINK · diagnóstico parcial.** [792 cenários simulados coincidiram](docs/qcom-glink-stock-behavior.md). Duas instruções e o runtime ainda diferem. A variante de comparação não deve ser instalada. / Comparison variant is not for installation.
 
 **Pinctrl LPI · parcial offline.** [30/30 funções, 49/49 CRCs e 29 verificações simuladas](docs/pinctrl-lpi-source-offline.md) coincidem. Provedores transitivos parciais. / Transitive providers remain partial.

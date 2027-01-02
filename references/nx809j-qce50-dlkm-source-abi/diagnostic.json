@@ -1,0 +1,65 @@
+{
+  "config_defines": [
+    "CONFIG_SPS=1"
+  ],
+  "data_exports": [
+    "qce_pm_table"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "qce_ablk_cipher_req",
+    "qce_aead_req",
+    "qce_clear_driver_stats",
+    "qce_close",
+    "qce_disable_clk",
+    "qce_dump_req",
+    "qce_enable_clk",
+    "qce_f8_multi_pkt_req",
+    "qce_f8_req",
+    "qce_f9_req",
+    "qce_get_crypto_status",
+    "qce_get_driver_stats",
+    "qce_hw_support",
+    "qce_manage_timeout",
+    "qce_open",
+    "qce_process_sha_req",
+    "qce_set_irqs",
+    "qce_supports_core_irqs"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/securemsm-kernel/crypto-qti",
+  "module_include_dirs": [
+    "include",
+    "."
+  ],
+  "nonfatal_warnings": [
+    "shift-count-overflow"
+  ],
+  "provider_symbols": {
+    "sps_alloc_endpoint": "sps_drv",
+    "sps_bam_disable_irqs": "sps_drv",
+    "sps_bam_enable_irqs": "sps_drv",
+    "sps_connect": "sps_drv",
+    "sps_deregister_bam_device": "sps_drv",
+    "sps_disconnect": "sps_drv",
+    "sps_free_endpoint": "sps_drv",
+    "sps_get_config": "sps_drv",
+    "sps_pipe_reset": "sps_drv",
+    "sps_register_bam_device": "sps_drv",
+    "sps_register_event": "sps_drv",
+    "sps_transfer": "sps_drv",
+    "sps_transfer_one": "sps_drv"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned QCE source, rebuilt SPS provider and kernel CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "sps_drv",
+      "reference": "nx809j-sps-drv-source-abi"
+    }
+  ],
+  "stock_sha256": "cb2ffdf2e553edf8c15b9fa1b5faa6ce279ecdc6a945805584b100590052cc75",
+  "verify_dependencies": true
+}

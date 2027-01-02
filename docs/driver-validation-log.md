@@ -1845,3 +1845,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## glink_pkt · revisão offline
 
 [30 funções, 98 CRCs e 6 verificações simuladas](glink-pkt-source-offline.md) coincidiram. Provedor GLINK parcial. Sem acesso ao aparelho. / GLINK remains partial. No device access.
+
+## qce50_dlkm · revisão offline
+
+[59 funções, 78 CRCs, 19 exportações e 15 verificações simuladas](qce50-source-offline.md) coincidiram. O provedor SPS foi recompilado de fonte. Sem acesso ao aparelho. / The SPS provider was rebuilt from source. No device access.

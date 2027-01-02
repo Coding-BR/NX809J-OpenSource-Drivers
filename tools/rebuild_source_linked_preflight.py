@@ -149,6 +149,7 @@ def main():
     symvers = a.output / "providers.symvers"
     symvers.write_text("".join("\t".join(r) + "\n" for r in combined))
     hashes = []
+    data_checks = []
     for label in ("a", "b"):
         out = a.output / label
         out.mkdir()
@@ -187,6 +188,10 @@ def main():
             if not re.fullmatch(r"CONFIG_[A-Z0-9_]+(?:=[01])?", define):
                 p.error("Invalid configuration define")
             flags += " -D" + define
+        for warning in config.get("nonfatal_warnings", []):
+            if warning not in {"macro-redefined", "shift-count-overflow"}:
+                p.error("Unsupported nonfatal warning")
+            flags += " -Wno-error=" + warning
         for inc in config.get("module_include_dirs", []):
             flags += " -I" + str(module / inc)
         for inc in config.get("module_forced_includes", []):
@@ -217,6 +222,21 @@ def main():
                 subprocess.run([sys.executable, str(ROOT / "tools" / tool), "--stock", str(a.stock),
                                 "--candidate", str(candidate), *options], stdout=log, check=True)
         functions = json.loads((out / "functions.json").read_text())
+        if config.get("kcfi_symbols"):
+            kcfi = json.loads((out / "kcfi.json").read_text())
+            if set(kcfi) != set(config["kcfi_symbols"]) or not all(v["match"] for v in kcfi.values()):
+                p.error("KCFI export comparison failed")
+        if config.get("data_exports"):
+            verified = sorted(n for n, v in functions.items() if v["stock"] and v["candidate"]
+                              and v["direct_external_branches_match"]
+                              and v["stock"]["raw_sha256"] == v["candidate"]["raw_sha256"])
+            checked = subprocess.check_output([
+                sys.executable, str(ROOT / "tools/check_module_data_exports.py"),
+                "--stock", str(a.stock), "--candidate", str(candidate),
+                "--object", *config["data_exports"], "--verified-function", *verified,
+                "--verified-import", *sorted(original)], text=True)
+            data_checks.append(json.loads(checked))
+            (out / "data-exports.json").write_text(checked)
         matches = sum(bool(v["stock"] and v["candidate"] and v["direct_external_branches_match"]
                            and v["stock"]["raw_sha256"] == v["candidate"]["raw_sha256"])
                       for v in functions.values())
@@ -230,12 +250,14 @@ def main():
             p.error("Candidate comparison failed")
     if hashes[0] != hashes[1]:
         p.error("Independent ELF builds differ")
+    if data_checks and data_checks[0] != data_checks[1]:
+        p.error("Independent data export checks differ")
     result = dict(state="offline_match_with_partial_provider" if "partial_diagnostic" in states.values()
                   else "offline_source_match", stock_sha256=sha(a.stock), candidate_sha256=hashes[0],
                   build_sha256=hashes, identical_elf=True, function_count=report["function_count"],
                   matching_raw_functions=report["function_count"], normalized_runtime_match=True,
                   versions_match=True, exports_match=True, provider_counts=report["provider_counts"],
-                  module_provider_states=states, provider_runtime_exceptions=provider_exceptions, provider_function_checks=provider_function_checks, provider_data_checks=provider_data_checks, build_metadata_replacements=config.get("build_metadata_replacements", []), localversion="-maybe-dirty-4k", device_test=False)
+                  module_provider_states=states, provider_runtime_exceptions=provider_exceptions, provider_function_checks=provider_function_checks, provider_data_checks=provider_data_checks, kcfi_exports_match=len(config.get("kcfi_symbols", [])), data_exports=data_checks[0] if data_checks else {}, build_metadata_replacements=config.get("build_metadata_replacements", []), localversion="-maybe-dirty-4k", device_test=False)
     (a.output / "audit.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps(result, indent=2, sort_keys=True))
 
