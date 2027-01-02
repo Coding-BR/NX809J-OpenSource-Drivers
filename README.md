@@ -2355,3 +2355,5 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 **gh_rm_drv · ativo no ensaio / active in trial.** O [ensaio autorizado](docs/gh-rm-drv-device-trial.md) confirmou boot, identidade e vínculos. Tela e áudio curto confirmados pelo usuário. / Direct resource-manager operations and suspend/resume remain untested.
 
 **qcom_tzmem · ensaio preparado / trial prepared.** O [par AVB](validation/qcom-tzmem-boot-trial-20270102.json) preserva os sete módulos ativos validados. O original permanece ativo. / A specific trial authorization is pending.
+
+**mem-prot e gh_rm_heap_manager · validados offline / validated offline.** [mem-prot](docs/mem-prot-offline-review.md) e [gh_rm_heap_manager](docs/gh-rm-heap-manager-offline-review.md) passaram nas comparações locais e na assinatura. / No device trials.
