@@ -6,13 +6,13 @@ O [manifesto](../references/nx809j-boot-candidates/gh_rm_drv.json) identifica as
 
 Duas compilações independentes com caminhos normalizados produziram o mesmo ELF. Coincidiram 129/129 funções em bytes, 85/85 CRCs de importação, 67/67 de exportação e 124/124 prefixos KCFI identificáveis. O runtime normalizado, dados nomeados, BSS, classes de exportação e metadados conferiram. O original não expôs identificadores de tipo KCFI comparáveis.
 
-Dos 85 imports, 79 vieram de provedores do kernel compilados e seis de exportações dos provedores de módulo recompilados. A cópia assinada foi verificada localmente. O ensaio físico depende da sequência de provedores e da preparação de um par AVB que preserve os módulos ativos. Ainda não foi gravada esta candidata.
+Dos 85 imports, 79 vieram de provedores do kernel compilados e seis de exportações dos provedores de módulo recompilados. A cópia assinada foi verificada localmente. O ensaio físico depende da sequência de provedores e da preparação de um par AVB que preserve os módulos ativos. O [par AVB](../validation/gh-rm-drv-boot-trial-20270102.json) preservou os seis módulos ativos validados. A [base](../validation/gh-rm-drv-device-baseline-20270102.json) confirmou a identidade original e os vínculos. Ainda não foi gravada esta candidata.
 
 ## English
 
 Two clean path-normalized builds produced the same ELF. All 129 function bodies, 85 import CRCs, 67 export CRCs and 124 identifiable KCFI prefixes matched. Normalized runtime, named data, BSS, export classes and metadata matched. Stock KCFI type IDs were unavailable.
 
-The 85 imports came from 79 source-built kernel symbols and six module exports from source-built providers. The signed copy passed local checks. A physical trial requires the provider sequence and an AVB pair preserving active modules. The candidate has not been installed.
+The 85 imports came from 79 source-built kernel symbols and six module exports from source-built providers. The signed copy passed local checks. A physical trial requires the provider sequence and an AVB pair preserving active modules. The AVB pair preserved six validated modules. The read-only baseline confirmed stock identity and bindings. The candidate has not been installed.
 
 ## Evidências / Evidence
 
@@ -32,3 +32,5 @@ OUT="$BUILD_B" bash tools/build_boot_candidate.sh gh_rm_drv
 python3 tools/check_gh_rm_drv_reproducibility.py \
   --first "$BUILD_A" --second "$BUILD_B" --stock "$VENDOR_BOOT/gh_rm_drv.ko"
 ~~~
+
+[Preparação](../tools/prepare_gh_rm_drv_boot_trial.py) · [TWRP](../tools/gh_rm_drv_boot_trial.sh) · [Sonda / Probe](../tools/probe_gh_rm_drv_boot_trial.py)
