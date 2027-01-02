@@ -42,3 +42,9 @@ The PMIC was built twice with the new SSR and PDR providers. ADC was rebuilt aga
 [PMIC functions](../validation/qti-pmic-glink-ssr-source-review/functions.json) · [ADC emulation](../validation/qti-glink-adc-ssr-source-review/emulation.json) · [PMIC source configuration](../references/nx809j-qti-pmic-glink-ssr-source-review/diagnostic.json)
 
 O script de reprodução também compila o PMIC. Para repetir o ADC com esse cache, use `--pmic-reference nx809j-qti-pmic-glink-ssr-source-review` no comando de [GLINK debug](qti-glink-debug-source-chain-review.md), com `--consumer adc`. / The reproduction script also builds PMIC. Use the indicated option for the ADC build.
+
+## Comparação adicional com LineageOS / Additional LineageOS comparison
+
+A [fonte fixada do LineageOS SM8550](../references/lineage-sm8550-pmic-glink-review/sources.json) tem o mesmo texto na função de registro e na API do cabeçalho após a guarda de inclusão. O restante do driver difere em tratamento de erros, aliases e rastreamento. A comparação não resolveu o CRC de registro. [Resultado](../validation/pmic-glink-lineage-source-review.json) · `python3 tools/audit_pmic_glink_lineage_source.py`.
+
+The pinned LineageOS SM8550 source has identical registration text and header API after the include guard. Other driver behavior differs. This comparison did not resolve the registration CRC.
