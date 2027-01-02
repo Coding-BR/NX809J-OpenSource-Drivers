@@ -1921,3 +1921,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## msm-eva · comparação de tipos BTF
 
 [A comparação](msm-eva-offline-review.md) encontrou uma possível colisão de nomes privados em `clock_info`. O CRC de `msm_cvp_open` continua divergente. Sem instalação. / A possible private type-name collision was identified. The export CRC remains unresolved.
+
+## 2027-01-02 · mem_buf · par AVB preparado
+
+[O par local](../validation/mem-buf-boot-trial-20270102.json) passou nas verificações AVB. A [linha de base](../validation/mem-buf-device-baseline-20270102.json) confirmou as identidades originais. O [procedimento TWRP](mem-buf-offline-review.md#par-avb-e-preparação-do-ensaio--avb-pair-and-trial-preparation) está preparado. Sem gravação ou teste físico. / The AVB pair and read-only baseline passed. TWRP access, specific authorization and physical testing remain pending.

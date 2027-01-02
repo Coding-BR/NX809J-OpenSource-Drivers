@@ -51,3 +51,15 @@ The device was read only. Android booted in slot A, and live Build IDs for the t
 ### Reproduction
 
 Prepare an isolated ARM64 kernel output with `CONFIG_LOCALVERSION="-maybe-dirty-4k"` and `CONFIG_LOCALVERSION_AUTO=n`. Use Clang r536225, the source-built providers and Python with pyelftools. Use new output directories without spaces or parentheses. Run the commands above twice with distinct output directories. Kbuild and link path mappings make the builds comparable using the same prepared kernel output.
+
+## Par AVB e preparação do ensaio / AVB pair and trial preparation
+
+O [par completo](../validation/mem-buf-boot-trial-20270102.json) passou na verificação local da assinatura AVB, da chave pública da raiz, do hash de `vendor_boot` e dos descritores não relacionados. O ramdisk contém somente a substituição pretendida. A chave privada de teste permanece fora do repositório. Os hashes dos backups locais foram reconferidos. A [coleta de base](../validation/mem-buf-device-baseline-20270102.json) confirmou o boot, os Build IDs originais e os vínculos dos provedores. Nenhuma gravação foi feita nesta etapa.
+
+O [script do TWRP](../tools/mem_buf_boot_trial.sh) confere versão, slot, partições, montagem, tamanhos e hashes. Após autorização específica e confirmação do acesso ao TWRP, coloque na mesma pasta do script os arquivos `test-vendor_boot.img`, `test-vbmeta.img`, `recovery-vendor_boot.img` e `recovery-vbmeta.img` do par verificado. Execute primeiro `sh mem_buf_boot_trial.sh --preflight`. A gravação autorizada usa `--authorized-mem-buf-write` e verifica os hashes antes do reinício. A restauração usa `--authorized-mem-buf-restore` com os backups verificados. O script não reinicia o aparelho.
+
+Após o boot, a [sonda](../tools/probe_mem_buf_boot_trial.py) confere os Build IDs, os vínculos e os hashes das partições. Gráficos, áudio, transferências de memória e suspensão/retomada exigem validação funcional adicional. O acesso atual ao TWRP e a autorização específica continuam necessários antes de gravar.
+
+The complete pair passed local AVB signature, public root key, boot hash and unrelated descriptor checks. The ramdisk has only the intended module replacement. The private test key stays outside Git. Local backup hashes were checked again. The read-only baseline confirmed boot, stock Build IDs and provider bindings. No device write occurred in this stage.
+
+The TWRP script checks the version, slot, partitions, mounts, sizes and hashes. Specific authorization and current TWRP access are required before writing. The script does not reboot. After boot the probe checks identities, bindings and partition hashes. Graphics, audio, memory transfers and suspend/resume still need functional testing.
