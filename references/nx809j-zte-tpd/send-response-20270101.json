@@ -1,0 +1,29 @@
+{
+  "scope": "Typed command response framing.",
+  "baseline_revision": "31ad5eb2fb230370d18366a26a061b6eb1d5ad09",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/syna_cdev_ioctls.c": {
+      "sha256": "9bf515bbf98192836068733eaeb4e947ac277d4365dd374f9b947b7c1c3e9269",
+      "previous_sha256": "643fd9d4a795cd7a1fc41ce2cec792280d61b9e22a2fc4c504eda73a59a6d4c3"
+    },
+    "tools/audit_zte_tpd_partial.py": {
+      "sha256": "5d117eb2bc55faab41424a8a4e071568f9dd5f0cb20110d11957a1f7a2322418",
+      "previous_sha256": "6cfdf2019b3b456e1fe29f3fedbb2477f37f81a3ad0e707dd4c5016051ee72e7"
+    },
+    "tools/run_zte_tpd_suites.py": {
+      "sha256": "b467ebb6fb61cb6371a484a2714932f93e93f110fc5f8110ef1ef8428d8db09f",
+      "previous_sha256": "6c9e079ab843d1f7e2763df43f323bd19afdca11915e83eadbb4b903d9bb597a"
+    },
+    "tools/audit_zte_tpd_send_response.py": {
+      "sha256": "1f46943dc1d4becc1bdadc41fbc61d2818b46c1b15d26954d1d4cdb1e862ceaa"
+    },
+    "tools/test_zte_tpd_send_response.py": {
+      "sha256": "801ea1b315443ebbea34b68d2a21ffd4552a2828692c131ef0b491020ca92599"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled command responses.",
+  "limitations": "Physical operation and full binary equivalence remain unverified. No candidate installed."
+}

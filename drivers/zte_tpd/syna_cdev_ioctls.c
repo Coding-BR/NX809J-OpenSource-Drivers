@@ -246,6 +246,39 @@ static __always_inline u32 syna_cdev_consume_frame(
 	return size;
 }
 
+/* Encode the command reply in the shared character-device buffer. */
+static __always_inline int syna_cdev_encode_response(
+		u8 *out, u32 capacity, u32 request_size, u8 code,
+		const struct tcm_buffer *response, const struct tcm_dev *tcm,
+		s32 prefix)
+{
+	u32 length = response->data_length;
+
+	memset(out, 0, request_size);
+	out[0] = code;
+	put_unaligned_le16((u16)length, out + 1);
+	if (length > capacity) {
+		printk(unk_361C4, "syna_cdev_ioctl_send_message", capacity);
+		return -EOVERFLOW;
+	}
+	if (length) {
+		if (!response->data || capacity < 3 || length > capacity - 3 ||
+		    length > response->buf_size) {
+			if (response->data && length > response->buf_size)
+				printk(unk_3944E, "syna_pal_mem_cpy", response->buf_size);
+			printk(unk_341B8, "syna_cdev_ioctl_send_message", capacity);
+			return -EINVAL;
+		}
+		memcpy(out + 3, response->data, length);
+		if (prefix > 1) {
+			put_unaligned_le16(tcm->prediction_marker, out + 3 + length);
+			if ((u16)prefix != 2)
+				out[5 + length] = tcm->marker_byte;
+		}
+	}
+	return 3 + length + (prefix > 0 ? prefix : 0);
+}
+
 __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __int64 a3)
 {
   u8 queued_types[256];
@@ -393,10 +426,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v224; // x9
   unsigned int v225; // w25
   __int64 v226; // x2
-  int v227; // w8
-  int v228; // w9
-  __int16 v229; // w8
-  unsigned int v230; // w12
   int v231; // w8
   __int64 v232; // x22
   unsigned __int64 v233; // x8
@@ -972,88 +1001,45 @@ LABEL_469:
                   (unsigned int)qword_31700)
               & 0x80000000) != 0 )
             printk(unk_36B40, "syna_cdev_ioctl_send_message", (unsigned __int8)*v200);
-          memset(v200, 0, v25);
-          *v200 = response_code;
-          *(_WORD *)(v200 + 1) = (u16)response.data_length;
-          v226 = (unsigned int)qword_31660;
-          if ( (unsigned int)qword_31660 < response.data_length )
-          {
-            printk(unk_361C4, "syna_cdev_ioctl_send_message", (unsigned int)qword_31660);
-            LODWORD(v6) = -75;
+          v226 = (u32)qword_31660;
+          v231 = syna_cdev_encode_response(v200, v226, v25, response_code,
+                                           &response, (struct tcm_dev *)(unsigned long)v65,
+                                           (s32)HIDWORD(qword_31700));
+          if (v231 < 0) {
+            LODWORD(v6) = v231;
+            goto LABEL_325;
           }
-          else
-          {
-            if ( !response.data_length )
-              goto LABEL_316;
-            if ( v200 != (_BYTE *)-3LL && response.data )
-            {
-              if ( response.data_length <= (unsigned int)(qword_31660 - 3) && response.data_length <= response.buf_size )
-              {
-                memcpy(v200 + 3, response.data, response.data_length);
-                v227 = HIDWORD(qword_31700);
-                if ( SHIDWORD(qword_31700) <= 1 )
-                  goto LABEL_317;
-                v228 = response.data_length;
-                v229 = *(_WORD *)(v65 + 898);
-                v230 = response.data_length + 4;
-                v200[response.data_length + 3] = v229;
-                v200[v230] = HIBYTE(v229);
-                v227 = HIDWORD(qword_31700);
-                if ( WORD2(qword_31700) == 2 )
-                  goto LABEL_317;
-                v200[v228 + 5] = *(_BYTE *)(v65 + 901);
-LABEL_316:
-                v227 = HIDWORD(qword_31700);
-LABEL_317:
-                v231 = response.data_length + (v227 & ~(v227 >> 31));
-                v232 = (unsigned int)(v231 + 3);
-                LODWORD(v282) = v231 + 3;
-                if ( v231 + 3 < 0 )
-                {
-                  __break(0x800u);
-                }
-                else
-                {
-                  _check_object_size(v200, (unsigned int)(v231 + 3), 1);
-                  if ( (*(_BYTE *)(StatusReg + 70) & 0x20) != 0 || (v233 = v27, (*(_QWORD *)StatusReg & 0x4000000) != 0) )
-                    v233 = v27 & ((__int64)(v27 << 8) >> 8);
-                  if ( 0x8000000000LL - v232 >= v233 )
-                  {
-                    v234 = _ReadStatusReg(DAIF);
-                    /* asm msr daifset */
-                    v236 = *(_QWORD *)(StatusReg + 8);
-                    _WriteStatusReg(
-                      TTBR1_EL1,
-                      v236 & 0xFFFF000000000000LL | _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL);
-                    _WriteStatusReg(TTBR0_EL1, v236);
-                    __isb(0xFu);
-                    _WriteStatusReg(DAIF, v234);
-                    LODWORD(v232) = _arch_copy_to_user(v27 & 0xFF7FFFFFFFFFFFFFLL, v200, v232);
-                    v237 = _ReadStatusReg(DAIF);
-                    /* asm msr daifset */
-                    v239 = _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL;
-                    _WriteStatusReg(TTBR0_EL1, v239 - 4096);
-                    _WriteStatusReg(TTBR1_EL1, v239);
-                    __isb(0xFu);
-                    _WriteStatusReg(DAIF, v237);
-                  }
-                }
-                if ( (_DWORD)v232 )
-                {
-                  printk(unk_36141, "syna_cdev_ioctl_send_message", v226);
-                  LODWORD(v6) = -52;
-                }
-                else
-                {
-                  LODWORD(v6) = v282;
-                }
-                goto LABEL_325;
-              }
-              printk(unk_3944E, "syna_pal_mem_cpy", response.buf_size);
-            }
-            printk(unk_341B8, "syna_cdev_ioctl_send_message", v226);
-            LODWORD(v6) = -22;
+          v232 = (u32)v231;
+          LODWORD(v282) = v231;
+          _check_object_size(v200, v232, 1);
+          if ((*(_BYTE *)(StatusReg + 70) & 0x20) != 0 ||
+              (v233 = v27, (*(_QWORD *)StatusReg & 0x4000000) != 0))
+            v233 = v27 & ((__int64)(v27 << 8) >> 8);
+          if (0x8000000000LL - v232 >= v233) {
+            v234 = _ReadStatusReg(DAIF);
+            /* asm msr daifset */
+            v236 = *(_QWORD *)(StatusReg + 8);
+            _WriteStatusReg(TTBR1_EL1, v236 & 0xFFFF000000000000LL |
+                            _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL);
+            _WriteStatusReg(TTBR0_EL1, v236);
+            __isb(0xFu);
+            _WriteStatusReg(DAIF, v234);
+            LODWORD(v232) = _arch_copy_to_user(v27 & 0xFF7FFFFFFFFFFFFFLL, v200, v232);
+            v237 = _ReadStatusReg(DAIF);
+            /* asm msr daifset */
+            v239 = _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL;
+            _WriteStatusReg(TTBR0_EL1, v239 - 4096);
+            _WriteStatusReg(TTBR1_EL1, v239);
+            __isb(0xFu);
+            _WriteStatusReg(DAIF, v237);
           }
+          if ((u32)v232) {
+            printk(unk_36141, "syna_cdev_ioctl_send_message", v226);
+            LODWORD(v6) = -52;
+          } else {
+            LODWORD(v6) = v282;
+          }
+          goto LABEL_325;
         }
 LABEL_325:
         if ( (unsigned __int8)qword_31698 == 1 )

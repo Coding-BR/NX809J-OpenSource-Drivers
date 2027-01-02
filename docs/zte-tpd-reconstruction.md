@@ -1784,3 +1784,13 @@ A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.j
 Código e vermagic diferem do original. O Module.symvers completo permanece indisponível. A ligação usa a tabela restrita de 156 versões verificadas descrita acima. A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original em execução e o vínculo SPI. A operação física da candidata segue sem teste.
 
 **English.** Frame consumption passed modeled checks. The original remains bound on the phone. The candidate is partial and uninstalled, with physical operation and full equivalence unverified.
+
+## Resposta de comando · 01/01/2027 / Command response
+
+**Parcial. Não instalar.** A montagem da resposta usa os campos tipados do buffer e do controlador, preservando a ordem dos bytes, o marcador e os códigos de retorno. [Proveniência](../references/nx809j-zte-tpd/send-response-20270101.json) · [Referências consultadas](../references/nx809j-zte-tpd/send-response-sources-20270101.json).
+
+[4.320 cenários](../validation/zte-tpd-send-response-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-send-response-suites-20270101.json) reuniu 218 suítes e 947.307 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-send-response-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-send-response-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-send-response-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-send-response-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-send-response-trial-20270101.json) mantém a instalação pendente.
+
+O código e o vermagic diferem do original. O Module.symvers completo permanece indisponível. A ligação usa a tabela restrita de 156 versões verificadas descrita acima. A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original vinculado ao SPI. A candidata não foi instalada nem testada fisicamente.
+
+**English.** Command response framing passed modeled checks. The candidate remains partial and uninstalled. Full equivalence and physical operation remain unverified.
