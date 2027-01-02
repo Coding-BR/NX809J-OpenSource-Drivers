@@ -1997,3 +1997,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · qcom-scm · revisão offline
 
 [Dois builds idênticos](../validation/qcom-scm-reproducibility-20270102.json) coincidiram em 132 funções, 93 CRCs de importação, 98 de exportação e 124 prefixos KCFI. A assinatura foi verificada localmente. Sem gravação desta candidata. [Revisão](qcom-scm-offline-review.md). / Device testing remains pending.
+
+## 2027-01-02 · gh_rm_drv · ensaio autorizado
+
+[Boot, identidade e vínculos](gh-rm-drv-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Operações diretas e suspensão/retomada seguem pendentes. / Direct operations and suspend/resume remain untested.
