@@ -1929,3 +1929,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · mem_buf · ensaio autorizado
 
 [Boot, identidade e vínculos](mem-buf-device-trial.md) conferidos. Tela e áudio curto confirmados pelo usuário. Transferências diretas e suspensão/retomada pendentes. / Boot, identity and binding passed. The user confirmed display and short audio playback. Direct transfers and suspend/resume remain untested.
+
+## 2027-01-02 · mem_buf_msgq · candidata preparada
+
+[Três builds idênticos](../validation/mem-buf-msgq-reproducibility-20270102.json) coincidiram em 12 funções, 42 CRCs de importação, 11 de exportação e 12 prefixos KCFI. A assinatura e o par AVB foram verificados localmente. O `mem_buf` ativo foi preservado na imagem. Sem gravação da candidata. [Revisão](mem-buf-msgq-offline-review.md). / The candidate is prepared offline. A specific device trial remains pending.

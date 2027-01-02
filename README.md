@@ -2323,3 +2323,5 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 **mem_buf · ensaio preparado / trial prepared.** O [procedimento](docs/mem-buf-offline-review.md#par-avb-e-preparação-do-ensaio--avb-pair-and-trial-preparation) inclui verificação no TWRP e uma sonda de identidade. A [linha de base](validation/mem-buf-device-baseline-20270102.json) foi coletada sem gravação. A instalação e os testes físicos continuam pendentes. / The baseline was collected read-only. Installation and physical tests remain pending.
 
 **mem_buf · ativo no aparelho / active on device.** O [ensaio autorizado](docs/mem-buf-device-trial.md) confirmou boot, identidade e vínculos. Tela e áudio curto foram confirmados pelo usuário. Transferências diretas e suspensão/retomada seguem pendentes. / Boot, identity and binding passed. Direct transfers and suspend/resume remain untested.
+
+**mem_buf_msgq · preparado / prepared.** A [revisão](docs/mem-buf-msgq-offline-review.md) registra três builds idênticos, assinatura e par AVB verificados. A candidata ainda não foi instalada. / The candidate has not been installed.

@@ -89,9 +89,14 @@ python3 "$ROOT/tools/prepare_boot_candidate_symvers.py" --manifest "$MANIFEST" -
  --source-report "$ROOT/validation/smmu-generic-kernel-provider-abis.json" \
  --source-report "$ROOT/validation/ipc-kernel-provider-abis.json" \
  "${module_provider_args[@]}" --symvers "$OUT/providers.symvers" --output "$OUT/providers.json"
+# Optional path normalization makes independent output directories comparable.
+debug_map=""
+if [[ "${NORMALIZE_BUILD_PATHS:-0}" = 1 ]]; then
+ debug_map="-fdebug-prefix-map=$OUT=../nx809j-build"
+fi
 make -C "$KERNEL_SOURCE" O="$OUT/kernel-out" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
  KBUILD_SYMTYPES=1 CONFIG_DEBUG_INFO_BTF= CONFIG_DEBUG_INFO_BTF_MODULES= M="$OUT/module" \
- KCFLAGS="-fmacro-prefix-map=$OUT/module=../soc-repo" KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" \
+ KCFLAGS="-fmacro-prefix-map=$OUT/module=../soc-repo $debug_map" KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" \
  -j1 modules >> "$OUT/build.log" 2>&1
 CANDIDATE="$OUT/module/$MODULE.ko"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$CANDIDATE" --codetag-lines > "$OUT/runtime.json"
