@@ -115,3 +115,9 @@ Reproduce the wrapper test with the newly built candidate and the original modul
 "$TEST_PYTHON" tools/test_aw9620x_update_firmware.py \
   --stock "$STOCK" --candidate "$CANDIDATE" --output "$NEW_REPORT"
 ~~~
+
+### Decisão inicial de atualização / Initial update decision
+
+[150 cenários ARM64](../validation/aw9620x-firmware-wrapper-20270102/gate.json) compararam a decisão de iniciar o protocolo, incluindo versões iguais, diferentes, atualização direta e falha de leitura. O teste para ao entrar no protocolo. A transferência, a gravação e a recuperação do firmware ainda precisam de comparação e validação física.
+
+[150 ARM64 scenarios](../validation/aw9620x-firmware-wrapper-20270102/gate.json) compared the decision to enter the protocol, including equal and different versions, direct updates and read failures. The test stops at protocol entry. Firmware transfer, writing and recovery remain unverified.
