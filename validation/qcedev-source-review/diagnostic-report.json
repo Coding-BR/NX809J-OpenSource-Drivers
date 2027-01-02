@@ -1,0 +1,91 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "1a0f1fa78b26614d7b7a6fa06193387f6077aa32ee292c9cb0b746dacf8f868c",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 46,
+  "generated_exports": {},
+  "kernel_source_imports": 79,
+  "matching_export_count": 0,
+  "matching_raw_functions": 46,
+  "module_provider_states": {
+    "mem_buf_dev": "offline_source_match",
+    "qce50_dlkm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 79,
+    "source_built_module_export": 12
+  },
+  "scope": "Pinned QCE device source with rebuilt QCE and memory-buffer providers.",
+  "signed": false,
+  "source_provider_imports": {
+    "mem_buf_dma_buf_exclusive_owner": {
+      "crc": "0x4094732d",
+      "owner": "mem_buf_dev"
+    },
+    "qce_ablk_cipher_req": {
+      "crc": "0x0f5fc52c",
+      "owner": "qce50_dlkm"
+    },
+    "qce_close": {
+      "crc": "0x90f9cc4c",
+      "owner": "qce50_dlkm"
+    },
+    "qce_disable_clk": {
+      "crc": "0x90f9cc4c",
+      "owner": "qce50_dlkm"
+    },
+    "qce_enable_clk": {
+      "crc": "0x90f9cc4c",
+      "owner": "qce50_dlkm"
+    },
+    "qce_get_crypto_status": {
+      "crc": "0xcd97050f",
+      "owner": "qce50_dlkm"
+    },
+    "qce_hw_support": {
+      "crc": "0x25e92a17",
+      "owner": "qce50_dlkm"
+    },
+    "qce_manage_timeout": {
+      "crc": "0x27db32f2",
+      "owner": "qce50_dlkm"
+    },
+    "qce_open": {
+      "crc": "0xb8692c08",
+      "owner": "qce50_dlkm"
+    },
+    "qce_process_sha_req": {
+      "crc": "0xaa469902",
+      "owner": "qce50_dlkm"
+    },
+    "qce_set_irqs": {
+      "crc": "0x125b304b",
+      "owner": "qce50_dlkm"
+    },
+    "qce_supports_core_irqs": {
+      "crc": "0xdc5b5e83",
+      "owner": "qce50_dlkm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qce50_dlkm",
+      "reference": "nx809j-qce50-dlkm-source-abi"
+    },
+    {
+      "module": "mem_buf_dev",
+      "reference": "nx809j-mem-buf-dev-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "45a423cde2f495202a2b4b97748cdec035ff0b3a421c36df54180878739a5185",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

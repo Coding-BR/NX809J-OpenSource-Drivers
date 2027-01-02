@@ -1,0 +1,87 @@
+{
+  "build_metadata_replacements": [],
+  "build_sha256": [
+    "e9c808bd2addd68e6737fae85d6a494ec52a9f3cbb65da8b9e33c9745dbf060c",
+    "e9c808bd2addd68e6737fae85d6a494ec52a9f3cbb65da8b9e33c9745dbf060c"
+  ],
+  "candidate_sha256": "e9c808bd2addd68e6737fae85d6a494ec52a9f3cbb65da8b9e33c9745dbf060c",
+  "data_exports": {},
+  "device_test": false,
+  "evidence_directory": "validation/qcedev-source-review",
+  "exports_match": true,
+  "function_count": 46,
+  "identical_elf": true,
+  "kcfi_exports_match": 0,
+  "limitations": [
+    "Local author and version metadata were added.",
+    "The legacy unused msm_ion.h include was removed from qcedev_smmu.h.",
+    "No device or kernel acceptance test was performed."
+  ],
+  "localversion": "-maybe-dirty-4k",
+  "matching_raw_functions": 46,
+  "module_provider_states": {
+    "mem_buf_dev": "offline_source_match",
+    "qce50_dlkm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 79,
+    "source_built_module_export": 12
+  },
+  "provider_data_checks": {},
+  "provider_function_checks": {},
+  "provider_runtime_exceptions": {},
+  "source_provider_imports": {
+    "mem_buf_dma_buf_exclusive_owner": {
+      "crc": "0x4094732d",
+      "owner": "mem_buf_dev"
+    },
+    "qce_ablk_cipher_req": {
+      "crc": "0x0f5fc52c",
+      "owner": "qce50_dlkm"
+    },
+    "qce_close": {
+      "crc": "0x90f9cc4c",
+      "owner": "qce50_dlkm"
+    },
+    "qce_disable_clk": {
+      "crc": "0x90f9cc4c",
+      "owner": "qce50_dlkm"
+    },
+    "qce_enable_clk": {
+      "crc": "0x90f9cc4c",
+      "owner": "qce50_dlkm"
+    },
+    "qce_get_crypto_status": {
+      "crc": "0xcd97050f",
+      "owner": "qce50_dlkm"
+    },
+    "qce_hw_support": {
+      "crc": "0x25e92a17",
+      "owner": "qce50_dlkm"
+    },
+    "qce_manage_timeout": {
+      "crc": "0x27db32f2",
+      "owner": "qce50_dlkm"
+    },
+    "qce_open": {
+      "crc": "0xb8692c08",
+      "owner": "qce50_dlkm"
+    },
+    "qce_process_sha_req": {
+      "crc": "0xaa469902",
+      "owner": "qce50_dlkm"
+    },
+    "qce_set_irqs": {
+      "crc": "0x125b304b",
+      "owner": "qce50_dlkm"
+    },
+    "qce_supports_core_irqs": {
+      "crc": "0xdc5b5e83",
+      "owner": "qce50_dlkm"
+    }
+  },
+  "state": "offline_source_match",
+  "stock_sha256": "45a423cde2f495202a2b4b97748cdec035ff0b3a421c36df54180878739a5185",
+  "versions_match": true
+}
