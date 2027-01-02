@@ -1805,3 +1805,7 @@ All three source revisions built. None matched the stock export CRC. No device w
 | `pdr_interface` | 14/14 funções brutas e runtime normalizado coincidentes. Remoteproc parcial, `vermagic` diagnóstico. / Partial Remoteproc, diagnostic vermagic. | [Relatório](../validation/pdr-interface-source-partial-candidate.json) |
 
 Sem acesso ao aparelho nesta etapa. A função física e a equivalência integral continuam pendentes. / No device access in this step. Physical operation and full equivalence remain unverified.
+
+## zte_ramdisk_reboot · revisão offline de 2027-01-02
+
+Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [5.472 casos simulados](../validation/zte-ramdisk-reboot-extended-write-probe.json) passaram. [16 variantes](../validation/zte-ramdisk-write-variants.json) não ampliaram a correspondência. O runtime permanece divergente. [Revisão](zte-ramdisk-offline-review.md). / Runtime remains divergent. No device access.
