@@ -1,0 +1,63 @@
+{
+  "candidate_sha256": "fdc5afd3e0533d5866a3c93f5774703660a64662a34191c9adade96855f18632",
+  "function_count": 30,
+  "identical_clean_modules": true,
+  "import_versions_match": true,
+  "kcfi_match": true,
+  "kcfi_tags": 23,
+  "matching_raw_functions": 25,
+  "normalized_runtime_match": false,
+  "open_emulation": {
+    "cases": 32,
+    "hardware_tested": false,
+    "status": "SELECTED_SIMULATION_MATCH"
+  },
+  "providers": {
+    "panel_event_notifier": {
+      "sha256": "825e81f964e0f9cba787215948f9595859ce925cc693fb8949b3cd834a8643d9",
+      "state": "offline_source_match"
+    },
+    "zlog_common": {
+      "sha256": "2f2291daff3af722c7f08bfed445499f987bdd8acf80daf270e46391afacc4d3",
+      "state": "partial_diagnostic"
+    }
+  },
+  "raw_and_external_matches": [
+    "_inline_copy_from_user",
+    "_inline_copy_to_user",
+    "cleanup_module",
+    "gf_cleanup",
+    "gf_disable_irq",
+    "gf_enable_irq",
+    "gf_hw_reset",
+    "gf_irq",
+    "gf_irq_num",
+    "gf_power_off",
+    "gf_power_on",
+    "gf_release",
+    "gf_remove",
+    "goodix_fb_state_chg_callback",
+    "goodixfp_drm_get_pannel",
+    "goodixfp_init_drm_notifier",
+    "init_module",
+    "list_del",
+    "nav_event_input",
+    "netlink_exit",
+    "netlink_init",
+    "nl_data_ready",
+    "sendnlmsg",
+    "zte_goodix_pinctrl_init",
+    "zte_goodix_pinctrl_select"
+  ],
+  "scope": "Source-generated CRCs and linked diagnostics. ZLOG provider and candidate runtime remain partial. No device installation.",
+  "second_candidate_sha256": "fdc5afd3e0533d5866a3c93f5774703660a64662a34191c9adade96855f18632",
+  "selected_emulation": {
+    "cases": 270,
+    "hardware_tested": false,
+    "status": "SELECTED_SIMULATION_MATCH"
+  },
+  "source_kernel_imports": 68,
+  "source_module_imports": 6,
+  "state": "partial_diagnostic",
+  "stock_sha256": "4ad15396f5c4fa1f6153dbb6e469476a9ec437daee186498dce94bc28f7d8675"
+}

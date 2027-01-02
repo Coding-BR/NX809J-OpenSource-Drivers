@@ -169,7 +169,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **UFS Qualcomm · parcial / partial.** [Objeto ARM64 revisado](docs/ufs-qcom-source-review.md) com 174 nomes compartilhados, 104 funções brutas e 112 normalizadas coincidentes. Ligação, CRCs e hardware pendentes. Sem instalação. / Linking, CRCs and hardware remain unverified. No installation.
 
-**Progresso offline / Offline progress.** 267 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
+**Progresso offline / Offline progress.** 271 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
 
 **Provedores / Providers.** [Nove revisões estritas adicionais](docs/provider-revalidation-2026-12-31.md) documentam módulos já contados no inventário. Sem instalação. / No installation.
 
@@ -2313,3 +2313,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 ### Revisão de 02/01/2027 / January 2 review
 
 [PMIC GLINK · tipos e CRC](docs/pmic-glink-btf-visibility-review.md) · [Carregador · sondagem de fonte](docs/qti-battery-charger-source-probe.md) · [Pendências atualizadas](inventory/offline-remaining.md). O carregador permanece parcial e o CRC do PMIC diverge. A consulta ao aparelho foi somente para leitura. / The charger remains partial and the PMIC CRC still differs. Device access was read-only.
+
+[zte_fingerprint · comparação Goodix](docs/zte-fingerprint-goodix-source-probe.md) · 25/30 funções em bytes, 74 CRCs de importação e 302 cenários simulados coincidentes. O runtime ainda diverge. A candidata continua parcial, sem instalação. / Runtime still differs. The candidate remains partial and uninstalled.

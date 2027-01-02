@@ -1,0 +1,46 @@
+# zte_fingerprint · comparação com Goodix / Goodix comparison
+
+## Português
+
+O Build ID do `zte_fingerprint` carregado no NX809J coincidiu com o do módulo original arquivado. A consulta foi somente de leitura. [Identidade observada](../validation/zte-fingerprint-live-identity.json).
+
+Os originais `zte_fingerprint` e `fp_goodix` têm 30 nomes de funções com bytes brutos e chamadas externas diretas coincidentes. Os 74 CRCs de importação e as 23 etiquetas KCFI coincidem. As relocações e os dados diferem, incluindo textos de log e metadados de módulo. A comparação dos bytes anteriores à relocação não demonstra equivalência dos dois módulos. [Revisão dos originais](../validation/zte-fingerprint-stock-variant-review.json).
+
+A reconstrução [Goodix fixada](../references/coding-br-fp-goodix/SOURCE.md) foi preparada em uma árvore temporária com o nome `zte_fingerprint` e os prefixos de log correspondentes. O código anterior em `drivers/zte_fingerprint` foi preservado. Duas compilações independentes produziram objetos idênticos. Dos 30 nomes originais, 25 coincidiram em bytes e chamadas externas diretas. A normalização de chamadas internas elevou o resultado a 26. As 23 etiquetas KCFI coincidiram.
+
+Foram comparados 270 cenários de GPIO, reset e alimentação e 32 cenários de abertura com serviços simulados em ARM64. Todos coincidiram nos resultados observados pelo teste. A comparação do runtime completo ainda diverge. `gf_ioctl`, `gf_open`, `gf_parse_dts` e `gf_probe` seguem com diferenças após a normalização de chamadas internas. `gf_compat_ioctl` coincide após essa normalização.
+
+Uma segunda etapa vinculou duas candidatas completas para diagnóstico, com SHA-256 idêntico. Os 74 CRCs de importação coincidiram com os originais após geração a partir de fontes, sendo 68 do kernel e 6 dos provedores de módulo. O provedor `zlog_common` permanece parcial e o runtime normalizado da candidata ainda diverge. Metadados, comportamento integral e hardware ainda exigem validação. Nenhum módulo foi instalado.
+
+## English
+
+The loaded `zte_fingerprint` build ID matched the archived stock module. The device query was read-only. [Observed identity](../validation/zte-fingerprint-live-identity.json).
+
+The stock `zte_fingerprint` and `fp_goodix` modules share 30 names with matching raw function bytes and direct external calls. Their 74 import CRCs and 23 KCFI tags match. Relocations and data differ, including log strings and module metadata. Pre-relocation bytes alone do not establish module equivalence. [Stock comparison](../validation/zte-fingerprint-stock-variant-review.json).
+
+The [pinned Goodix reconstruction](../references/coding-br-fp-goodix/SOURCE.md) was staged under the `zte_fingerprint` module name with matching log prefixes. The existing `drivers/zte_fingerprint` source was preserved. Two independent builds produced identical objects. Of 30 original names, 25 matched in raw bytes and direct external calls. Internal-call normalization raised this to 26. All 23 KCFI tags matched.
+
+The selected ARM64 simulations matched in 270 GPIO, reset and power cases and 32 open-path cases with mocked services. Full runtime comparison still differs. `gf_ioctl`, `gf_open`, `gf_parse_dts` and `gf_probe` remain different after internal-call normalization. `gf_compat_ioctl` matches after normalization.
+
+A second stage linked two diagnostic candidates with identical SHA-256 hashes. All 74 import CRCs matched stock after generation from source, including 68 kernel and 6 module-provider CRCs. The `zlog_common` provider remains partial and the candidate's normalized runtime still differs. Metadata, complete behavior and hardware still need validation. No module was installed.
+
+## Evidências e reprodução / Evidence and reproduction
+
+[Relatório da candidata / Candidate report](../validation/zte-fingerprint-goodix-source-probe/report.json) · [Manifesto de fontes / Source manifest](../references/coding-br-fp-goodix/manifest.json) · [Teste de abertura / Open test](../tools/test_zte_fingerprint_open_emulation.py)
+
+[Relatório vinculado / Linked report](../validation/zte-fingerprint-goodix-linked-candidate.json) · [Plano dos provedores / Provider plan](../references/nx809j-zte-fingerprint-source-providers/plan.json) · [Reprodutor / Reproducer](../tools/build_zte_fingerprint_linked_review.py)
+
+Para reproduzir a candidata vinculada, use uma pasta de saída nova e a cadeia de compilação configurada para o kernel. / To reproduce the linked candidate, use a new output directory and the configured kernel toolchain.
+
+~~~sh
+python3 tools/build_zte_fingerprint_linked_review.py \
+  --kernel-source "$KERNEL_SOURCE" --kernel-out "$KERNEL_OUT" \
+  --stock-dir "$STOCK_DIR" --output "$OUT" --test-python "$TEST_PYTHON"
+~~~
+
+~~~sh
+export KERNEL_SOURCE KERNEL_OUT STOCK OUT TEST_PYTHON
+bash tools/build_zte_fingerprint_source_probe.sh
+~~~
+
+Use uma saída nova sem espaços ou parênteses. O script copia a saída do kernel e não carrega o objeto. Requer LLVM Android, pyelftools e Unicorn. / Use a new output path without spaces or parentheses. The script copies the kernel output and never loads the object. Android LLVM, pyelftools and Unicorn are required.

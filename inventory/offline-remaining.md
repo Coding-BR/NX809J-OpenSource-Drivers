@@ -14,10 +14,10 @@ Gerado de [offline-progress.csv](offline-progress.csv). Cada hash original é co
 |---|---:|
 | `legacy_normalized_report` | 15 |
 | `legacy_strict_report` | 30 |
-| `no_indexed_candidate` | 5 |
+| `no_indexed_candidate` | 4 |
 | `offline_match_source_crc` | 271 |
 | `offline_match_with_partial_provider` | 29 |
-| `partial_report` | 59 |
+| `partial_report` | 60 |
 | `source_linked_crc_mismatch` | 7 |
 
 A classificação offline não comprova funcionamento físico nem equivalência integral. Os 416 arquivos cobrem módulos de vendor_dlkm e exclusivos de vendor_boot, com duplicatas idênticas removidas. Não incluem código embutido no kernel. / Offline classification does not prove physical operation or full equivalence. Built-in kernel code is outside this inventory.

@@ -1897,3 +1897,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## PMIC GLINK e carregador · revisão de tipos e fontes
 
 [A revisão BTF do PMIC](pmic-glink-btf-visibility-review.md) confirmou 15/15 funções nas três variantes de depuração. O CRC de registro continua divergente. [A sondagem do carregador](qti-battery-charger-source-probe.md) produziu objetos reproduzíveis e três funções ZTE isoladas coincidentes. A candidata completa segue pendente. A leitura do aparelho foi somente informativa. / PMIC registration CRC remains different. The charger source probe is partial. Device access was read-only.
+
+## zte_fingerprint · comparação com Goodix
+
+[A fonte Goodix adaptada](zte-fingerprint-goodix-source-probe.md) produziu duas candidatas vinculadas idênticas. Foram observadas 25/30 funções em bytes, 26/30 após normalização de chamadas internas, 23 etiquetas KCFI e 302 cenários simulados coincidentes. Os 74 CRCs de importação foram gerados a partir de fontes. O runtime completo e o provedor ZLOG ainda divergem. A identidade do módulo carregado foi consultada somente para leitura. / The source probe remains partial and was not installed.
