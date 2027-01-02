@@ -10,6 +10,8 @@ A reconstrução [Goodix fixada](../references/coding-br-fp-goodix/SOURCE.md) fo
 
 Foram comparados 270 cenários de GPIO, reset e alimentação e 32 cenários de abertura com serviços simulados em ARM64. Todos coincidiram nos resultados observados pelo teste. A comparação do runtime completo ainda diverge. `gf_ioctl`, `gf_open`, `gf_parse_dts` e `gf_probe` seguem com diferenças após a normalização de chamadas internas. `gf_compat_ioctl` coincide após essa normalização.
 
+A comparação de `gf_ioctl` com REA e Ghidra mostrou diferenças no texto descompilado e nas instruções. Uma emulação adicional comparou 1.020 combinações de comandos, estado de abertura, cópia e eventos de tecla. Os resultados observados coincidiram, com serviços simulados e sem comparar mensagens de log. A cópia com falha foi simulada integralmente. [Revisão REA](../validation/zte-fingerprint-gf-ioctl-rea.json) · [Teste de ioctl](../tools/test_zte_fingerprint_ioctl_emulation.py).
+
 Uma segunda etapa vinculou duas candidatas completas para diagnóstico, com SHA-256 idêntico. Os 74 CRCs de importação coincidiram com os originais após geração a partir de fontes, sendo 68 do kernel e 6 dos provedores de módulo. O provedor `zlog_common` permanece parcial e o runtime normalizado da candidata ainda diverge. Metadados, comportamento integral e hardware ainda exigem validação. Nenhum módulo foi instalado.
 
 ## English
@@ -21,6 +23,8 @@ The stock `zte_fingerprint` and `fp_goodix` modules share 30 names with matching
 The [pinned Goodix reconstruction](../references/coding-br-fp-goodix/SOURCE.md) was staged under the `zte_fingerprint` module name with matching log prefixes. The existing `drivers/zte_fingerprint` source was preserved. Two independent builds produced identical objects. Of 30 original names, 25 matched in raw bytes and direct external calls. Internal-call normalization raised this to 26. All 23 KCFI tags matched.
 
 The selected ARM64 simulations matched in 270 GPIO, reset and power cases and 32 open-path cases with mocked services. Full runtime comparison still differs. `gf_ioctl`, `gf_open`, `gf_parse_dts` and `gf_probe` remain different after internal-call normalization. `gf_compat_ioctl` matches after normalization.
+
+REA and Ghidra showed decompiled text and instruction differences in `gf_ioctl`. An additional simulation compared 1,020 command, open-state, copy and key-event combinations. Observed results matched with mocked services and logging excluded. Copy failures were simulated as complete failures. [REA review](../validation/zte-fingerprint-gf-ioctl-rea.json) · [Ioctl test](../tools/test_zte_fingerprint_ioctl_emulation.py).
 
 A second stage linked two diagnostic candidates with identical SHA-256 hashes. All 74 import CRCs matched stock after generation from source, including 68 kernel and 6 module-provider CRCs. The `zlog_common` provider remains partial and the candidate's normalized runtime still differs. Metadata, complete behavior and hardware still need validation. No module was installed.
 
