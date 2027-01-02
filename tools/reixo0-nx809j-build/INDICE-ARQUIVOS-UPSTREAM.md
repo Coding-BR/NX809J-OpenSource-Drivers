@@ -450,20 +450,32 @@ Links do projeto principal apontam para a revisao fixa no GitHub. Os arquivos lo
 
 ## local-build
 
-
 - [.gitattributes](.gitattributes)
+- [build-fedora.sh](build-fedora.sh)
 - [build-kernel.sh](build-kernel.sh)
+- [build-rpms.sh](build-rpms.sh)
+- [build-uefi.sh](build-uefi.sh)
+- [compare-sparse.py](compare-sparse.py)
 - [Dockerfile](Dockerfile)
+- [Dockerfile.assembly](Dockerfile.assembly)
 - [Dockerfile.dtschema](Dockerfile.dtschema)
+- [Dockerfile.fedora](Dockerfile.fedora)
 - [export-kernel.sh](export-kernel.sh)
+- [finalize-fedora.sh](finalize-fedora.sh)
+- [prepare-assembly-sources.sh](prepare-assembly-sources.sh)
 - [prepare-sources.sh](prepare-sources.sh)
 - [README.md](README.md)
 - [validate-dt.sh](validate-dt.sh)
 - [verify-archive.py](verify-archive.py)
+- [verify-assembly.sh](verify-assembly.sh)
 - [verify-kernel.sh](verify-kernel.sh)
+- [verify-sparse.py](verify-sparse.py)
+
+## local-build/results/assembly-v1
+
+- [summary.md](results/assembly-v1/summary.md)
 
 ## local-build/results/kernel-v1
-
 
 - [artifacts.sha256](results/kernel-v1/artifacts.sha256)
 - [compatible.txt](results/kernel-v1/compatible.txt)

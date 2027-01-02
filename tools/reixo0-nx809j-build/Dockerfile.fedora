@@ -1,0 +1,4 @@
+FROM --platform=linux/arm64 fedora:45
+RUN dnf -y install e2fsprogs dosfstools android-tools systemd-boot-unsigned \
+    && dnf clean all
+WORKDIR /work

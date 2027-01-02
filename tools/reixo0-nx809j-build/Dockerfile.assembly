@@ -1,0 +1,5 @@
+FROM nx809j-reixo-builder:latest
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    nasm mono-devel python3-venv python3-dev uuid-dev acpica-tools \
+    alsa-utils m4 rpm createrepo-c rsync curl systemd passwd openssl android-sdk-libsparse-utils \
+    && rm -rf /var/lib/apt/lists/*
