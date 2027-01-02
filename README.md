@@ -2301,3 +2301,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **SCMI · ensaio no aparelho / device trial (2027-01-02).** [O cliente Coding-BR iniciou e vinculou dois nós](docs/qcom-scmi-client-device-trial.md), com nove dependentes ativos. Transferências e retomada ainda exigem teste. / Transfers and resume remain untested.
 
 **Biblioteca PMU · verificação offline / offline verification.** [Duas compilações idênticas e 240 consultas simuladas](docs/qcom-pmu-lib-reproducible.md). [Contagem de pendências](inventory/offline-remaining.md). Sem instalação nesta etapa. / No installation in this step.
+
+**Revisão da cadeia charger ULOG / Charger ULOG source-chain review.** [18/18 funções e runtime coincidem](docs/charger-ulog-glink-source-chain-review.md). Os provedores foram recompilados, mas o CRC de registro do PMIC diverge. Candidato parcial, sem instalação. / Source-built providers still have a differing PMIC registration CRC. Partial candidate, no installation.

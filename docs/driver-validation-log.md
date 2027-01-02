@@ -1881,3 +1881,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## qcrypto-msm_dlkm · revisão offline
 
 [130 funções, 89 CRCs e 12 exportações](qcrypto-source-offline.md) coincidiram. Sem acesso ao aparelho. / No device access.
+
+## charger-ulog-glink · cadeia de fontes offline
+
+[18/18 funções e runtime normalizado coincidiram](charger-ulog-glink-source-chain-review.md) em duas compilações idênticas. Foram usados 28 CRCs de kernel, três de logging e três do PMIC. O CRC de registro do PMIC diverge. Sem instalação ou teste físico. / Partial source-chain diagnostic, no device test.

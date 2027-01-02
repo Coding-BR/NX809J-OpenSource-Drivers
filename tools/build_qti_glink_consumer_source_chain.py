@@ -13,7 +13,8 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 CONSUMERS = {"adc": ("qti-glink-adc", "qti-glink-adc"),
              "pmic-debug": ("pmic-glink-debug", "pmic-glink-debug"),
-             "battery-debug": ("qti-battery-debug", "qti_battery_debug")}
+             "battery-debug": ("qti-battery-debug", "qti_battery_debug"),
+             "charger": ("charger-ulog-glink", "charger-ulog-glink")}
 
 
 def sha(path):
@@ -70,6 +71,27 @@ def main():
     owned = inputs["provider_symbols"]
     if not all(n in pmic_exports for n in owned):
         raise SystemExit("Missing PMIC source export")
+    extra_symvers = []
+    if args.consumer == "charger":
+        # Validate the cached source build using the same checks as the build
+        # driver. Its exports include the logging functions used here.
+        from build_source_diagnostic import cache_fingerprint
+        ipc = cache / "qcom_ipc_logging"
+        ipc_module = ipc / "module/qcom_ipc_logging.ko"
+        certificate = read(ipc / "cache-certificate.json")
+        compiler = subprocess.check_output(["clang", "--version"], text=True).splitlines()[0]
+        fingerprint = cache_fingerprint("nx809j-qcom-ipc-logging-source-abi",
+                                        stock / "qcom_ipc_logging.ko", kernel, base, compiler)
+        if (certificate["session"] != os.environ["NX809J_PROVIDER_CACHE_SESSION"]
+                or certificate["fingerprint"] != fingerprint
+                or certificate["report_sha256"] != sha(ipc / "report.json")
+                or certificate["candidate_sha256"] != sha(ipc_module)
+                or read(ipc / "report.json")["state"] != "offline_source_match"):
+            raise SystemExit("Invalid IPC logging source cache")
+        ipc_exports = versions(ipc_module, "--show-exports")
+        if not all(n in ipc_exports for n in inputs["ipc_symbols"]):
+            raise SystemExit("Missing IPC logging source export")
+        extra_symvers.append(ipc / "module/Module.symvers")
     targets = []
     for entry in providers:
         obj = kernel_out / Path(entry["kernel_path"]).with_suffix(".o")
@@ -91,7 +113,9 @@ def main():
             if crcs.get(name) != expected or original.get(name) != expected:
                 raise SystemExit("Source-generated kernel CRC mismatch: " + name)
             generated[name] = crcs[name]
-    if set(generated) | set(owned) != set(original) or set(generated) & set(owned):
+    ipc_owned = set(inputs.get("ipc_symbols", []))
+    if ((set(generated) | set(owned) | ipc_owned) != set(original)
+            or set(generated) & (set(owned) | ipc_owned) or set(owned) & ipc_owned):
         raise SystemExit("Import coverage mismatch")
     # Read export kind and namespace from the compiled kernel objects via modpost.
     kernel_report = {"symbols": {}}
@@ -114,18 +138,22 @@ def main():
             dest = module / item["target"]
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / item["path"], dest)
-        prefix = "../soc-repo/drivers/iio/adc" if args.consumer == "adc" else "../soc-repo/drivers/soc/qcom"
+        prefix = ("../vendor/drivers/soc/qcom" if args.consumer == "charger" else
+                  "../soc-repo/drivers/iio/adc" if args.consumer == "adc" else "../soc-repo/drivers/soc/qcom")
         flags = (f"-fmacro-prefix-map={module}={prefix} -fdebug-prefix-map={module}={prefix} "
                  f"-fdebug-prefix-map={kernel_out}=../nx809j-kernel-out "
-                 f"-I{module}/include -DCONFIG_QTI_PMIC_GLINK=1")
+                 f"-I{module}/include -DCONFIG_QTI_PMIC_GLINK=1"
+                 + (" -DCONFIG_IPC_LOGGING=1" if args.consumer == "charger" else ""))
         run(make + ["M=" + str(module), "KCFLAGS=" + flags,
-                    "KBUILD_EXTRA_SYMBOLS=" + str(symvers) + " " + str(pmic_symvers), "modules"],
+                    "KBUILD_EXTRA_SYMBOLS=" + " ".join(map(str, [symvers, pmic_symvers, *extra_symvers])), "modules"],
             f"adc-build-{attempt}.log")
     candidate = out / "adc-1" / (module_name + ".ko")
     if candidate.read_bytes() != (out / "adc-2" / (module_name + ".ko")).read_bytes():
         raise SystemExit("Independent ADC builds differ")
     actual = versions(candidate, "--show-modversions")
     expected = {**generated, **{n: pmic_exports[n] for n in owned}}
+    if args.consumer == "charger":
+        expected.update({n: ipc_exports[n] for n in inputs["ipc_symbols"]})
     if actual != expected:
         raise SystemExit("Linked imports do not match source-generated versions")
     for label, script, extra in (
@@ -139,8 +167,14 @@ def main():
              "--candidate", candidate], "emulation.json")
     funcs, runtime = read(out / "functions.json"), read(out / "runtime.json")
     mismatches = {n: {"stock": original[n], "source": c} for n, c in actual.items() if original[n] != c}
+    def dependencies(path):
+        value = subprocess.check_output(["modinfo", "-F", "depends", str(path)], text=True).strip()
+        return set(filter(None, value.split(",")))
+    if dependencies(candidate) != dependencies(adc_stock):
+        raise SystemExit("Module dependencies differ")
     report = {"stock_sha256": sha(adc_stock), "candidate_sha256": sha(candidate),
               "provider_sha256": sha(pmic), "identical_clean_builds": True,
+              "dependencies_match": True,
               "source_kernel_imports": len(generated), "source_provider_imports": len(owned),
               "import_crc_differences": mismatches, "function_count": len(funcs),
               "matching_raw_functions": sum(bool(v["stock"] and v["candidate"] and
@@ -149,6 +183,8 @@ def main():
               "normalized_runtime_match": runtime["object_normalized_match"],
               "state": "partial_diagnostic", "device_test": False,
               "scope": "Linked to source-generated PMIC exports. Registration CRC and transitive providers remain unresolved."}
+    if args.consumer == "charger":
+        report.update(ipc_provider_sha256=sha(ipc_module), source_ipc_imports=len(ipc_owned))
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps(report, sort_keys=True))
 

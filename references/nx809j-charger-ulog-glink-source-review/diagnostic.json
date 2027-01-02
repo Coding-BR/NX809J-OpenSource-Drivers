@@ -1,0 +1,38 @@
+{
+  "allow_partial_cache": true,
+  "config_defines": [
+    "CONFIG_QTI_PMIC_GLINK=1",
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../vendor/drivers/soc/qcom",
+  "module_include_dirs": [
+    "include"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "pmic_glink_register_client": "qti_pmic_glink",
+    "pmic_glink_unregister_client": "qti_pmic_glink",
+    "pmic_glink_write": "qti_pmic_glink"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Source-built charger ULOG GLINK linked to source-built PMIC and IPC logging. PMIC registration CRC remains divergent. Offline diagnostic only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "qti_pmic_glink",
+      "reference": "nx809j-qti-pmic-glink-source-review"
+    }
+  ],
+  "stock_sha256": "1af85e56d289707bc0807f05038266707d125ecba5b4db776da930267545ce5d",
+  "verify_dependencies": true
+}
