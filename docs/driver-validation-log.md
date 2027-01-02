@@ -1729,3 +1729,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Fluxo de envio · 01/01/2027
 
 [162 cenários](../validation/zte-tpd-send-message-state-20270101.json) passaram em simulação, incluindo cópias parciais. A [regressão](../validation/zte-tpd-send-message-suites-20270101.json) reuniu 220 suítes e 948.333 verificações estáticas e simuladas. A [sondagem](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original em execução. Sem instalação ou teste físico da candidata. / Physical validation remains pending.
+
+## Argumento de ioctl · 01/01/2027
+
+[64 cenários](../validation/zte-tpd-ioctl-packet-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-ioctl-packet-suites-20270101.json) reuniu 221 suítes e 948.397 verificações estáticas e simuladas. A [sondagem](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original em execução. Sem instalação ou teste físico da candidata. / Physical validation remains pending.

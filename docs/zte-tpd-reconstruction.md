@@ -1814,3 +1814,13 @@ O código e o vermagic diferem do original. O Module.symvers completo permanece 
 O simulador passou a modelar a verificação de endereço do kernel. Código e vermagic diferem do original. O Module.symvers completo permanece indisponível e a ligação usa a tabela restrita de 156 versões verificadas descrita acima. A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original vinculado ao SPI. Sem instalação ou teste físico da candidata.
 
 **English.** The complete send path passed modeled partial-copy checks. The candidate remains partial and uninstalled. Full equivalence and physical operation remain unverified.
+
+## Argumento de ioctl · 01/01/2027 / Ioctl packet
+
+**Parcial. Não instalar.** O argumento nativo de 16 bytes agora tem layout tipado, com cópias e tratamento de falhas pelos mecanismos do kernel. [Proveniência](../references/nx809j-zte-tpd/ioctl-packet-20270101.json).
+
+[64 cenários](../validation/zte-tpd-ioctl-packet-state-20270101.json) passaram em simulação, incluindo cópias parciais. A [regressão](../validation/zte-tpd-ioctl-packet-suites-20270101.json) reuniu 221 suítes e 948.397 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-ioctl-packet-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-ioctl-packet-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-ioctl-packet-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-ioctl-packet-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-ioctl-packet-trial-20270101.json) mantém a instalação pendente.
+
+Código e vermagic diferem do original. O Module.symvers completo permanece indisponível. A ligação usa a tabela restrita de 156 versões verificadas descrita acima. A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original vinculado ao SPI. Sem instalação ou teste físico da candidata.
+
+**English.** The native ioctl packet passed modeled checks. The candidate remains partial and uninstalled. Full equivalence and physical operation remain unverified.

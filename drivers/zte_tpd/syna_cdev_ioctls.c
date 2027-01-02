@@ -350,6 +350,15 @@ unlock:
 	return ret;
 }
 
+/* Native 64-bit character-device ioctl argument. */
+struct syna_cdev_ioctl_packet {
+	u32 length;
+	u32 capacity;
+	u64 buffer;
+};
+static_assert(sizeof(struct syna_cdev_ioctl_packet) == 16);
+static_assert(offsetof(struct syna_cdev_ioctl_packet, buffer) == 8);
+
 __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __int64 a3)
 {
   u8 queued_types[256];
@@ -360,14 +369,8 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   __int64 v9; // x0
   __int64 v10; // x1
   unsigned __int64 StatusReg; // x26
-  __int64 v12; // x27
-  unsigned __int64 v13; // x8
-  unsigned __int64 v14; // x8
-  unsigned __int64 v19; // x9
   size_t v20; // x0
   __int64 v21; // x2
-  unsigned __int64 v22; // x8
-  unsigned __int64 v24; // x9
   size_t v25; // x23
   int v26; // w8
   unsigned __int64 v27; // x21
@@ -481,11 +484,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   __int64 v243; // x0
   __int64 v244; // x2
   char v250; // w8
-  unsigned __int64 v251; // x8
-  unsigned __int64 v252; // x8
-  unsigned __int64 v254; // x9
-  unsigned __int64 v255; // x8
-  unsigned __int64 v257; // x9
   const char *v259; // x1
   void *v260; // x0
   const char *v261; // x1
@@ -503,6 +501,7 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   int (*v277)(struct tcm_hw_platform *, bool);
   __int64 v281; // x0
   union {
+    struct syna_cdev_ioctl_packet request;
     struct {
       __int64 v282;
       unsigned __int64 v283;
@@ -613,50 +612,17 @@ LABEL_357:
   return (int)v6;
 modern_dispatch:
   StatusReg = _ReadStatusReg(SP_EL0);
-  v12 = a3 << 8;
-  if ( (*(_BYTE *)(StatusReg + 70) & 0x20) != 0 || (v13 = a3, (*(_QWORD *)StatusReg & 0x4000000) != 0) )
-    v13 = a3 & (v12 >> 8);
-  if ( v13 > 0x7FFFFFFFF0LL )
-  {
-    v20 = 16;
-    goto LABEL_269;
-  }
-  v14 = _ReadStatusReg(DAIF);
-  /* asm msr daifset */
-  v19 = *(_QWORD *)(StatusReg + 8);
-  _WriteStatusReg(TTBR1_EL1, v19 & 0xFFFF000000000000LL | _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL);
-  _WriteStatusReg(TTBR0_EL1, v19);
-  __isb(0xFu);
-  _WriteStatusReg(DAIF, v14);
-  v20 = _arch_copy_from_user(&u_v282, a3 & 0xFF7FFFFFFFFFFFFFLL, 16);
-  v22 = _ReadStatusReg(DAIF);
-  /* asm msr daifset */
-  v24 = _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL;
-  _WriteStatusReg(TTBR0_EL1, v24 - 4096);
-  _WriteStatusReg(TTBR1_EL1, v24);
-  __isb(0xFu);
-  _WriteStatusReg(DAIF, v22);
-  if ( v20 )
-  {
-LABEL_269:
-    if ( v20 < 0x11 )
-    {
-      v186 = v20;
-      memset((char *)&u_v282 - v20 + 16, 0, v20);
-      v183 = unk_34178;
-      v184 = "syna_cdev_ioctls";
-      v185 = v186;
-      goto LABEL_360;
-    }
-LABEL_462:
-    v42 = v20;
-LABEL_463:
-    _fortify_panic(15, 0, v42);
-LABEL_464:
-    _fortify_panic(15, v270, v269);
-LABEL_465:
-    _fortify_panic(15, v31, v6);
-    goto LABEL_466;
+  if (!access_ok((const void __user *)a3, sizeof(u_v282.request)))
+    v20 = sizeof(u_v282.request);
+  else
+    v20 = __copy_from_user(&u_v282.request, (const void __user *)a3,
+                           sizeof(u_v282.request));
+  if (v20) {
+    memset((u8 *)&u_v282.request + sizeof(u_v282.request) - v20, 0, v20);
+    v183 = unk_34178;
+    v184 = "syna_cdev_ioctls";
+    v185 = v20;
+    goto LABEL_360;
   }
   v25 = HIDWORD(v282);
   if ( HIDWORD(v282) > 0x1000 )
@@ -1394,51 +1360,33 @@ LABEL_382:
   }
 
 LABEL_350:
-                    if ( (v6 & 0x80000000) != 0 )
-                      goto LABEL_357;
+  if ((int)v6 < 0)
+    goto LABEL_357;
 LABEL_351:
-                    if ( (*(_BYTE *)(StatusReg + 70) & 0x20) == 0 )
-                    {
 LABEL_352:
-                      v251 = a3;
-                      if ( (*(_QWORD *)StatusReg & 0x4000000) == 0 )
-                      {
-LABEL_354:
-                        if ( v251 > 0x7FFFFFFFF0LL )
-                        {
-                          v185 = 16;
-                        }
-                        else
-                        {
-                          v252 = _ReadStatusReg(DAIF);
-                          /* asm msr daifset */
-                          v254 = *(_QWORD *)(StatusReg + 8);
-                          _WriteStatusReg(
-                            TTBR1_EL1,
-                            v254 & 0xFFFF000000000000LL | _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL);
-                          _WriteStatusReg(TTBR0_EL1, v254);
-                          __isb(0xFu);
-                          _WriteStatusReg(DAIF, v252);
-                          v185 = _arch_copy_to_user(a3 & 0xFF7FFFFFFFFFFFFFLL, &u_v282, 16);
-                          v255 = _ReadStatusReg(DAIF);
-                          /* asm msr daifset */
-                          v257 = _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL;
-                          _WriteStatusReg(TTBR0_EL1, v257 - 4096);
-                          _WriteStatusReg(TTBR1_EL1, v257);
-                          __isb(0xFu);
-                          _WriteStatusReg(DAIF, v255);
-                          if ( !(_DWORD)v185 )
-                            goto LABEL_356;
-                        }
-                        v183 = unk_3B874;
-                        v184 = "syna_cdev_ioctls";
-LABEL_360:
-                        printk(v183, v184, v185);
-                        LODWORD(v6) = -52;
-                        goto LABEL_357;
-                      }
-                    }
 LABEL_353:
-                    v251 = a3 & (v12 >> 8);
-                    goto LABEL_354;
+  if (!access_ok((void __user *)a3, sizeof(u_v282.request)))
+    v185 = sizeof(u_v282.request);
+  else
+    v185 = __copy_to_user((void __user *)a3, &u_v282.request,
+                         sizeof(u_v282.request));
+  if (!v185)
+    goto LABEL_356;
+  v183 = unk_3B874;
+  v184 = "syna_cdev_ioctls";
+LABEL_360:
+  printk(v183, v184, v185);
+  LODWORD(v6) = -52;
+  goto LABEL_357;
+
+  LABEL_462:
+    v42 = v20;
+LABEL_463:
+    _fortify_panic(15, 0, v42);
+LABEL_464:
+    _fortify_panic(15, v270, v269);
+LABEL_465:
+    _fortify_panic(15, v31, v6);
+    goto LABEL_466;
+
 }

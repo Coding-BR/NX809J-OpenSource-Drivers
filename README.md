@@ -2233,3 +2233,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **zte_tpd · Buffer de envio / send buffer.** [864 cenários](validation/zte-tpd-send-buffer-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **zte_tpd · Fluxo de envio / send message.** [162 cenários](validation/zte-tpd-send-message-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**zte_tpd · Argumento de ioctl / ioctl packet.** [64 cenários](validation/zte-tpd-ioctl-packet-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
