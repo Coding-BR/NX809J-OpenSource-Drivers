@@ -1,0 +1,170 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "d8438375323e44f3f68b1cbd8ae4fef0a24638afee8242eba5338d3ebaa7ad2e",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 130,
+  "generated_exports": {
+    "qcrypto_aead_clear_flag": "0x98cdeee9",
+    "qcrypto_aead_set_device": "0x8b8a6680",
+    "qcrypto_aead_set_flag": "0x98cdeee9",
+    "qcrypto_ahash_clear_flag": "0x1f4db456",
+    "qcrypto_ahash_set_device": "0x7abd1158",
+    "qcrypto_ahash_set_flag": "0x1f4db456",
+    "qcrypto_cipher_clear_flag": "0xe2038142",
+    "qcrypto_cipher_set_device": "0x6f4d80e6",
+    "qcrypto_cipher_set_device_hw": "0xcb04617e",
+    "qcrypto_cipher_set_flag": "0xe2038142",
+    "qcrypto_get_engine_list": "0xce3fad21",
+    "qcrypto_get_num_engines": "0x7851be11"
+  },
+  "kcfi": {
+    "qcrypto_aead_clear_flag": {
+      "candidate": "0x913cfdb1",
+      "match": true,
+      "stock": "0x913cfdb1"
+    },
+    "qcrypto_aead_set_device": {
+      "candidate": "0x913cfdb1",
+      "match": true,
+      "stock": "0x913cfdb1"
+    },
+    "qcrypto_aead_set_flag": {
+      "candidate": "0x913cfdb1",
+      "match": true,
+      "stock": "0x913cfdb1"
+    },
+    "qcrypto_ahash_clear_flag": {
+      "candidate": "0xecd8764a",
+      "match": true,
+      "stock": "0xecd8764a"
+    },
+    "qcrypto_ahash_set_device": {
+      "candidate": "0xecd8764a",
+      "match": true,
+      "stock": "0xecd8764a"
+    },
+    "qcrypto_ahash_set_flag": {
+      "candidate": "0xecd8764a",
+      "match": true,
+      "stock": "0xecd8764a"
+    },
+    "qcrypto_cipher_clear_flag": {
+      "candidate": "0x6197a9ae",
+      "match": true,
+      "stock": "0x6197a9ae"
+    },
+    "qcrypto_cipher_set_device": {
+      "candidate": "0x6197a9ae",
+      "match": true,
+      "stock": "0x6197a9ae"
+    },
+    "qcrypto_cipher_set_device_hw": {
+      "candidate": "0xe002d663",
+      "match": true,
+      "stock": "0xe002d663"
+    },
+    "qcrypto_cipher_set_flag": {
+      "candidate": "0x6197a9ae",
+      "match": true,
+      "stock": "0x6197a9ae"
+    },
+    "qcrypto_get_engine_list": {
+      "candidate": "0xa9671a1a",
+      "match": true,
+      "stock": "0xa9671a1a"
+    },
+    "qcrypto_get_num_engines": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    }
+  },
+  "kernel_source_imports": 78,
+  "matching_export_count": 12,
+  "matching_raw_functions": 130,
+  "module_provider_states": {
+    "qce50_dlkm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 78,
+    "source_built_module_export": 11
+  },
+  "scope": "Pinned QCrypto source and rebuilt QCE provider.",
+  "signed": false,
+  "source_provider_imports": {
+    "qce_ablk_cipher_req": {
+      "crc": "0x0f5fc52c",
+      "owner": "qce50_dlkm"
+    },
+    "qce_aead_req": {
+      "crc": "0x52214136",
+      "owner": "qce50_dlkm"
+    },
+    "qce_clear_driver_stats": {
+      "crc": "0x8039abeb",
+      "owner": "qce50_dlkm"
+    },
+    "qce_close": {
+      "crc": "0x90f9cc4c",
+      "owner": "qce50_dlkm"
+    },
+    "qce_disable_clk": {
+      "crc": "0x90f9cc4c",
+      "owner": "qce50_dlkm"
+    },
+    "qce_enable_clk": {
+      "crc": "0x90f9cc4c",
+      "owner": "qce50_dlkm"
+    },
+    "qce_get_driver_stats": {
+      "crc": "0x8039abeb",
+      "owner": "qce50_dlkm"
+    },
+    "qce_hw_support": {
+      "crc": "0x25e92a17",
+      "owner": "qce50_dlkm"
+    },
+    "qce_open": {
+      "crc": "0xb8692c08",
+      "owner": "qce50_dlkm"
+    },
+    "qce_pm_table": {
+      "crc": "0xd29c18b3",
+      "owner": "qce50_dlkm"
+    },
+    "qce_process_sha_req": {
+      "crc": "0xaa469902",
+      "owner": "qce50_dlkm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qce50_dlkm",
+      "reference": "nx809j-qce50-dlkm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "qcrypto_aead_clear_flag": "0x98cdeee9",
+    "qcrypto_aead_set_device": "0x8b8a6680",
+    "qcrypto_aead_set_flag": "0x98cdeee9",
+    "qcrypto_ahash_clear_flag": "0x1f4db456",
+    "qcrypto_ahash_set_device": "0x7abd1158",
+    "qcrypto_ahash_set_flag": "0x1f4db456",
+    "qcrypto_cipher_clear_flag": "0xe2038142",
+    "qcrypto_cipher_set_device": "0x6f4d80e6",
+    "qcrypto_cipher_set_device_hw": "0xcb04617e",
+    "qcrypto_cipher_set_flag": "0xe2038142",
+    "qcrypto_get_engine_list": "0xce3fad21",
+    "qcrypto_get_num_engines": "0x7851be11"
+  },
+  "stock_sha256": "317375a940676d5db942dd73f5540a77aa49c3910b944ae7b9f802d696b2b249",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

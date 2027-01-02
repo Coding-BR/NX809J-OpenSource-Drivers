@@ -1853,3 +1853,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## qcedev-mod_dlkm · revisão offline
 
 [46 funções e 91 CRCs](qcedev-source-offline.md) coincidiram em duas compilações. Sem acesso ao aparelho. / Two builds matched. No device access.
+
+## qcrypto-msm_dlkm · revisão offline
+
+[130 funções, 89 CRCs e 12 exportações](qcrypto-source-offline.md) coincidiram. Sem acesso ao aparelho. / No device access.

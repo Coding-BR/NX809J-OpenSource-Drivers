@@ -1,0 +1,52 @@
+{
+  "config_defines": [],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "qcrypto_aead_clear_flag",
+    "qcrypto_aead_set_device",
+    "qcrypto_aead_set_flag",
+    "qcrypto_ahash_clear_flag",
+    "qcrypto_ahash_set_device",
+    "qcrypto_ahash_set_flag",
+    "qcrypto_cipher_clear_flag",
+    "qcrypto_cipher_set_device",
+    "qcrypto_cipher_set_device_hw",
+    "qcrypto_cipher_set_flag",
+    "qcrypto_get_engine_list",
+    "qcrypto_get_num_engines"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/securemsm-kernel/crypto-qti",
+  "module_forced_includes": [
+    "sec-kernel_defconfig.h"
+  ],
+  "module_include_dirs": [
+    "."
+  ],
+  "provider_symbols": {
+    "qce_ablk_cipher_req": "qce50_dlkm",
+    "qce_aead_req": "qce50_dlkm",
+    "qce_clear_driver_stats": "qce50_dlkm",
+    "qce_close": "qce50_dlkm",
+    "qce_disable_clk": "qce50_dlkm",
+    "qce_enable_clk": "qce50_dlkm",
+    "qce_get_driver_stats": "qce50_dlkm",
+    "qce_hw_support": "qce50_dlkm",
+    "qce_open": "qce50_dlkm",
+    "qce_pm_table": "qce50_dlkm",
+    "qce_process_sha_req": "qce50_dlkm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned QCrypto source and rebuilt QCE provider.",
+  "source_providers": [
+    {
+      "module": "qce50_dlkm",
+      "reference": "nx809j-qce50-dlkm-source-abi"
+    }
+  ],
+  "stock_sha256": "317375a940676d5db942dd73f5540a77aa49c3910b944ae7b9f802d696b2b249",
+  "verify_dependencies": true
+}
