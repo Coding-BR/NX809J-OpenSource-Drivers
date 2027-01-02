@@ -27,7 +27,7 @@ Prepare o kernel e a cadeia Clang Android 12833971. Use um cache de provedores d
 ~~~sh
 export NX809J_PROVIDER_CACHE_SESSION=adc-local-review
 mkdir -p "$PROVIDER_CACHE"
-python3 tools/build_qti_glink_adc_source_chain.py \
+python3 tools/build_qti_glink_consumer_source_chain.py \
   --kernel-source "$KERNEL_SOURCE" --kernel-out "$KERNEL_OUT" \
   --stock-directory "$STOCK_DIR" --provider-cache "$PROVIDER_CACHE" \
   --output "$NEW_OUTPUT"

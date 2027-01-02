@@ -13,6 +13,7 @@ RANK = {
     "legacy_strict_report": 3,
     "offline_match_with_stock_provider": 4,
     "offline_match_with_partial_provider": 4,
+    "source_linked_crc_mismatch": 4,
     "offline_match_source_crc": 5,
 }
 
@@ -81,6 +82,38 @@ def load_source_probes(root, inventory):
     return probes
 
 
+def load_source_chain_reviews(root, inventory):
+    """Index source-linked comparisons with an explicitly unresolved direct CRC."""
+    manifest = root / "validation/source-chain-index.json"
+    if not manifest.exists():
+        return []
+    paths = json.loads(manifest.read_text())
+    if (not isinstance(paths, list) or not all(isinstance(x, str) for x in paths)
+            or len(paths) != len(set(paths))):
+        raise ValueError("Invalid source chain index")
+    result = []
+    for relative in paths:
+        path = Path(relative)
+        if (path.is_absolute() or not path.parts or ".." in path.parts
+                or path.parts[0] != "validation" or path.name != "report.json"):
+            raise ValueError("Invalid source chain report path")
+        report = json.loads((root / path).read_text())
+        stock, candidate = report.get("stock_sha256"), report.get("candidate_sha256")
+        exports = report.get("generated_exports", {})
+        stock_exports = report.get("stock_exports", {})
+        mismatch = (bool(report.get("import_crc_differences")) or
+                    (bool(exports) and set(exports) == set(stock_exports)
+                     and any(crc != stock_exports[n] for n, crc in exports.items())))
+        if (stock not in inventory or not isinstance(candidate, str) or not re.fullmatch(r"[0-9a-f]{64}", candidate)
+                or report.get("state") != "partial_diagnostic" or not mismatch
+                or report.get("normalized_runtime_match") is not True
+                or not report.get("function_count")
+                or report.get("matching_raw_functions") != report["function_count"]):
+            raise ValueError("Invalid source chain comparison: " + relative)
+        result.append((stock, "source_linked_crc_mismatch", path.as_posix()))
+    return result
+
+
 def main():
     inventory = {}
     for name in ("vendor_dlkm.csv", "vendor_boot_only.csv"):
@@ -130,6 +163,8 @@ def main():
     for sha, state, relative in load_source_probes(ROOT, inventory):
         if not any(path == relative for _, path in reports[sha]):
             reports[sha].append((state, relative))
+    for sha, state, relative in load_source_chain_reviews(ROOT, inventory):
+        reports[sha].append((state, relative))
     output = []
     for sha, (name, origin) in sorted(inventory.items(), key=lambda item: item[1][0]):
         evidence = sorted(reports[sha], key=lambda item: (

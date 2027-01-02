@@ -1,5 +1,9 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-02 · consumidores GLINK debug
+
+[PMIC debug e battery debug](qti-glink-debug-source-chain-review.md) reproduziram 12/12 e 21/21 funções em dois builds idênticos por módulo. Os CRCs vêm do PMIC recompilado. O CRC de registro ainda diverge do original. Sem instalação. / Both normalized runtimes match. The registration CRC still differs. No installation.
+
 ## 2027-01-02 · QTI GLINK ADC e PMIC · ligação de fontes
 
 [A cadeia](qti-glink-adc-source-chain-review.md) reproduziu 8/8 funções do ADC, runtime normalizado e 14 casos simulados. Dois builds idênticos. O CRC de registro do PMIC ainda difere do original e os provedores transitivos permanecem parciais. Sem instalação. / Two builds matched. The PMIC registration CRC still differs and transitive providers remain partial. No installation.

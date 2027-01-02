@@ -14,9 +14,11 @@ lines = [
     "# Pendências offline / Offline remaining", "",
     "Gerado de [offline-progress.csv](offline-progress.csv). Cada hash original é contado uma vez. "
     "A categoria de CRC de fontes exige runtime normalizado e provedores classificados como fontes. "
+    "A categoria source_linked_crc_mismatch registra funções e runtime coincidentes com CRC direto divergente. "
     "O índice inclui relatórios históricos com critérios diferentes. / "
     "The source-CRC category requires normalized runtime and source-classified providers. "
-    "Historical reports use different criteria.", "",
+    "Historical reports use different criteria. The source-linked CRC mismatch category records "
+    "matching function bodies and normalized runtime with a differing direct import or export CRC.", "",
     "| Inventário / Inventory | Total | CRC de fontes / Source CRC | "
     "Sem essa classificação / Outside that classification |",
     "|---|---:|---:|---:|",
