@@ -2331,3 +2331,5 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 **gh_msgq · preparado / prepared.** A [revisão](docs/gh-msgq-offline-review.md) registra dois builds idênticos, assinatura e par AVB verificados. O [ensaio autorizado](docs/gh-msgq-device-trial.md) confirmou boot, identidade e vínculos. Tela e áudio curto foram confirmados pelo usuário. / Boot, identity and binding passed. The user confirmed display and short audio playback.
 
 **gh_arm_drv · preparado / prepared.** [Dois builds idênticos](docs/gh-arm-drv-offline-review.md), assinatura e par AVB verificados localmente. O original permanece ativo. / The original remains active. A specific device trial is pending.
+
+**gh_dbl · validado offline / validated offline.** [Duas compilações](docs/gh-dbl-offline-review.md) coincidiram nas comparações registradas e uma cópia foi assinada localmente. Sem ensaio no aparelho. / No device trial.

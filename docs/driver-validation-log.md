@@ -1959,3 +1959,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · gh_arm_drv · candidata preparada
 
 [Dois builds idênticos](../validation/gh-arm-drv-reproducibility-20270102.json) coincidiram em sete funções, dez CRCs de importação, cinco de exportação e sete prefixos KCFI. A assinatura e o par AVB foram verificados localmente. A [base somente de leitura](../validation/gh-arm-drv-device-baseline-20270102.json) confirmou o original ativo. [Revisão](gh-arm-drv-offline-review.md). / A specific device trial remains pending.
+
+## 2027-01-02 · gh_dbl · revisão offline
+
+[Dois builds idênticos](../validation/gh-dbl-reproducibility-20270102.json) coincidiram em 15 funções, 19 CRCs de importação, dez de exportação e 13 prefixos KCFI. A assinatura foi verificada localmente. Sem gravação no aparelho. [Revisão](gh-dbl-offline-review.md). / No device write.
