@@ -6,6 +6,8 @@
 
 **Reconstrução offline / Offline reconstruction.** [268 de 416 módulos únicos estão na categoria de CRCs de fontes](inventory/offline-remaining.md). Outros 148 ainda estão fora dessa categoria. A classificação não comprova equivalência integral ou funcionamento físico. / 268 of 416 unique modules are in the source-CRC category. Full equivalence and hardware operation require separate evidence. [PDR de áudio](docs/q6-pdr-source-chain-offline.md) · [Cadeia parcial](validation/q6-pdr-source-review/audit.json).
 
+**GLINK SPSS · parcial offline.** [13/13 funções, 40/40 CRCs e 10 verificações simuladas](docs/qcom-glink-spss-source-offline.md) coincidem. O provedor GLINK permanece parcial. / The GLINK provider remains partial.
+
 **GLINK · diagnóstico parcial.** [792 cenários simulados coincidiram](docs/qcom-glink-stock-behavior.md). Duas instruções e o runtime ainda diferem. A variante de comparação não deve ser instalada. / Comparison variant is not for installation.
 
 **Pinctrl LPI · parcial offline.** [30/30 funções, 49/49 CRCs e 29 verificações simuladas](docs/pinctrl-lpi-source-offline.md) coincidem. Provedores transitivos parciais. / Transitive providers remain partial.

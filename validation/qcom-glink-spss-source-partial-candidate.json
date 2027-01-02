@@ -1,0 +1,76 @@
+{
+  "build_metadata_replacements": [],
+  "build_sha256": [
+    "00ef13b1b773a1917ace3a43cafea34068236bf76ab8e70af6408aa8a22db30b",
+    "00ef13b1b773a1917ace3a43cafea34068236bf76ab8e70af6408aa8a22db30b"
+  ],
+  "candidate_sha256": "00ef13b1b773a1917ace3a43cafea34068236bf76ab8e70af6408aa8a22db30b",
+  "device_test": false,
+  "evidence_directory": "validation/qcom-glink-spss-source-review",
+  "exports_match": true,
+  "function_count": 13,
+  "identical_elf": true,
+  "kcfi_exports_match": 2,
+  "limitations": [
+    "GLINK provider DMA helper differs from stock and uses stricter bounds.",
+    "Physical SPSS communication and recovery are unverified."
+  ],
+  "localversion": "-maybe-dirty-4k",
+  "matching_export_count": 2,
+  "matching_raw_functions": 13,
+  "module_provider_states": {
+    "qcom_glink": "partial_diagnostic",
+    "smem": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 33,
+    "source_built_module_export": 7
+  },
+  "provider_function_checks": {
+    "qcom_glink": [
+      "qcom_glink_native_probe",
+      "qcom_glink_native_remove",
+      "qcom_glink_native_rx",
+      "qcom_glink_native_start"
+    ]
+  },
+  "provider_runtime_exceptions": {
+    "qcom_glink": [
+      "qcom_glink_prepare_da_for_cpu"
+    ]
+  },
+  "source_provider_imports": {
+    "qcom_glink_native_probe": {
+      "crc": "0xa2d47d63",
+      "owner": "qcom_glink"
+    },
+    "qcom_glink_native_remove": {
+      "crc": "0x86ba69ee",
+      "owner": "qcom_glink"
+    },
+    "qcom_glink_native_rx": {
+      "crc": "0x86ba69ee",
+      "owner": "qcom_glink"
+    },
+    "qcom_glink_native_start": {
+      "crc": "0x1bba26c4",
+      "owner": "qcom_glink"
+    },
+    "qcom_smem_alloc": {
+      "crc": "0xabdd305c",
+      "owner": "smem"
+    },
+    "qcom_smem_get": {
+      "crc": "0x869bde71",
+      "owner": "smem"
+    },
+    "qcom_smem_virt_to_phys": {
+      "crc": "0x22e6478c",
+      "owner": "smem"
+    }
+  },
+  "state": "offline_match_with_partial_provider",
+  "stock_sha256": "56d386785ad657a83d800325f202550e49e0a001184ecd5ba6e65e5187d6de78",
+  "versions_match": true
+}

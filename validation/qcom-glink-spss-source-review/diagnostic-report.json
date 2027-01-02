@@ -1,0 +1,86 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "dbc58d041303ea4b57741accf8024c94fa5d385de53c1b8d5883ab006fd3ab75",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 13,
+  "generated_exports": {
+    "qcom_glink_spss_register": "0x6dd52806",
+    "qcom_glink_spss_unregister": "0xe536e0da"
+  },
+  "kcfi": {
+    "qcom_glink_spss_register": {
+      "candidate": "0xf4a9e202",
+      "match": true,
+      "stock": "0xf4a9e202"
+    },
+    "qcom_glink_spss_unregister": {
+      "candidate": "0xa40f6859",
+      "match": true,
+      "stock": "0xa40f6859"
+    }
+  },
+  "kernel_source_imports": 33,
+  "matching_export_count": 2,
+  "matching_raw_functions": 13,
+  "module_provider_states": {
+    "qcom_glink": "partial_diagnostic",
+    "smem": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 33,
+    "source_built_module_export": 7
+  },
+  "scope": "GLINK SPSS source-linked diagnostic with one known GLINK provider function mismatch.",
+  "source_provider_imports": {
+    "qcom_glink_native_probe": {
+      "crc": "0xa2d47d63",
+      "owner": "qcom_glink"
+    },
+    "qcom_glink_native_remove": {
+      "crc": "0x86ba69ee",
+      "owner": "qcom_glink"
+    },
+    "qcom_glink_native_rx": {
+      "crc": "0x86ba69ee",
+      "owner": "qcom_glink"
+    },
+    "qcom_glink_native_start": {
+      "crc": "0x1bba26c4",
+      "owner": "qcom_glink"
+    },
+    "qcom_smem_alloc": {
+      "crc": "0xabdd305c",
+      "owner": "smem"
+    },
+    "qcom_smem_get": {
+      "crc": "0x869bde71",
+      "owner": "smem"
+    },
+    "qcom_smem_virt_to_phys": {
+      "crc": "0x22e6478c",
+      "owner": "smem"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_glink",
+      "reference": "nx809j-qcom-glink-source-partial"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "qcom_glink_spss_register": "0x6dd52806",
+    "qcom_glink_spss_unregister": "0xe536e0da"
+  },
+  "stock_sha256": "56d386785ad657a83d800325f202550e49e0a001184ecd5ba6e65e5187d6de78",
+  "unused_validated_provider_exports": []
+}

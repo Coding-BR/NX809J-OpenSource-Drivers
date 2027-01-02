@@ -76,14 +76,45 @@ def main():
     combined = [line.split("\t") for line in (a.diagnostic / "providers.symvers").read_text().splitlines()
                 if line.split("\t")[1] not in symbols]
     states = {}
+    provider_exceptions = {}
+    provider_function_checks = {}
     for name, directory in providers.items():
         child = json.loads((directory / "report.json").read_text())
         child_config = json.loads((ROOT / "references" / specs[name] / "diagnostic.json").read_text())
         module = directory / "module" / (name + ".ko")
         if (child["stock_sha256"] != child_config["stock_sha256"] or child["candidate_sha256"] != sha(module)
-                or child["state"] not in ("offline_source_match", "partial_diagnostic")
-                or not child["normalized_runtime_match"]):
+                or child["state"] not in ("offline_source_match", "partial_diagnostic")):
             p.error("Unexpected provider: " + name)
+        if not child["normalized_runtime_match"]:
+            # A target may explicitly permit a known partial provider for
+            # diagnostic builds. Record its exact function differences.
+            allowed = config.get("partial_provider_runtime_exceptions", {}).get(name)
+            if child["state"] != "partial_diagnostic" or not isinstance(allowed, list) or not allowed:
+                p.error("Unapproved provider runtime mismatch: " + name)
+            original_provider = a.stock.parent / (name + ".ko")
+            if sha(original_provider) != child["stock_sha256"]:
+                p.error("Unexpected original provider: " + name)
+            # Recompute comparisons from both ELF files rather than trusting
+            # an independently editable report in the provider directory.
+            comparison = subprocess.check_output([
+                sys.executable, str(ROOT / "tools/compare_ledtrig_functions.py"),
+                "--stock", str(original_provider), "--candidate", str(module)], text=True)
+            functions = json.loads(comparison)
+            differences = sorted(n for n, v in functions.items()
+                                 if not (v["stock"] and v["candidate"]
+                                 and v["direct_external_branches_match"]
+                                 and v["stock"]["raw_sha256"] == v["candidate"]["raw_sha256"]))
+            if differences != sorted(allowed) or len(functions) != child["function_count"]:
+                p.error("Unexpected provider function differences: " + name)
+            provider_exceptions[name] = differences
+            imported = sorted(symbol for symbol, owner in symbols.items() if owner == name)
+            if not imported or any(symbol not in functions or symbol in differences
+                    or not functions[symbol]["stock"] or not functions[symbol]["candidate"]
+                    or not functions[symbol]["direct_external_branches_match"]
+                    or functions[symbol]["stock"]["raw_sha256"] != functions[symbol]["candidate"]["raw_sha256"]
+                    for symbol in imported):
+                p.error("Partial provider has unmatched imported functions: " + name)
+            provider_function_checks[name] = imported
         states[name] = child["state"]
         exports = versions(module, "--show-exports")
         rows = [line.split("\t") for line in (directory / "module/Module.symvers").read_text().splitlines()]
@@ -183,7 +214,7 @@ def main():
                   build_sha256=hashes, identical_elf=True, function_count=report["function_count"],
                   matching_raw_functions=report["function_count"], normalized_runtime_match=True,
                   versions_match=True, exports_match=True, provider_counts=report["provider_counts"],
-                  module_provider_states=states, build_metadata_replacements=config.get("build_metadata_replacements", []), localversion="-maybe-dirty-4k", device_test=False)
+                  module_provider_states=states, provider_runtime_exceptions=provider_exceptions, provider_function_checks=provider_function_checks, build_metadata_replacements=config.get("build_metadata_replacements", []), localversion="-maybe-dirty-4k", device_test=False)
     (a.output / "audit.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps(result, indent=2, sort_keys=True))
 
