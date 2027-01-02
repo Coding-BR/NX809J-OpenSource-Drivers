@@ -196,6 +196,8 @@ def main():
     p.add_argument("--candidate", required=True)
     p.add_argument("--symbol-map", help="JSON mapping of verified candidate symbol names to stock names")
     p.add_argument("--codetag-lines", action="store_true", help="Compare allocation tags with line differences reported")
+    p.add_argument("--named-data", action="store_true",
+                   help="Compare data objects by name and require zero padding")
     p.add_argument("--named-bss", action="store_true",
                    help="Compare BSS objects by name and require zero padding")
     p.add_argument("--rodata-prefix-bytes", type=int, default=0,
@@ -218,7 +220,7 @@ def main():
     rodata = compare_named_objects(a.stock, a.candidate, ".rodata", aliases,
                                    a.rodata_prefix_bytes, a.rodata_suffix_bytes, anonymous)
     data = compare_named_objects(a.stock, a.candidate, ".data", aliases,
-                                 anonymous_rodata=anonymous) if a.symbol_map else {"match": False}
+                                 anonymous_rodata=anonymous) if (a.symbol_map or a.named_data) else {"match": False}
     bss = compare_named_objects(a.stock, a.candidate, ".bss", aliases) if a.named_bss else {"match": False}
     tags = compare_codetag_lines(a.stock, a.candidate, aliases) if a.codetag_lines else {"match": False}
     normalized = (all(x["match"] for x in result.values()) and

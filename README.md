@@ -2325,3 +2325,5 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 **mem_buf · ativo no aparelho / active on device.** O [ensaio autorizado](docs/mem-buf-device-trial.md) confirmou boot, identidade e vínculos. Tela e áudio curto foram confirmados pelo usuário. Transferências diretas e suspensão/retomada seguem pendentes. / Boot, identity and binding passed. Direct transfers and suspend/resume remain untested.
 
 **mem_buf_msgq · preparado / prepared.** A [revisão](docs/mem-buf-msgq-offline-review.md) registra três builds idênticos, assinatura e par AVB verificados. A candidata ainda não foi instalada. / The candidate has not been installed.
+
+**mem_buf_dev · validado offline / validated offline.** [Três builds](docs/mem-buf-dev-offline-review.md) coincidiram nas comparações registradas e uma cópia foi assinada localmente. O original permanece no aparelho. / No installation pair has been prepared.

@@ -1933,3 +1933,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · mem_buf_msgq · candidata preparada
 
 [Três builds idênticos](../validation/mem-buf-msgq-reproducibility-20270102.json) coincidiram em 12 funções, 42 CRCs de importação, 11 de exportação e 12 prefixos KCFI. A assinatura e o par AVB foram verificados localmente. O `mem_buf` ativo foi preservado na imagem. Sem gravação da candidata. [Revisão](mem-buf-msgq-offline-review.md). / The candidate is prepared offline. A specific device trial remains pending.
+
+## 2027-01-02 · mem_buf_dev · revisão offline
+
+[Três builds idênticos](../validation/mem-buf-dev-reproducibility-20270102.json) coincidiram em 116 funções, 104 CRCs de importação, 67 de exportação e 104 prefixos KCFI. Uma cópia foi assinada localmente. O original permanece ativo. [Revisão](mem-buf-dev-offline-review.md). / No installation pair has been prepared.
