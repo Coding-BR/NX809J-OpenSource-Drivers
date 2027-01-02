@@ -4,11 +4,15 @@
 
 As [fontes fixadas](../references/nx809j-boot-candidates/gh_arm_drv.json) e o [registro de origem](../references/nx809j-gh-arm-drv-source-abi/sources.json) identificam os arquivos usados. Duas compilações independentes com caminhos normalizados produziram o mesmo ELF. Coincidiram 7/7 funções em bytes, 10/10 CRCs de importação, 5/5 de exportação e 7/7 prefixos KCFI. O runtime normalizado incluiu dados nomeados, BSS e etiquetas de alocação. O original não expôs identificadores de tipo KCFI comparáveis.
 
+A [simulação ARM64](../validation/gh-arm-drv-arm64-emulation-20270102.json) comparou 90 casos de tradução, alocação e liberação de IRQ, validação de saída de VM e inicialização. Os serviços IRQ e IDR foram simulados. O hipervisor e a suspensão não foram testados.
+
 A cópia foi assinada localmente com o [certificado público](../certificates/coding-br-gh-arm-drv-trial.pem). O [par AVB](../validation/gh-arm-drv-boot-trial-20270102.json) passou nas verificações locais e preservou os três módulos de memória e `gh_msgq`. A [linha de base](../validation/gh-arm-drv-device-baseline-20270102.json) confirmou o original ativo e o vínculo com `gh_rm_drv`. A candidata ainda não foi gravada. O ensaio exige autorização específica e verificação da recuperação no TWRP.
 
 ## English
 
 Two clean path-normalized builds produced the same ELF. All seven function bodies, ten import CRCs, five export CRCs and seven identifiable KCFI prefixes matched. Normalized runtime included named data, BSS and allocation tags. Stock KCFI type IDs were unavailable.
+
+The [ARM64 simulation](../validation/gh-arm-drv-arm64-emulation-20270102.json) matched in 90 cases using simulated IRQ and IDR services. The hypervisor and suspend remain untested.
 
 A copy was signed locally. The AVB pair passed local checks and preserved the three memory modules and `gh_msgq`. The read-only baseline confirmed stock identity and binding to `gh_rm_drv`. The candidate has not been installed. A specific trial authorization and TWRP recovery verification are required.
 

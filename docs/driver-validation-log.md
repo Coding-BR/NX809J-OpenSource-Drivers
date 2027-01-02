@@ -1975,3 +1975,5 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · gh_vcpu_mgr · revisão offline
 
 [Dois builds idênticos](../validation/gh-vcpu-mgr-reproducibility-20270102.json) coincidiram em 20 funções, 63 CRCs de importação, um de exportação e 20 prefixos KCFI. A assinatura foi verificada localmente. Sem gravação. [Revisão](gh-vcpu-mgr-offline-review.md). / Device testing remains pending.
+
+**gh_arm_drv · simulação ARM64.** [90 casos](../validation/gh-arm-drv-arm64-emulation-20270102.json) coincidiram com serviços IRQ e IDR simulados. O hipervisor e a suspensão seguem sem teste. / No hypervisor or suspend test.
