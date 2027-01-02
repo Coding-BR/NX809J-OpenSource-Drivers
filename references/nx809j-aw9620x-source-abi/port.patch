@@ -150,6 +150,15 @@
  	if (prot_pack_r == NULL) {
  		AWLOGE(aw9620x->dev, "kzalloc_ err!");
  		return -1;
+@@ -1730,7 +1742,7 @@
+ 			AWLOGE(aw9620x->dev, "REG_HOSTIRQSRC val: 0x%x cnt: %d", irq_stat, cnt);
+ 		}
+ 
+-		msleep(1);
++		usleep_range(1000, 1010);
+ 	} while (cnt--);
+ 
+ 	if (cnt == -1) {
 @@ -1846,37 +1858,36 @@
  }
  

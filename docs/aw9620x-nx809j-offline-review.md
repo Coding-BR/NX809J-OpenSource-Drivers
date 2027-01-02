@@ -121,3 +121,13 @@ Reproduce the wrapper test with the newly built candidate and the original modul
 [150 cenários ARM64](../validation/aw9620x-firmware-wrapper-20270102/gate.json) compararam a decisão de iniciar o protocolo, incluindo versões iguais, diferentes, atualização direta e falha de leitura. O teste para ao entrar no protocolo. A transferência, a gravação e a recuperação do firmware ainda precisam de comparação e validação física.
 
 [150 ARM64 scenarios](../validation/aw9620x-firmware-wrapper-20270102/gate.json) compared the decision to enter the protocol, including equal and different versions, direct updates and read failures. The test stops at protocol entry. Firmware transfer, writing and recovery remain unverified.
+
+## Parada do protocolo · 02/01/2027 / Protocol stop
+
+O intervalo de espera na consulta da interrupção foi ajustado para 1.000–1.010 µs, como no original. A [comparação de parada](../validation/aw9620x-stop-poll-20270102/stop.json) cobriu 216 cenários ARM64. Em 198, as sequências e os retornos coincidiram. Nos outros 18, a leitura mascarada falhou. O original escreve zero nesse registrador e a candidata evita a escrita. Essa diferença deliberada protege contra usar um valor não lido. O restante da sequência de parada coincidiu nesses cenários.
+
+As [duas compilações](../validation/aw9620x-stop-poll-20270102/build.json) coincidiram com caminhos normalizados. A [revisão atual](../validation/aw9620x-stop-poll-20270102/summary.json) continua parcial, com 63 CRCs de importação coincidentes, runtime e `vermagic` divergentes. A candidata não foi instalada. Os testes não executaram firmware nem verificaram hardware.
+
+Interrupt polling now waits 1,000–1,010 µs as observed in stock. The [stop comparison](../validation/aw9620x-stop-poll-20270102/stop.json) covered 216 ARM64 scenarios. 198 matched. In 18 failed masked reads, stock writes zero and the candidate skips the write. The remaining stop sequence matched in those cases. This intentional guard avoids writing an unread value.
+
+[Two builds](../validation/aw9620x-stop-poll-20270102/build.json) matched with normalized paths. The [current review](../validation/aw9620x-stop-poll-20270102/summary.json) remains partial, with 63 matching import CRCs and differences in runtime and vermagic. No firmware or hardware operation was performed, and the candidate was not installed.

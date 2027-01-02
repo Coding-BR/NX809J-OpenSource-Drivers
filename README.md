@@ -2248,3 +2248,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **mem_buf · prepare_altmap (02/01/2027).** 39/39 funções coincidem. O CRC de exportação continua diferente e não houve instalação. [Revisão de tipos / Type review](validation/mem-buf-prepare-altmap-review-20270102.json) · [Relatório / Report](docs/mem-buf-offline-review.md).
 
 **aw9620x · Firmware (02/01/2027).** O retorno da atualização foi alinhado ao original em 960 cenários simulados. A candidata continua parcial e não instalada. [Evidências / Evidence](validation/aw9620x-firmware-wrapper-20270102/mapped-summary.json) · [Relatório / Report](docs/aw9620x-nx809j-offline-review.md).
+
+**aw9620x · Parada / Stop (02/01/2027).** 198 de 216 cenários coincidem. Os demais mostram a proteção deliberada após falha de leitura. A candidata segue parcial. [Comparação / Comparison](validation/aw9620x-stop-poll-20270102/stop.json).

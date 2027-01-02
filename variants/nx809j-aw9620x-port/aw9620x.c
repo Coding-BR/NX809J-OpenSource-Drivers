@@ -1742,7 +1742,7 @@ static int32_t aw9620x_read_init_comp_irq(struct aw9620x *aw9620x)
 			AWLOGE(aw9620x->dev, "REG_HOSTIRQSRC val: 0x%x cnt: %d", irq_stat, cnt);
 		}
 
-		msleep(1);
+		usleep_range(1000, 1010);
 	} while (cnt--);
 
 	if (cnt == -1) {

@@ -18,7 +18,7 @@ NAMES = ("aw9620x_i2c_write", "aw9620x_reg_read_val")
 PRINT, STACK_FAIL = SERVICES + 64, SERVICES + 80
 
 
-def extract(path, function="aw9620x_reg_read_all_val", names=NAMES, external=None):
+def extract(path, function="aw9620x_reg_read_all_val", names=NAMES, external=None, optional_names=()):
     external = external or {}
     with path.open("rb") as f:
         elf = ELFFile(f)
@@ -29,7 +29,7 @@ def extract(path, function="aw9620x_reg_read_all_val", names=NAMES, external=Non
         idx, start, size = sym["st_shndx"], sym["st_value"], sym["st_size"]
         code = bytearray(elf.get_section(idx).data()[start:start + size])
         targets = {symbols.get_symbol_by_name(name)[0]["st_value"]: SERVICES + i * 16
-                   for i, name in enumerate(names)}
+                   for i, name in enumerate((*names, *optional_names))}
         patched = set()
         for pos in range(0, size - 3, 4):
             word, = struct.unpack_from("<I", code, pos)
@@ -65,7 +65,7 @@ def extract(path, function="aw9620x_reg_read_all_val", names=NAMES, external=Non
                     raise ValueError("Unexpected call relocation: " + name)
                 delta = (target - CODE - pos) >> 2
                 struct.pack_into("<I", code, pos, 0x94000000 | (delta & 0x3ffffff))
-        if patched != set(targets.values()):
+        if not set(SERVICES + i * 16 for i in range(len(names))) <= patched:
             raise ValueError("Could not isolate I2C services")
         return bytes(code)
 
