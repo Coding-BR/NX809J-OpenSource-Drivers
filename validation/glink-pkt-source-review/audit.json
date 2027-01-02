@@ -1,0 +1,41 @@
+{
+  "build_metadata_replacements": [],
+  "build_sha256": [
+    "29cd131fc215d4b78a4d8c255201140e8c16f04866569f739f31acaea5042373",
+    "29cd131fc215d4b78a4d8c255201140e8c16f04866569f739f31acaea5042373"
+  ],
+  "candidate_sha256": "29cd131fc215d4b78a4d8c255201140e8c16f04866569f739f31acaea5042373",
+  "device_test": false,
+  "exports_match": true,
+  "function_count": 30,
+  "identical_elf": true,
+  "localversion": "-maybe-dirty-4k",
+  "matching_raw_functions": 30,
+  "module_provider_states": {
+    "qcom_glink": "partial_diagnostic",
+    "qcom_ipc_logging": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 91,
+    "source_built_module_export": 7
+  },
+  "provider_data_checks": {},
+  "provider_function_checks": {
+    "qcom_glink": [
+      "qcom_glink_get_signals",
+      "qcom_glink_register_signals_cb",
+      "qcom_glink_rx_done",
+      "qcom_glink_rx_done_supported",
+      "qcom_glink_set_signals"
+    ]
+  },
+  "provider_runtime_exceptions": {
+    "qcom_glink": [
+      "qcom_glink_prepare_da_for_cpu"
+    ]
+  },
+  "state": "offline_match_with_partial_provider",
+  "stock_sha256": "5137bc11e9177c690ffdab74a2a3037a27292b136041f19c6fb475adda4457c5",
+  "versions_match": true
+}

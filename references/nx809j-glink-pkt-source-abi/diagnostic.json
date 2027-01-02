@@ -1,0 +1,46 @@
+{
+  "allow_partial_cache": true,
+  "audit_partial_provider_imports": true,
+  "config_defines": [
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../soc-repo/drivers/rpmsg",
+  "module_include_dirs": [
+    "include",
+    "."
+  ],
+  "partial_provider_runtime_exceptions": {
+    "qcom_glink": [
+      "qcom_glink_prepare_da_for_cpu"
+    ]
+  },
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "qcom_glink_get_signals": "qcom_glink",
+    "qcom_glink_register_signals_cb": "qcom_glink",
+    "qcom_glink_rx_done": "qcom_glink",
+    "qcom_glink_rx_done_supported": "qcom_glink",
+    "qcom_glink_set_signals": "qcom_glink"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Offline source comparison with partial GLINK provider.",
+  "source_providers": [
+    {
+      "module": "qcom_glink",
+      "reference": "nx809j-qcom-glink-source-partial"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "stock_sha256": "5137bc11e9177c690ffdab74a2a3037a27292b136041f19c6fb475adda4457c5",
+  "verify_dependencies": true
+}

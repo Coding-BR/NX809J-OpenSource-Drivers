@@ -1841,3 +1841,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## glink_probe · revisão offline
 
 [9 funções, 27 CRCs e 11 verificações simuladas](glink-probe-source-offline.md) coincidiram. Provedores transitivos parciais. Sem acesso ao aparelho. / Transitive providers remain partial. No device access.
+
+## glink_pkt · revisão offline
+
+[30 funções, 98 CRCs e 6 verificações simuladas](glink-pkt-source-offline.md) coincidiram. Provedor GLINK parcial. Sem acesso ao aparelho. / GLINK remains partial. No device access.

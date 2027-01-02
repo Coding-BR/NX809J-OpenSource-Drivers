@@ -1,0 +1,68 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "8f75d4a4491a72934b0cd34be0fdd8f2bd23ababaab2e8fecaba8eb4b804e0a7",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 30,
+  "generated_exports": {},
+  "kernel_source_imports": 91,
+  "matching_export_count": 0,
+  "matching_raw_functions": 30,
+  "module_provider_states": {
+    "qcom_glink": "partial_diagnostic",
+    "qcom_ipc_logging": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 91,
+    "source_built_module_export": 7
+  },
+  "scope": "Offline source comparison with partial GLINK provider.",
+  "source_provider_imports": {
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    },
+    "qcom_glink_get_signals": {
+      "crc": "0xda0af3f4",
+      "owner": "qcom_glink"
+    },
+    "qcom_glink_register_signals_cb": {
+      "crc": "0xec2f8f44",
+      "owner": "qcom_glink"
+    },
+    "qcom_glink_rx_done": {
+      "crc": "0xb23bad39",
+      "owner": "qcom_glink"
+    },
+    "qcom_glink_rx_done_supported": {
+      "crc": "0xa3b2a958",
+      "owner": "qcom_glink"
+    },
+    "qcom_glink_set_signals": {
+      "crc": "0x2ea42dd5",
+      "owner": "qcom_glink"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_glink",
+      "reference": "nx809j-qcom-glink-source-partial"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {},
+  "stock_sha256": "5137bc11e9177c690ffdab74a2a3037a27292b136041f19c6fb475adda4457c5",
+  "unused_validated_provider_exports": []
+}
