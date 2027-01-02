@@ -42,3 +42,19 @@ python3 tools/audit_pmic_glink_btf_closure.py \
 ~~~
 
 O comparador requer `pahole`, `modprobe` e as dependências Python do projeto. Os hashes dos objetos podem variar com caminhos de compilação. Compare também os resultados de funções, runtime, KCFI e CRC. / Object hashes can vary with build paths. Compare function, runtime, KCFI and CRC results as well.
+
+## Nomes dos parâmetros / Parameter names
+
+Uma busca limitada examinou 680 pares de nomes de parâmetros na expansão de tipos emitida pelo compilador. O CRC da expansão original foi recalculado e conferido com o gerador. Nenhum par reproduziu o CRC do aparelho. A busca mantém os tipos e layouts da compilação local. A diferença pode estar em outra parte do grafo de tipos ou em opções de compilação ainda desconhecidas. A causa permanece aberta.
+
+A bounded search tested 680 parameter-name pairs against the compiler-emitted type graph. The original graph CRC was calibrated against the generator. No pair matched the stock CRC. Types and layouts were held fixed. The cause remains unresolved.
+
+[Resultado / Result](../validation/pmic-glink-register-parameter-names.json) · [Busca / Search](../tools/probe_pmic_glink_register_parameter_names.py)
+
+```sh
+python3 tools/probe_pmic_glink_register_parameter_names.py \
+  --generator "$KERNEL_OUT/scripts/gendwarfksyms/gendwarfksyms" \
+  --object "$PMIC_OBJECT" --stock "$STOCK" --output "$NEW_OUTPUT"
+```
+
+Use o objeto Kbuild não removido de símbolos da compilação PMIC. / Use the unstripped PMIC Kbuild object.

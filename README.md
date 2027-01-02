@@ -6,7 +6,7 @@
 
 **Reconstrução offline / Offline reconstruction.** [271 de 416 módulos únicos estão na categoria de CRCs de fontes](inventory/offline-remaining.md). Outros 145 ainda estão fora dessa categoria. A classificação não comprova equivalência integral ou funcionamento físico. / 271 of 416 unique modules are in the source-CRC category. Full equivalence and hardware operation require separate evidence. [PDR de áudio](docs/q6-pdr-source-chain-offline.md) · [Cadeia parcial](validation/q6-pdr-source-review/audit.json).
 
-**PMIC GLINK · parcial / partial.** [14/14 prefixos KCFI e 11.144 cenários ARM64 simulados coincidem](docs/qti-pmic-glink-reconstruction.md). O CRC de registro permanece divergente. Sem instalação nesta revisão. / The registration CRC still differs. No installation in this review.
+**PMIC GLINK · parcial / partial.** [14/14 prefixos KCFI e 11.144 cenários ARM64 simulados coincidem](docs/qti-pmic-glink-reconstruction.md). O CRC de registro permanece divergente após [680 pares de nomes](docs/pmic-glink-btf-visibility-review.md). Sem instalação nesta revisão. / The registration CRC still differs. No installation in this review.
 
 **QTI GLINK ADC · cadeia parcial / partial chain.** [8/8 funções e 14 casos simulados coincidem](docs/qti-glink-adc-source-chain-review.md). A ligação usa o CRC divergente do PMIC. Sem instalação. / The link uses the differing PMIC CRC. No installation.
 
