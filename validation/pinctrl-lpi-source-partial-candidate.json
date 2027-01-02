@@ -1,0 +1,70 @@
+{
+  "build_metadata_replacements": [],
+  "build_sha256": [
+    "23c4f427366341e7a8e57bde9f34094c3ea9599423b5a2a86c81a8dffd748bb7",
+    "23c4f427366341e7a8e57bde9f34094c3ea9599423b5a2a86c81a8dffd748bb7"
+  ],
+  "candidate_sha256": "23c4f427366341e7a8e57bde9f34094c3ea9599423b5a2a86c81a8dffd748bb7",
+  "device_test": false,
+  "evidence_directory": "validation/pinctrl-lpi-source-review",
+  "exports_match": true,
+  "function_count": 30,
+  "identical_elf": true,
+  "limitations": [
+    "SPF and Q6 notifier depend on partial transitive providers.",
+    "Physical pin control and suspend/resume remain unverified."
+  ],
+  "localversion": "-maybe-dirty-4k",
+  "matching_raw_functions": 30,
+  "module_provider_states": {
+    "q6_notifier_dlkm": "partial_diagnostic",
+    "snd_event_dlkm": "offline_source_match",
+    "spf_core_dlkm": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 40,
+    "source_built_module_export": 9
+  },
+  "source_provider_imports": {
+    "audio_notifier_deregister": {
+      "crc": "0x7c319c4e",
+      "owner": "q6_notifier_dlkm"
+    },
+    "audio_notifier_probe_status": {
+      "crc": "0x5e505530",
+      "owner": "q6_notifier_dlkm"
+    },
+    "audio_notifier_register": {
+      "crc": "0xa629969d",
+      "owner": "q6_notifier_dlkm"
+    },
+    "digital_cdc_rsc_mgr_hw_vote_disable": {
+      "crc": "0xe70b1f0f",
+      "owner": "spf_core_dlkm"
+    },
+    "digital_cdc_rsc_mgr_hw_vote_enable": {
+      "crc": "0x61e545e2",
+      "owner": "spf_core_dlkm"
+    },
+    "digital_cdc_rsc_mgr_hw_vote_reset": {
+      "crc": "0x48c4c150",
+      "owner": "spf_core_dlkm"
+    },
+    "snd_event_client_deregister": {
+      "crc": "0xdcce17f9",
+      "owner": "snd_event_dlkm"
+    },
+    "snd_event_client_register": {
+      "crc": "0x6357b7a7",
+      "owner": "snd_event_dlkm"
+    },
+    "snd_event_notify": {
+      "crc": "0xa321590a",
+      "owner": "snd_event_dlkm"
+    }
+  },
+  "state": "offline_match_with_partial_provider",
+  "stock_sha256": "730623419492d0c63186417781130b3ae51ab5cdd974601bd1af0a0d8ad26c3e",
+  "versions_match": true
+}

@@ -1825,3 +1825,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## audio_prm_dlkm · revisão offline de 2027-01-02
 
 [14 funções, 26 CRCs e cinco exportações](audio-prm-source-offline.md) coincidiram. Seis verificações simuladas passaram. Provedores transitivos parciais. Sem acesso ao aparelho. / Transitive providers remain partial. No device access.
+
+## pinctrl_lpi_dlkm · revisão offline de 2027-01-02
+
+[30 funções, 49 CRCs e 29 verificações simuladas](pinctrl-lpi-source-offline.md) coincidiram. Provedores transitivos parciais. Sem acesso ao aparelho. / No device access.

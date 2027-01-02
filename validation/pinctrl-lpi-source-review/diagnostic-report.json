@@ -1,0 +1,81 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "5c5924d9cd7d9d7500a26a2a6320cd21b8fea508b7531b8221aae4ea81c8f851",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 30,
+  "generated_exports": {},
+  "kernel_source_imports": 40,
+  "matching_export_count": 0,
+  "matching_raw_functions": 30,
+  "module_provider_states": {
+    "q6_notifier_dlkm": "partial_diagnostic",
+    "snd_event_dlkm": "offline_source_match",
+    "spf_core_dlkm": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 40,
+    "source_built_module_export": 9
+  },
+  "scope": "Offline source-linked pinctrl LPI with partial audio providers.",
+  "source_provider_imports": {
+    "audio_notifier_deregister": {
+      "crc": "0x7c319c4e",
+      "owner": "q6_notifier_dlkm"
+    },
+    "audio_notifier_probe_status": {
+      "crc": "0x5e505530",
+      "owner": "q6_notifier_dlkm"
+    },
+    "audio_notifier_register": {
+      "crc": "0xa629969d",
+      "owner": "q6_notifier_dlkm"
+    },
+    "digital_cdc_rsc_mgr_hw_vote_disable": {
+      "crc": "0xe70b1f0f",
+      "owner": "spf_core_dlkm"
+    },
+    "digital_cdc_rsc_mgr_hw_vote_enable": {
+      "crc": "0x61e545e2",
+      "owner": "spf_core_dlkm"
+    },
+    "digital_cdc_rsc_mgr_hw_vote_reset": {
+      "crc": "0x48c4c150",
+      "owner": "spf_core_dlkm"
+    },
+    "snd_event_client_deregister": {
+      "crc": "0xdcce17f9",
+      "owner": "snd_event_dlkm"
+    },
+    "snd_event_client_register": {
+      "crc": "0x6357b7a7",
+      "owner": "snd_event_dlkm"
+    },
+    "snd_event_notify": {
+      "crc": "0xa321590a",
+      "owner": "snd_event_dlkm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "spf_core_dlkm",
+      "reference": "nx809j-spf-core-source-partial"
+    },
+    {
+      "module": "q6_notifier_dlkm",
+      "reference": "nx809j-q6-notifier-source-partial"
+    },
+    {
+      "module": "snd_event_dlkm",
+      "reference": "nx809j-snd-event-dlkm-source-abi"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {},
+  "stock_sha256": "730623419492d0c63186417781130b3ae51ab5cdd974601bd1af0a0d8ad26c3e",
+  "unused_validated_provider_exports": []
+}

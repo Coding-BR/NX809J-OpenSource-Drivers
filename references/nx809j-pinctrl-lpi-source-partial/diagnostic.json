@@ -1,0 +1,54 @@
+{
+  "allow_partial_cache": true,
+  "config_defines": [
+    "CONFIG_MSM_QDSP6_NOTIFIER=1",
+    "CONFIG_SND_EVENT=1",
+    "CONFIG_PINCTRL_LPI=1",
+    "CONFIG_DIGITAL_CDC_RSC_MGR=1"
+  ],
+  "evidence": [
+    {
+      "path": "references/nx809j-pinctrl-lpi-source-partial/symbol-map.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/soc",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "audio_notifier_deregister": "q6_notifier_dlkm",
+    "audio_notifier_probe_status": "q6_notifier_dlkm",
+    "audio_notifier_register": "q6_notifier_dlkm",
+    "digital_cdc_rsc_mgr_hw_vote_disable": "spf_core_dlkm",
+    "digital_cdc_rsc_mgr_hw_vote_enable": "spf_core_dlkm",
+    "digital_cdc_rsc_mgr_hw_vote_reset": "spf_core_dlkm",
+    "snd_event_client_deregister": "snd_event_dlkm",
+    "snd_event_client_register": "snd_event_dlkm",
+    "snd_event_notify": "snd_event_dlkm"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Offline source-linked pinctrl LPI with partial audio providers.",
+  "source_providers": [
+    {
+      "module": "spf_core_dlkm",
+      "reference": "nx809j-spf-core-source-partial"
+    },
+    {
+      "module": "q6_notifier_dlkm",
+      "reference": "nx809j-q6-notifier-source-partial"
+    },
+    {
+      "module": "snd_event_dlkm",
+      "reference": "nx809j-snd-event-dlkm-source-abi"
+    }
+  ],
+  "stock_sha256": "730623419492d0c63186417781130b3ae51ab5cdd974601bd1af0a0d8ad26c3e",
+  "symbol_map": "references/nx809j-pinctrl-lpi-source-partial/symbol-map.json",
+  "verify_dependencies": true
+}
