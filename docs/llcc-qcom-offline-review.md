@@ -41,3 +41,7 @@ python3 tools/compare_module_runtime.py \
   --stock "$NEW_DIR/llcc-build-a/module/llcc-qcom.ko" \
   --candidate "$NEW_DIR/llcc-build-b/module/llcc-qcom.ko" --codetag-lines
 ~~~
+
+## Atualização de 02/01/2027 / Update
+
+A [candidata assinada](llcc-qcom-device-trial.md) iniciou com o Build ID esperado e o controlador vinculado. Cinco dependentes estavam ativos. Os testes físicos de cache e retomada permanecem pendentes. / The signed candidate booted and bound to the controller with five active consumers. Physical cache and resume testing remain pending.

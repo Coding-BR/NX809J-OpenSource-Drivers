@@ -1772,3 +1772,7 @@ The authorized trial confirmed boot, identity and live consumers. Physical trace
 [Três revisões](../validation/msm-eva-pinned-core-revisions-20270102.json) compilaram com a configuração do aparelho. Nenhuma reproduziu o CRC original de `msm_cvp_open`. [Fontes fixadas](../references/nx809j-msm-eva-source-abi/eva-core-revisions-20270102.json). A candidata permanece parcial, sem instalação.
 
 All three source revisions built. None matched the stock export CRC. No device write was made for EVA.
+
+## 2027-01-02 · LLCC · ensaio no aparelho / device trial
+
+[Boot e vínculo](llcc-qcom-device-trial.md) confirmados com a candidata Coding-BR e cinco dependentes ativos. O TWRP verificou os backups e os hashes das duas partições. O cache físico e a retomada ainda não foram medidos. / Boot and binding passed. Physical cache and resume remain untested.
