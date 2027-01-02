@@ -2328,4 +2328,4 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 
 **mem_buf_dev · validado offline / validated offline.** [Três builds](docs/mem-buf-dev-offline-review.md) coincidiram nas comparações registradas e uma cópia foi assinada localmente. O par AVB foi preparado localmente. O [ensaio autorizado](docs/mem-buf-dev-device-trial.md) confirmou boot, identidade e vínculos. Tela e áudio curto foram confirmados pelo usuário. / Boot, identity and binding passed. The user confirmed display and short audio playback.
 
-**gh_msgq · preparado / prepared.** A [revisão](docs/gh-msgq-offline-review.md) registra dois builds idênticos, assinatura e par AVB verificados. A candidata ainda não foi instalada. / The candidate has not been installed.
+**gh_msgq · preparado / prepared.** A [revisão](docs/gh-msgq-offline-review.md) registra dois builds idênticos, assinatura e par AVB verificados. O [ensaio autorizado](docs/gh-msgq-device-trial.md) confirmou boot, identidade e vínculos. Tela e áudio curto foram confirmados pelo usuário. / Boot, identity and binding passed. The user confirmed display and short audio playback.

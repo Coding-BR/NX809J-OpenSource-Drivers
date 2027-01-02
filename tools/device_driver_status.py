@@ -92,6 +92,9 @@ def collect(adb):
     note = subprocess.run([adb, "exec-out", "cat",
                            "/sys/module/mem_buf_dev/notes/.note.gnu.build-id"], capture_output=True).stdout
     trial_ids["mem_buf_dev"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+    note = subprocess.run([adb, "exec-out", "cat",
+                           "/sys/module/gh_msgq/notes/.note.gnu.build-id"], capture_output=True).stdout
+    trial_ids["gh_msgq"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -2910,6 +2913,13 @@ def render(data):
                 and data["loaded_modules"].get("mem_buf_dev") == "Live")
     dev_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
                  if dev_live else "⚪ Identidade não confirmada / identity unconfirmed")
+    gh_record = json.loads((ROOT / "validation/gh-msgq-signed-trial-20270102.json").read_text())
+    gh_result = json.loads((ROOT / "validation/gh-msgq-device-result-20270102.json").read_text())
+    gh_live = (gh_result["status"] == "PASS_BOOT_IDENTITY_AND_BINDING"
+               and data["trial_build_ids"].get("gh_msgq") == gh_record["build_id"]
+               and data["loaded_modules"].get("gh_msgq") == "Live")
+    gh_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
+                if gh_live else "⚪ Identidade não confirmada / identity unconfirmed")
     lines += [
         f"| Total | {len(rows)} |", "",
         "## Variantes fora do inventário / Variants outside the inventory", "",
@@ -2925,6 +2935,7 @@ def render(data):
         f"| mem_buf | {mem_label} | [Ensaio / Trial](../docs/mem-buf-device-trial.md) |",
         f"| mem_buf_msgq | {msgq_label} | [Ensaio / Trial](../docs/mem-buf-msgq-device-trial.md) |",
         f"| mem_buf_dev | {dev_label} | [Ensaio / Trial](../docs/mem-buf-dev-device-trial.md) |",
+        f"| gh_msgq | {gh_label} | [Ensaio / Trial](../docs/gh-msgq-device-trial.md) |",
         "", "## Fontes candidatas / Candidate sources", "",
         "| Driver | Aparelho / Device | Fonte / Source |", "|---|---|---|",
         *candidates, "", "## Todos os módulos vendor_dlkm / All vendor_dlkm modules", "",
