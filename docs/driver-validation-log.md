@@ -1743,3 +1743,8 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## zte_tpd · Cópia de quadros / Frame copy
 
 [360 cenários](../validation/zte-tpd-frame-copy-state-20270102.json) passaram em simulação. A [regressão](../validation/zte-tpd-frame-copy-suites-20270102.json) reuniu 223 suítes e 949.333 verificações estáticas e simuladas. Sem instalação ou teste físico da candidata. / Physical validation remains pending.
+
+
+## zte_tpd · Tipos de relatório / Queued types
+
+[2.304 cenários](../validation/zte-tpd-queued-types-state-20270102.json) passaram em simulação. A [regressão](../validation/zte-tpd-queued-types-suites-20270102.json) reuniu 223 suítes e 949.333 verificações estáticas e simuladas. Sem instalação ou teste físico da candidata. / Physical validation remains pending.

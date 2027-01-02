@@ -1,0 +1,19 @@
+{
+  "scope": "Queued report type registration and user copy.",
+  "baseline_revision": "ed3095b3f78140c5566d15dd46fbb485b9b6b3d5",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/syna_cdev_ioctls.c": {
+      "sha256": "0615ffe7a6d1fb162adc43c84d6aa00de2d9cfb133d6629dbd8b0e1e251d2a24",
+      "previous_sha256": "2758af42804ec2c3a1020ca70eed89fafff392c78c5b48ea15b1f84c2adc7220"
+    },
+    "tools/audit_zte_tpd_queued_types.py": {
+      "sha256": "a1bfa0759fdec16083d82fd242c0a200696731c3b352074cb304e102d5ee4814"
+    }
+  },
+  "api_review": "references/nx809j-zte-tpd/frame-copy-sources-20270102.json",
+  "evidence": "Authorized stock ARM64 ELF and modeled user copies and registration callbacks.",
+  "limitations": "Physical operation and full binary equivalence remain unverified. No candidate installed."
+}

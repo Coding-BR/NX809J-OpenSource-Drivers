@@ -1838,3 +1838,10 @@ A espera por quadros usa a rotina compartilhada. [576 cenários](../validation/z
 A cópia de quadros usa a API de cópia do kernel. [360 cenários](../validation/zte-tpd-frame-copy-state-20270102.json) passaram em simulação. A [regressão](../validation/zte-tpd-frame-copy-suites-20270102.json) reuniu 223 suítes e 949.333 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-frame-copy-build-20270102.json), a [compilação rigorosa](../validation/zte-tpd-frame-copy-strict-20270102.json), a [compilação limpa](../validation/zte-tpd-frame-copy-clean-verification-20270102.json) e os [32 layouts BTF](../validation/zte-tpd-frame-copy-btf-layouts-20270102.json) passaram. [Proveniência](../references/nx809j-zte-tpd/frame-copy-20270102.json). A candidata permanece parcial, sem instalação ou teste físico.
 
 **English.** Frame copying uses the kernel user-copy API. The modeled checks passed. Full equivalence and physical operation remain unverified.
+
+
+## Tipos de relatório / Queued types
+
+O registro agora reúne a validação do pedido, a cópia da tabela e o registro dos callbacks. [2.304 cenários](../validation/zte-tpd-queued-types-state-20270102.json) passaram em simulação. A [regressão](../validation/zte-tpd-queued-types-suites-20270102.json) reuniu 223 suítes e 949.333 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-queued-types-build-20270102.json), a [compilação rigorosa](../validation/zte-tpd-queued-types-strict-20270102.json), a [compilação limpa](../validation/zte-tpd-queued-types-clean-verification-20270102.json) e os [32 layouts BTF](../validation/zte-tpd-queued-types-btf-layouts-20270102.json) passaram. [Proveniência](../references/nx809j-zte-tpd/queued-types-20270102.json). A candidata permanece parcial, sem instalação ou teste físico.
+
+**English.** Queued report type registration passed modeled checks. Full equivalence and physical operation remain unverified.

@@ -197,6 +197,41 @@ static __always_inline int syna_cdev_register_queued(struct syna_tcm *state,
 	return 0;
 }
 
+/* Copy the report-type table before registering its enabled entries. */
+static __always_inline int syna_cdev_set_queued_types(
+		struct syna_tcm *state, const void __user *user,
+		u32 length, u32 capacity)
+{
+	u8 types[256] = { 0 };
+	unsigned long remaining;
+
+	if (state->power_state == 3) {
+		printk(unk_35AF4, "syna_cdev_ioctl_set_queued_types", capacity);
+		return 0;
+	}
+	if (capacity <= 255) {
+		printk(unk_32516, "syna_cdev_ioctl_set_queued_types", capacity);
+		return -EINVAL;
+	}
+	if (!length) {
+		printk(unk_3CBAE, "syna_cdev_ioctl_set_queued_types", capacity);
+		return -EINVAL;
+	}
+	if (length > sizeof(types)) {
+		_copy_overflow(sizeof(types), length);
+		printk(unk_3489E, "syna_cdev_ioctl_set_queued_types", length);
+		return -52;
+	}
+	_check_object_size(types, length, 0);
+	remaining = access_ok(user, length) ?
+		__copy_from_user(types, user, length) : length;
+	if (remaining) {
+		printk(unk_3489E, "syna_cdev_ioctl_set_queued_types", (u32)remaining);
+		return -52;
+	}
+	return syna_cdev_register_queued(state, types);
+}
+
 /* Preserve the driver's timeout and signal handling for an empty report list. */
 static __always_inline int syna_cdev_wait_frame(struct syna_cdev_state_view *state,
                                                 unsigned int milliseconds)
@@ -373,7 +408,6 @@ static_assert(offsetof(struct syna_cdev_ioctl_packet, buffer) == 8);
 
 __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __int64 a3)
 {
-  u8 queued_types[256];
   _QWORD *v5; // x20
   size_t v6; // x22
   __int64 v7; // x9
@@ -875,76 +909,10 @@ LABEL_192:
       goto LABEL_350;
     }
     case 6:
-      v163 = *((_DWORD *)v5 + 351);
-      v6 = (unsigned int)v282;
-      memset(queued_types, 0, sizeof(queued_types));
-      if ( v163 == 3 )
-      {
-        v262 = unk_35AF4;
-        v263 = "syna_cdev_ioctl_set_queued_types";
-        goto LABEL_381;
-      }
-      if ( HIDWORD(v282) <= 0xFF )
-      {
-        v264 = unk_32516;
-        v265 = "syna_cdev_ioctl_set_queued_types";
-        v21 = HIDWORD(v282);
-        goto LABEL_390;
-      }
-      if ( !(_DWORD)v282 )
-      {
-        v264 = unk_3CBAE;
-        v265 = "syna_cdev_ioctl_set_queued_types";
-        goto LABEL_390;
-      }
-      if ( (unsigned int)v282 >= 0x101 )
-      {
-        _copy_overflow(256, (unsigned int)v282);
-        goto LABEL_400;
-      }
-      _check_object_size(queued_types, (unsigned int)v282, 0);
-      if ( (*(_BYTE *)(StatusReg + 70) & 0x20) != 0 || (v164 = v27, (*(_QWORD *)StatusReg & 0x4000000) != 0) )
-        v164 = v27 & ((__int64)(v27 << 8) >> 8);
-      v165 = v6;
-      if ( 0x8000000000LL - v6 >= v164 )
-      {
-        v166 = _ReadStatusReg(DAIF);
-        /* asm msr daifset */
-        v168 = *(_QWORD *)(StatusReg + 8);
-        _WriteStatusReg(TTBR1_EL1, v168 & 0xFFFF000000000000LL | _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL);
-        _WriteStatusReg(TTBR0_EL1, v168);
-        __isb(0xFu);
-        _WriteStatusReg(DAIF, v166);
-        v165 = _arch_copy_from_user(queued_types, v27 & 0xFF7FFFFFFFFFFFFFLL, v6);
-        v169 = _ReadStatusReg(DAIF);
-        /* asm msr daifset */
-        v171 = _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL;
-        _WriteStatusReg(TTBR0_EL1, v171 - 4096);
-        _WriteStatusReg(TTBR1_EL1, v171);
-        __isb(0xFu);
-        _WriteStatusReg(DAIF, v169);
-        if ( !v165 )
-        {
-          LODWORD(v6) = syna_cdev_register_queued((struct syna_tcm *)v5, queued_types);
-          goto LABEL_350;
-        }
-      }
-      v268 = v6 - v165;
-      v269 = v165;
-      if ( v6 - v165 <= 0x100 )
-        v270 = 256 - (v6 - v165);
-      else
-        v270 = 0;
-      if ( v270 >= v165 )
-      {
-        LODWORD(v6) = v165;
-        memset(queued_types + v268, 0, v165);
-LABEL_400:
-        v32 = "syna_cdev_ioctl_set_queued_types";
-        v33 = (unsigned int)v6;
-        goto LABEL_410;
-      }
-      goto LABEL_464;
+      v6 = syna_cdev_set_queued_types((struct syna_tcm *)v5,
+                                     (const void __user *)v27,
+                                     (u32)v282, HIDWORD(v282));
+      goto LABEL_350;
     case 7:
       v37 = *((_BYTE *)v5 + 1410);
       v6 = (unsigned int)v282;
