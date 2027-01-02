@@ -125,3 +125,7 @@ Três revisões públicas foram compiladas com a configuração do aparelho e se
 Three pinned public revisions built with the device configuration. None produced the stock export CRC. The first also changes allocation and release to `kvzalloc` and `kvfree`. The main candidate remains unchanged, partial and uninstalled.
 
 [Origem e hashes / Sources and hashes](../references/nx809j-msm-eva-source-abi/eva-core-revisions-20270102.json) · [Resultados](../validation/msm-eva-pinned-core-revisions-20270102.json) · [Reprodução](../tools/probe_msm_eva_pinned_core_revisions.py)
+
+## Histórico público de revisões / Public revision history
+
+A busca no histórico do cabeçalho em OnePlus, OPPO e LineageOS encontrou quatro revisões no ramo padrão. Três conjuntos de arquivos coincidiram com revisões já testadas. A revisão adicional OnePlus foi compilada isoladamente e gerou `0x0d24073e`, enquanto o original exporta `0x8e552234`. A diferença de ABI permanece. [Resultados e links de origem](../validation/msm-eva-history-probe-20270102.json) · [Manifesto da revisão](../references/nx809j-msm-eva-source-abi/eva-core-history-20270102.json). Nenhum aparelho foi acessado. / The additional isolated build did not match the stock CRC. No device access.

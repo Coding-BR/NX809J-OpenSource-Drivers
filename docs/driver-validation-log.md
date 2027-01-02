@@ -1792,3 +1792,7 @@ All three source revisions built. None matched the stock export CRC. No device w
 ## 2027-01-02 · cpucp_fast · provedor WALT parcial / partial WALT provider
 
 [As cinco funções e os 15 CRCs coincidem em duas compilações](cpucp-fast-source-provider.md). O objeto WALT ainda tem divergências e não foi validado como módulo carregável. / WALT remains partial.
+
+## 2027-01-02 · msm-eva · revisão adicional de ABI / additional ABI revision
+
+[Uma revisão adicional foi compilada](../validation/msm-eva-history-probe-20270102.json). O CRC de `msm_cvp_open` continua diferente. / The export CRC remains different.

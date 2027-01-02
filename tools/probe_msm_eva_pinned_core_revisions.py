@@ -25,6 +25,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("kernel", "kernel-out", "stock", "output"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--manifest", type=Path, default=MANIFEST)
+    p.add_argument("--source-dir", type=Path, help="Optional directory of pinned revision folders")
     a = p.parse_args()
     out = a.output.resolve()
     if out.exists() or any(c in str(out) for c in " ()"):
@@ -35,7 +37,7 @@ def main():
         p.error("Unexpected stock module")
     exports = subprocess.check_output(["modprobe", "--show-exports", str(a.stock)], text=True)
     target = next(line.split()[0] for line in exports.splitlines() if line.split()[1] == "msm_cvp_open")
-    revisions = json.loads(MANIFEST.read_text())
+    revisions = json.loads(a.manifest.read_text())
     out.mkdir(parents=True)
     results = []
     for item in revisions:
@@ -44,9 +46,12 @@ def main():
         for key, filename in (("core_c", "msm_cvp_core.c"), ("core_h", "msm_cvp_core.h"),
                               ("internal_h", "msm_cvp_internal.h")):
             spec = item[key]
-            request = urllib.request.Request(spec["url"], headers={"User-Agent": "NX809J-reconstruction"})
-            with urllib.request.urlopen(request, timeout=30) as response:
-                data = response.read()
+            if a.source_dir:
+                data = (a.source_dir / item["revision"] / filename).read_bytes()
+            else:
+                request = urllib.request.Request(spec["url"], headers={"User-Agent": "NX809J-reconstruction"})
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    data = response.read()
             if sha(data) != spec["sha256"]:
                 raise SystemExit("Source hash mismatch: " + key)
             (dest / "msm/eva" / filename).write_bytes(data)
