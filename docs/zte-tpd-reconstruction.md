@@ -1794,3 +1794,13 @@ Código e vermagic diferem do original. O Module.symvers completo permanece indi
 O código e o vermagic diferem do original. O Module.symvers completo permanece indisponível. A ligação usa a tabela restrita de 156 versões verificadas descrita acima. A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original vinculado ao SPI. A candidata não foi instalada nem testada fisicamente.
 
 **English.** Command response framing passed modeled checks. The candidate remains partial and uninstalled. Full equivalence and physical operation remain unverified.
+
+## Buffer de envio · 01/01/2027 / Send buffer
+
+**Parcial. Não instalar.** O envio e a configuração compartilham a preparação do buffer sob o mutex. A alocação, a reutilização, os erros e a limpeza foram comparados. [Proveniência](../references/nx809j-zte-tpd/send-buffer-20270101.json).
+
+[864 cenários](../validation/zte-tpd-send-buffer-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-send-buffer-suites-20270101.json) reuniu 219 suítes e 948.171 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-send-buffer-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-send-buffer-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-send-buffer-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-send-buffer-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-send-buffer-trial-20270101.json) mantém a instalação pendente.
+
+O código e o vermagic diferem do original. O Module.symvers completo permanece indisponível. A ligação usa a tabela restrita de 156 versões verificadas descrita acima. A [sondagem somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou o original vinculado ao SPI. Sem instalação ou teste físico da candidata.
+
+**English.** Shared send-buffer handling passed modeled checks. The candidate remains partial and uninstalled. Full equivalence and physical operation remain unverified.

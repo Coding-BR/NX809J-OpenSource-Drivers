@@ -1,0 +1,29 @@
+{
+  "scope": "Shared send-buffer lifecycle.",
+  "baseline_revision": "36cb36f7e940f8c52ba879ce434d822a6be82fe9",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/syna_cdev_ioctls.c": {
+      "sha256": "a2daaa3a8983f2fedd358ae4bbcb041156b3f3a8dc12ed8040802c214fdfbc26",
+      "previous_sha256": "9bf515bbf98192836068733eaeb4e947ac277d4365dd374f9b947b7c1c3e9269"
+    },
+    "tools/audit_zte_tpd_partial.py": {
+      "sha256": "5f13b76fbd616a195f2ca3ebbac52754a1e15f0916eabe14684f93a112943ab6",
+      "previous_sha256": "5d117eb2bc55faab41424a8a4e071568f9dd5f0cb20110d11957a1f7a2322418"
+    },
+    "tools/run_zte_tpd_suites.py": {
+      "sha256": "4fc79e4640659b3acd39f1ec02949c0298aaa068c937a65fe2a4ca9bad3aabba",
+      "previous_sha256": "b467ebb6fb61cb6371a484a2714932f93e93f110fc5f8110ef1ef8428d8db09f"
+    },
+    "tools/audit_zte_tpd_send_buffer.py": {
+      "sha256": "0c6b8e8a400cdca16cc1d31ecb72ffff9fc528083dccb178f357da91286f0017"
+    },
+    "tools/test_zte_tpd_send_buffer.py": {
+      "sha256": "13261d3ce4ac0251510a862853b54304ca39c02d5b7a8880601fef4c6cc5eab7"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled allocation and cleanup.",
+  "limitations": "Physical operation and full binary equivalence remain unverified. No candidate installed."
+}

@@ -2229,3 +2229,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **zte_tpd · Consumo de quadros / frame consumption.** [2.592 cenários](validation/zte-tpd-frame-consume-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **zte_tpd · Resposta de comando / command response.** [4.320 cenários](validation/zte-tpd-send-response-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**zte_tpd · Buffer de envio / send buffer.** [864 cenários](validation/zte-tpd-send-buffer-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
