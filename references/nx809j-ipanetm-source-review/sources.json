@@ -1,0 +1,519 @@
+{
+  "scope": "Diagnostic source comparisons only. All variants use the recorded sm8650 kernel headers, including the other SoC variants.",
+  "variants": {
+    "oneplus": {
+      "repository": "OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8650",
+      "revision": "38d50357db2728300a61b6f757f2d3a09651c155",
+      "dataipa_msm_path": "vendor/qcom/opensource/dataipa/drivers/platform/msm",
+      "source": {
+        "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_net.c",
+        "local": "references/nx809j-ipanetm-source-review/oneplus/ipa_net.c",
+        "sha256": "e2a0dea13eb2ea840a14749ae374d6ca0c976de25f117f3854c7de905cd1495f",
+        "license": "GPL-2.0-only"
+      },
+      "compiled_tree_files": [
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi.h",
+          "sha256": "dea11ca16dd45922e17afd8f9012ab02694cad6a39fe8ff9716221afa4e4ca64",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa.h",
+          "sha256": "ec51411999334f5a998a112166650b72f78b1a7d7a09e658609722b6afd0003e",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_eth.h",
+          "sha256": "9bec970cfda6de9ea947fe5a0f874cb4b59f92023bc3bf674f94300477659e0b",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_mhi.h",
+          "sha256": "1b6b1ebaae165971c6faad2e1e83cbcf9d0995adc412d5c20f8f517768ce5ac7",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_qdss.h",
+          "sha256": "c543de7cd419fea0ffadacdcbc989a50a285d8604e440ae64e2a34d17bf2a498",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_uc_offload.h",
+          "sha256": "d6445b33afb783a476b1956baa755b5ac992f9e47abba1f61dc1ba9fa06d4c6b",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_wdi3.h",
+          "sha256": "48ac8147e9de6b93c6f050e7561d16b864fc140f36c12ddc0762932e25e7dd23",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_wigig.h",
+          "sha256": "f2cbc46a68baa875c617c17c73748f60786b2390da0b93a349f5020a79856859",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/msm_gsi.h",
+          "sha256": "b9124170f68f1077f316838c9a3284bf77886f145b9c3da0fd5f7735b3378a5f",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/uapi/linux/ipa_qmi_service_v01.h",
+          "sha256": "4d0da9b75189b39096bb97778ec6f2f60c82243711749639d35e0dc924e66d8e",
+          "license": "GPL-2.0-only WITH Linux-syscall-note"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/uapi/linux/msm_ipa.h",
+          "sha256": "777380d5f3e222c8829eb6b8fbedb597ed80eb16b87d253b35938284b5e47960",
+          "license": "GPL-2.0-only WITH Linux-syscall-note"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/uapi/linux/rmnet_ipa_fd_ioctl.h",
+          "sha256": "3ab4b1302d4f075af3aca58c92bc73720d776af06fdc4a83c21fdcf8d124bd92",
+          "license": "GPL-2.0-only WITH Linux-syscall-note"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/rndis_ipa.h",
+          "sha256": "2d597d9fc3976ef2da9eb4f8e5863c9cd70b4210ed3f3e190d9e5a0150c8e34d",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_common_i.h",
+          "sha256": "e4a6d524f8a8c273c9176e2a412cdfd0c76191ba20ab29e607abef7cdb0e9074",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_defs.h",
+          "sha256": "541497419ccf98656892149c1c1d9edf90f2cd629d616b337239c0570da69f99",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_i.h",
+          "sha256": "ca4b6c5d8c98b5b2e194bb60e71b5522071a5af8663543b52969cd133540d6f5",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_pm.h",
+          "sha256": "e20ae477117649c8aae13a4d17229721dc54a785c5b505a5fb1fee9ac0204334",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_qmi_service.h",
+          "sha256": "3a64f668dfa794fa6d19e6cf62981da28a54de6fd04e5acb78dc09fb152cde6d",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_stats.h",
+          "sha256": "de91421b8b7861f2fb49bb304b510ff00f692fb2a0cb90f7381803d92f4947f5",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_holb_monitor.h",
+          "sha256": "99b6ce0cdda1c9c5d1cba21d1e6bad2f87b35a5eacb94c2521c4cc754f93f6e1",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_offload_i.h",
+          "sha256": "acea0339e99701fd9089dda8f6c833e44abd3a1a9ca125d349c8bf0c0d58af55",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal.h",
+          "sha256": "2d1591b5ccd57ea55e7920b4c06053c5c5d5ac497425b4469943d0ba963b4c5d",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_fltrt.h",
+          "sha256": "78e181ff62dedb4e21d6146ac78419408340df855f2797826be6eed735de503a",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_hw_stats.h",
+          "sha256": "98d4916c6a48b0dda371721ed0e24d2e8bb89a26015377763efd005684a20bab",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg.h",
+          "sha256": "fb5ff0b5a8b46884ba3feb78a78567dc23bcc3721488f81a4abd3f80b9a40276",
+          "license": "GPL-2.0-only"
+        }
+      ]
+    },
+    "sm8750": {
+      "repository": "OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8750",
+      "revision": "94abfbeabb2b95ab17a560349970565ecfe0c1a1",
+      "dataipa_msm_path": "vendor/qcom/opensource/dataipa/drivers/platform/msm",
+      "source": {
+        "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_net.c",
+        "local": "references/nx809j-ipanetm-source-review/sm8750/ipa_net.c",
+        "sha256": "e2a0dea13eb2ea840a14749ae374d6ca0c976de25f117f3854c7de905cd1495f",
+        "license": "GPL-2.0-only"
+      },
+      "compiled_tree_files": [
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi.h",
+          "sha256": "e53a6f5f49f4e6601b18d55ecd1d37e85a8a24635577fbab77b37561fd799208",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa.h",
+          "sha256": "0ad86c59fde756355dbf5f5ffafbd5ba0691f9df8407f2d75390315e5c8af009",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_eth.h",
+          "sha256": "9bec970cfda6de9ea947fe5a0f874cb4b59f92023bc3bf674f94300477659e0b",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_mhi.h",
+          "sha256": "1b6b1ebaae165971c6faad2e1e83cbcf9d0995adc412d5c20f8f517768ce5ac7",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_qdss.h",
+          "sha256": "c543de7cd419fea0ffadacdcbc989a50a285d8604e440ae64e2a34d17bf2a498",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_uc_offload.h",
+          "sha256": "d6445b33afb783a476b1956baa755b5ac992f9e47abba1f61dc1ba9fa06d4c6b",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_wdi3.h",
+          "sha256": "5ae9b608052d83a56f3361150ab2faeeeb55762c47fc5724f47efd4095dd59ff",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_wigig.h",
+          "sha256": "f2cbc46a68baa875c617c17c73748f60786b2390da0b93a349f5020a79856859",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/msm_gsi.h",
+          "sha256": "b9124170f68f1077f316838c9a3284bf77886f145b9c3da0fd5f7735b3378a5f",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/uapi/linux/ipa_qmi_service_v01.h",
+          "sha256": "ea53aa5142a40c57cfeffbfd50f9d72ccb6e725dfecb58e4b210b7162eb6fba5",
+          "license": "GPL-2.0-only WITH Linux-syscall-note"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/uapi/linux/msm_ipa.h",
+          "sha256": "6cd97a07a45b6159cef9ba3395e490eda063ac355828a56659dcbfd424cacc1b",
+          "license": "GPL-2.0-only WITH Linux-syscall-note"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/uapi/linux/rmnet_ipa_fd_ioctl.h",
+          "sha256": "3ab4b1302d4f075af3aca58c92bc73720d776af06fdc4a83c21fdcf8d124bd92",
+          "license": "GPL-2.0-only WITH Linux-syscall-note"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/rndis_ipa.h",
+          "sha256": "2d597d9fc3976ef2da9eb4f8e5863c9cd70b4210ed3f3e190d9e5a0150c8e34d",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_common_i.h",
+          "sha256": "16a72a0c4feb107d970b5a0cb87ef300508b2aca537b1b44085726eb44164b12",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_defs.h",
+          "sha256": "541497419ccf98656892149c1c1d9edf90f2cd629d616b337239c0570da69f99",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_i.h",
+          "sha256": "030bd28f8cfcc9089ff1459fe66b36918eeb4bad66ed006dce50dcf66578b1b3",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_opt_log.h",
+          "sha256": "707264e74cc5ff92f870ccb903399488bb6180e76c5fe17838def1a8cfec4a11",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_pm.h",
+          "sha256": "4461217ee0f4dcf6192c0855e04e88a8480d9b1046be2bd3146b4673de988d7f",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_qmi_service.h",
+          "sha256": "1bbec077cfd908b39e8593f12be409e2613fb60f1693b668cc6efe00cfabcb3e",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_stats.h",
+          "sha256": "de91421b8b7861f2fb49bb304b510ff00f692fb2a0cb90f7381803d92f4947f5",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_holb_monitor.h",
+          "sha256": "99b6ce0cdda1c9c5d1cba21d1e6bad2f87b35a5eacb94c2521c4cc754f93f6e1",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_offload_i.h",
+          "sha256": "ccbe21357b44ee0fb29f1a7013351b3e043c120cb02abf6c8e7140d1d6957a6c",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal.h",
+          "sha256": "e0486546416f30f504d7e4b67032c27750c3368b7b0115704ed8d6be19a05677",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_fltrt.h",
+          "sha256": "78e181ff62dedb4e21d6146ac78419408340df855f2797826be6eed735de503a",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_hw_stats.h",
+          "sha256": "98d4916c6a48b0dda371721ed0e24d2e8bb89a26015377763efd005684a20bab",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg.h",
+          "sha256": "fb5ff0b5a8b46884ba3feb78a78567dc23bcc3721488f81a4abd3f80b9a40276",
+          "license": "GPL-2.0-only"
+        }
+      ]
+    },
+    "redwood": {
+      "repository": "xiaomi-sm7325-devs/redwood-7.3-modules",
+      "revision": "58e4e3809fe3faa2ee6095ac7ed1b1f9c4d630c3",
+      "dataipa_msm_path": "dataipa/drivers/platform/msm",
+      "source": {
+        "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_net.c",
+        "local": "references/nx809j-ipanetm-source-review/redwood/ipa_net.c",
+        "sha256": "72681e099c00877c055c5cbcbf75d13c7068d20f387760cd6091022e0add7074",
+        "license": "GPL-2.0-only"
+      },
+      "compiled_tree_files": [
+        {
+          "path": "dataipa/drivers/platform/msm/gsi/gsi.h",
+          "sha256": "810fb235ae151ef2bcc908e3c9e2e33676cf9801ec8b0bd509b06d36aec3ee99",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/include/linux/ipa.h",
+          "sha256": "ce2b87b0b88f07622f56e8dfde5b94b0f845bfe411b0b8d21fab3f6ac59d4f5c",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/include/linux/ipa_eth.h",
+          "sha256": "9bec970cfda6de9ea947fe5a0f874cb4b59f92023bc3bf674f94300477659e0b",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/include/linux/ipa_mhi.h",
+          "sha256": "1b6b1ebaae165971c6faad2e1e83cbcf9d0995adc412d5c20f8f517768ce5ac7",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/include/linux/ipa_qdss.h",
+          "sha256": "c543de7cd419fea0ffadacdcbc989a50a285d8604e440ae64e2a34d17bf2a498",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/include/linux/ipa_uc_offload.h",
+          "sha256": "d6445b33afb783a476b1956baa755b5ac992f9e47abba1f61dc1ba9fa06d4c6b",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/include/linux/ipa_wdi3.h",
+          "sha256": "03bdbc69fa5a4e1bd395075d9a06ec64d60eb7fde6777b7aa1c39e1da167a9b0",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/include/linux/ipa_wigig.h",
+          "sha256": "f2cbc46a68baa875c617c17c73748f60786b2390da0b93a349f5020a79856859",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/include/linux/msm_gsi.h",
+          "sha256": "b9124170f68f1077f316838c9a3284bf77886f145b9c3da0fd5f7735b3378a5f",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/include/uapi/linux/ipa_qmi_service_v01.h",
+          "sha256": "ea53aa5142a40c57cfeffbfd50f9d72ccb6e725dfecb58e4b210b7162eb6fba5",
+          "license": "GPL-2.0-only WITH Linux-syscall-note"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/include/uapi/linux/msm_ipa.h",
+          "sha256": "d7e8998e5f7566ddd6417141ee28084d52f63271c1a2df481d1af8159906010f",
+          "license": "GPL-2.0-only WITH Linux-syscall-note"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/include/uapi/linux/rmnet_ipa_fd_ioctl.h",
+          "sha256": "3ab4b1302d4f075af3aca58c92bc73720d776af06fdc4a83c21fdcf8d124bd92",
+          "license": "GPL-2.0-only WITH Linux-syscall-note"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_clients/ncm_ipa.h",
+          "sha256": "2f0f087539afd9dfca5e0c35273cb275bda3863be160e4bdbb75f8f032c88684",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_clients/rndis_ipa.h",
+          "sha256": "f5881128e6774460c4ccba87446173ca1915918018489608f1f3f7d97560c589",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_common_i.h",
+          "sha256": "f4474a0092277282724627b740293f5f35f63d5e8ba3a9d5932250eebb561e5a",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_defs.h",
+          "sha256": "541497419ccf98656892149c1c1d9edf90f2cd629d616b337239c0570da69f99",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_i.h",
+          "sha256": "fb144c1a2a2a18ba89a66fa7838cee3be59a2ad74acea99eeeb99fe3582b1cd7",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_opt_log.h",
+          "sha256": "707264e74cc5ff92f870ccb903399488bb6180e76c5fe17838def1a8cfec4a11",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_pm.h",
+          "sha256": "9482e4f3f1a67408edeaf047c117d5663d1f54c6bc3049619aad61ab9ea43bd2",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_qmi_service.h",
+          "sha256": "1bbec077cfd908b39e8593f12be409e2613fb60f1693b668cc6efe00cfabcb3e",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_stats.h",
+          "sha256": "07a0c6f0c9cba4c8ce21750b16ea30aa55b5753d35ed74e769e7727b9d6d41e9",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_holb_monitor.h",
+          "sha256": "99b6ce0cdda1c9c5d1cba21d1e6bad2f87b35a5eacb94c2521c4cc754f93f6e1",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_offload_i.h",
+          "sha256": "f85842da766e712c7da96f171e53b3000a6a02afa9e97ff512ce04ce8824dba7",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal.h",
+          "sha256": "4cccd8a5fde47d8977246ac5992062edcab88890911ff67381506f26c14b0a3d",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_fltrt.h",
+          "sha256": "78e181ff62dedb4e21d6146ac78419408340df855f2797826be6eed735de503a",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_hw_stats.h",
+          "sha256": "98d4916c6a48b0dda371721ed0e24d2e8bb89a26015377763efd005684a20bab",
+          "license": "GPL-2.0-only"
+        },
+        {
+          "path": "dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg.h",
+          "sha256": "fb5ff0b5a8b46884ba3feb78a78567dc23bcc3721488f81a4abd3f80b9a40276",
+          "license": "GPL-2.0-only"
+        }
+      ]
+    }
+  },
+  "kernel_headers": [
+    {
+      "path": "linux/ipa_usb.h",
+      "sha256": "625256f6cd81da7b1dad1a9498052418d52eb6d8039c6afeea7d6f33c9915b49",
+      "repository": "OnePlusOSS/android_kernel_oneplus_sm8650",
+      "revision": "e39bf7032e38c547d588372a11a5dd55eb714860",
+      "upstream_path": "include/linux/ipa_usb.h",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "path": "linux/ipc_logging.h",
+      "sha256": "b8ffef85309682f6cc0c79d967ccf3945c093ba9f992d0cd31169b93a29cdb87",
+      "repository": "OnePlusOSS/android_kernel_oneplus_sm8650",
+      "revision": "e39bf7032e38c547d588372a11a5dd55eb714860",
+      "upstream_path": "include/linux/ipc_logging.h",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "path": "linux/mailbox/qmp.h",
+      "sha256": "e5930d839e715770a48aea7966f4cf4b2682b17b4d13852a72c57ff8503410cc",
+      "repository": "OnePlusOSS/android_kernel_oneplus_sm8650",
+      "revision": "e39bf7032e38c547d588372a11a5dd55eb714860",
+      "upstream_path": "include/linux/mailbox/qmp.h",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "path": "linux/qcom-iommu-util.h",
+      "sha256": "aaaa47ca2ca904254b1e886077cfa582be91b7ea14edb04124693fae654de8e4",
+      "repository": "OnePlusOSS/android_kernel_oneplus_sm8650",
+      "revision": "e39bf7032e38c547d588372a11a5dd55eb714860",
+      "upstream_path": "include/linux/qcom-iommu-util.h",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "path": "soc/qcom/minidump.h",
+      "sha256": "d4710638394069a0b172b13306cf3cdd028a1ff634c28c0565092f7465b151cd",
+      "repository": "OnePlusOSS/android_kernel_oneplus_sm8650",
+      "revision": "e39bf7032e38c547d588372a11a5dd55eb714860",
+      "upstream_path": "include/soc/qcom/minidump.h",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "path": "soc/qcom/secure_buffer.h",
+      "sha256": "104f30913972c02cc1374a1fdc5c1baf37dea3f3c4fc7142b9642614ebddb0ef",
+      "repository": "OnePlusOSS/android_kernel_oneplus_sm8650",
+      "revision": "e39bf7032e38c547d588372a11a5dd55eb714860",
+      "upstream_path": "include/soc/qcom/secure_buffer.h",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "path": "uapi/linux/msm_rmnet.h",
+      "sha256": "85654109954da589ad8781365e1e2962891cca827ae1c7cf1b06bfd76d57806f",
+      "repository": "OnePlusOSS/android_kernel_oneplus_sm8650",
+      "revision": "e39bf7032e38c547d588372a11a5dd55eb714860",
+      "upstream_path": "include/uapi/linux/msm_rmnet.h",
+      "license": "GPL-2.0-only WITH Linux-syscall-note"
+    }
+  ],
+  "stock_sha256": "29c9adc0a5d2864856cc66e55deafb3d3d6e07275b28ada6881a6fe5b53d8c0d",
+  "reviewed_only": [
+    {
+      "repository": "OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8650",
+      "revision": "38d50357db2728300a61b6f757f2d3a09651c155",
+      "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/Kbuild",
+      "sha256": "14e1a948f2a6c8433887374b85300143d25d2da3d5fceee0129accd4201c15fa",
+      "license": "GPL-2.0-only",
+      "purpose": "ipam object list"
+    },
+    {
+      "repository": "OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8550",
+      "revision": "0241347436d48df011e2a6f6fe2d8740c26a379c",
+      "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_net.c",
+      "sha256": "184cdb65b8df5b325d92a4711e3fc385498e686371816b2e8c94fbe362ee5b83",
+      "license": "GPL-2.0-only",
+      "purpose": "reviewed source; build incomplete"
+    },
+    {
+      "repository": "OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8550",
+      "revision": "0241347436d48df011e2a6f6fe2d8740c26a379c",
+      "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_i.h",
+      "sha256": "7e82cba3bb0487f8ac4b9404b5c0731e0a650554a4f71d105faea781dced2524",
+      "license": "GPL-2.0-only",
+      "purpose": "reviewed header; build incomplete"
+    }
+  ]
+}

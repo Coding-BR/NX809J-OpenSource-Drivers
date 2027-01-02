@@ -4,7 +4,9 @@
 
 [English](#english) · [Português](#portugues)
 
-**Reconstrução offline / Offline reconstruction.** [268 de 416 módulos únicos estão na categoria de CRCs de fontes](inventory/offline-remaining.md). Outros 148 ainda estão fora dessa categoria. A classificação não comprova equivalência integral ou funcionamento físico. / 268 of 416 unique modules are in the source-CRC category. Full equivalence and hardware operation require separate evidence. [PDR de áudio](docs/q6-pdr-source-chain-offline.md) · [Cadeia parcial](validation/q6-pdr-source-review/audit.json).
+**Reconstrução offline / Offline reconstruction.** [271 de 416 módulos únicos estão na categoria de CRCs de fontes](inventory/offline-remaining.md). Outros 145 ainda estão fora dessa categoria. A classificação não comprova equivalência integral ou funcionamento físico. / 271 of 416 unique modules are in the source-CRC category. Full equivalence and hardware operation require separate evidence. [PDR de áudio](docs/q6-pdr-source-chain-offline.md) · [Cadeia parcial](validation/q6-pdr-source-review/audit.json).
+
+**IPA late init · diagnóstico parcial.** [Duas fontes OnePlus reproduzem os tamanhos e chamadas de ipanetm, com diferenças nos offsets](docs/ipanetm-source-review.md). Nenhum módulo foi instalado. / Two OnePlus sources match function sizes and calls, with differing offsets. No module was installed.
 
 **GLINK SPSS · parcial offline.** [13/13 funções, 40/40 CRCs e 10 verificações simuladas](docs/qcom-glink-spss-source-offline.md) coincidem. O provedor GLINK permanece parcial. / The GLINK provider remains partial.
 

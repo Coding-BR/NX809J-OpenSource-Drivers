@@ -1,5 +1,9 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-02 · ipanetm · revisão de fontes
+
+[Três revisões públicas](ipanetm-source-review.md) foram compiladas duas vezes. SM8650 e SM8750 mantêm diferenças nos offsets de log de `ipa3_context`. A revisão Redwood inclui chamadas adicionais. Nenhum módulo foi ligado ou instalado. / Three public revisions were built twice. Log offsets still differ. No module was linked or installed.
+
 ## 2027-01-01 · FastRPC · configuração do aparelho
 
 [A revisão](frpc-adsprpc-offline-review.md) reproduziu 184 CRCs de importação, três exportações e duas compilações idênticas. Treze testes ARM64 passaram em simulação. A espera ainda difere em tamanho e o runtime completo diverge. Sem instalação.
