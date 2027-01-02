@@ -14,6 +14,8 @@ A comparação de `gf_ioctl` com REA e Ghidra mostrou diferenças no texto desco
 
 Para `gf_parse_dts`, 52 cenários simulados cobriram inicialização, pinctrl, regulador, GPIO e falhas. As chamadas e os resultados observados coincidiram. O código de máquina segue diferente. [Revisão REA](../validation/zte-fingerprint-gf-parse-dts-rea.json) · [Teste](../tools/test_zte_fingerprint_parse_emulation.py).
 
+Para `gf_probe`, 20 cenários simulados cobriram a criação do dispositivo, a lista de menores, a entrada e falhas de inicialização. As chamadas e os resultados selecionados coincidiram. O teste usa serviços simulados e não verifica o trabalho assíncrono real. [Revisão REA](../validation/zte-fingerprint-gf-probe-rea.json) · [Teste](../tools/test_zte_fingerprint_probe_emulation.py).
+
 No teste de abertura, 16 dos 32 cenários registraram uma escrita em `device_list + 0x70` quando não havia dispositivo correspondente. O original e a candidata fizeram a mesma escrita no modelo emulado. Esse caminho merece revisão de segurança de memória antes de qualquer ensaio físico. [Teste de abertura](../tools/test_zte_fingerprint_open_emulation.py).
 
 Uma segunda etapa vinculou duas candidatas completas para diagnóstico, com SHA-256 idêntico. Os 74 CRCs de importação coincidiram com os originais após geração a partir de fontes, sendo 68 do kernel e 6 dos provedores de módulo. O provedor `zlog_common` permanece parcial e o runtime normalizado da candidata ainda diverge. Metadados, comportamento integral e hardware ainda exigem validação. Nenhum módulo foi instalado.
@@ -31,6 +33,8 @@ The selected ARM64 simulations matched in 270 GPIO, reset and power cases and 32
 REA and Ghidra showed decompiled text and instruction differences in `gf_ioctl`. An additional simulation compared 1,020 command, open-state, copy and key-event combinations. Observed results matched with mocked services and logging excluded. Copy failures were simulated as complete failures. [REA review](../validation/zte-fingerprint-gf-ioctl-rea.json) · [Ioctl test](../tools/test_zte_fingerprint_ioctl_emulation.py).
 
 For `gf_parse_dts`, 52 simulated cases covered initialization, pinctrl, regulator, GPIO and failures. Observed calls and results matched. Machine code still differs. [REA review](../validation/zte-fingerprint-gf-parse-dts-rea.json) · [Test](../tools/test_zte_fingerprint_parse_emulation.py).
+
+For `gf_probe`, 20 simulated cases covered device creation, the minor bitmap, input and initialization failures. Selected calls and results matched. The test uses mocked services and does not verify real asynchronous work. [REA review](../validation/zte-fingerprint-gf-probe-rea.json) · [Test](../tools/test_zte_fingerprint_probe_emulation.py).
 
 In the open-path test, 16 of 32 scenarios recorded a write to `device_list + 0x70` when no matching device existed. Stock and candidate made the same write in the emulated model. This path warrants memory-safety review before any physical test. [Open test](../tools/test_zte_fingerprint_open_emulation.py).
 

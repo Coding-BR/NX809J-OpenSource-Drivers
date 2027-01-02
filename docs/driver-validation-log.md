@@ -1900,4 +1900,4 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 
 ## zte_fingerprint · comparação com Goodix
 
-[A fonte Goodix adaptada](zte-fingerprint-goodix-source-probe.md) produziu duas candidatas vinculadas idênticas. Foram observadas 25/30 funções em bytes, 26/30 após normalização de chamadas internas, 23 etiquetas KCFI e 1.374 cenários simulados coincidentes. Os 74 CRCs de importação foram gerados a partir de fontes. O runtime completo e o provedor ZLOG ainda divergem. A identidade do módulo carregado foi consultada somente para leitura. / The source probe remains partial and was not installed.
+[A fonte Goodix adaptada](zte-fingerprint-goodix-source-probe.md) produziu duas candidatas vinculadas idênticas. Foram observadas 25/30 funções em bytes, 26/30 após normalização de chamadas internas, 23 etiquetas KCFI e 1.394 cenários simulados coincidentes. Os 74 CRCs de importação foram gerados a partir de fontes. O runtime completo e o provedor ZLOG ainda divergem. A identidade do módulo carregado foi consultada somente para leitura. / The source probe remains partial and was not installed.
