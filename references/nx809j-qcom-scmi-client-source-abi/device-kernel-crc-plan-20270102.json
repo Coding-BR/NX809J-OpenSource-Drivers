@@ -1,0 +1,47 @@
+{
+  "kernel_config_sha256": "693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b",
+  "objects": [
+    {
+      "sha256": "5d321aedc07042aa5b89a2a9ece5f3e4019e993de0ecfcca9382e10dbb6c1ef6",
+      "source": "arch/arm64/lib/strcmp.S",
+      "symbols": {
+        "strcmp": "0xf5df0401"
+      },
+      "target": "arch/arm64/lib/strcmp.o"
+    },
+    {
+      "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+      "source": "drivers/base/core.c",
+      "symbols": {
+        "_dev_err": "0x6b10178d"
+      },
+      "target": "drivers/base/core.o"
+    },
+    {
+      "sha256": "80b2cf3700e5dcc548ce102a2bbe77a9a7d2ca85d6cde2ca277b25934e857a20",
+      "source": "drivers/firmware/arm_scmi/bus.c",
+      "symbols": {
+        "scmi_driver_register": "0xfe9b3693",
+        "scmi_driver_unregister": "0x02bfc607"
+      },
+      "target": "drivers/firmware/arm_scmi/bus.o"
+    },
+    {
+      "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+      "source": "kernel/module/version.c",
+      "symbols": {
+        "module_layout": "0xe976b219"
+      },
+      "target": "kernel/module/version.o"
+    },
+    {
+      "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+      "source": "kernel/printk/printk.c",
+      "symbols": {
+        "_printk": "0x16b5b21d"
+      },
+      "target": "kernel/printk/printk.o"
+    }
+  ],
+  "stock_sha256": "b211cf9426551296497b1a2d291e6cb41b947c9bdbe3fa123b9f99d64c73ee7d"
+}

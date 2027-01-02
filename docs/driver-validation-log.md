@@ -1780,3 +1780,7 @@ All three source revisions built. None matched the stock export CRC. No device w
 ## 2027-01-02 · qcom_llcc_pmu · ensaio no aparelho / device trial
 
 [Boot e vínculo](qcom-llcc-pmu-device-trial.md) confirmados. O contador de leitura produziu amostras não nulas nas CPUs 0 e 4 durante o evento. Retomada e precisão ainda não foram verificadas. / Boot, binding and limited counter samples passed.
+
+## 2027-01-02 · qcom_scmi_client · ensaio no aparelho / device trial
+
+[Boot e vínculo](qcom-scmi-client-device-trial.md) confirmados nos nós CPUCP e PDP. Transferências e retomada seguem sem teste direto. / Boot and binding passed. Transfers and resume remain untested.

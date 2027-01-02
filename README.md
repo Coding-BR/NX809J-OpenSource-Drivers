@@ -2258,3 +2258,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **LLCC · ensaio no aparelho / device trial (2027-01-02).** [O módulo Coding-BR iniciou e vinculou o controlador com cinco dependentes ativos](docs/llcc-qcom-device-trial.md). Está no `vendor_boot`, fora da contagem de 305 arquivos de `vendor_dlkm`. Cache físico e retomada seguem sem teste. / Physical cache behavior and resume remain untested.
 
 **PMU LLCC · ensaio no aparelho / device trial (2027-01-02).** [O módulo Coding-BR iniciou e registrou o contador](docs/qcom-llcc-pmu-device-trial.md). Foram obtidas amostras de leitura nas CPUs 0 e 4. Está em `vendor_boot`, fora da contagem de `vendor_dlkm`. / Suspend and measurement accuracy remain untested.
+
+**SCMI · ensaio no aparelho / device trial (2027-01-02).** [O cliente Coding-BR iniciou e vinculou dois nós](docs/qcom-scmi-client-device-trial.md), com nove dependentes ativos. Transferências e retomada ainda exigem teste. / Transfers and resume remain untested.

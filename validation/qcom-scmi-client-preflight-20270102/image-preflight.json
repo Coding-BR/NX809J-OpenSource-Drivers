@@ -1,0 +1,24 @@
+{
+  "status": "PASS_OFFLINE_PREPARATION",
+  "test_sha256": {
+    "vbmeta.img": "4818ef7a1dffc725d00011ab2f609b062acc81ad4a14c0c7ca2840d04a994de6",
+    "vendor_boot.img": "ecc2b9406abe666a0afcb3f5f4e531c527fd392057aa7d9841c1270e873adb70"
+  },
+  "recovery_sha256": {
+    "vbmeta.img": "cf2326dfa97f8f3b5255c895b250ef91d7bbf20b4e9b69947e010422d1bfcbfd",
+    "vendor_boot.img": "51e0280a7cea550178ba96e1081249ebaee467a718377b51d3c0fdffa0e6fd26"
+  },
+  "candidate_sha256": "f131c57b9f41512f328d425addf79a5b9d6854024c930884c5f439124566ab92",
+  "checks": {
+    "single_ramdisk_target": true,
+    "lz4_roundtrip": true,
+    "dtb_bootconfig_unchanged": true,
+    "boot_footer_properties_unchanged": true,
+    "boot_hash_verified": true,
+    "root_signature_verified": true,
+    "same_root_key_and_rollback": true,
+    "unrelated_descriptors_unchanged": true
+  },
+  "device_writes": false,
+  "physical_test": false
+}

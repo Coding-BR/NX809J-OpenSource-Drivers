@@ -1,0 +1,50 @@
+{
+  "status": "PASS_IDENTITY_AND_BINDING",
+  "mode": "trial",
+  "read_only": true,
+  "values": {
+    "model": "NX809J",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "holders": [
+      "coresight_uetm",
+      "cpucp_log",
+      "llcc_heuristics",
+      "memlat",
+      "mpam",
+      "mpam_msc_slc",
+      "qcom_pmu_lib",
+      "qti_dynamic_hw_trip",
+      "slc_perfmon"
+    ],
+    "driver_module": "/sys/module/qcom_scmi_client",
+    "devices": [
+      "bind",
+      "module",
+      "scmi_dev.3",
+      "scmi_dev.9",
+      "uevent",
+      "unbind"
+    ],
+    "bound_nodes": [
+      "/soc/qcom,cpucp-scmi/protocol@80",
+      "/soc/qcom,pdp-scmi/protocol@80"
+    ],
+    "pmu_lib_state": "live",
+    "vendor_boot": "ecc2b9406abe666a0afcb3f5f4e531c527fd392057aa7d9841c1270e873adb70",
+    "vbmeta": "4818ef7a1dffc725d00011ab2f609b062acc81ad4a14c0c7ca2840d04a994de6",
+    "vendor_dlkm": "419b0edbdba8e73bf75738f4d4943732ef058197a3aa8c69398d07c71c6ed813",
+    "qcom_scmi_client_build_id": "91f162ba14be25b999100c98409596b6d825f6ca",
+    "llcc_qcom_build_id": "7c7b5c710dbd18ad9dd383b0e9fd9139f3339d86",
+    "qcom_llcc_pmu_build_id": "4789dd347cab993f562465dadd21c1e993183639",
+    "qcom_pmu_lib_build_id": "05672fd9abecc22f560d45bcbd6067fbf5169a79"
+  },
+  "failures": [],
+  "kernel_error_marker_count": 0,
+  "limits": [
+    "SCMI transfers and suspend/resume were not directly tested."
+  ]
+}
