@@ -2337,3 +2337,5 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 **gh_rm_drv · validado offline / validated offline.** [Dois builds](docs/gh-rm-drv-offline-review.md) coincidiram com 129 funções e os CRCs registrados. A assinatura foi verificada localmente. / Physical testing remains pending.
 
 **gh_mem_notifier · validado offline / validated offline.** [Duas compilações](docs/gh-mem-notifier-offline-review.md) e a assinatura passaram nas comparações locais. / No device trial.
+
+**gh_vcpu_mgr · validado offline / validated offline.** [Duas compilações](docs/gh-vcpu-mgr-offline-review.md) e a assinatura passaram nas comparações locais. / No device trial.

@@ -1971,3 +1971,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · gh_mem_notifier · revisão offline
 
 [Dois builds idênticos](../validation/gh-mem-notifier-reproducibility-20270102.json) coincidiram em cinco funções, seis CRCs de importação, dois de exportação e cinco prefixos KCFI. A assinatura foi verificada localmente. Sem gravação. [Revisão](gh-mem-notifier-offline-review.md). / Device testing remains pending.
+
+## 2027-01-02 · gh_vcpu_mgr · revisão offline
+
+[Dois builds idênticos](../validation/gh-vcpu-mgr-reproducibility-20270102.json) coincidiram em 20 funções, 63 CRCs de importação, um de exportação e 20 prefixos KCFI. A assinatura foi verificada localmente. Sem gravação. [Revisão](gh-vcpu-mgr-offline-review.md). / Device testing remains pending.
