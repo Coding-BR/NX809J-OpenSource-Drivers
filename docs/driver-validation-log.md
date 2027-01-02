@@ -2013,3 +2013,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 [Boot, identidade e vínculo](qcom-tzmem-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Operações diretas no mundo seguro e suspensão/retomada seguem pendentes. / Direct secure-world operations and suspend/resume remain untested.
 
 **qcom-scm · par preparado.** [O par AVB](../validation/qcom-scm-boot-trial-20270102.json) preservou oito módulos validados. A [base](../validation/qcom-scm-device-baseline-20270102.json) confirmou o original e seus vínculos. Sem gravação. / Specific authorization remains pending.
+
+## 2027-01-02 · qcom-scm · ensaio autorizado
+
+[Boot, identidade e vínculos](qcom-scm-device-trial.md) conferidos. Os 41 vínculos anteriores permaneceram presentes. O TWRP verificou a recuperação e os hashes gravados. Tela, áudio curto e prévia da câmera confirmados pelo usuário. Operações seguras completas e suspensão/retomada seguem pendentes. / Protected operations and suspend/resume remain untested.
