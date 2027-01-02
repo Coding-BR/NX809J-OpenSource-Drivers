@@ -1,5 +1,9 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-02 · qti_pmic_glink · comportamento ARM64
+
+[Registro, envio e remoção](qti-pmic-glink-reconstruction.md#registro-envio-e-remoção--registration-write-and-unregister) coincidiram em 11.144 cenários simulados. O CRC de registro permanece divergente. Sem instalação. / The modeled paths matched in 11,144 cases. The registration CRC remains different. No installation.
+
 ## 2027-01-02 · qti_pmic_glink · KCFI
 
 [Dois objetos idênticos](qti-pmic-glink-reconstruction.md#prefixos-kcfi--comparação-de-objetos--object-comparison) reproduziram 14/14 prefixos KCFI. Dois de três CRCs de exportação coincidem. O CRC de registro permanece divergente. Sem ligação ou instalação nesta revisão. / Two identical objects match 14/14 KCFI prefixes. The registration CRC remains different. No module was linked or installed in this review.

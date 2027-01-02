@@ -61,3 +61,21 @@ KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/prepared-build \
 STOCK=/path/qti_pmic_glink.ko TEST_PYTHON=/path/python3 OUT=/path/new-review \
 bash tools/build_qti_pmic_glink_kcfi_review.sh
 ~~~
+
+## Registro, envio e remoção / Registration, write and unregister
+
+A comparação ARM64 emulou 7.680 cenários de registro, 3.456 de envio e 8 de remoção. As saídas, chamadas modeladas e campos verificados coincidiram. O registro inclui busca em listas vazias, com outro dispositivo e com o dispositivo correspondente após outro, IDs nos limites de inteiro assinado e falhas de alocação e IDR. Os testes verificam também os vínculos da lista de clientes após o registro.
+
+O modelo substitui transporte RPMsg, IDR, alocação, travas e logs. A opção de falhar deliberadamente o kernel em erro de envio, a concorrência, o firmware remoto e a operação física seguem sem teste. Os valores de layout vêm de um objeto compilado com a fonte e a configuração locais. Os bytes comparados do código original dão suporte aos offsets usados pelas rotinas, sem provar todo o ABI. O CRC de `pmic_glink_register_client` continua divergente. Nenhum módulo foi instalado.
+
+ARM64 emulation compared 7,680 registration, 3,456 write and 8 unregister cases. Returns, modeled calls and checked fields matched. Registration covers empty lists, a different device, a matching device after another, signed integer ID boundaries, and allocation and IDR failures. Client list links are checked after registration.
+
+The model replaces RPMsg transport, IDR, allocation, locks and logging. Crash-on-send-error, concurrency, remote firmware and hardware remain untested. Layout values come from a compiled object using the local source and configuration. Compared stock code bytes support the offsets used by the routines, without establishing the complete ABI. The registration CRC still differs. No module was installed.
+
+[Registro / Registration](../validation/qti-pmic-glink-behavior-review/register.json) · [Envio e remoção / Write and unregister](../validation/qti-pmic-glink-behavior-review/io.json) · [Sonda de layout / Layout probe](../tools/probe_qti_pmic_glink_layout.c)
+
+~~~sh
+KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/prepared-build \
+STOCK=/path/qti_pmic_glink.ko TEST_PYTHON=/path/python3 OUT=/path/new-review \
+bash tools/build_qti_pmic_glink_behavior_review.sh
+~~~
