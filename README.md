@@ -4,6 +4,8 @@
 
 [English](#english) · [Português](#portugues)
 
+**Reconstrução offline / Offline reconstruction.** [268 de 416 módulos únicos estão na categoria de CRCs de fontes](inventory/offline-remaining.md). Outros 148 ainda estão fora dessa categoria. A classificação não comprova equivalência integral ou funcionamento físico. / 268 of 416 unique modules are in the source-CRC category. Full equivalence and hardware operation require separate evidence. [PDR de áudio](docs/q6-pdr-source-chain-offline.md) · [Cadeia parcial](validation/q6-pdr-source-review/audit.json).
+
 **Inventário no aparelho / Device inventory** · 518 nomes únicos no slot ativo, 510 carregados. O painel Coding-BR cobre 305 arquivos de `vendor_dlkm`. / 518 unique active-slot names, 510 loaded. [Contagem e método / Count and method](inventory/device-module-counts.md).
 
 **Configuração do kernel / Kernel configuration.** [A preparação com ferramentas Android coincide nos valores Kconfig comparáveis](docs/kernel-config-device-review.md). `modules_prepare` passou. A ligação final ainda precisa da lista original de módulos protegidos. / Preparation passed. The original protected-module list is still required for final linking.

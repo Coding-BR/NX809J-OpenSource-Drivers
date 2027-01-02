@@ -1,0 +1,32 @@
+{
+  "allow_partial_cache": true,
+  "config_defines": [
+    "CONFIG_MSM_QDSP6_PDR=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "audio_pdr_service_register",
+    "audio_pdr_service_deregister"
+  ],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/dsp",
+  "module_include_dirs": [
+    "."
+  ],
+  "provider_symbols": {
+    "pdr_add_lookup": "pdr_interface",
+    "pdr_handle_alloc": "pdr_interface",
+    "pdr_handle_release": "pdr_interface"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Source-built audio PDR with partial transitive Remoteproc provider. Offline only.",
+  "source_providers": [
+    {
+      "module": "pdr_interface",
+      "reference": "nx809j-pdr-interface-source-partial"
+    }
+  ],
+  "stock_sha256": "4eb88984f7b1c3a3c2fa8692891caf77241ce8c36e1e543efe3b6eb38e350cd9",
+  "verify_dependencies": true
+}

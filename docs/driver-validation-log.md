@@ -1796,3 +1796,12 @@ All three source revisions built. None matched the stock export CRC. No device w
 ## 2027-01-02 · msm-eva · revisão adicional de ABI / additional ABI revision
 
 [Uma revisão adicional foi compilada](../validation/msm-eva-history-probe-20270102.json). O CRC de `msm_cvp_open` continua diferente. / The export CRC remains different.
+
+## PDR de áudio · revisão offline de 2027-01-02
+
+| Módulo / Module | Resultado / Result | Evidência / Evidence |
+|---|---|---|
+| `q6_pdr_dlkm` | 4/4 funções, 5/5 CRCs de importação, 2/2 exportações e 2/2 KCFI. Dois ELF idênticos com `vermagic` conferido. Cadeia parcial. / Two identical ELF builds; provider chain remains partial. | [Revisão](q6-pdr-source-chain-offline.md) |
+| `pdr_interface` | 14/14 funções brutas e runtime normalizado coincidentes. Remoteproc parcial, `vermagic` diagnóstico. / Partial Remoteproc, diagnostic vermagic. | [Relatório](../validation/pdr-interface-source-partial-candidate.json) |
+
+Sem acesso ao aparelho nesta etapa. A função física e a equivalência integral continuam pendentes. / No device access in this step. Physical operation and full equivalence remain unverified.

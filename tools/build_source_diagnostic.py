@@ -74,6 +74,8 @@ def main():
     parser.add_argument("--boot-manifest", type=Path)
     parser.add_argument("--provider-cache", type=Path,
                         help="Reuse verified source providers within a single build session")
+    parser.add_argument("--prepared-kernel", action="store_true",
+                        help="Reuse the prepared NX809J kernel tree, forcing every audited source object to rebuild")
     a = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9_][a-z0-9_-]*", a.module):
         raise SystemExit("Invalid module name")
@@ -83,11 +85,22 @@ def main():
     reference = ROOT / "references" / reference_name
     config = json.loads((reference / "diagnostic.json").read_text())
     compiler = None
-    if config.get("required_clang_build") or a.provider_cache:
+    if config.get("required_clang_build") or a.provider_cache or a.prepared_kernel:
         compiler = subprocess.check_output(["clang", "--version"], text=True).splitlines()[0]
         if (config.get("required_clang_build")
                 and not re.search(r"\b" + re.escape(str(config["required_clang_build"])) + r"\b", compiler)):
             raise SystemExit("Required Clang build is unavailable: " + str(config["required_clang_build"]))
+    if a.prepared_kernel:
+        if (sha(a.kernel_out / ".config") !=
+                "693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b"
+                or not re.search(r"\b12833971\b", compiler or "")
+                or not (a.kernel_out / "include/generated/autoconf.h").is_file()
+                or not (a.kernel_out / "include/config/auto.conf").is_file()):
+            raise SystemExit("Unexpected prepared NX809J kernel or compiler")
+        if config.get("source_provider") or config.get("type_provider") or config.get("boot_source_providers"):
+            raise SystemExit("Prepared kernel does not support legacy provider modes")
+        if config.get("source_providers") and not a.provider_cache:
+            raise SystemExit("Prepared kernel requires a provider cache for source providers")
     kernel, out = a.kernel_source.resolve(), a.output.resolve()
     cache_session = os.environ.get("NX809J_PROVIDER_CACHE_SESSION")
     if a.provider_cache and not cache_session:
@@ -160,6 +173,8 @@ def main():
                 command += ["--provider-stock", str(a.provider_directory.resolve() / (nested + ".ko"))]
             if a.provider_cache:
                 command += ["--provider-cache", str(a.provider_cache.resolve())]
+            if a.prepared_kernel:
+                command += ["--prepared-kernel"]
             if a.provider_cache and provider.exists():
                 certificate = json.loads((provider / "cache-certificate.json").read_text())
                 expected = cache_fingerprint(spec["reference"], a.provider_directory / (name + ".ko"),
@@ -214,6 +229,21 @@ def main():
     make = ["make", "-C", str(kernel), "O=" + str(build), "ARCH=arm64", "LLVM=1",
             "KBUILD_GENDWARFKSYMS_STABLE=1", "KBUILD_SYMTYPES=1",
             "CONFIG_DEBUG_INFO_BTF=", "CONFIG_DEBUG_INFO_BTF_MODULES="]
+    if a.prepared_kernel:
+        # Only discard audited objects inside the new, private copy. Kbuild may
+        # otherwise rebuild Rust solely because the output directory changed.
+        if build != out / "kernel-out" or build.is_symlink():
+            raise SystemExit("Prepared kernel requires a private build copy")
+        for entry in manifest:
+            relative = Path(entry["kernel_path"])
+            if relative.is_absolute() or ".." in relative.parts:
+                raise SystemExit("Invalid kernel source path")
+            obj = build / relative.with_suffix(".o")
+            for path in (obj, obj.with_name("." + obj.name + ".cmd")):
+                if not path.resolve().is_relative_to(build.resolve()):
+                    raise SystemExit("Kernel object outside private copy")
+                path.unlink(missing_ok=True)
+        make.append("KBUILD_NOCMDDEP=1")
 
     def run(cmd, log):
         with (out / log).open("w") as stream:
@@ -451,6 +481,8 @@ def main():
         report["original_runtime_comparison_match"] = runtime["object_normalized_match"]
     if compiler:
         report["compiler"] = compiler
+    if a.prepared_kernel:
+        report["prepared_kernel"] = "NX809J config 693d913d; audited objects rebuilt"
     if kernel_export_owners:
         report["kernel_object_module_owners"] = kernel_export_owners
     if not (provider_name or type_provider or source_providers or boot_providers):
