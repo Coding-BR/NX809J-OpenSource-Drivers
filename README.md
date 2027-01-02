@@ -2363,3 +2363,5 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 **qcom-scm · ensaio preparado / trial prepared.** O [par AVB](validation/qcom-scm-boot-trial-20270102.json) preserva os oito módulos ativos validados. O original permanece ativo. / A specific trial authorization is pending.
 
 **qcom-scm · ativo no ensaio / active in trial.** O [ensaio autorizado](docs/qcom-scm-device-trial.md) confirmou boot, identidade e 41 vínculos. Tela, áudio curto e prévia da câmera confirmados pelo usuário. / Protected operations and suspend/resume remain untested.
+
+**mem-prot · ensaio preparado / trial prepared.** O [par AVB](validation/mem-prot-boot-trial-20270102.json) preserva os nove módulos ativos validados. O original permanece ativo. / A specific trial authorization is pending.
