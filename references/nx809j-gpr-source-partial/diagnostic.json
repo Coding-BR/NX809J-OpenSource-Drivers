@@ -1,0 +1,43 @@
+{
+  "allow_partial_cache": true,
+  "config_defines": [
+    "CONFIG_MSM_QDSP6_NOTIFIER=1",
+    "CONFIG_SND_EVENT=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "gpr_send_pkt",
+    "__gpr_driver_register",
+    "gpr_driver_unregister"
+  ],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/ipc",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "audio_notifier_deregister": "q6_notifier_dlkm",
+    "audio_notifier_probe_status": "q6_notifier_dlkm",
+    "audio_notifier_register": "q6_notifier_dlkm",
+    "snd_event_client_deregister": "snd_event_dlkm",
+    "snd_event_client_register": "snd_event_dlkm",
+    "snd_event_notify": "snd_event_dlkm"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Offline source-linked GPR with partial audio notifier provider.",
+  "source_providers": [
+    {
+      "module": "q6_notifier_dlkm",
+      "reference": "nx809j-q6-notifier-source-partial"
+    },
+    {
+      "module": "snd_event_dlkm",
+      "reference": "nx809j-snd-event-dlkm-source-abi"
+    }
+  ],
+  "stock_sha256": "5ca8f2aa9838edc63b49355d1aca167bc06b78967da22a8128388d503487fad4",
+  "symbol_map": "drivers/gpr_dlkm/symbol-map.json",
+  "verify_dependencies": true
+}

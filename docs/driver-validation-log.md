@@ -1817,3 +1817,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## microdump_collector · revisão offline de 2027-01-02
 
 [4/4 corpos, 14/14 CRCs e 15 cenários simulados](microdump-collector-source-offline.md) coincidiram em duas compilações idênticas. Remoteproc permanece parcial. Sem acesso ao aparelho. / Remoteproc remains partial. No device access.
+
+## GPR, SPF e ADSP · revisão offline de 2027-01-02
+
+[45 corpos e 125 CRCs de importação](audio-gpr-spf-adsp-source-offline.md) coincidiram em duas compilações por módulo. A cadeia Q6 e Remoteproc permanece parcial. Sem acesso ao aparelho. / The transitive chain remains partial. No device access.

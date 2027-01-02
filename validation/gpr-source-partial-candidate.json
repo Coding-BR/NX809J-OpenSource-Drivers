@@ -1,0 +1,59 @@
+{
+  "build_metadata_replacements": [],
+  "build_sha256": [
+    "0cf166564542201eab8026137514b75b4866e18eeea3e03b5a2dfcec8d831ae6",
+    "0cf166564542201eab8026137514b75b4866e18eeea3e03b5a2dfcec8d831ae6"
+  ],
+  "candidate_sha256": "0cf166564542201eab8026137514b75b4866e18eeea3e03b5a2dfcec8d831ae6",
+  "device_test": false,
+  "evidence_directory": "validation/gpr-source-review",
+  "exports_match": true,
+  "function_count": 23,
+  "identical_elf": true,
+  "kcfi_exports_match": 7,
+  "limitations": [
+    "The transitive Q6 notifier and Remoteproc providers remain partial.",
+    "Physical audio operation and suspend/resume remain unverified."
+  ],
+  "localversion": "-maybe-dirty-4k",
+  "matching_export_count": 8,
+  "matching_raw_functions": 23,
+  "module_provider_states": {
+    "q6_notifier_dlkm": "partial_diagnostic",
+    "snd_event_dlkm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 45,
+    "source_built_module_export": 6
+  },
+  "source_provider_imports": {
+    "audio_notifier_deregister": {
+      "crc": "0x7c319c4e",
+      "owner": "q6_notifier_dlkm"
+    },
+    "audio_notifier_probe_status": {
+      "crc": "0x5e505530",
+      "owner": "q6_notifier_dlkm"
+    },
+    "audio_notifier_register": {
+      "crc": "0xa629969d",
+      "owner": "q6_notifier_dlkm"
+    },
+    "snd_event_client_deregister": {
+      "crc": "0xdcce17f9",
+      "owner": "snd_event_dlkm"
+    },
+    "snd_event_client_register": {
+      "crc": "0x6357b7a7",
+      "owner": "snd_event_dlkm"
+    },
+    "snd_event_notify": {
+      "crc": "0xa321590a",
+      "owner": "snd_event_dlkm"
+    }
+  },
+  "state": "offline_match_with_partial_provider",
+  "stock_sha256": "5ca8f2aa9838edc63b49355d1aca167bc06b78967da22a8128388d503487fad4",
+  "versions_match": true
+}

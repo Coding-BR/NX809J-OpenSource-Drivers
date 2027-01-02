@@ -1,0 +1,86 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "0a47a5de4c4e2d4983fa91f9397db0edf25fe20a511a1df816e2b96e37db0305",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 15,
+  "generated_exports": {
+    "digital_cdc_rsc_mgr_hw_vote_disable": "0xe70b1f0f",
+    "digital_cdc_rsc_mgr_hw_vote_enable": "0x61e545e2",
+    "digital_cdc_rsc_mgr_hw_vote_reset": "0x48c4c150",
+    "spf_core_apm_close_all": "0xd272d446",
+    "spf_core_is_apm_ready": "0x6ba50646"
+  },
+  "kcfi": {
+    "digital_cdc_rsc_mgr_hw_vote_disable": {
+      "candidate": "0xb44d1142",
+      "match": true,
+      "stock": "0xb44d1142"
+    },
+    "digital_cdc_rsc_mgr_hw_vote_enable": {
+      "candidate": "0xaa78bb46",
+      "match": true,
+      "stock": "0xaa78bb46"
+    },
+    "digital_cdc_rsc_mgr_hw_vote_reset": {
+      "candidate": "0x850fcdf3",
+      "match": true,
+      "stock": "0x850fcdf3"
+    },
+    "spf_core_apm_close_all": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "spf_core_is_apm_ready": {
+      "candidate": "0x37c0ebed",
+      "match": true,
+      "stock": "0x37c0ebed"
+    }
+  },
+  "kernel_source_imports": 33,
+  "matching_export_count": 5,
+  "matching_raw_functions": 15,
+  "module_provider_states": {
+    "gpr_dlkm": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 33,
+    "source_built_module_export": 3
+  },
+  "scope": "Offline source-linked audio chain. Physical operation unverified.",
+  "source_provider_imports": {
+    "__gpr_driver_register": {
+      "crc": "0x702af2da",
+      "owner": "gpr_dlkm"
+    },
+    "gpr_driver_unregister": {
+      "crc": "0x36251d2d",
+      "owner": "gpr_dlkm"
+    },
+    "gpr_send_pkt": {
+      "crc": "0xe2a68b06",
+      "owner": "gpr_dlkm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gpr_dlkm",
+      "reference": "nx809j-gpr-source-partial"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "digital_cdc_rsc_mgr_hw_vote_disable": "0xe70b1f0f",
+    "digital_cdc_rsc_mgr_hw_vote_enable": "0x61e545e2",
+    "digital_cdc_rsc_mgr_hw_vote_reset": "0x48c4c150",
+    "spf_core_apm_close_all": "0xd272d446",
+    "spf_core_is_apm_ready": "0x6ba50646"
+  },
+  "stock_sha256": "5185f5340eea44d6efcf2a46990c4ae3a15ef64db6f0786b05ac7b808994e57b",
+  "unused_validated_provider_exports": []
+}

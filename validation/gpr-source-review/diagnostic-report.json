@@ -1,0 +1,99 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "4a7ebd021c8052e2a6da71377d6a37348a654ae72565c11fb15e5a4de3c39860",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 23,
+  "generated_exports": {
+    "__gpr_driver_register": "0x702af2da",
+    "gpr_driver_unregister": "0x36251d2d",
+    "gpr_get_modem_state": "0xb86ab4f6",
+    "gpr_get_q6_state": "0xb86ab4f6",
+    "gpr_send_pkt": "0xe2a68b06",
+    "gpr_set_modem_state": "0x5f228ba4",
+    "gpr_set_q6_state": "0xbfbabd39",
+    "gprbus": "0xab6bcb3b"
+  },
+  "kcfi": {
+    "__gpr_driver_register": {
+      "candidate": "0xe6a00eee",
+      "match": true,
+      "stock": "0xe6a00eee"
+    },
+    "gpr_driver_unregister": {
+      "candidate": "0x2e9d4904",
+      "match": true,
+      "stock": "0x2e9d4904"
+    },
+    "gpr_send_pkt": {
+      "candidate": "0x8810f8fb",
+      "match": true,
+      "stock": "0x8810f8fb"
+    }
+  },
+  "kernel_source_imports": 45,
+  "matching_export_count": 8,
+  "matching_raw_functions": 23,
+  "module_provider_states": {
+    "q6_notifier_dlkm": "partial_diagnostic",
+    "snd_event_dlkm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 45,
+    "source_built_module_export": 6
+  },
+  "scope": "Offline source-linked GPR with partial audio notifier provider.",
+  "source_provider_imports": {
+    "audio_notifier_deregister": {
+      "crc": "0x7c319c4e",
+      "owner": "q6_notifier_dlkm"
+    },
+    "audio_notifier_probe_status": {
+      "crc": "0x5e505530",
+      "owner": "q6_notifier_dlkm"
+    },
+    "audio_notifier_register": {
+      "crc": "0xa629969d",
+      "owner": "q6_notifier_dlkm"
+    },
+    "snd_event_client_deregister": {
+      "crc": "0xdcce17f9",
+      "owner": "snd_event_dlkm"
+    },
+    "snd_event_client_register": {
+      "crc": "0x6357b7a7",
+      "owner": "snd_event_dlkm"
+    },
+    "snd_event_notify": {
+      "crc": "0xa321590a",
+      "owner": "snd_event_dlkm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "q6_notifier_dlkm",
+      "reference": "nx809j-q6-notifier-source-partial"
+    },
+    {
+      "module": "snd_event_dlkm",
+      "reference": "nx809j-snd-event-dlkm-source-abi"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "__gpr_driver_register": "0x702af2da",
+    "gpr_driver_unregister": "0x36251d2d",
+    "gpr_get_modem_state": "0xb86ab4f6",
+    "gpr_get_q6_state": "0xb86ab4f6",
+    "gpr_send_pkt": "0xe2a68b06",
+    "gpr_set_modem_state": "0x5f228ba4",
+    "gpr_set_q6_state": "0xbfbabd39",
+    "gprbus": "0xab6bcb3b"
+  },
+  "stock_sha256": "5ca8f2aa9838edc63b49355d1aca167bc06b78967da22a8128388d503487fad4",
+  "unused_validated_provider_exports": []
+}

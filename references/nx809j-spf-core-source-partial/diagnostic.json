@@ -1,0 +1,56 @@
+{
+  "allow_partial_cache": true,
+  "config_defines": [
+    "CONFIG_SND_SOC_LPASS_CDC=1",
+    "CONFIG_BOLERO_VER_2P85=1",
+    "CONFIG_SOUNDWIRE_MSTR_CTRL=1",
+    "CONFIG_SOUNDWIRE_WCD_CTRL=1",
+    "CONFIG_SWRM_VER_2P0=1",
+    "CONFIG_MSM_CDC_PINCTRL=1",
+    "CONFIG_DIGITAL_CDC_RSC_MGR=1",
+    "CONFIG_SND_EVENT=1",
+    "CONFIG_MSM_QDSP6_NOTIFIER=1",
+    "CONFIG_SND_SOC_WCD_MBHC=1",
+    "CONFIG_SND_SOC_WCD9XXX_V2=1",
+    "CONFIG_REGMAP_QTI_DEBUGFS=1",
+    "CONFIG_SPF_CORE=1",
+    "CONFIG_QCOM_RPROC_COMMON=1"
+  ],
+  "evidence": [
+    {
+      "path": "references/nx809j-spf-core-source-partial/symbol-map.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "spf_core_is_apm_ready",
+    "spf_core_apm_close_all",
+    "digital_cdc_rsc_mgr_hw_vote_enable",
+    "digital_cdc_rsc_mgr_hw_vote_disable",
+    "digital_cdc_rsc_mgr_hw_vote_reset"
+  ],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/dsp",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "__gpr_driver_register": "gpr_dlkm",
+    "gpr_driver_unregister": "gpr_dlkm",
+    "gpr_send_pkt": "gpr_dlkm"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Offline source-linked audio chain. Physical operation unverified.",
+  "source_providers": [
+    {
+      "module": "gpr_dlkm",
+      "reference": "nx809j-gpr-source-partial"
+    }
+  ],
+  "stock_sha256": "5185f5340eea44d6efcf2a46990c4ae3a15ef64db6f0786b05ac7b808994e57b",
+  "symbol_map": "references/nx809j-spf-core-source-partial/symbol-map.json",
+  "verify_dependencies": true
+}

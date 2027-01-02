@@ -1,0 +1,33 @@
+{
+  "allow_partial_cache": true,
+  "config_defines": [],
+  "evidence": [
+    {
+      "path": "references/nx809j-adsp-loader-source-partial/symbol-map.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/dsp",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "spf_core_is_apm_ready": "spf_core_dlkm"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Offline source-linked audio chain. Physical operation unverified.",
+  "source_providers": [
+    {
+      "module": "spf_core_dlkm",
+      "reference": "nx809j-spf-core-source-partial"
+    }
+  ],
+  "stock_sha256": "62a1485b77b52ce66583d49e1adb6a8cd56bba4684a3c87a80b71bec78843d2f",
+  "symbol_map": "references/nx809j-adsp-loader-source-partial/symbol-map.json",
+  "verify_dependencies": true
+}
