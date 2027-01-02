@@ -1,0 +1,29 @@
+{
+  "scope": "Queued frame copy handling.",
+  "baseline_revision": "a67da8bf7a2adfa7be847aa86a9f233d09cef97a",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/syna_cdev_ioctls.c": {
+      "sha256": "2758af42804ec2c3a1020ca70eed89fafff392c78c5b48ea15b1f84c2adc7220",
+      "previous_sha256": "ff6e74da086deaab964b7eca44cfbb495b258610cb6179e0286c965113f2ff27"
+    },
+    "tools/audit_zte_tpd_partial.py": {
+      "sha256": "e4ccb8f7a816e122dc1345a628da8d69ca35e73422b9734f677225a5c01ee473",
+      "previous_sha256": "571944cb600b9ac670265a3533cbb61466d838f2aafb55c012e8e4305839149b"
+    },
+    "tools/run_zte_tpd_suites.py": {
+      "sha256": "319db5a9f9420aba7ba93b9fbbbe3b539fcbb5fe7800534251007b45de87dcaa",
+      "previous_sha256": "a9fe1ee18ff68203b8458b5811874f24d7d77e4303a7e13363f1f49129c1c4cc"
+    },
+    "tools/audit_zte_tpd_frame_copy.py": {
+      "sha256": "d0445b795d6fbcbbebba40aa6d97ac06c703bf7de04560c04bb4d828ad18607c"
+    },
+    "tools/test_zte_tpd_frame_copy.py": {
+      "sha256": "4c9d1b309424cca6a53da17e04acb6ec1741ca1f369ce0a45479b7d16736dacb"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled scheduler, user copies and queue services.",
+  "limitations": "Physical operation and full binary equivalence remain unverified. No candidate installed."
+}

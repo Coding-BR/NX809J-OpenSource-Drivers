@@ -227,6 +227,18 @@ static __always_inline int syna_cdev_wait_frame(struct syna_cdev_state_view *sta
 	return 0;
 }
 
+/* Return the number of bytes not copied from the queued frame. */
+static __always_inline u32 syna_cdev_copy_frame(
+		const struct syna_cdev_report_node *node, void __user *user)
+{
+	u32 size = node->size;
+
+	_check_object_size(node->data, size, 1);
+	if (!access_ok(user, size))
+		return size;
+	return __copy_to_user(user, node->data, size);
+}
+
 /* Consume a frame after the user copy, while the report mutex is held. */
 static __always_inline u32 syna_cdev_consume_frame(
 		struct syna_cdev_state_view *state, struct syna_hw_interface *hw,
@@ -804,28 +816,7 @@ LABEL_192:
             LODWORD(v6) = -75;
             goto LABEL_350;
           }
-          v101 = (unsigned long)v99->data;
-          _check_object_size(v101, v99->size, 1);
-          if ( (*(_BYTE *)(StatusReg + 70) & 0x20) != 0 || (v102 = v27, (*(_QWORD *)StatusReg & 0x4000000) != 0) )
-            v102 = v27 & ((__int64)(v27 << 8) >> 8);
-          if ( 0x8000000000LL - v100 >= v102 )
-          {
-            v103 = _ReadStatusReg(DAIF);
-            /* asm msr daifset */
-            v105 = *(_QWORD *)(StatusReg + 8);
-            _WriteStatusReg(TTBR1_EL1, v105 & 0xFFFF000000000000LL | _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL);
-            _WriteStatusReg(TTBR0_EL1, v105);
-            __isb(0xFu);
-            _WriteStatusReg(DAIF, v103);
-            LODWORD(v100) = _arch_copy_to_user(v27 & 0xFF7FFFFFFFFFFFFFLL, v101, v100);
-            v106 = _ReadStatusReg(DAIF);
-            /* asm msr daifset */
-            v108 = _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL;
-            _WriteStatusReg(TTBR0_EL1, v108 - 4096);
-            _WriteStatusReg(TTBR1_EL1, v108);
-            __isb(0xFu);
-            _WriteStatusReg(DAIF, v106);
-          }
+          v100 = syna_cdev_copy_frame(v99, (void __user *)v27);
           if ( (_DWORD)v100 )
           {
             printk(unk_36B08, "syna_cdev_ioctl_get_frame", (unsigned int)v100);

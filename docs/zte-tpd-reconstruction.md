@@ -1831,3 +1831,10 @@ Código e vermagic diferem do original. O Module.symvers completo permanece indi
 A espera por quadros usa a rotina compartilhada. [576 cenários](../validation/zte-tpd-get-frame-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-get-frame-suites-20270101.json) reuniu 222 suítes e 948.973 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-get-frame-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-get-frame-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-get-frame-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-get-frame-btf-layouts-20270101.json) passaram. [Proveniência](../references/nx809j-zte-tpd/get-frame-20270101.json). A candidata permanece parcial, sem instalação ou teste físico.
 
 **English.** Frame waiting uses the shared routine. The modeled checks passed. Full equivalence and physical operation remain unverified.
+
+
+## Cópia de quadros / Frame copy
+
+A cópia de quadros usa a API de cópia do kernel. [360 cenários](../validation/zte-tpd-frame-copy-state-20270102.json) passaram em simulação. A [regressão](../validation/zte-tpd-frame-copy-suites-20270102.json) reuniu 223 suítes e 949.333 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-frame-copy-build-20270102.json), a [compilação rigorosa](../validation/zte-tpd-frame-copy-strict-20270102.json), a [compilação limpa](../validation/zte-tpd-frame-copy-clean-verification-20270102.json) e os [32 layouts BTF](../validation/zte-tpd-frame-copy-btf-layouts-20270102.json) passaram. [Proveniência](../references/nx809j-zte-tpd/frame-copy-20270102.json). A candidata permanece parcial, sem instalação ou teste físico.
+
+**English.** Frame copying uses the kernel user-copy API. The modeled checks passed. Full equivalence and physical operation remain unverified.
