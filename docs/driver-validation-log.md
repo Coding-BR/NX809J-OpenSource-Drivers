@@ -1981,3 +1981,5 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · gh_arm_drv · ensaio autorizado
 
 [Boot, identidade e vínculo](gh-arm-drv-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Interrupções físicas e suspensão/retomada seguem pendentes. / Physical interrupts and suspend/resume remain untested.
+
+**gh_dbl · par preparado.** [O par AVB](../validation/gh-dbl-boot-trial-20270102.json) preservou os cinco módulos validados. A [base](../validation/gh-dbl-device-baseline-20270102.json) confirmou o original ativo. Sem gravação. / Specific authorization remains pending.
