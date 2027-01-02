@@ -1925,3 +1925,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · mem_buf · par AVB preparado
 
 [O par local](../validation/mem-buf-boot-trial-20270102.json) passou nas verificações AVB. A [linha de base](../validation/mem-buf-device-baseline-20270102.json) confirmou as identidades originais. O [procedimento TWRP](mem-buf-offline-review.md#par-avb-e-preparação-do-ensaio--avb-pair-and-trial-preparation) está preparado. Sem gravação ou teste físico. / The AVB pair and read-only baseline passed. TWRP access, specific authorization and physical testing remain pending.
+
+## 2027-01-02 · mem_buf · ensaio autorizado
+
+[Boot, identidade e vínculos](mem-buf-device-trial.md) conferidos. Tela e áudio curto confirmados pelo usuário. Transferências diretas e suspensão/retomada pendentes. / Boot, identity and binding passed. The user confirmed display and short audio playback. Direct transfers and suspend/resume remain untested.

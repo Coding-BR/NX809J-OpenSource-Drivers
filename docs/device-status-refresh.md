@@ -41,3 +41,5 @@ python3 tools/collect_zte_tpd_readonly.py --adb /caminho/para/adb
 O relatório compara o Build ID em execução e o hash do arquivo com a referência original. Também verifica o vínculo SPI e o registro da entrada de toque. A [coleta de 01/01/2027](../validation/zte-tpd-device-readonly-20270101.json) não incluiu eventos físicos.
 
 The command reads the live identity and binding. It does not install or test a candidate.
+
+O painel também compara os Build IDs dos módulos de boot LLCC, PMU, SCMI e `mem_buf` com as candidatas verificadas. Esses módulos ficam fora da contagem vendor_dlkm. / Boot-module identity checks include LLCC, PMU, SCMI and `mem_buf`, outside the vendor_dlkm count.

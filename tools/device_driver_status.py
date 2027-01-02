@@ -83,6 +83,9 @@ def collect(adb):
     note = subprocess.run([adb, "exec-out", "cat",
                            "/sys/module/qcom_scmi_client/notes/.note.gnu.build-id"], capture_output=True).stdout
     trial_ids["qcom_scmi_client"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+    note = subprocess.run([adb, "exec-out", "cat",
+                           "/sys/module/mem_buf/notes/.note.gnu.build-id"], capture_output=True).stdout
+    trial_ids["mem_buf"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -2880,6 +2883,13 @@ def render(data):
                  and "qcom_scmi_client" in data["loaded_modules"])
     scmi_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
                   if scmi_live else "⚪ Identidade não confirmada / identity unconfirmed")
+    mem_record = json.loads((ROOT / "validation/mem-buf-signed-trial-20270102.json").read_text())
+    mem_result = json.loads((ROOT / "validation/mem-buf-device-result-20270102.json").read_text())
+    mem_live = (mem_result["status"] == "PASS_BOOT_IDENTITY_AND_BINDING"
+                and data["trial_build_ids"].get("mem_buf") == mem_record["build_id"]
+                and data["loaded_modules"].get("mem_buf") == "Live")
+    mem_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
+                 if mem_live else "⚪ Identidade não confirmada / identity unconfirmed")
     lines += [
         f"| Total | {len(rows)} |", "",
         "## Variantes fora do inventário / Variants outside the inventory", "",
@@ -2892,6 +2902,7 @@ def render(data):
         f"| llcc-qcom | {llcc_label} | [Ensaio / Trial](../docs/llcc-qcom-device-trial.md) |",
         f"| qcom_llcc_pmu | {pmu_label} | [Ensaio / Trial](../docs/qcom-llcc-pmu-device-trial.md) |",
         f"| qcom_scmi_client | {scmi_label} | [Ensaio / Trial](../docs/qcom-scmi-client-device-trial.md) |",
+        f"| mem_buf | {mem_label} | [Ensaio / Trial](../docs/mem-buf-device-trial.md) |",
         "", "## Fontes candidatas / Candidate sources", "",
         "| Driver | Aparelho / Device | Fonte / Source |", "|---|---|---|",
         *candidates, "", "## Todos os módulos vendor_dlkm / All vendor_dlkm modules", "",
