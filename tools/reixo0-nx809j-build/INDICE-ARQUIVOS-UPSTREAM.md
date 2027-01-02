@@ -459,6 +459,7 @@ Links do projeto principal apontam para a revisao fixa no GitHub. Os arquivos lo
 - [prepare-sources.sh](prepare-sources.sh)
 - [README.md](README.md)
 - [validate-dt.sh](validate-dt.sh)
+- [verify-archive.py](verify-archive.py)
 - [verify-kernel.sh](verify-kernel.sh)
 
 ## local-build/results/kernel-v1

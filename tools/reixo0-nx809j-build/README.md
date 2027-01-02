@@ -50,6 +50,7 @@ Ela confere a imagem comprimida, o identificador do DTB, a versão de cada módu
 - A imagem comprimida corresponde à imagem descomprimida e o DTB declara `nubia,nx809j`.
 - O dtschema 2026.12 emitiu 90 diagnósticos, incluindo avisos repetidos para nós e schemas. O processo `dt-validate` retornou 0 mesmo com diagnósticos. A revisão continua pendente.
 - O arquivo local `artifacts/nx809j-kernel-offline.tar.gz` tem SHA256 `869899ccbae3aad9b944d6bdb50b4a03579392520b3d46abb32941ab7c14361b`. Ele contém artefatos intermediários e não deve ser gravado no telefone.
+- Os 1.782 arquivos de kernel e módulos no arquivo exportado foram conferidos contra os hashes. Para repetir, execute `python local-build/verify-archive.py artifacts/nx809j-kernel-offline.tar.gz` na pasta principal.
 
 Os relatórios estão em `results/kernel-v1`. Os caminhos nos arquivos SHA256 são relativos a `/work/project` no volume Docker. A validação física e a instalação continuam pendentes.
 
