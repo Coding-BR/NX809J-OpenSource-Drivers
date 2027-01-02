@@ -23,8 +23,13 @@
     {
       "target": "drivers/soc/qcom/mem_buf/mem-buf-dev.h",
       "path": "drivers/mem_buf/source/drivers/soc/qcom/mem_buf/mem-buf-dev.h",
-      "sha256": "2572db96a97ef542b92fe84c78e3094f48c3c1ef5b1fcab6b46872d7cd993109",
-      "repository_path": "candidates/boot/mem_buf_dev/drivers/soc/qcom/mem_buf/mem-buf-dev.h"
+      "sha256": "5222d53109008b9a4cc2e72a7ea5eca59b95ca985d43538149f3f43a926397bc",
+      "derived_from": {
+        "repository_path": "candidates/boot/mem_buf_dev/drivers/soc/qcom/mem_buf/mem-buf-dev.h",
+        "sha256": "2572db96a97ef542b92fe84c78e3094f48c3c1ef5b1fcab6b46872d7cd993109",
+        "license": "GPL-2.0-only",
+        "change": "Forward declaration of private mem_buf_vmperm"
+      }
     },
     {
       "target": "drivers/soc/qcom/mem_buf/mem-buf-gh.c",
@@ -145,7 +150,18 @@
       "path": "drivers/mem_buf/source/include/uapi/linux/mem-buf.h",
       "sha256": "cd26ecdce9686d1b98338e5fb37305832cde8927add3330bad75fff3701d4580",
       "repository_path": "candidates/boot/mem_buf_dev/include/uapi/linux/mem-buf.h"
+    },
+    {
+      "target": "drivers/soc/qcom/mem_buf/mem-buf-vmperm.h",
+      "path": "drivers/mem_buf/source/drivers/soc/qcom/mem_buf/mem-buf-vmperm.h",
+      "sha256": "c03f818bd0afcac4bbade8f499e236a537b2193b26b30700dbde6d6e9bcc2d04",
+      "derived_from": {
+        "repository_path": "candidates/boot/mem_buf_dev/drivers/soc/qcom/mem_buf/mem-buf-dev.h",
+        "sha256": "2572db96a97ef542b92fe84c78e3094f48c3c1ef5b1fcab6b46872d7cd993109",
+        "license": "GPL-2.0-only",
+        "change": "Private structure definition extracted without field changes"
+      }
     }
   ],
-  "kbuild_sha256": "374b2aeb7ff112a83f04b3647e1879c1d3ca57be6eab3a6f099ce64e5f1fbfce"
+  "kbuild_sha256": "75a9120a0df5f20947fafe6411b0f7401033ee00bd9ddbe14c7aebebd754ac69"
 }

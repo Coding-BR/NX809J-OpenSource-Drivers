@@ -6,3 +6,4 @@ ccflags-y += -DCONFIG_QCOM_MEM_BUF_MSGQ=1
 ccflags-y += -DCONFIG_GH_SECURE_VM_LOADER=1
 ccflags-y += -DCONFIG_QCOM_MEM_BUF_DEV_GH=1 -DCONFIG_QTVM_WITH_AVF=1 -DCONFIG_GUNYAH_QCOM_TRUSTED_VM=1
 ccflags-y += -fmacro-prefix-map=$(src)/source=../soc-repo
+ccflags-y += -fdebug-prefix-map=$(src)=../nx809j-mem-buf

@@ -26,6 +26,9 @@ class MemBufReviewTests(unittest.TestCase):
             self.assertEqual(sha(ROOT / entry["path"]), entry["sha256"])
             if "repository_path" in entry:
                 self.assertEqual(sha(ROOT / entry["repository_path"]), entry["sha256"])
+            elif "derived_from" in entry:
+                origin = entry["derived_from"]
+                self.assertEqual(sha(ROOT / origin["repository_path"]), origin["sha256"])
             else:
                 self.assertIn(plan["upstream_revision"], entry["url"])
 

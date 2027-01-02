@@ -31,7 +31,11 @@ def main():
     ap.add_argument("report", type=Path)
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--build-log", type=Path)
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="Parallel jobs for Kbuild targets (default: 1 to avoid shared prerequisite races)")
     args = ap.parse_args()
+    if args.jobs < 1:
+        ap.error("--jobs must be positive")
     kernel, out = args.kernel.resolve(), args.output.resolve()
     imports = {}
     for line in command("modprobe", "--show-modversions", str(args.stock)).splitlines():
@@ -75,7 +79,7 @@ def main():
             proc = subprocess.run([
                 "make", "-k", "-C", str(kernel), "O=" + str(out), "ARCH=arm64",
                 "LLVM=1", "KBUILD_GENDWARFKSYMS_STABLE=1", "KBUILD_SYMTYPES=1",
-                "CONFIG_DEBUG_INFO_BTF=", "CONFIG_DEBUG_INFO_BTF_MODULES=", "-j4", *targets
+                "CONFIG_DEBUG_INFO_BTF=", "CONFIG_DEBUG_INFO_BTF_MODULES=", "-j" + str(args.jobs), *targets
             ], stdout=log, stderr=subprocess.STDOUT, check=False)
         build_result = proc.returncode
 

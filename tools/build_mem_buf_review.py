@@ -42,6 +42,10 @@ def main():
             raise SystemExit("Source hash mismatch: " + entry["path"])
         if entry.get("repository_path") and sha(ROOT / entry["repository_path"]) != entry["sha256"]:
             raise SystemExit("Reference hash mismatch: " + entry["repository_path"])
+        if entry.get("derived_from"):
+            origin = entry["derived_from"]
+            if sha(ROOT / origin["repository_path"]) != origin["sha256"]:
+                raise SystemExit("Derived source origin mismatch: " + origin["repository_path"])
     paths = {"mem_buf_dev": providers / "provider-mem_buf_dev/module/mem_buf_dev.ko",
              "mem_buf_msgq": providers / "module/mem_buf_msgq.ko"}
     logs = {"mem_buf_dev": providers / "provider-mem_buf_dev.log", "mem_buf_msgq": receipt}
@@ -79,13 +83,16 @@ def main():
     for name, path in paths.items():
         cmd += ["--provider", name + "=" + str(path)]
     run(cmd, out / "provider-review.log")
-    run(make + ["M=" + str(port), "KBUILD_EXTRA_SYMBOLS=" + str(out / "providers.symvers"), "modules"],
+    run(make + ["M=" + str(port), "KBUILD_EXTRA_SYMBOLS=" + str(out / "providers.symvers"),
+                "KCFLAGS=-fdebug-prefix-map=" + str(port) + "=../nx809j-mem-buf", "modules"],
         out / "module-link.log")
     ko = port / "mem_buf.ko"
     for tool in ("compare_all_function_symbols", "compare_arm64_function_branches",
                  "compare_module_runtime", "compare_module_metadata", "compare_module_versions"):
         run([sys.executable, ROOT / ("tools/" + tool + ".py"), "--stock", stock, "--candidate", ko],
             out / (tool + ".json"))
+    run([sys.executable, ROOT / "tools/compare_module_kcfi.py", "--stock", stock,
+         "--candidate", ko, "--typeids"], out / "compare_module_kcfi.json")
     run([sys.executable, ROOT / "tools/compare_export_classes.py", "--stock", stock, "--candidate", ko],
         out / "export-classes.json")
     runtime = json.loads((out / "compare_module_runtime.json").read_text())
@@ -101,9 +108,20 @@ def main():
             and not versions["exports"]["stock_only"] and not versions["exports"]["candidate_only"]
             and all(x["match"] for x in metadata["metadata"].values())):
         raise SystemExit("Offline comparison did not match")
+    kcfi = json.loads((out / "compare_module_kcfi.json").read_text())
+    if (kcfi["stock_only"] or kcfi["candidate_only"] or kcfi["shared_tag_count"] != 27
+            or not kcfi["typeids"]["match"] or len(kcfi["typeids"]["stock"]) != 22):
+        raise SystemExit("Incomplete KCFI comparison")
+    owners = json.loads((out / "providers.json").read_text())["providers"]
+    counts = {"source_built_kernel": len(owners["vmlinux"]["imports"]),
+              "source_built_module_export": sum(len(owners[n]["imports"]) for n in paths)}
     result = dict(stock_sha256=sha(stock), candidate_sha256=sha(ko), matching_import_crcs=123,
                   raw_function_matches=39, function_count=39, matching_export_count=len(versions["exports"]["matching"]),
+                  matching_kcfi_prefixes=kcfi["shared_tag_count"],
+                  matching_kcfi_typeids=len(kcfi["typeids"]["stock"]),
                   exports_match=classes["match"], normalized_runtime_match=True, device_test=False, signed=False,
+                  provider_counts=counts,
+                  module_provider_states={n: "offline_source_match" for n in paths},
                   provider_receipts=provider_receipts,
                   import_versions_match=True, export_versions_match=len(versions["exports"]["matching"]) == 6,
                   export_crc_differences=versions["exports"]["crc_differences"],

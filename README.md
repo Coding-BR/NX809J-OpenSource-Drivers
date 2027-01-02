@@ -2315,3 +2315,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 [PMIC GLINK · tipos e CRC](docs/pmic-glink-btf-visibility-review.md) · [Carregador · sondagem de fonte](docs/qti-battery-charger-source-probe.md) · [Pendências atualizadas](inventory/offline-remaining.md). O carregador permanece parcial e o CRC do PMIC diverge. A consulta ao aparelho foi somente para leitura. / The charger remains partial and the PMIC CRC still differs. Device access was read-only.
 
 [zte_fingerprint · comparação Goodix](docs/zte-fingerprint-goodix-source-probe.md) · 25/30 funções em bytes, 74 CRCs de importação e 1.394 cenários simulados coincidentes. O runtime ainda diverge. A candidata continua parcial, sem instalação. / Runtime still differs. The candidate remains partial and uninstalled.
+
+### mem_buf · atualização de 02/01/2027 / January 2 update
+
+A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepare_altmap`. Dois builds idênticos passaram nas comparações de funções, CRCs e KCFI. A cópia assinada Coding-BR foi verificada localmente. O ensaio permanece pendente da chave AVB correspondente, da verificação do TWRP e da autorização específica. Sem instalação. / The updated review resolves the CRC mismatch. Two identical builds passed the recorded checks. The locally signed copy was verified. The trial remains pending the matching AVB key, TWRP verification and specific authorization. No installation.

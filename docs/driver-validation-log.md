@@ -1,5 +1,12 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-02 · mem_buf · CRC recuperado
+
+[A revisão](mem-buf-offline-review.md) separou a definição privada de `mem_buf_vmperm`. Os seis CRCs de exportação, 123 de importação, 39 funções e os identificadores KCFI coincidiram. Dois builds produziram o mesmo arquivo. Uma cópia foi assinada e verificada localmente. A [imagem de boot](../validation/mem-buf-boot-stage-20270102.json) ainda precisa da assinatura AVB correspondente. Nenhuma gravação no aparelho. / Two byte-identical builds passed the recorded offline comparisons. A signed copy was verified locally. The boot image remains staged pending the matching AVB key. No device write.
+
+[A coleta somente de leitura](../validation/mem-buf-live-readonly-20270102.json) confirmou os três Build IDs originais e a integridade das cópias locais. O acesso atual ao TWRP permanece sem verificação. / Read-only collection matched the three stock Build IDs and local backups. Current TWRP access remains unverified.
+
+
 ## 2027-01-02 · consumidores GLINK debug
 
 [PMIC debug e battery debug](qti-glink-debug-source-chain-review.md) reproduziram 12/12 e 21/21 funções em dois builds idênticos por módulo. Os CRCs vêm do PMIC recompilado. O CRC de registro ainda diverge do original. Sem instalação. / Both normalized runtimes match. The registration CRC still differs. No installation.

@@ -1,5 +1,8 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
+**Consulta limitada de 02/01/2027 / Limited read-only check.** Os Build IDs de `mem_buf`, `mem_buf_dev` e `mem_buf_msgq` coincidiram com os originais. As cópias locais de `vendor_boot_a` e `vbmeta_a` coincidiram em tamanho e SHA-256. A contagem completa abaixo permanece vinculada à coleta indicada. / The three stock Build IDs and local backup hashes matched. The full counts below retain their original snapshot date. [Evidência](../validation/mem-buf-live-readonly-20270102.json).
+
+
 [Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.
 
 Coleta UTC / Snapshot UTC `2027-01-02T11:12:55+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
