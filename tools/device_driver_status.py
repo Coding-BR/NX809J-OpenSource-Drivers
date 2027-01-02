@@ -116,6 +116,9 @@ def collect(adb):
     note = subprocess.run([adb, "exec-out", "cat",
                            "/sys/module/gh_rm_heap_manager/notes/.note.gnu.build-id"], capture_output=True).stdout
     trial_ids["gh_rm_heap_manager"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+    note = subprocess.run([adb, "exec-out", "cat",
+                           "/sys/module/gh_mem_notifier/notes/.note.gnu.build-id"], capture_output=True).stdout
+    trial_ids["gh_mem_notifier"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -2990,6 +2993,13 @@ def render(data):
                  and data["loaded_modules"].get("gh_rm_heap_manager") == "Live")
     heap_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
                   if heap_live else "⚪ Identidade não confirmada / identity unconfirmed")
+    notifier_record = json.loads((ROOT / "validation/gh-mem-notifier-signed-trial-20270102.json").read_text())
+    notifier_result = json.loads((ROOT / "validation/gh-mem-notifier-device-result-20270102.json").read_text())
+    notifier_live = (notifier_result["status"] == "PASS_BOOT_IDENTITY_AND_BINDING"
+                     and data["trial_build_ids"].get("gh_mem_notifier") == notifier_record["build_id"]
+                     and data["loaded_modules"].get("gh_mem_notifier") == "Live")
+    notifier_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
+                      if notifier_live else "⚪ Identidade não confirmada / identity unconfirmed")
     lines += [
         f"| Total | {len(rows)} |", "",
         "## Variantes fora do inventário / Variants outside the inventory", "",
@@ -3013,6 +3023,7 @@ def render(data):
         f"| qcom_scm | {scm_label} | [Ensaio / Trial](../docs/qcom-scm-device-trial.md) |",
         f"| mem-prot | {mp_label} | [Ensaio / Trial](../docs/mem-prot-device-trial.md) |",
         f"| gh_rm_heap_manager | {heap_label} | [Ensaio / Trial](../docs/gh-rm-heap-manager-device-trial.md) |",
+        f"| gh_mem_notifier | {notifier_label} | [Ensaio / Trial](../docs/gh-mem-notifier-device-trial.md) |",
         "", "## Fontes candidatas / Candidate sources", "",
         "| Driver | Aparelho / Device | Fonte / Source |", "|---|---|---|",
         *candidates, "", "## Todos os módulos vendor_dlkm / All vendor_dlkm modules", "",

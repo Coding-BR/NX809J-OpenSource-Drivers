@@ -2031,3 +2031,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 [Boot, identidade e vínculos](gh-rm-heap-manager-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Operações diretas de heap e suspensão/retomada seguem pendentes. / Direct heap operations and suspend/resume remain untested.
 
 **gh_mem_notifier · par preparado.** [O par AVB](../validation/gh-mem-notifier-boot-trial-20270102.json) preservou onze módulos validados. A [base](../validation/gh-mem-notifier-device-baseline-20270102.json) confirmou o original e os vínculos. Sem gravação. / Specific authorization remains pending.
+
+## 2027-01-02 · gh_mem_notifier · ensaio autorizado
+
+[Boot, identidade e vínculos](gh-mem-notifier-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Notificações diretas e suspensão/retomada seguem pendentes. / Direct notifications and suspend/resume remain untested.

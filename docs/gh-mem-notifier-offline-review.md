@@ -6,13 +6,13 @@ O [manifesto de fontes](../references/nx809j-boot-candidates/gh_mem_notifier.jso
 
 Duas compilações independentes com caminhos normalizados produziram o mesmo ELF. Coincidiram 5/5 funções em bytes, 6/6 CRCs de importação, 2/2 de exportação e 5/5 prefixos KCFI identificáveis. O runtime normalizado e os metadados conferiram. O original não expôs identificadores de tipo KCFI comparáveis. Quatro imports vieram do kernel e dois do provedor recompilado.
 
-A cópia assinada passou nas verificações locais. O [par AVB](../validation/gh-mem-notifier-boot-trial-20270102.json) preservou onze módulos validados. A [base](../validation/gh-mem-notifier-device-baseline-20270102.json) confirmou o original e os vínculos. Nenhuma gravação foi feita. O teste exige autorização específica e recuperação verificada.
+A cópia assinada passou nas verificações locais. O [par AVB](../validation/gh-mem-notifier-boot-trial-20270102.json) preservou onze módulos validados. A [base](../validation/gh-mem-notifier-device-baseline-20270102.json) confirmou o original e os vínculos. O [ensaio autorizado](gh-mem-notifier-device-trial.md) confirmou a identidade ativa e os vínculos.
 
 ## English
 
 Two clean path-normalized builds produced the same ELF. All five function bodies, six import CRCs, two export CRCs and five identifiable KCFI prefixes matched. Normalized runtime and metadata matched. Stock KCFI type IDs were unavailable. Four imports came from the kernel and two from the source-built provider.
 
-The signed copy passed local checks. The AVB pair preserved eleven validated modules. The read-only baseline confirmed stock identity and bindings. No device write occurred. Specific authorization and verified recovery are required.
+The signed copy passed local checks. The AVB pair preserved eleven validated modules. The read-only baseline confirmed stock identity and bindings. The [authorized trial](gh-mem-notifier-device-trial.md) confirmed active identity and bindings.
 
 ## Evidências / Evidence
 
