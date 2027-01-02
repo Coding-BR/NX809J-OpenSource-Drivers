@@ -2339,3 +2339,5 @@ A [revisão atualizada](docs/mem-buf-offline-review.md) resolveu o CRC de `prepa
 **gh_mem_notifier · validado offline / validated offline.** [Duas compilações](docs/gh-mem-notifier-offline-review.md) e a assinatura passaram nas comparações locais. / No device trial.
 
 **gh_vcpu_mgr · validado offline / validated offline.** [Duas compilações](docs/gh-vcpu-mgr-offline-review.md) e a assinatura passaram nas comparações locais. / No device trial.
+
+**gh_arm_drv · ativo no ensaio / active in trial.** O [ensaio autorizado](docs/gh-arm-drv-device-trial.md) confirmou boot, identidade e vínculo. Tela e áudio curto confirmados pelo usuário. / Physical interrupt delivery and suspend/resume remain untested.

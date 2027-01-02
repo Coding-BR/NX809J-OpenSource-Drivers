@@ -1977,3 +1977,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 [Dois builds idênticos](../validation/gh-vcpu-mgr-reproducibility-20270102.json) coincidiram em 20 funções, 63 CRCs de importação, um de exportação e 20 prefixos KCFI. A assinatura foi verificada localmente. Sem gravação. [Revisão](gh-vcpu-mgr-offline-review.md). / Device testing remains pending.
 
 **gh_arm_drv · simulação ARM64.** [90 casos](../validation/gh-arm-drv-arm64-emulation-20270102.json) coincidiram com serviços IRQ e IDR simulados. O hipervisor e a suspensão seguem sem teste. / No hypervisor or suspend test.
+
+## 2027-01-02 · gh_arm_drv · ensaio autorizado
+
+[Boot, identidade e vínculo](gh-arm-drv-device-trial.md) conferidos. O TWRP verificou a recuperação e os hashes gravados. Tela e áudio curto confirmados pelo usuário. Interrupções físicas e suspensão/retomada seguem pendentes. / Physical interrupts and suspend/resume remain untested.

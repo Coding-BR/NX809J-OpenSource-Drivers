@@ -6,7 +6,7 @@ As [fontes fixadas](../references/nx809j-boot-candidates/gh_arm_drv.json) e o [r
 
 A [simulação ARM64](../validation/gh-arm-drv-arm64-emulation-20270102.json) comparou 90 casos de tradução, alocação e liberação de IRQ, validação de saída de VM e inicialização. Os serviços IRQ e IDR foram simulados. O hipervisor e a suspensão não foram testados.
 
-A cópia foi assinada localmente com o [certificado público](../certificates/coding-br-gh-arm-drv-trial.pem). O [par AVB](../validation/gh-arm-drv-boot-trial-20270102.json) passou nas verificações locais e preservou os três módulos de memória e `gh_msgq`. A [linha de base](../validation/gh-arm-drv-device-baseline-20270102.json) confirmou o original ativo e o vínculo com `gh_rm_drv`. A candidata ainda não foi gravada. O ensaio exige autorização específica e verificação da recuperação no TWRP.
+A cópia foi assinada localmente com o [certificado público](../certificates/coding-br-gh-arm-drv-trial.pem). O [par AVB](../validation/gh-arm-drv-boot-trial-20270102.json) passou nas verificações locais e preservou os três módulos de memória e `gh_msgq`. A [linha de base](../validation/gh-arm-drv-device-baseline-20270102.json) confirmou o original ativo e o vínculo com `gh_rm_drv`. O [ensaio autorizado](gh-arm-drv-device-trial.md) confirmou boot, identidade e vínculo após a verificação da recuperação.
 
 ## English
 
@@ -14,7 +14,7 @@ Two clean path-normalized builds produced the same ELF. All seven function bodie
 
 The [ARM64 simulation](../validation/gh-arm-drv-arm64-emulation-20270102.json) matched in 90 cases using simulated IRQ and IDR services. The hypervisor and suspend remain untested.
 
-A copy was signed locally. The AVB pair passed local checks and preserved the three memory modules and `gh_msgq`. The read-only baseline confirmed stock identity and binding to `gh_rm_drv`. The candidate has not been installed. A specific trial authorization and TWRP recovery verification are required.
+A copy was signed locally. The AVB pair passed local checks and preserved the three memory modules and `gh_msgq`. The read-only baseline confirmed stock identity and binding to `gh_rm_drv`. The [authorized trial](gh-arm-drv-device-trial.md) confirmed boot, identity and binding after TWRP recovery verification.
 
 ## Evidências / Evidence
 
