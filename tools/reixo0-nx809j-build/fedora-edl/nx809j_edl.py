@@ -9,8 +9,8 @@ import shutil
 import struct
 import subprocess
 import sys
-import tempfile
 import time
+import uuid
 import xml.etree.ElementTree as ET
 import zlib
 
@@ -155,7 +155,7 @@ class Edl:
         self.env = os.environ.copy()
         self.env["PATH"] = str(TOOLS) + os.pathsep + self.env.get("PATH", "")
 
-    def run(self, args, log, require=None, cwd=None):
+    def run(self, args, log, require=None, cwd=None, probe=False, accepted_nonzero=()):
         trace = self.work / "port_trace.txt"
         if trace.exists():
             trace.unlink()
@@ -167,11 +167,25 @@ class Edl:
         if trace.exists():
             text += "\n" + trace.read_bytes().decode("utf-8", "replace")
             shutil.copy2(trace, self.work / (log + ".trace"))
-        if p.returncode or (require and not any(s in text for s in require)):
+        target_errors = [line for line in text.splitlines() if "TARGET SAID: 'ERROR:" in line]
+        if ((target_errors and not probe)
+                or (p.returncode and not probe and not any(s in text for s in accepted_nonzero))
+                or (require and not any(s in text for s in require))):
+            important = [line for line in text.splitlines()
+                         if "TARGET SAID:" in line or "ERROR:" in line and "printBuffer" not in line]
+            print("Ultimas mensagens:", "\n".join(important[-10:]) or text[-1200:], file=sys.stderr)
+            if "Tool doesn't come from ZTE." in text:
+                print("O dispositivo recusou a ferramenta. Gravacao interrompida.", file=sys.stderr)
             raise RuntimeError(f"Falha em {log} (codigo {p.returncode}); consulte {self.work}")
         return text
 
     def connect(self):
+        status = self.run([TOOLS / "QSaharaServer.exe", "-p", rf"\\.\COM{self.port}", "-d"],
+                          "sahara-status.log", probe=True)
+        if "[portstatus]firehose" in status:
+            print("Firehose ja ativo; envio do programador dispensado.")
+            self.configure()
+            return
         tree = ET.parse(PROGRAMMER / "qsahara_device_programmer.xml")
         images = tree.findall(".//image")
         if not images:
@@ -182,9 +196,14 @@ class Edl:
             if Path(name).name != name or not (PROGRAMMER / name).is_file():
                 raise ValueError("Arquivo do programador ausente ou invalido")
             args += ["-s", image.attrib["image_id"] + ":" + str(PROGRAMMER / name)]
-        self.run(args, "sahara.log", ["Successfully uploaded all images", "[portstatus]firehose"])
+        self.run(args, "sahara.log", ["Successfully uploaded all images", "[portstatus]firehose"],
+                 accepted_nonzero=("[portstatus]firehose",))
+        self.configure()
+
+    def configure(self):
         xml = self.work / "configure.xml"
-        xml_file(xml, "configure", {"MemoryName": "ufs", "Verbose": 0, "AlwaysValidate": 0,
+        xml_file(xml, "configure", {"Oem": "ZTE", "MemoryName": "ufs", "Verbose": 0,
+                                   "AlwaysValidate": 0, "MaxDigestTableSizeInBytes": 8192,
                                    "ZlpAwareHost": 1, "SkipStorageInit": 0})
         self.run([TOOLS / "fh_loader.exe", rf"--port=\\.\COM{self.port}", "--memoryname=ufs",
                   "--configure=" + str(xml), "--search_path=" + str(self.work),
@@ -262,10 +281,11 @@ def main():
             raise ValueError("Ferramenta ausente: " + file)
     port = port_detect()
     print("9008 detectado na COM" + port)
-    if not confirm("NX809J", "Confirme que o aparelho conectado e o REDMAGIC 11 Pro NX809J."):
-        print("Cancelado.")
-        return
-    work = Path(tempfile.mkdtemp(prefix="nx809j-edl-")).resolve()
+    print("9008 nao identifica o modelo. Use somente com REDMAGIC 11 Pro NX809J.")
+    logs = ROOT / "logs"
+    logs.mkdir(exist_ok=True)
+    work = logs / (time.strftime("nx809j-edl-%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:8])
+    work.mkdir()
     print("Logs e arquivos de trabalho:", work)
     edl = Edl(work, port)
     edl.connect()

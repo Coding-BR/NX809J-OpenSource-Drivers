@@ -18,9 +18,10 @@ NX809J-Reixo0-Mainline antes de usar.
 
 Abra o Toolbox e selecione 22. Primeiro use 1 para verificar as imagens.
 Confirme o slot ativo no bootloader antes de entrar em EDL. A detecção de
-COM 9008 não prova o modelo nem o slot ativo. O menu pede confirmação manual.
+COM 9008 não prova o modelo nem o slot ativo. Confira o modelo antes de usar.
 Use 2 para ler a GPT e conferir a geometria. O acesso EDL carrega o programador
 NX809J em RAM e configura UFS. Nenhuma partição é gravada nessa opção.
+Se o alvo recusar a ferramenta ou a configuração, a operação para antes de gravar.
 
 Use 3 somente se precisar substituir o boot pelo candidato local. A opção
 salva o boot selecionado, grava somente esse boot e compara a leitura posterior.
@@ -39,8 +40,8 @@ guarde-o em local privado. Não há reinicialização automática. Se ocorrer
 falha após iniciar uma gravação, preserve os logs e o backup e não reinicie
 até conferir a leitura e a recuperação.
 
-Os logs de cada sessão ficam em uma pasta nx809j-edl-* no diretório temporário
-do Windows. Após uma falha, ela pode conter arquivos grandes de leitura.
+Os logs de cada sessão ficam em Fedora-NX809J/logs/nx809j-edl-*.
+Após uma falha, a pasta pode conter arquivos grandes de leitura.
 Backups persistentes ficam em backups. Imagens, backups e credenciais são
 privados e não devem ser publicados.
 
