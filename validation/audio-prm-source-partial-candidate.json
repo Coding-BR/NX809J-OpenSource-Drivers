@@ -1,0 +1,68 @@
+{
+  "build_metadata_replacements": [],
+  "build_sha256": [
+    "422cad8a6d7dd3518e20877cae403ed8b39cee48357154a934ab0504c06f15d4",
+    "422cad8a6d7dd3518e20877cae403ed8b39cee48357154a934ab0504c06f15d4"
+  ],
+  "candidate_sha256": "422cad8a6d7dd3518e20877cae403ed8b39cee48357154a934ab0504c06f15d4",
+  "device_test": false,
+  "evidence_directory": "validation/audio-prm-source-review",
+  "exports_match": true,
+  "function_count": 14,
+  "identical_elf": true,
+  "kcfi_exports_match": 5,
+  "limitations": [
+    "GPR, SPF and Q6 notifier depend on partial transitive providers.",
+    "Physical audio and power-state behavior remain unverified."
+  ],
+  "localversion": "-maybe-dirty-4k",
+  "matching_export_count": 5,
+  "matching_raw_functions": 14,
+  "module_provider_states": {
+    "gpr_dlkm": "partial_diagnostic",
+    "q6_notifier_dlkm": "partial_diagnostic",
+    "spf_core_dlkm": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 18,
+    "source_built_module_export": 8
+  },
+  "source_provider_imports": {
+    "__gpr_driver_register": {
+      "crc": "0x702af2da",
+      "owner": "gpr_dlkm"
+    },
+    "audio_notifier_deregister": {
+      "crc": "0x7c319c4e",
+      "owner": "q6_notifier_dlkm"
+    },
+    "audio_notifier_probe_status": {
+      "crc": "0x5e505530",
+      "owner": "q6_notifier_dlkm"
+    },
+    "audio_notifier_register": {
+      "crc": "0xa629969d",
+      "owner": "q6_notifier_dlkm"
+    },
+    "gpr_driver_unregister": {
+      "crc": "0x36251d2d",
+      "owner": "gpr_dlkm"
+    },
+    "gpr_get_q6_state": {
+      "crc": "0xb86ab4f6",
+      "owner": "gpr_dlkm"
+    },
+    "gpr_send_pkt": {
+      "crc": "0xe2a68b06",
+      "owner": "gpr_dlkm"
+    },
+    "spf_core_is_apm_ready": {
+      "crc": "0x6ba50646",
+      "owner": "spf_core_dlkm"
+    }
+  },
+  "state": "offline_match_with_partial_provider",
+  "stock_sha256": "421942a04d38117bf859c8888598c01d4a21cc46c5c5db882bbece7d011a95b7",
+  "versions_match": true
+}

@@ -1,0 +1,116 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "b3d2dc3936de57ea5bc2eafa5c38c754fdbfadd5202b786f6581be6b56a45e29",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 14,
+  "generated_exports": {
+    "audio_prm_set_cdc_earpa_duty_cycling_req": "0xcc833e1d",
+    "audio_prm_set_lpass_clk_cfg": "0xc14a391c",
+    "audio_prm_set_lpass_hw_core_req": "0xb2f2aacb",
+    "audio_prm_set_lpi_logging_status": "0x96231179",
+    "audio_prm_set_vote_against_sleep": "0x7bfacf20"
+  },
+  "kcfi": {
+    "audio_prm_set_cdc_earpa_duty_cycling_req": {
+      "candidate": "0xf6c8f7d2",
+      "match": true,
+      "stock": "0xf6c8f7d2"
+    },
+    "audio_prm_set_lpass_clk_cfg": {
+      "candidate": "0xb7bf446a",
+      "match": true,
+      "stock": "0xb7bf446a"
+    },
+    "audio_prm_set_lpass_hw_core_req": {
+      "candidate": "0x542cbf98",
+      "match": true,
+      "stock": "0x542cbf98"
+    },
+    "audio_prm_set_lpi_logging_status": {
+      "candidate": "0x454a91cb",
+      "match": true,
+      "stock": "0x454a91cb"
+    },
+    "audio_prm_set_vote_against_sleep": {
+      "candidate": "0x81e1eabd",
+      "match": true,
+      "stock": "0x81e1eabd"
+    }
+  },
+  "kernel_source_imports": 18,
+  "matching_export_count": 5,
+  "matching_raw_functions": 14,
+  "module_provider_states": {
+    "gpr_dlkm": "partial_diagnostic",
+    "q6_notifier_dlkm": "partial_diagnostic",
+    "spf_core_dlkm": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "prepared_kernel": "NX809J config 693d913d; audited objects rebuilt",
+  "provider_counts": {
+    "source_built_kernel": 18,
+    "source_built_module_export": 8
+  },
+  "scope": "Offline source-linked audio PRM with partial GPR, SPF and Q6 providers.",
+  "source_provider_imports": {
+    "__gpr_driver_register": {
+      "crc": "0x702af2da",
+      "owner": "gpr_dlkm"
+    },
+    "audio_notifier_deregister": {
+      "crc": "0x7c319c4e",
+      "owner": "q6_notifier_dlkm"
+    },
+    "audio_notifier_probe_status": {
+      "crc": "0x5e505530",
+      "owner": "q6_notifier_dlkm"
+    },
+    "audio_notifier_register": {
+      "crc": "0xa629969d",
+      "owner": "q6_notifier_dlkm"
+    },
+    "gpr_driver_unregister": {
+      "crc": "0x36251d2d",
+      "owner": "gpr_dlkm"
+    },
+    "gpr_get_q6_state": {
+      "crc": "0xb86ab4f6",
+      "owner": "gpr_dlkm"
+    },
+    "gpr_send_pkt": {
+      "crc": "0xe2a68b06",
+      "owner": "gpr_dlkm"
+    },
+    "spf_core_is_apm_ready": {
+      "crc": "0x6ba50646",
+      "owner": "spf_core_dlkm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gpr_dlkm",
+      "reference": "nx809j-gpr-source-partial"
+    },
+    {
+      "module": "spf_core_dlkm",
+      "reference": "nx809j-spf-core-source-partial"
+    },
+    {
+      "module": "q6_notifier_dlkm",
+      "reference": "nx809j-q6-notifier-source-partial"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "audio_prm_set_cdc_earpa_duty_cycling_req": "0xcc833e1d",
+    "audio_prm_set_lpass_clk_cfg": "0xc14a391c",
+    "audio_prm_set_lpass_hw_core_req": "0xb2f2aacb",
+    "audio_prm_set_lpi_logging_status": "0x96231179",
+    "audio_prm_set_vote_against_sleep": "0x7bfacf20"
+  },
+  "stock_sha256": "421942a04d38117bf859c8888598c01d4a21cc46c5c5db882bbece7d011a95b7",
+  "unused_validated_provider_exports": []
+}

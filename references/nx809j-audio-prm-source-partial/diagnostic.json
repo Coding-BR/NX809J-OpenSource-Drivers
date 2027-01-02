@@ -1,0 +1,54 @@
+{
+  "allow_partial_cache": true,
+  "config_defines": [
+    "CONFIG_MSM_QDSP6_NOTIFIER=1",
+    "CONFIG_SND_EVENT=1",
+    "CONFIG_AUDIO_PRM=1",
+    "CONFIG_AUDIO_PKT_ION=1",
+    "CONFIG_PINCTRL_LPI=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "audio_prm_set_lpi_logging_status",
+    "audio_prm_set_lpass_hw_core_req",
+    "audio_prm_set_cdc_earpa_duty_cycling_req",
+    "audio_prm_set_vote_against_sleep",
+    "audio_prm_set_lpass_clk_cfg"
+  ],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/dsp",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "__gpr_driver_register": "gpr_dlkm",
+    "audio_notifier_deregister": "q6_notifier_dlkm",
+    "audio_notifier_probe_status": "q6_notifier_dlkm",
+    "audio_notifier_register": "q6_notifier_dlkm",
+    "gpr_driver_unregister": "gpr_dlkm",
+    "gpr_get_q6_state": "gpr_dlkm",
+    "gpr_send_pkt": "gpr_dlkm",
+    "spf_core_is_apm_ready": "spf_core_dlkm"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Offline source-linked audio PRM with partial GPR, SPF and Q6 providers.",
+  "source_providers": [
+    {
+      "module": "gpr_dlkm",
+      "reference": "nx809j-gpr-source-partial"
+    },
+    {
+      "module": "spf_core_dlkm",
+      "reference": "nx809j-spf-core-source-partial"
+    },
+    {
+      "module": "q6_notifier_dlkm",
+      "reference": "nx809j-q6-notifier-source-partial"
+    }
+  ],
+  "stock_sha256": "421942a04d38117bf859c8888598c01d4a21cc46c5c5db882bbece7d011a95b7",
+  "symbol_map": "drivers/audio_prm_dlkm/symbol-map.json",
+  "verify_dependencies": true
+}

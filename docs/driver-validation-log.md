@@ -1821,3 +1821,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## GPR, SPF e ADSP · revisão offline de 2027-01-02
 
 [45 corpos e 125 CRCs de importação](audio-gpr-spf-adsp-source-offline.md) coincidiram em duas compilações por módulo. A cadeia Q6 e Remoteproc permanece parcial. Sem acesso ao aparelho. / The transitive chain remains partial. No device access.
+
+## audio_prm_dlkm · revisão offline de 2027-01-02
+
+[14 funções, 26 CRCs e cinco exportações](audio-prm-source-offline.md) coincidiram. Seis verificações simuladas passaram. Provedores transitivos parciais. Sem acesso ao aparelho. / Transitive providers remain partial. No device access.

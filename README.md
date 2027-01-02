@@ -6,6 +6,8 @@
 
 **Reconstrução offline / Offline reconstruction.** [268 de 416 módulos únicos estão na categoria de CRCs de fontes](inventory/offline-remaining.md). Outros 148 ainda estão fora dessa categoria. A classificação não comprova equivalência integral ou funcionamento físico. / 268 of 416 unique modules are in the source-CRC category. Full equivalence and hardware operation require separate evidence. [PDR de áudio](docs/q6-pdr-source-chain-offline.md) · [Cadeia parcial](validation/q6-pdr-source-review/audit.json).
 
+**Audio PRM · parcial offline.** [14/14 funções, 26/26 CRCs e 5/5 exportações](docs/audio-prm-source-offline.md) coincidem em duas compilações. A cadeia de provedores permanece parcial. / The provider chain remains partial.
+
 **Áudio GPR, SPF e ADSP · parcial offline.** [45 corpos de função e 125 CRCs de importação coincidem](docs/audio-gpr-spf-adsp-source-offline.md). A cadeia Q6 e Remoteproc permanece parcial. / Three modules match normalized runtime; the transitive chain remains partial.
 
 **Coletor microdump / Microdump collector · parcial offline.** [4/4 funções, 14/14 CRCs e 15 cenários simulados](docs/microdump-collector-source-offline.md) coincidiram. Dois ELF idênticos. Remoteproc permanece parcial. / Two identical builds; Remoteproc remains partial.
