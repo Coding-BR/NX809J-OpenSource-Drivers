@@ -6,7 +6,7 @@ O Android iniciou com SELinux Enforcing. O Build ID ativo corresponde à candida
 
 O TWRP conferiu as imagens de teste e recuperação, os alvos e o slot. Foram gravadas somente `vendor_boot_a` e `vbmeta_a`. A leitura confirmou os hashes. O par anterior permanece no computador. A restauração não foi necessária.
 
-A troca direta de mensagens e a suspensão/retomada continuam sem teste específico.
+O usuário confirmou a tela e a reprodução de áudio curto. A troca direta de mensagens e a suspensão/retomada continuam sem teste específico.
 
 ## English
 
@@ -14,7 +14,7 @@ Android booted with SELinux Enforcing. The live Build ID matches the signed Codi
 
 TWRP verified the test and recovery images, targets and slot. Only `vendor_boot_a` and `vbmeta_a` were written. Readback hashes matched. The previous pair remains on the computer. Rollback was unnecessary.
 
-Direct message exchange and suspend/resume remain untested.
+The user confirmed the display and short audio playback. Direct message exchange and suspend/resume remain untested.
 
 ## Evidências / Evidence
 

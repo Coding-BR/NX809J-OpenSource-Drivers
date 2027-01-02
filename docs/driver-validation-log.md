@@ -1940,4 +1940,4 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 
 ## 2027-01-02 · mem_buf_msgq · ensaio autorizado
 
-[Boot, identidade e vínculos](mem-buf-msgq-device-trial.md) conferidos. O par anterior foi preservado e os hashes gravados foram lidos no TWRP. A troca direta de mensagens e a suspensão/retomada seguem pendentes. / Boot, identity and binding passed. Direct message exchange and suspend/resume remain untested.
+[Boot, identidade e vínculos](mem-buf-msgq-device-trial.md) conferidos. O par anterior foi preservado e os hashes gravados foram lidos no TWRP. Tela e áudio curto confirmados pelo usuário. A troca direta de mensagens e a suspensão/retomada seguem pendentes. / Boot, identity and binding passed. The user confirmed display and short audio playback. Direct message exchange and suspend/resume remain untested.
