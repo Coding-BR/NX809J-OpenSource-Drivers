@@ -1,0 +1,160 @@
+{
+  "kernel_config_sha256": "693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b",
+  "objects": [
+    {
+      "sha256": "d96e0dfa725d293425af62629157366d0de8ba1e603a05d068e207354115293a",
+      "source": "kernel/cpu.c",
+      "symbols": {
+        "__cpu_possible_mask": "0x4e994f70"
+      },
+      "target": "kernel/cpu.o"
+    },
+    {
+      "sha256": "61519f29bf2ded70d4006804c028a98c75c8c52c58117d9185ebb22146e771d9",
+      "source": "mm/slub.c",
+      "symbols": {
+        "__kmalloc_noprof": "0x27865ec7",
+        "kfree": "0x31359e90"
+      },
+      "target": "mm/slub.o"
+    },
+    {
+      "sha256": "19a8c19360d9218f706b18f423620847dd5d3d55a6869679bc815d778f49b651",
+      "source": "mm/percpu.c",
+      "symbols": {
+        "__per_cpu_offset": "0x0de4cab5"
+      },
+      "target": "mm/percpu.o"
+    },
+    {
+      "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+      "source": "drivers/base/platform.c",
+      "symbols": {
+        "__platform_driver_register": "0x26d0cf2d",
+        "platform_driver_unregister": "0x8af50346",
+        "platform_get_resource_byname": "0xcc1c0f0f"
+      },
+      "target": "drivers/base/platform.o"
+    },
+    {
+      "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+      "source": "kernel/panic.c",
+      "symbols": {
+        "__stack_chk_fail": "0xd272d446"
+      },
+      "target": "kernel/panic.o"
+    },
+    {
+      "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+      "source": "drivers/base/core.c",
+      "symbols": {
+        "_dev_err": "0x6b10178d",
+        "_dev_info": "0x6b10178d"
+      },
+      "target": "drivers/base/core.o"
+    },
+    {
+      "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+      "source": "kernel/printk/printk.c",
+      "symbols": {
+        "_printk": "0x16b5b21d"
+      },
+      "target": "kernel/printk/printk.o"
+    },
+    {
+      "sha256": "ad0959a4499a6d63778884b78d264050360f4c74bc3b9396dacedec8944b02c6",
+      "source": "kernel/locking/spinlock.c",
+      "symbols": {
+        "_raw_spin_lock": "0x7c62d7bb",
+        "_raw_spin_lock_irqsave": "0xaa615763",
+        "_raw_spin_unlock": "0x7c62d7bb",
+        "_raw_spin_unlock_irqrestore": "0x582af1c8"
+      },
+      "target": "kernel/locking/spinlock.o"
+    },
+    {
+      "sha256": "0675da21c72f851fd39f0e2007b6350710911511e66f161da19a99c92691165f",
+      "source": "lib/devres.c",
+      "symbols": {
+        "devm_ioremap_resource": "0xfc3a1f89"
+      },
+      "target": "lib/devres.o"
+    },
+    {
+      "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+      "source": "drivers/base/devres.c",
+      "symbols": {
+        "devm_kmalloc": "0xd1263f9d"
+      },
+      "target": "drivers/base/devres.o"
+    },
+    {
+      "sha256": "3a7df98afc92addca0cf30f6d95d0d6da60babb78fdadd6d74753746ec3e2734",
+      "source": "kernel/time/timekeeping.c",
+      "symbols": {
+        "ktime_get": "0xff9a6e5c"
+      },
+      "target": "kernel/time/timekeeping.o"
+    },
+    {
+      "sha256": "128d7c5710bffd1cf6e936000c159a420c896de8a484505ab651aa79cde55823",
+      "source": "lib/trace_readwrite.c",
+      "symbols": {
+        "log_post_read_mmio": "0xec62c96b",
+        "log_post_write_mmio": "0x295b83ed",
+        "log_read_mmio": "0xf5e9ca2e",
+        "log_write_mmio": "0x295b83ed"
+      },
+      "target": "lib/trace_readwrite.o"
+    },
+    {
+      "sha256": "48ab6dbd7b738e53f215a3e750dd42832a6843939c3e9e41d2893ee3f504dd64",
+      "source": "lib/alloc_tag.c",
+      "symbols": {
+        "mem_alloc_profiling_key": "0x8ee1928d"
+      },
+      "target": "lib/alloc_tag.o"
+    },
+    {
+      "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+      "source": "kernel/module/version.c",
+      "symbols": {
+        "module_layout": "0xe976b219"
+      },
+      "target": "kernel/module/version.o"
+    },
+    {
+      "sha256": "cf8f77133cf15587976eeb4adf0d4116f1890fe93770ddc98da7c378d06cb2a8",
+      "source": "drivers/of/device.c",
+      "symbols": {
+        "of_device_get_match_data": "0xbe4e2011"
+      },
+      "target": "drivers/of/device.o"
+    },
+    {
+      "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+      "source": "drivers/of/base.c",
+      "symbols": {
+        "of_find_property": "0x9a0c7532"
+      },
+      "target": "drivers/of/base.o"
+    },
+    {
+      "sha256": "f57891f26a96a65d7937004533faae8116020bb1d72adbf8269ed0d5b0cfce15",
+      "source": "drivers/of/property.c",
+      "symbols": {
+        "of_property_read_variable_u32_array": "0x5de0294f"
+      },
+      "target": "drivers/of/property.o"
+    },
+    {
+      "sha256": "acb4931d99916d11634240819c3c8e6b7599ab410224981c6e42757ae8a9bce1",
+      "source": "kernel/events/core.c",
+      "symbols": {
+        "perf_pmu_register": "0xea81a2c0"
+      },
+      "target": "kernel/events/core.o"
+    }
+  ],
+  "stock_sha256": "a74113c28951f5c5a49777c23a13df0de907455534deb9415c3cdbe8370492c8"
+}

@@ -77,6 +77,9 @@ def collect(adb):
     note = subprocess.run([adb, "exec-out", "cat",
                            "/sys/module/llcc_qcom/notes/.note.gnu.build-id"], capture_output=True).stdout
     trial_ids["llcc_qcom"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+    note = subprocess.run([adb, "exec-out", "cat",
+                           "/sys/module/qcom_llcc_pmu/notes/.note.gnu.build-id"], capture_output=True).stdout
+    trial_ids["qcom_llcc_pmu"] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -2864,6 +2867,11 @@ def render(data):
                  and "llcc_qcom" in data["loaded_modules"])
     llcc_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
                   if llcc_live else "⚪ Identidade não confirmada / identity unconfirmed")
+    pmu_record = json.loads((ROOT / "validation/qcom-llcc-pmu-candidate-20270102.json").read_text())
+    pmu_live = (data["trial_build_ids"].get("qcom_llcc_pmu") == pmu_record["candidate_build_id"]
+                and "qcom_llcc_pmu" in data["loaded_modules"])
+    pmu_label = ("🟢 Coding-BR ativo, identidade conferida / active identity verified"
+                 if pmu_live else "⚪ Identidade não confirmada / identity unconfirmed")
     lines += [
         f"| Total | {len(rows)} |", "",
         "## Variantes fora do inventário / Variants outside the inventory", "",
@@ -2874,6 +2882,7 @@ def render(data):
         "Estes módulos ficam fora da contagem vendor_dlkm / These modules are outside the vendor_dlkm count.", "",
         "| Módulo / Module | Estado / State | Evidência / Evidence |", "|---|---|---|",
         f"| llcc-qcom | {llcc_label} | [Ensaio / Trial](../docs/llcc-qcom-device-trial.md) |",
+        f"| qcom_llcc_pmu | {pmu_label} | [Ensaio / Trial](../docs/qcom-llcc-pmu-device-trial.md) |",
         "", "## Fontes candidatas / Candidate sources", "",
         "| Driver | Aparelho / Device | Fonte / Source |", "|---|---|---|",
         *candidates, "", "## Todos os módulos vendor_dlkm / All vendor_dlkm modules", "",

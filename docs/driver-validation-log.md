@@ -1776,3 +1776,7 @@ All three source revisions built. None matched the stock export CRC. No device w
 ## 2027-01-02 · LLCC · ensaio no aparelho / device trial
 
 [Boot e vínculo](llcc-qcom-device-trial.md) confirmados com a candidata Coding-BR e cinco dependentes ativos. O TWRP verificou os backups e os hashes das duas partições. O cache físico e a retomada ainda não foram medidos. / Boot and binding passed. Physical cache and resume remain untested.
+
+## 2027-01-02 · qcom_llcc_pmu · ensaio no aparelho / device trial
+
+[Boot e vínculo](qcom-llcc-pmu-device-trial.md) confirmados. O contador de leitura produziu amostras não nulas nas CPUs 0 e 4 durante o evento. Retomada e precisão ainda não foram verificadas. / Boot, binding and limited counter samples passed.

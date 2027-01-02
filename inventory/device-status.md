@@ -2,7 +2,7 @@
 
 [Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.
 
-Coleta UTC / Snapshot UTC `2027-01-02T02:42:24+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2027-01-02T02:55:34+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Inventário completo do slot ativo / Full active-slot inventory
 
@@ -37,6 +37,7 @@ Estes módulos ficam fora da contagem vendor_dlkm / These modules are outside th
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
 | llcc-qcom | 🟢 Coding-BR ativo, identidade conferida / active identity verified | [Ensaio / Trial](../docs/llcc-qcom-device-trial.md) |
+| qcom_llcc_pmu | 🟢 Coding-BR ativo, identidade conferida / active identity verified | [Ensaio / Trial](../docs/qcom-llcc-pmu-device-trial.md) |
 
 ## Fontes candidatas / Candidate sources
 

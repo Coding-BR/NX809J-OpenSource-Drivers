@@ -2256,3 +2256,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`msm-eva` · revisão de fontes / source review (02/01/2027).** [Três revisões compiladas](docs/msm-eva-offline-review.md#revisões-do-núcleo--02012027--core-revisions) ainda divergem no CRC de exportação. Candidata parcial, sem instalação. / The export CRC remains different. Candidate partial and uninstalled.
 
 **LLCC · ensaio no aparelho / device trial (2027-01-02).** [O módulo Coding-BR iniciou e vinculou o controlador com cinco dependentes ativos](docs/llcc-qcom-device-trial.md). Está no `vendor_boot`, fora da contagem de 305 arquivos de `vendor_dlkm`. Cache físico e retomada seguem sem teste. / Physical cache behavior and resume remain untested.
+
+**PMU LLCC · ensaio no aparelho / device trial (2027-01-02).** [O módulo Coding-BR iniciou e registrou o contador](docs/qcom-llcc-pmu-device-trial.md). Foram obtidas amostras de leitura nas CPUs 0 e 4. Está em `vendor_boot`, fora da contagem de `vendor_dlkm`. / Suspend and measurement accuracy remain untested.
