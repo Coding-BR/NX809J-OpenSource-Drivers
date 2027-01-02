@@ -1947,3 +1947,7 @@ Foram conferidos 30 CRCs de importação, a exportação e 8/13 corpos brutos. [
 ## 2027-01-02 · mem_buf_dev · ensaio autorizado
 
 [Boot, identidade e vínculos](mem-buf-dev-device-trial.md) conferidos. Tela e áudio curto confirmados pelo usuário. Transferências diretas e suspensão/retomada permanecem pendentes. / Boot, identity and binding passed. Direct transfers and suspend/resume remain untested.
+
+## 2027-01-02 · gh_msgq · candidata preparada
+
+[Dois builds idênticos](../validation/gh-msgq-reproducibility-20270102.json) coincidiram em 13 funções, 24 CRCs de importação, sete de exportação e 12 prefixos KCFI. A assinatura e o par AVB foram verificados localmente. Os três módulos de memória ativos foram preservados na imagem. [Revisão](gh-msgq-offline-review.md). / No candidate write. A specific trial remains pending.
