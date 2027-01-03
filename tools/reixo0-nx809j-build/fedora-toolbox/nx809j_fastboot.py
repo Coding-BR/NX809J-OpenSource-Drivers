@@ -100,6 +100,7 @@ def main():
     fb = Fastboot()
     state = fb.preflight(logical)
     print("Pre-voo Fastboot OK. Slot ativo:", state[1])
+    print("A interface USB nao distingue Super Fastboot. Confira o nome na tela do aparelho.")
     print("Logs:", fb.logdir)
     if mode == "inspect":
         print("Nenhuma particao gravada.")

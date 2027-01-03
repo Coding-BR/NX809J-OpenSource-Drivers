@@ -14,6 +14,11 @@ menu após o alvo responder "Tool doesn't come from ZTE".
 - Entre em Super Fastboot pelo menu de inicialização do aparelho, conforme
   a documentação do projeto. EDL 9008 não é Fastboot.
 
+Se o Windows mostrar Android com código 28, o script opcional
+install_nx809j_bootloader_driver.ps1 consulta o Windows Update por um driver
+assinado que corresponda exatamente a USB\VID_18D1&PID_D00D. Execute-o em
+PowerShell como administrador. Ele registra o resultado ao lado do script.
+
 ## Uso
 
 1. Abra o Toolbox e selecione 22.
@@ -26,6 +31,7 @@ menu após o alvo responder "Tool doesn't come from ZTE".
 
 O pré-voo exige um único dispositivo Fastboot, produto canoe ou NX809J,
 bootloader desbloqueado, slot conhecido e partições suficientemente grandes.
+Confirme na tela que o modo é Super Fastboot. A interface USB não prova isso.
 Se uma consulta não for suportada, a instalação é interrompida.
 O firmware base precisa ser conferido previamente pelo usuário.
 
